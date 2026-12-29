@@ -1,0 +1,156 @@
+---
+{
+  "modulo": 14,
+  "ordem": 4,
+  "titulo": "Precificação",
+  "objetivo": "Por projeto, valor ou recorrência",
+  "situacao": {
+    "pergunta": "Você cobra por hora. Ficou mais rápido no Figma e passou a fazer uma auditoria em 20 horas, não em 40. Resultado: ganha metade pelo mesmo trabalho, que agora é melhor. O que está errado?",
+    "resposta": "O modelo de preço. Por hora, você é punido por ser eficiente. Cobrar por projeto ou por valor liga o preço ao resultado entregue. A hora continua útil, mas como piso: o valor mínimo para o projeto não dar prejuízo."
+  },
+  "conceitos": [
+    "custo-hora",
+    "precificacao-por-valor",
+    "contrato-recorrente",
+    "ancoragem"
+  ],
+  "resumo": [
+    "Calcule seu custo-hora: é o piso, não o preço.",
+    "Cobre por projeto ou por valor; use a hora para conferir.",
+    "Apresente três opções: a ancoragem ajuda o cliente a escolher."
+  ],
+  "revisao": "Qual seria o seu custo-hora, e como ele vira o preço de uma auditoria?",
+  "quiz": [
+    {
+      "pergunta": "Para que serve o custo-hora?",
+      "alternativas": [
+        {
+          "texto": "Definir o preço final de qualquer projeto",
+          "correta": false,
+          "explicacao": "O preço pode e deve ficar acima do piso."
+        },
+        {
+          "texto": "Comparar com o valor de outros designers",
+          "correta": false,
+          "explicacao": "Seu custo é só seu."
+        },
+        {
+          "texto": "Definir o piso: abaixo dele, o projeto dá prejuízo",
+          "correta": true,
+          "explicacao": "Não é o preço; é o limite inferior."
+        }
+      ]
+    },
+    {
+      "pergunta": "Na precificação por valor, o preço parte de:",
+      "alternativas": [
+        {
+          "texto": "Quantas horas você vai gastar",
+          "correta": false,
+          "explicacao": "Isso é precificação por hora."
+        },
+        {
+          "texto": "Quanto o resultado vale para o cliente",
+          "correta": true,
+          "explicacao": "Ex.: o ganho de reduzir abandonos no cadastro."
+        },
+        {
+          "texto": "O preço do concorrente",
+          "correta": false,
+          "explicacao": "Referência, mas não a base."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que apresentar três opções de pacote?",
+      "alternativas": [
+        {
+          "texto": "A primeira opção vista serve de âncora e as outras ganham contexto",
+          "correta": true,
+          "explicacao": "É o efeito de ancoragem."
+        },
+        {
+          "texto": "Para o cliente sempre escolher a opção mais barata e decidir rápido",
+          "correta": false,
+          "explicacao": "O objetivo é dar contexto à escolha, não empurrar a mais barata."
+        },
+        {
+          "texto": "Porque é o número mínimo de opções exigido em propostas",
+          "correta": false,
+          "explicacao": "Não há essa exigência."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando um contrato recorrente faz sentido?",
+      "alternativas": [
+        {
+          "texto": "Num projeto com começo e fim claros",
+          "correta": false,
+          "explicacao": "Esse é um projeto fechado."
+        },
+        {
+          "texto": "Quando o cliente não sabe o que quer",
+          "correta": false,
+          "explicacao": "Primeiro faça um diagnóstico."
+        },
+        {
+          "texto": "Quando há trabalho contínuo, como evolução do produto",
+          "correta": true,
+          "explicacao": "Garante agenda para o cliente e receita previsível para você."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Ronald J. Baker, Implementing Value Pricing (2011)"
+    },
+    {
+      "titulo": "Amos Tversky e Daniel Kahneman, Judgment under Uncertainty: Heuristics and Biases (Science, 1974)"
+    },
+    {
+      "titulo": "Dan Ariely, Previsivelmente Irracional (2008)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Há três modelos de preço, e cada um serve a um tipo de trabalho:
+
+<Quadro titulo={"Modelos de preço"} colunas={[{"titulo": "Por hora", "notas": ["simples de calcular", "pune a eficiência"]}, {"titulo": "Por projeto", "notas": ["preço fechado pelo escopo", "exige escopo claro"]}, {"titulo": "Por valor", "notas": ["ligado ao resultado", "exige diagnóstico"]}]} />
+
+Qualquer que seja o modelo, calcule o seu <Termo id="custo-hora">custo-hora</Termo>, o piso:
+
+<Formula titulo={"Custo-hora (o piso)"} pecas={[{"rotulo": "Custos do mês", "texto": "ferramentas, impostos, equipamento"}, {"rotulo": "+ Retirada", "texto": "quanto você quer ganhar"}, {"rotulo": "+ Reserva", "texto": "férias, imprevistos"}, {"rotulo": "÷ Horas faturáveis", "texto": "só as horas que viram projeto"}]} />
+
+<Nota tipo="atencao" titulo="Nem toda hora é faturável">Vender, responder e-mails, estudar e cuidar da administração também tomam tempo. Se você divide pelas horas trabalhadas, e não pelas faturáveis, o custo-hora sai baixo demais.</Nota>
+
+Na <Termo id="precificacao-por-valor">precificação por valor</Termo>, o diagnóstico (aula 14.2) diz quanto o problema custa ao cliente, e o preço é uma fração do ganho. Para trabalho contínuo, ofereça um <Termo id="contrato-recorrente">contrato recorrente</Termo>.
+
+Ao apresentar, use três opções. Pela <Termo id="ancoragem">ancoragem</Termo>, a primeira referência muda a percepção das outras:
+
+<Quadro titulo={"Três opções de auditoria (valores fictícios)"} colunas={[{"titulo": "Essencial", "notas": ["heurísticas", "R$ 4.000"]}, {"titulo": "Completa", "notas": ["+ acessibilidade e fluxos", "R$ 7.000", "mais escolhida"]}, {"titulo": "Com sprint", "notas": ["+ protótipo da correção", "R$ 15.000"]}]} />
+
+Faça a sua conta (nada é salvo nem enviado):
+
+<PrecoAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** preço é a decisão que mais pesa no seu resultado; um cálculo errado de custo-hora pode tornar um serviço inteiro inviável.
+- **Em empresa:** entender como o negócio cobra (assinatura, comissão, licença) ajuda a desenhar telas de plano e de checkout.
+
+## Exemplo real
+
+**A assinatura da The Economist.** Dan Ariely conta em Previsivelmente Irracional (2008) que a revista oferecia três planos: só digital, só impresso e impresso mais digital, com os dois últimos pelo mesmo preço. Quase ninguém escolhia só o impresso, mas ele fazia o pacote completo parecer vantajoso. Quando Ariely tirou essa opção num experimento com estudantes, a escolha mudou bastante.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Dividir os custos do mês por todas as horas trabalhadas."} certo={"Dividir só pelas horas faturáveis e usar o resultado como piso."} porque={"Horas de venda e administração existem; se não entram na conta, você trabalha de graça sem perceber."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"14.4"} tempo={"10 min"} tarefa={"Calcule um custo-hora com números fictícios e monte três opções de preço para a auditoria do Prumo. Mostre a conta e explique por que a opção do meio é a recomendada."} dica={"Use valores redondos e rotule como fictícios. Estime as horas de cada opção e compare com o piso."} gabarito={"Exemplo fictício: custos R$ 3.000 + retirada R$ 9.000 + reserva R$ 1.500 = R$ 13.500 ÷ 90 horas faturáveis = R$ 150/h (piso). Essencial: 20 h → piso R$ 3.000, preço R$ 4.000. Completa: 35 h → piso R$ 5.250, preço R$ 7.000. Com sprint: 80 h → piso R$ 12.000, preço R$ 15.000. A do meio resolve o problema principal (abandono) com acessibilidade incluída."} />

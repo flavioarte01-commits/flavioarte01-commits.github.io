@@ -1,0 +1,128 @@
+---
+{
+  "modulo": 6,
+  "ordem": 8,
+  "titulo": "Mobile x web",
+  "objetivo": "Adaptar padrões ao contexto e à entrada",
+  "situacao": {
+    "pergunta": "Você vai acompanhar os projetos no celular, entre reuniões. O dashboard de desktop encolhido resolve?",
+    "resposta": "Não. No celular o contexto muda: tela pequena, uma mão, pressa. Em vez de encolher tudo, escolha as tarefas que fazem sentido ali e adapte os padrões."
+  },
+  "conceitos": [
+    "design-responsivo",
+    "mobile-first",
+    "zona-do-polegar"
+  ],
+  "resumo": [
+    "Responsivo é adaptar prioridade, não só tamanho.",
+    "Toque não tem hover e pede alvos maiores.",
+    "A zona do polegar orienta, mas a pegada muda o tempo todo."
+  ],
+  "revisao": "Quais tarefas do Prumo fazem sentido no celular?",
+  "quiz": [
+    {
+      "pergunta": "O que é mobile-first?",
+      "alternativas": [
+        {
+          "texto": "Fazer primeiro o aplicativo e só depois, se der certo, criar o site do produto",
+          "correta": false,
+          "explicacao": "Não é sobre plataforma."
+        },
+        {
+          "texto": "Começar pelo menor contexto, decidindo o essencial, e ampliar depois",
+          "correta": true,
+          "explicacao": "Proposta de Luke Wroblewski."
+        },
+        {
+          "texto": "Desenhar o desktop e encolher",
+          "correta": false,
+          "explicacao": "É o oposto."
+        }
+      ]
+    },
+    {
+      "pergunta": "Hover no desktop deve ser:",
+      "alternativas": [
+        {
+          "texto": "Só reforço; a ação precisa funcionar sem ele",
+          "correta": true,
+          "explicacao": "No toque não existe hover."
+        },
+        {
+          "texto": "O lugar das ações essenciais, para a tela ficar mais limpa",
+          "correta": false,
+          "explicacao": "Quem usa toque fica sem elas."
+        },
+        {
+          "texto": "Proibido",
+          "correta": false,
+          "explicacao": "Pode ajudar como reforço."
+        }
+      ]
+    },
+    {
+      "pergunta": "Sobre a “zona do polegar”, o mais correto é:",
+      "alternativas": [
+        {
+          "texto": "É uma regra fixa: nenhuma ação pode ficar no topo da tela do celular",
+          "correta": false,
+          "explicacao": "Rígida demais: a pegada muda o tempo todo."
+        },
+        {
+          "texto": "Só vale para tablets",
+          "correta": false,
+          "explicacao": "Vale sobretudo para celulares."
+        },
+        {
+          "texto": "Ajuda a pensar, mas as pessoas mudam a pegada o tempo todo",
+          "correta": true,
+          "explicacao": "Hoober viu pegadas variadas."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Steven Hoober, How Do Users Really Hold Mobile Devices? (UXmatters, 2013)",
+      "url": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"
+    },
+    {
+      "titulo": "Luke Wroblewski, Mobile First (A Book Apart, 2011)"
+    },
+    {
+      "titulo": "Ethan Marcotte, Responsive Web Design (A List Apart, 2010)",
+      "url": "https://alistapart.com/article/responsive-web-design/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="design-responsivo">Design responsivo</Termo> não é só encolher: é decidir o que importa em cada contexto. O <Termo id="mobile-first">mobile-first</Termo> força essa decisão logo no começo.
+
+<Quadro titulo={"Mesmo produto, dois contextos"} colunas={[{"titulo": "Desktop", "notas": ["Mouse: alvos menores, hover", "Menu lateral", "Tabelas largas", "Sessões longas"]}, {"titulo": "Celular", "notas": ["Toque: alvos de 44 a 48", "Barra inferior", "Cards em lista", "Consultas rápidas"]}]} />
+
+<Diagrama tipo={"fluxo"} titulo={"Como adaptar"} passos={[{"titulo": "Tarefas", "texto": "Quais fazem sentido no celular?"}, {"titulo": "Prioridade", "texto": "O que aparece primeiro"}, {"titulo": "Padrões", "texto": "Navegação, alvos, gestos"}, {"titulo": "Conferir", "texto": "No aparelho, não só no Figma"}]} />
+
+<Nota tipo="debate" titulo="Zona do polegar">A <Termo id="zona-do-polegar">zona do polegar</Termo> ajuda a posicionar ações frequentes, mas não é lei: a pegada muda conforme a tarefa e o aparelho.</Nota>
+
+Encolher não é adaptar:
+
+<EstadosDaTela titulo="A lista de revisões em três versões (exemplo fictício)" tela="cena" estados={[{"estado": "resp-desktop", "nome": "Desktop", "quando": "Comparar várias peças de uma vez.", "notas": ["Mouse e espaço: o botão pode ficar onde couber."]}, {"estado": "resp-encolhido", "nome": "Encolhido", "quando": "Tudo coube. Ninguém lê.", "notas": ["O botão virou um link pequeno, difícil de tocar."]}, {"estado": "resp-adaptado", "nome": "Adaptado", "quando": "Outra pergunta: o que é para hoje?", "notas": ["Uma peça por cartão, com a mais urgente no topo.", "Ação larga, perto do polegar."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** produto digital nasce responsivo; decidir o que muda por contexto é trabalho de design, não do desenvolvedor.
+
+## Exemplo real
+
+**Como seguramos o celular (2013).** Steven Hoober observou 1.333 pessoas usando celular em locais públicos. Cerca de 49% seguravam com uma mão só, 36% apoiavam numa mão e tocavam com a outra, e 15% usavam as duas mãos. E trocavam de pegada o tempo todo.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Encolher o dashboard de desktop até caber no celular."} certo={"Escolher as 3 tarefas que fazem sentido no celular e desenhar para elas, com o resto acessível."} porque={"Responsivo é adaptar prioridade, não só tamanho."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.8"} tempo={"10 min"} tarefa={"Liste as tarefas do Prumo e marque quais você faria no celular. Para as 3 principais, escolha a navegação e a posição da ação principal."} dica={"Pense no intervalo entre reuniões: consultar, aprovar, responder."} gabarito={"No celular: ver o resumo do dia, aprovar um lembrete de cobrança, consultar a ficha de um cliente. Navegação: barra inferior com Início, Projetos, Clientes e Mais. Ação principal (aprovar) no rodapé, ao alcance do polegar. Ficam no desktop: montar e revisar uma proposta longa, organizar uma rodada grande de feedback, ajustar contratos."} />

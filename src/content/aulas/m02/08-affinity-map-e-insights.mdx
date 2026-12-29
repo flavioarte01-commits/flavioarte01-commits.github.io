@@ -1,0 +1,130 @@
+---
+{
+  "modulo": 2,
+  "ordem": 8,
+  "titulo": "Affinity map e insights",
+  "objetivo": "Transformar anotações em achados que mudam decisões",
+  "situacao": {
+    "pergunta": "Você tem 120 anotações de 5 entrevistas. Como descobrir o que importa sem escolher só o que gostou?",
+    "resposta": "Uma ideia por cartão, agrupe por semelhança de baixo para cima e só depois dê nome aos grupos. Criar categorias antes (“propostas”, “cobrança”, “IA”) só devolve o que você já pensava."
+  },
+  "conceitos": [
+    "affinity-map",
+    "observacao",
+    "insight"
+  ],
+  "resumo": [
+    "Uma observação por cartão, com o código de quem disse.",
+    "Agrupe primeiro, nomeie depois, com frases e não rótulos.",
+    "Insight explica o porquê e muda uma decisão."
+  ],
+  "revisao": "Transforme um dos seus grupos em insight com consequência para o produto.",
+  "quiz": [
+    {
+      "pergunta": "Qual é uma observação?",
+      "alternativas": [
+        {
+          "texto": "P3 copiou o áudio do cliente para um bloco de notas.",
+          "correta": true,
+          "explicacao": "Registro do que aconteceu."
+        },
+        {
+          "texto": "Freelancers são desorganizados.",
+          "correta": false,
+          "explicacao": "Julgamento seu."
+        },
+        {
+          "texto": "Precisamos de transcrição automática.",
+          "correta": false,
+          "explicacao": "Solução."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando nomear os grupos?",
+      "alternativas": [
+        {
+          "texto": "Antes de agrupar, para o time já saber o que procurar",
+          "correta": false,
+          "explicacao": "Força os dados nas suas categorias."
+        },
+        {
+          "texto": "Nunca",
+          "correta": false,
+          "explicacao": "O nome é o começo da síntese."
+        },
+        {
+          "texto": "Depois que os cartões se juntaram",
+          "correta": true,
+          "explicacao": "O nome sai do que há no grupo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é o melhor insight?",
+      "alternativas": [
+        {
+          "texto": "Usuários querem um gerador de propostas que funcione no celular, com modelos prontos e integração com o WhatsApp que eles já usam todos os dias.",
+          "correta": false,
+          "explicacao": "É pedido de solução, sem porquê."
+        },
+        {
+          "texto": "Guardam tudo no WhatsApp porque registrar em outro lugar interrompe o atendimento; o registro precisa acontecer sem sair da conversa.",
+          "correta": true,
+          "explicacao": "Comportamento, motivo e implicação."
+        },
+        {
+          "texto": "4 de 5 usam WhatsApp.",
+          "correta": false,
+          "explicacao": "É um dado, ainda sem explicação."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jiro Kawakita, método KJ (década de 1960)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="affinity-map">affinity map</Termo> transforma anotação em padrão.
+
+<Quadro titulo={"Affinity map (ilustrativo)"} colunas={[{"titulo": "“Só descubro depois que faltou algo”", "notas": ["P1 perguntou o prazo 3 dias depois", "P3 entregou no formato errado"]}, {"titulo": "“O combinado some”", "notas": ["P2 levou meia hora procurando", "P5 olha mensagens fixadas"]}, {"titulo": "Contradiz a ideia", "notas": ["P4 já resolve com documento e ligação"]}]} />
+
+<Diagrama tipo="fluxo" titulo="Da conversa ao insight" passos={[{ titulo: "Anotar", texto: "1 ideia por cartão, com P1, P2..." }, { titulo: "Agrupar", texto: "Por semelhança, sem categorias prontas" }, { titulo: "Nomear", texto: "Frase na voz do usuário" }, { titulo: "Explicar", texto: "Por quê? E daí?" }]} />
+
+Três níveis que não podem se misturar:
+
+| Nível | Exemplo |
+|---|---|
+| <Termo id="observacao">Observação</Termo> | “P2 rolou o chat por 3 minutos procurando o valor combinado.” |
+| Padrão | “Acordos ficam perdidos nas conversas.” |
+| <Termo id="insight">Insight</Termo> | “Combinar por chat é rápido, mas recuperar depois é caro; o valor está em extrair o acordo da própria conversa.” |
+
+Os exemplos acima são ilustrativos. Os seus saem das entrevistas.
+
+Veja o mapa tomar forma:
+
+<EstadosDaTela titulo="Das notas ao padrão (material fictício)" tela="mural" estados={[{"estado": "soltas", "nome": "Notas soltas", "quando": "Uma ideia por nota, com o código de quem falou.", "notas": []}, {"estado": "agrupadas", "nome": "Agrupadas", "quando": "Junte por semelhança. Ainda sem nome.", "notas": []}, {"estado": "nomeadas", "nome": "Com nome", "quando": "O nome é uma frase, na voz de quem falou.", "notas": ["Fala de versão, não de “organização”.", "Uma dor que você quase escuta.", "Guarde o que contradiz: é o que evita autoengano."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** rastrear insight até a observação é o que sustenta a decisão numa reunião difícil.
+
+## Exemplo real
+
+**Método KJ.** O antropólogo japonês Jiro Kawakita criou a técnica para dar sentido a muitas anotações de campo que não cabiam em categorias prévias. O affinity map usado hoje por times de produto descende dela.
+
+## Erro comum
+
+<CertoErrado titulo="Nome de grupo" errado="Comunicação" certo="“Só descubro que faltou informação quando já comecei”" porque="Rótulo genérico aceita qualquer coisa. Uma frase diz o que dói." />
+
+## Aplicação no Prumo
+
+As [entrevistas-modelo](/desafio/2/#entrevistas-modelo) são fictícias e servem de material de treino.
+
+<FacaAgora id="2.8" tempo="10 min" tarefa="Leia P1, P3 e P4 nas entrevistas-modelo. Escreva 6 observações, junte em 2 grupos e redija 1 insight." dica="Comportamento, porque, então." gabarito="Grupo: “O pedido chega solto e eu reconstruo depois”. Insight: o cliente manda áudio porque é o mais fácil para ele; então exigir formulário falha, e a estrutura precisa nascer do que ele já envia." />

@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 6,
+  "ordem": 5,
+  "titulo": "Fitts e Hick",
+  "objetivo": "Dimensionar alvos e reduzir o custo da escolha",
+  "situacao": {
+    "pergunta": "O botão “Excluir cliente” fica colado no “Salvar”, do mesmo tamanho. Problema?",
+    "resposta": "Sim. Pela Lei de Fitts, alvos grandes e próximos são fáceis de acertar, inclusive por engano. Ação destrutiva fica mais longe, com menos peso visual e com desfazer ou confirmação."
+  },
+  "conceitos": [
+    "area-de-toque",
+    "divulgacao-progressiva"
+  ],
+  "resumo": [
+    "Fitts: perto e grande é rápido de alcançar.",
+    "Hick: mais opções parecidas, decisão mais lenta.",
+    "Ação principal em destaque; destrutiva longe; o resto sob demanda."
+  ],
+  "revisao": "Onde fica a ação destrutiva na tela de projeto?",
+  "quiz": [
+    {
+      "pergunta": "Pela Lei de Fitts, o que torna um alvo mais rápido de alcançar?",
+      "alternativas": [
+        {
+          "texto": "Ter cor forte e bom contraste",
+          "correta": false,
+          "explicacao": "Cor ajuda a achar, não a alcançar."
+        },
+        {
+          "texto": "Estar perto e ser grande",
+          "correta": true,
+          "explicacao": "Distância e tamanho definem o tempo."
+        },
+        {
+          "texto": "Ter ícone",
+          "correta": false,
+          "explicacao": "Não muda distância nem tamanho."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual o tamanho mínimo de alvo no WCAG 2.2, nível AA?",
+      "alternativas": [
+        {
+          "texto": "24 × 24 px CSS, ou espaçamento equivalente",
+          "correta": true,
+          "explicacao": "Critério 2.5.8."
+        },
+        {
+          "texto": "44 × 44 px CSS, mesmo quando há espaço livre em volta",
+          "correta": false,
+          "explicacao": "Esse é o nível AAA (2.5.5)."
+        },
+        {
+          "texto": "16 × 16 px",
+          "correta": false,
+          "explicacao": "Abaixo de qualquer diretriz."
+        }
+      ]
+    },
+    {
+      "pergunta": "Numa tela de decisão, a Lei de Hick sugere:",
+      "alternativas": [
+        {
+          "texto": "Mostrar todas as opções de uma vez",
+          "correta": false,
+          "explicacao": "Aumenta o tempo de decisão."
+        },
+        {
+          "texto": "Deixar a decisão para a tela seguinte",
+          "correta": false,
+          "explicacao": "Só empurra o problema: a pessoa continua com muitas opções."
+        },
+        {
+          "texto": "Reduzir ou agrupar opções e destacar a recomendada",
+          "correta": true,
+          "explicacao": "Menos escolhas parecidas, decisão mais rápida."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Paul Fitts, The Information Capacity of the Human Motor System (1954)"
+    },
+    {
+      "titulo": "W3C, WCAG 2.2, Critério 2.5.8 Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+    },
+    {
+      "titulo": "Bruce Tognazzini, A Quiz Designed to Give You Fitts",
+      "url": "https://asktog.com/columns/022DesignedToGiveFitts.html"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Duas leis decidem o tamanho e a quantidade das ações na tela.
+
+<LeiUX id="fitts" />
+
+<LeiUX id="hick" />
+
+Na prática, Fitts vira tamanho de <Termo id="area-de-toque">área de toque</Termo>:
+
+<Quadro titulo={"Tamanhos mínimos de alvo"} colunas={[{"titulo": "WCAG 2.2 AA", "notas": ["24 × 24 px CSS", "Ou espaço equivalente em volta"]}, {"titulo": "WCAG 2.2 AAA", "notas": ["44 × 44 px CSS"]}, {"titulo": "Apple", "notas": ["44 × 44 pt"]}, {"titulo": "Google (Material)", "notas": ["48 × 48 dp"]}]} />
+
+E Hick vira <Termo id="divulgacao-progressiva">divulgação progressiva</Termo>: o essencial à vista, o resto num menu “mais”.
+
+Meça em você mesmo:
+
+<FittsAoVivo />
+
+## Por que importa na prática
+
+- **Em empresa:** tamanho de alvo é critério do WCAG, auditável e cobrado em produtos públicos.
+
+## Exemplo real
+
+**Menu do Mac.** No macOS, a barra de menus fica presa na borda de cima. Como o cursor para na borda, o alvo tem altura “infinita”: dá para jogar o mouse para cima sem mirar. Bruce Tognazzini usou o exemplo para explicar Fitts.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Pôr “Excluir” ao lado de “Salvar”, com o mesmo estilo e tamanho."} certo={"“Salvar” grande e onde o olhar termina; “Excluir” separado, discreto e com desfazer ou confirmação."} porque={"Fitts ajuda a acertar o alvo, inclusive o errado."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.5"} tempo={"10 min"} tarefa={"Na tela de um projeto do Prumo, liste as ações e decida qual é a principal, quais vão para o menu “mais” e onde fica a destrutiva."} dica={"Hick: menos escolhas à vista. Fitts: a principal grande e perto."} gabarito={"Principal: “Gerar proposta” (botão primário, no topo à direita no desktop ou no rodapé no celular). Secundárias visíveis: “Editar” e “Compartilhar”. No menu “mais”: duplicar, exportar, histórico. Destrutiva: “Excluir projeto” no fim do menu, separada por uma linha, com confirmação e desfazer."} />

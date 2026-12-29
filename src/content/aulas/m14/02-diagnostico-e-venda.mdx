@@ -1,0 +1,125 @@
+---
+{
+  "modulo": 14,
+  "ordem": 2,
+  "titulo": "Diagnóstico e venda",
+  "objetivo": "Vender a partir do problema do cliente",
+  "situacao": {
+    "pergunta": "Na primeira reunião com um cliente (fictício), você passa 30 minutos mostrando seu portfólio. Ele elogia, diz que vai pensar e some. O que faltou?",
+    "resposta": "Ouvir. A venda começa pelo problema do cliente, não pelo seu trabalho. Com perguntas sobre a situação, o problema, o impacto e o que mudaria com a solução, ele mesmo explica por que precisa de você, e você descobre qual oferta faz sentido."
+  },
+  "conceitos": [
+    "perguntas-spin",
+    "pergunta-aberta"
+  ],
+  "resumo": [
+    "Venda começa no problema do cliente, não no portfólio.",
+    "Use perguntas SPIN: situação, problema, implicação e necessidade.",
+    "Feche a reunião com um próximo passo concreto."
+  ],
+  "revisao": "Que perguntas você faria a um cliente que diz “meu app está ruim”?",
+  "quiz": [
+    {
+      "pergunta": "Na sequência SPIN, para que servem as perguntas de implicação?",
+      "alternativas": [
+        {
+          "texto": "Descrever a empresa, o tamanho do time e as ferramentas usadas",
+          "correta": false,
+          "explicacao": "Isso é situação."
+        },
+        {
+          "texto": "Mostrar o custo do problema, como clientes perdidos",
+          "correta": true,
+          "explicacao": "É o que torna a solução urgente."
+        },
+        {
+          "texto": "Apresentar o preço",
+          "correta": false,
+          "explicacao": "Preço vem depois."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é a melhor pergunta de abertura sobre o problema?",
+      "alternativas": [
+        {
+          "texto": "“O que está acontecendo hoje que fez você me procurar?”",
+          "correta": true,
+          "explicacao": "Aberta e focada no problema."
+        },
+        {
+          "texto": "“Você quer um app mais bonito e moderno que o do concorrente?”",
+          "correta": false,
+          "explicacao": "Fechada e indutora."
+        },
+        {
+          "texto": "“Já viu meu portfólio?”",
+          "correta": false,
+          "explicacao": "Fala de você, não dele."
+        }
+      ]
+    },
+    {
+      "pergunta": "Como terminar bem uma reunião de diagnóstico?",
+      "alternativas": [
+        {
+          "texto": "Deixando o cliente à vontade para ligar quando decidir o que fazer",
+          "correta": false,
+          "explicacao": "A venda esfria."
+        },
+        {
+          "texto": "Dando o preço sem entender o escopo",
+          "correta": false,
+          "explicacao": "Preço sem escopo vira problema depois."
+        },
+        {
+          "texto": "Com um próximo passo combinado, como enviar a proposta até sexta",
+          "correta": true,
+          "explicacao": "Evita o “vou pensar” sem data."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Neil Rackham, SPIN Selling (1988)"
+    },
+    {
+      "titulo": "Rob Fitzpatrick, The Mom Test (2013)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Na reunião de diagnóstico, você fala pouco e pergunta muito. As <Termo id="perguntas-spin">perguntas SPIN</Termo>, de Neil Rackham, dão a ordem:
+
+<Diagrama tipo={"fluxo"} titulo={"Perguntas SPIN"} passos={[{"titulo": "Situação", "texto": "como funciona hoje?"}, {"titulo": "Problema", "texto": "o que não está dando certo?"}, {"titulo": "Implicação", "texto": "quanto isso custa?"}, {"titulo": "Necessidade", "texto": "o que mudaria se estivesse resolvido?"}]} />
+
+<Conversa titulo={"Diagnóstico (exemplo fictício)"} falas={[{"quem": "voce", "texto": "Como as pessoas contratam o serviço pelo app hoje?", "nota": "Situação"}, {"quem": "pessoa", "texto": "Elas escolhem o plano e pagam, mas muitas param no meio."}, {"quem": "voce", "texto": "Em que etapa elas param?", "nota": "Problema"}, {"quem": "pessoa", "texto": "No cadastro do cartão, eu acho."}, {"quem": "voce", "texto": "Quantas contratações isso representa por mês?", "nota": "Implicação"}, {"quem": "pessoa", "texto": "Não sei ao certo… talvez metade das tentativas."}, {"quem": "voce", "texto": "Se metade dessas pessoas terminasse, o que mudaria para vocês?", "nota": "Necessidade: o cliente diz o valor"}]} />
+
+Use <Termo id="pergunta-aberta">perguntas abertas</Termo>, como no Módulo 2. A diferença é o objetivo: entender o problema e o valor de resolvê-lo.
+
+<Formula titulo={"Fechamento da reunião"} pecas={[{"rotulo": "Resumo", "texto": "o que entendi do problema"}, {"rotulo": "Proposta de caminho", "texto": "qual oferta faz sentido"}, {"rotulo": "Próximo passo", "texto": "o que envio e quando"}]} />
+
+Conduza você:
+
+<EscolhaAFala id="diagnostico" titulo="o cliente chega com a solução" situacao="Primeira conversa com uma livraria (fictícia)." fala="“Quero um app igual ao da loja concorrente. Quanto fica?”" opcoes={[{"t": "“A partir de R$ 20 mil. Posso mandar o portfólio?”", "r": "“Vou pensar e te falo.”", "n": "Você deu preço a um problema que não conhece, e a conversa virou comparação de valor.", "boa": false}, {"t": "“Um app não vai resolver. Você precisa de um site.”", "r": "“Mas você nem sabe o que eu preciso…”", "n": "Pode até ser verdade, mas é outra solução sem diagnóstico.", "boa": false}, {"t": "“O que acontece hoje que faz você querer um app?”", "r": "“Os eventos lotam, mas metade reserva e não aparece.”", "n": "Surgiu o problema de verdade: faltas. Talvez nem peça um app.", "boa": true}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** o diagnóstico define a oferta e o preço; sem ele, você chuta os dois.
+- **Em empresa:** a mesma escuta serve para entender o pedido de um PM ou de um diretor antes de desenhar.
+
+## Exemplo real
+
+**SPIN Selling (1988).** Neil Rackham liderou uma pesquisa com milhares de visitas de venda e concluiu que, em vendas complexas, os melhores vendedores faziam mais perguntas, principalmente de implicação e de necessidade, e apresentavam menos. O cliente que descreve o custo do próprio problema dá valor à solução.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Abrir a reunião apresentando o portfólio e os serviços."} certo={"Abrir com perguntas sobre o problema e só mostrar trabalhos relacionados a ele."} porque={"Portfólio sem problema é vitrine; com problema, vira prova de que você resolve."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"14.2"} tempo={"10 min"} tarefa={"Escreva um roteiro de diagnóstico de 8 perguntas (2 de cada tipo SPIN) para a equipe fictícia do Prumo, que diz: “Muita gente se cadastra, mas pouca gente envia a primeira proposta”."} dica={"Use o funil do Módulo 13. Nas perguntas de implicação, procure o custo; nas de necessidade, deixe o cliente dizer o ganho."} gabarito={"Exemplo: Situação: “O que acontece depois do cadastro?” “Como vocês medem o uso hoje?” Problema: “Em que momento as pessoas param?” “O que elas dizem quando desistem?” Implicação: “Quantos assinantes isso representa por mês?” “O que isso faz com o custo de aquisição?” Necessidade: “Se a primeira proposta saísse em 5 minutos, o que mudaria?” “Como saberiam que deu certo?”"} />

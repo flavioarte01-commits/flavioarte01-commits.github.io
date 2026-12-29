@@ -1,0 +1,70 @@
+---
+/** Painéis (aula 10.5): o Financeiro montado em etapas, o excesso de gráficos e o Início do gabarito. */
+import MolduraPrumo from '../MolduraPrumo.astro';
+interface Props { estado: 'pergunta' | 'numeros' | 'tendencia' | 'completo' | 'excesso' | 'inicio'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const passo = ['pergunta', 'numeros', 'tendencia', 'completo'].indexOf(estado) + 1;
+const inicio = estado === 'inicio';
+const excesso = estado === 'excesso';
+if (!passo && !inicio && !excesso) throw new Error(`Estado desconhecido: ${estado}`);
+const ate = inicio ? 4 : passo;
+const p = inicio
+  ? { pergunta: 'O que eu preciso resolver hoje?',
+      kpis: [['A receber em dezembro', 'R$ 4.000', 'Faltam R$ 2.600 para a meta'], ['Propostas sem resposta', '3', '1 há mais de 7 dias'], ['Cobranças vencidas', 'R$ 2.400', '1 cliente']],
+      lista: 'Para hoje', itens: [['Padaria Aurora', 'Cobrança venceu há 3 dias', 'Enviar lembrete'], ['Clínica Vértice', 'Proposta sem resposta há 8 dias', 'Ver proposta']] }
+  : { pergunta: 'Vou bater a meta deste mês?',
+      kpis: [['Recebido', 'R$ 6.400', 'Meta: R$ 9.000'], ['A receber até dia 31', 'R$ 4.000', 'Se tudo entrar, passa da meta'], ['Despesas', 'R$ 3.900', 'R$ 300 a menos que em novembro']],
+      lista: 'Falta receber', itens: [['Padaria Aurora', 'R$ 2.400 · venceu há 3 dias', 'Enviar lembrete'], ['Café Nativo', 'R$ 1.600 · vence dia 30', 'Ver cobrança']] };
+const meses: [string, number][] = [['jul', 5.2], ['ago', 7.8], ['set', 6.9], ['out', 8.4], ['nov', 9.1], ['dez', 6.4]];
+const num = (n: number) => n.toFixed(1).replace('.', ',');
+const excessos = ['Propostas por dia', 'Cliques no menu', 'Clientes por setor', 'Receita por cor', 'Horas logadas', 'Arquivos por tipo', 'Metas', 'E-mails abertos', 'Projetos por mês', 'Tamanho dos PDFs', 'Revisões', 'Origem', 'Logins', 'Tags usadas'];
+const descricao = excesso
+  ? `14 gráficos pequenos, todos com o mesmo peso: ${excessos.join(', ')}.`
+  : [`pergunta “${p.pergunta}”`, `números: ${p.kpis.map((k) => k.join(', ')).join('; ')}`, `barras do recebido por mês, em mil reais: ${meses.map(([m, v]) => `${m} ${num(v)}`).join(', ')}`, `lista “${p.lista}”: ${p.itens.map((i) => i.join(', ')).join('; ')}`].slice(0, ate).join('. ') + '.';
+---
+<MolduraPrumo secao={inicio || excesso ? 'Início' : 'Financeiro'} titulo={inicio || excesso ? 'Início' : 'Financeiro'} descricao={descricao}>
+  {excesso ? (
+    <div class="muitos">
+      {excessos.map((n, i) => (
+        <div class="tela__cartao mini-g">
+          <span>{n}</span>
+          {i % 3 === 1 ? <span class="rosca" style={`--v:${30 + ((i * 17) % 55)}%`}></span> : <span class="barrinhas">{[0, 1, 2, 3, 4].map((j) => <span style={`height:${25 + ((i * 23 + j * 37) % 75)}%`}></span>)}</span>}
+        </div>
+      ))}
+    </div>
+  ) : (
+    <>
+      <strong class="pergunta">{marcas && passo === 1 && <b class="marca">1</b>}{p.pergunta}</strong>
+      {ate >= 2 && <div class="kpis">{p.kpis.map(([n, v, c], i) => (
+        <div class="tela__cartao kpi"><span>{marcas && passo === 2 && i === 0 && <b class="marca">1</b>}{n}</span><strong>{v}</strong><small class="tela__suave">{marcas && passo === 2 && i === 0 && <b class="marca">2</b>}{c}</small></div>
+      ))}</div>}
+      {ate >= 3 && <div class="tela__cartao"><span>{marcas && passo === 3 && <b class="marca">1</b>}Recebido por mês, em mil reais</span>
+        <div class="grafico">{meses.map(([m, v], i) => <span class:list={['coluna', { atual: i === 5 }]}><small>{num(v)}</small><span class="barra" style={`height:${v * 7}px`}></span><small>{m}</small></span>)}</div>
+        <small class="tela__suave">{marcas && passo === 3 && <b class="marca">2</b>}Dezembro ainda não terminou.</small>
+      </div>}
+      {ate >= 4 && <div class="tela__cartao"><strong>{p.lista}</strong>{p.itens.map(([n, d, a], i) => (
+        <div class="acao"><span><strong>{n}</strong><br /><small class="tela__suave">{marcas && passo === 4 && i === 0 && <b class="marca">1</b>}{d}</small></span><span class="tela__botao tela__botao--neutro">{marcas && passo === 4 && i === 0 && <b class="marca">2</b>}{a}</span></div>
+      ))}</div>}
+    </>
+  )}
+</MolduraPrumo>
+<style>
+  .pergunta { font-size: 0.9375rem; }
+  small { font-size: 0.75rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--espaco-2); }
+  .kpi { display: grid; align-content: start; gap: 2px; }
+  .kpi strong { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+  .grafico { display: flex; align-items: flex-end; gap: var(--espaco-2); height: 104px; margin: var(--espaco-2) 0; }
+  .coluna { flex: 1; display: grid; justify-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
+  .barra { width: 100%; max-width: 34px; border-radius: 3px 3px 0 0; background: var(--cor-barra); }
+  .atual .barra { background: var(--cor-acao-principal); }
+  .acao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2); padding: var(--espaco-2) 0; }
+  .acao + .acao { border-top: 1px solid var(--cor-borda); }
+  .muitos { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; }
+  .mini-g { display: grid; grid-template-rows: 1fr auto; gap: 4px; padding: 6px; font-size: 0.75rem; line-height: 1.25; }
+  .barrinhas { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+  .barrinhas span { flex: 1; background: var(--cor-acao-principal); }
+  .barrinhas span:nth-child(2n) { background: var(--cor-sucesso); }
+  .barrinhas span:nth-child(3n) { background: var(--cor-perigo); }
+  .rosca { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, var(--cor-superficie) 40%, transparent 42%), conic-gradient(var(--cor-alerta) var(--v), var(--cor-perigo) 0 80%, var(--cor-sucesso) 0); }
+</style>

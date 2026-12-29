@@ -1,0 +1,23 @@
+{
+  "name": "uiux-curso",
+  "private": true,
+  "type": "module",
+  "version": "1.5.0",
+  "description": "Curso de UI/UX aplicado ao Prumo, um produto fictício: site local de estudos.",
+  "scripts": {
+    "start": "astro dev --open",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "astro": "^7.5.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

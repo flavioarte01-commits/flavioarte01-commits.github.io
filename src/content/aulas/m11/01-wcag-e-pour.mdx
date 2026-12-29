@@ -1,0 +1,164 @@
+---
+{
+  "modulo": 11,
+  "ordem": 1,
+  "titulo": "WCAG e POUR",
+  "objetivo": "Entender princípios e níveis",
+  "situacao": {
+    "pergunta": "Um investidor fictício do Prumo diz: “Acessibilidade é para depois, nosso público não tem deficiência”. O que está errado nessa frase?",
+    "resposta": "Duas coisas. Ninguém sabe quem tem deficiência só olhando para o público: baixa visão, daltonismo, tremor e dislexia são comuns e invisíveis. E limitações temporárias e situacionais (sol na tela, braço machucado) atingem todo mundo. Além disso, no Brasil a Lei Brasileira de Inclusão já exige acessibilidade em sites de empresas."
+  },
+  "conceitos": [
+    "acessibilidade",
+    "wcag",
+    "pour",
+    "deficiencia-situacional",
+    "tecnologia-assistiva"
+  ],
+  "resumo": [
+    "A WCAG organiza a acessibilidade em 4 princípios: POUR.",
+    "Os critérios têm níveis A, AA e AAA; AA é o alvo usual.",
+    "Acessibilidade ajuda também quem tem limitação temporária ou situacional."
+  ],
+  "revisao": "Quais dos quatro princípios POUR o Prumo mais arrisca falhar hoje, e por quê?",
+  "quiz": [
+    {
+      "pergunta": "O que significa a sigla POUR?",
+      "alternativas": [
+        {
+          "texto": "Padrão, Objetivo, Usável e Responsivo",
+          "correta": false,
+          "explicacao": "Não é essa a sigla."
+        },
+        {
+          "texto": "Prioridade, Ordem, Uso e Regra",
+          "correta": false,
+          "explicacao": "Inventada."
+        },
+        {
+          "texto": "Perceptível, Operável, Compreensível e Robusto",
+          "correta": true,
+          "explicacao": "São os quatro princípios da WCAG."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual nível da WCAG costuma ser exigido por leis e contratos?",
+      "alternativas": [
+        {
+          "texto": "A",
+          "correta": false,
+          "explicacao": "É o mínimo, mas raramente é o alvo pedido."
+        },
+        {
+          "texto": "AA",
+          "correta": true,
+          "explicacao": "É o alvo usual; o AAA nem sempre é possível para todo conteúdo."
+        },
+        {
+          "texto": "AAA",
+          "correta": false,
+          "explicacao": "O próprio W3C não recomenda exigir AAA para sites inteiros."
+        }
+      ]
+    },
+    {
+      "pergunta": "Segurar um bebê com um braço e usar o celular com o outro é um exemplo de:",
+      "alternativas": [
+        {
+          "texto": "Deficiência situacional",
+          "correta": true,
+          "explicacao": "É o exemplo clássico do Inclusive Design da Microsoft."
+        },
+        {
+          "texto": "Deficiência permanente",
+          "correta": false,
+          "explicacao": "É uma limitação passageira, causada pelo contexto."
+        },
+        {
+          "texto": "Falta de usabilidade",
+          "correta": false,
+          "explicacao": "É uma limitação da pessoa no momento, não da interface."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual princípio um vídeo sem legenda viola primeiro?",
+      "alternativas": [
+        {
+          "texto": "Robusto",
+          "correta": false,
+          "explicacao": "Robusto é sobre funcionar com tecnologias diferentes."
+        },
+        {
+          "texto": "Operável",
+          "correta": false,
+          "explicacao": "Operável é sobre conseguir usar os controles."
+        },
+        {
+          "texto": "Perceptível",
+          "correta": true,
+          "explicacao": "Quem não ouve não percebe o conteúdo."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "titulo": "W3C WAI, What's New in WCAG 2.2",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
+    },
+    {
+      "titulo": "Lei Brasileira de Inclusão, Lei nº 13.146/2015",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm"
+    },
+    {
+      "titulo": "Microsoft, Inclusive Design Toolkit",
+      "url": "https://inclusive.microsoft.design/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="acessibilidade">Acessibilidade</Termo> é a qualidade de um produto que pessoas com deficiência conseguem usar, muitas vezes com uma <Termo id="tecnologia-assistiva">tecnologia assistiva</Termo>, como leitor de tela ou controle por voz. A referência mundial é a <Termo id="wcag">WCAG</Termo>, do W3C. A versão atual é a 2.2, de 2023.
+
+Todos os critérios da WCAG cabem em quatro princípios, os <Termo id="pour">POUR</Termo>:
+
+<Quadro titulo={"Os quatro princípios (POUR)"} colunas={[{"titulo": "Perceptível", "notas": ["Dá para perceber?", "Texto alternativo, legenda, contraste"]}, {"titulo": "Operável", "notas": ["Dá para usar?", "Teclado, tempo, alvos"]}, {"titulo": "Compreensível", "notas": ["Dá para entender?", "Linguagem, previsibilidade, erros"]}, {"titulo": "Robusto", "notas": ["Funciona com tecnologias diferentes?", "Código correto, nome e papel"]}]} />
+
+Cada critério tem um nível:
+
+<Diagrama tipo={"fluxo"} titulo={"Níveis da WCAG"} passos={[{"titulo": "A", "texto": "o mínimo; sem ele, alguém fica de fora"}, {"titulo": "AA", "texto": "o alvo usual de leis e contratos"}, {"titulo": "AAA", "texto": "o mais exigente; para partes específicas"}]} />
+
+E quem se beneficia é mais gente do que parece. O Inclusive Design da Microsoft separa três situações de uma mesma limitação. A última, a <Termo id="deficiencia-situacional">deficiência situacional</Termo>, atinge qualquer pessoa:
+
+<Quadro titulo={"Uma limitação, três situações (Microsoft)"} colunas={[{"titulo": "Permanente", "notas": ["Uma pessoa com um braço só"]}, {"titulo": "Temporária", "notas": ["Um braço machucado"]}, {"titulo": "Situacional", "notas": ["Um braço ocupado com o bebê"]}]} />
+
+<Nota tipo="atencao" titulo="Também é lei">No Brasil, a Lei Brasileira de Inclusão (13.146/2015, art. 63) torna obrigatória a acessibilidade em sites de empresas com sede ou representação no país e de órgãos do governo. Na União Europeia, o European Accessibility Act vale desde junho de 2025 para vários produtos e serviços digitais.</Nota>
+
+Mude a situação, não a tela:
+
+<SituacaoAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** quem já desenha com a WCAG em mente evita refazer telas inteiras depois de uma auditoria.
+- **Em empresa:** muitas vagas pedem conhecimento de WCAG, e times com clientes públicos ou internacionais têm acessibilidade como requisito de contrato.
+
+## Exemplo real
+
+**Legendas e o “efeito rampa”.** Legendas foram criadas para pessoas surdas, mas hoje são usadas por muita gente que assiste vídeo sem som, no ônibus ou no trabalho. O mesmo vale para a rampa da calçada, que ajuda cadeirantes e também quem empurra carrinho ou mala. Por isso o Inclusive Design da Microsoft fala em “resolver para um, estender para muitos”.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Deixar acessibilidade para a última semana, como um teste final."} certo={"Considerar contraste, teclado e rótulos desde o wireframe, como requisito."} porque={"Consertar no fim sai caro: às vezes a cor da marca, o componente ou o fluxo inteiro precisam mudar."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"11.1"} tempo={"10 min"} tarefa={"Para cada princípio POUR, escreva um problema provável no Prumo e a correção. Use as telas do painel, da lista de clientes e da revisão de proposta."} dica={"Pense em quem não vê, quem não usa mouse, quem lê com dificuldade e quem usa outro dispositivo."} gabarito={"Exemplos: Perceptível: status da proposta só por cor (verde e vermelho) → somar texto “Aprovada”. Operável: arrastar para reordenar sem alternativa → botões “subir” e “descer”. Compreensível: erro “Falha 422” → “Faltou o valor da proposta”. Robusto: botão feito com uma div sem nome → usar um botão nativo com rótulo."} />

@@ -1,0 +1,27 @@
+---
+/** O que um leitor de tela diria ao receber o foco (11.3). Falas simuladas. */
+import Experimento from '../Experimento.astro';
+const barras = [
+  ['Sem cuidado', [['✎', 'botão', 'Exemplo sem nome: ícone de lápis'], ['↓', 'botão', 'Exemplo sem nome: ícone de seta'], ['🗑', 'botão', 'Exemplo sem nome: ícone de lixeira']]],
+  ['Com nome e estado', [['✎', 'Editar contrato, botão', 'Editar contrato'], ['↓', 'Baixar contrato em PDF, botão', 'Baixar contrato em PDF'], ['🗑', 'Excluir contrato, botão, indisponível', 'Excluir contrato, indisponível neste exemplo']]],
+] as const;
+---
+<Experimento titulo="aperte Tab, ou toque, e “ouça” cada botão" id="leitor">
+  <div class="exp__lados">{barras.map(([n, bs], i) => <div><p class="exp__nome">{n}</p><div class:list={['fileira', { ruim: i === 0 }]}>{bs.map(([ic, fala, nome]) => <button type="button" class="botao" aria-label={nome} data-fala={fala}>{ic}</button>)}</div></div>)}</div>
+  <p class="fala" aria-hidden="true">🔊 <span data-diz>…</span></p>
+  <p class="exp__nota" data-nota>Leia só a fala, sem olhar os ícones. Você saberia qual apaga o contrato?</p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  montar('leitor', (c, q) => c.querySelectorAll<HTMLElement>('[data-fala]').forEach((b) => ['focus', 'click'].forEach((e) => b.addEventListener(e, () => {
+    q('[data-diz]').textContent = `“${b.dataset.fala}”`;
+    q('[data-nota]').textContent = b.closest('.ruim') ? 'Três botões, a mesma fala. E o foco quase não aparece.' : 'Nome, papel e, quando há, estado. O contorno mostra onde você está.';
+  }))));
+</script>
+<style>
+  .fileira { display: flex; gap: var(--espaco-3); }
+  .fileira button { min-width: 48px; font-size: 1.125rem; }
+  /* Foco fraco de propósito: é o defeito que a aula mostra */
+  .ruim button:focus-visible { outline: 1px dotted var(--texto-suave); outline-offset: 1px; }
+  .fala { min-height: 56px; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-2); background: var(--superficie-3); font-size: var(--texto-lg); font-weight: 600; }
+</style>

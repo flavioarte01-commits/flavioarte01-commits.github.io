@@ -1,0 +1,84 @@
+---
+/** Cartão de uma lei de UX. Uso no MDX: <LeiUX id="fitts" /> (dados em src/data/leis.json). */
+import leis from '../data/leis.json';
+
+interface Props {
+  id: string;
+}
+const lei = leis.find((l) => l.id === Astro.props.id);
+if (!lei) throw new Error(`<LeiUX id="${Astro.props.id}">: lei não existe em src/data/leis.json`);
+---
+
+<article class="lei" id={lei.id}>
+  <header>
+    <p class="rotulo">{lei.categoria}</p>
+    <h3>{lei.nome}</h3>
+    <p class="suave lei__autor">{lei.origem}</p>
+  </header>
+  <p class="lei__enunciado">{lei.enunciado}</p>
+  <dl>
+    <div>
+      <dt>Na prática</dt>
+      <dd>{lei.pratica}</dd>
+    </div>
+    <div>
+      <dt>Exemplo</dt>
+      <dd>{lei.exemplo}</dd>
+    </div>
+    {
+      lei.cuidado && (
+        <div>
+          <dt>Cuidado</dt>
+          <dd>{lei.cuidado}</dd>
+        </div>
+      )
+    }
+  </dl>
+</article>
+
+<style>
+  .lei {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+    padding: var(--espaco-5);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+    scroll-margin-top: var(--espaco-6);
+  }
+  .lei:target {
+    border-color: var(--destaque);
+  }
+  .lei h3 {
+    margin-top: var(--espaco-1);
+  }
+  .lei__autor {
+    font-size: var(--texto-xs);
+    margin-top: var(--espaco-1);
+  }
+  .lei__enunciado {
+    font-size: var(--texto-md);
+    font-weight: 500;
+    color: var(--texto);
+    padding-left: var(--espaco-3);
+    border-left: 3px solid var(--destaque);
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-3);
+    font-size: var(--texto-sm);
+  }
+  dt {
+    font-weight: 700;
+    font-size: var(--texto-xs);
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  dd {
+    margin: 2px 0 0;
+    color: var(--texto-2);
+  }
+</style>

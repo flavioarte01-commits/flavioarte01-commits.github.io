@@ -1,0 +1,135 @@
+---
+{
+  "modulo": 4,
+  "ordem": 7,
+  "titulo": "Ética, privacidade e viés",
+  "objetivo": "Proteger dados e pessoas",
+  "situacao": {
+    "pergunta": "Você cola no Prumo a conversa inteira de um cliente, com telefone e dados financeiros, para o assistente resumir. Algum problema?",
+    "resposta": "Sim. Dados pessoais de terceiros vão para um serviço de IA. Envie só o necessário, avise o cliente no contrato e verifique se o provedor usa os dados para treinar modelos."
+  },
+  "conceitos": [
+    "vies-algoritmico",
+    "privacidade-por-padrao",
+    "divulgacao-de-ia",
+    "consentimento-lgpd"
+  ],
+  "resumo": [
+    "Mande à IA só o mínimo necessário.",
+    "Viés vem dos dados; procure-o antes que chegue ao cliente.",
+    "Diga quando algo foi gerado por IA."
+  ],
+  "revisao": "Que dados do cliente o Prumo nunca deveria enviar a um assistente de IA?",
+  "quiz": [
+    {
+      "pergunta": "O que é privacidade por padrão?",
+      "alternativas": [
+        {
+          "texto": "Pedir à pessoa que configure a privacidade",
+          "correta": false,
+          "explicacao": "Isso transfere o trabalho."
+        },
+        {
+          "texto": "Esconder a política de privacidade",
+          "correta": false,
+          "explicacao": "É o contrário."
+        },
+        {
+          "texto": "Coletar e compartilhar o mínimo sem a pessoa precisar pedir",
+          "correta": true,
+          "explicacao": "O padrão já protege."
+        }
+      ]
+    },
+    {
+      "pergunta": "De onde vem o viés algorítmico, em geral?",
+      "alternativas": [
+        {
+          "texto": "Do texto que a pessoa digita no pedido",
+          "correta": false,
+          "explicacao": "O pedido influencia a resposta, mas o padrão injusto vem de antes."
+        },
+        {
+          "texto": "Dos dados usados para treinar o sistema",
+          "correta": true,
+          "explicacao": "Padrões injustos do passado viram regra."
+        },
+        {
+          "texto": "Da velocidade com que o modelo responde",
+          "correta": false,
+          "explicacao": "Velocidade não muda o padrão aprendido."
+        }
+      ]
+    },
+    {
+      "pergunta": "O assistente de propostas gera imagens de referência para ilustrar a proposta. O que fazer ao enviar ao cliente?",
+      "alternativas": [
+        {
+          "texto": "Indicar que foram geradas por IA",
+          "correta": true,
+          "explicacao": "Transparência sustenta a confiança."
+        },
+        {
+          "texto": "Apresentar como trabalhos reais do portfólio",
+          "correta": false,
+          "explicacao": "Engana o cliente."
+        },
+        {
+          "texto": "Não mostrar nada",
+          "correta": false,
+          "explicacao": "Exagero."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Lei nº 13.709/2018 (LGPD)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    },
+    {
+      "titulo": "Jeffrey Dastin, Amazon scraps secret AI recruiting tool that showed bias against women (Reuters, 2018)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Três cuidados:
+
+<Quadro titulo={"Antes de mandar algo à IA"} colunas={[{"titulo": "Privacidade", "notas": ["Só o necessário", "Tire telefone, CPF, valores"]}, {"titulo": "Viés", "notas": ["Quem fica de fora?", "Teste com casos variados"]}, {"titulo": "Transparência", "notas": ["Avise o que é gerado", "Diga como usa os dados"]}]} />
+
+- <Termo id="privacidade-por-padrao">Privacidade por padrão</Termo>: o produto já remove o que não é preciso.
+- <Termo id="vies-algoritmico">Viés algorítmico</Termo>: aparece nos resultados repetidos, não num caso só.
+- <Termo id="divulgacao-de-ia">Divulgação</Termo>: avise quando algo vem de IA. Para dados pessoais, vale a <Termo id="consentimento-lgpd">LGPD</Termo>.
+
+<Nota tipo={"atencao"} titulo={"Não é parecer jurídico"}>
+  <p>Para contratos e dados sensíveis de clientes, peça orientação jurídica.</p>
+</Nota>
+
+O pedido precisa de tudo isto?
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "priv-tudo", "rotulo": "Mensagem inteira"}]} pergunta="O que daqui o assistente não precisa saber para montar um orçamento?" abrir="Já pensei. Mostrar">
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "priv-minimo", "rotulo": "Só o necessário"}]} />
+
+**Nome, telefone, endereço e a licença médica.** O último é o mais sério: dado de saúde é sensível pela LGPD. O pedido continua completo sem eles.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** ética de IA já aparece em entrevistas para Product Designer.
+
+## Exemplo real
+
+**Amazon, 2018.** Segundo a Reuters, a empresa abandonou uma ferramenta de triagem de currículos com IA ao perceber que ela penalizava candidatas mulheres. O sistema tinha aprendido com currículos de anos anteriores, em sua maioria masculinos.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Colar a conversa inteira do cliente no agente."} certo={"Colar só o pedido, sem dados pessoais, e informar ao cliente no contrato que você usa IA."} porque={"Mínimo necessário e transparência."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.7"} tempo={"10 min"} tarefa={"Liste 5 dados que o Prumo deve remover antes de enviar ao assistente e escreva uma frase de aviso para o contrato."} dica={"Pense em contato, documentos e dinheiro."} gabarito={"Remover: telefone, e-mail, CPF/CNPJ, valores, endereço. Aviso: “Este estúdio usa ferramentas de IA como apoio. Dados pessoais e financeiros não são enviados a esses serviços.”"} />

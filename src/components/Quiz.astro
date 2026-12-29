@@ -1,0 +1,294 @@
+---
+/**
+ * Quiz com explicação de cada alternativa. As alternativas são embaralhadas a cada visita,
+ * e a resposta só vale depois de “Conferir” (assim as setas do teclado servem para escolher).
+ */
+interface Alternativa {
+  texto: string;
+  correta: boolean;
+  explicacao: string;
+}
+interface Props {
+  id: string;
+  perguntas: { pergunta: string; alternativas: Alternativa[] }[];
+}
+const { id, perguntas } = Astro.props;
+const letras = 'ABCDEF';
+---
+
+<section class="quiz" data-quiz={id} data-total={perguntas.length} aria-labelledby="quiz-titulo">
+  <header class="quiz__topo">
+    <h2 id="quiz-titulo">Quiz</h2>
+    <p class="suave">
+      {perguntas.length} perguntas. Responda antes de olhar o resumo de novo: lembrar é o que fixa. Cada alternativa tem explicação.
+    </p>
+  </header>
+
+  {
+    perguntas.map((p, i) => (
+      <fieldset class="quiz__pergunta" data-pergunta={i}>
+        <legend>
+          <span class="quiz__num">{i + 1}</span>
+          {p.pergunta}
+        </legend>
+        <div class="quiz__alternativas">
+          {p.alternativas.map((a, j) => (
+            <label class="quiz__alt" data-correta={a.correta ? 'sim' : 'nao'}>
+              <input type="radio" name={`q-${id}-${i}`} value={j} />
+              <span class="quiz__letra" aria-hidden="true">
+                {letras[j]}
+              </span>
+              <span class="quiz__texto">
+                {a.texto}
+                <span class="quiz__exp" hidden>
+                  <strong>{a.correta ? 'Correta. ' : 'Incorreta. '}</strong>
+                  {a.explicacao}
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <div class="quiz__acao">
+          <button class="botao botao--pequeno" type="button" data-conferir disabled>Conferir resposta</button>
+          <p class="quiz__retorno" tabindex="-1" />
+        </div>
+      </fieldset>
+    ))
+  }
+
+  <div class="quiz__fim" hidden>
+    <p class="quiz__placar" aria-live="polite"></p>
+    <button class="botao botao--pequeno" type="button" data-refazer>Refazer o quiz</button>
+  </div>
+</section>
+
+<script>
+  import { atualizar, ler, marcarDia } from '../lib/estado';
+  import { dataISO } from '../lib/datas';
+
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
+    const id = quiz.dataset.quiz!;
+    const total = Number(quiz.dataset.total);
+    const fim = quiz.querySelector<HTMLElement>('.quiz__fim')!;
+    const placar = quiz.querySelector<HTMLElement>('.quiz__placar')!;
+    let acertos = 0;
+    let respondidas = 0;
+
+    const embaralhar = (fs: HTMLFieldSetElement) => {
+      const caixa = fs.querySelector<HTMLElement>('.quiz__alternativas')!;
+      const alts = [...caixa.children];
+      for (let i = alts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [alts[i], alts[j]] = [alts[j], alts[i]];
+      }
+      caixa.append(...alts);
+      alts.forEach((a, i) => (a.querySelector('.quiz__letra')!.textContent = 'ABCDEF'[i]));
+    };
+
+    const mensagem = (a: number) =>
+      a === total
+        ? `Você acertou ${a} de ${total}. Mandou bem.`
+        : a >= total / 2
+          ? `Você acertou ${a} de ${total}. Releia as explicações das que errou.`
+          : `Você acertou ${a} de ${total}. Vale reler o conceito central antes de seguir.`;
+
+    const anterior = ler().quiz[id];
+    if (anterior) {
+      fim.hidden = false;
+      const primeira = anterior.primeira ?? anterior.acertos;
+      placar.textContent = `Primeira tentativa: ${primeira} de ${anterior.total}. Última: ${anterior.acertos} de ${anterior.total}.`;
+    }
+
+    quiz.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach((fs) => {
+      const conferir = fs.querySelector<HTMLButtonElement>('[data-conferir]')!;
+      const retorno = fs.querySelector<HTMLElement>('.quiz__retorno')!;
+      embaralhar(fs);
+      fs.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
+      fs.addEventListener('change', () => (conferir.disabled = false));
+      conferir.addEventListener('click', () => {
+        const escolhida = fs.querySelector<HTMLInputElement>('input:checked')?.closest<HTMLElement>('.quiz__alt');
+        if (!escolhida) return;
+        const certa = escolhida.dataset.correta === 'sim';
+        fs.classList.add('respondida');
+        escolhida.classList.add('escolhida');
+        fs.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = true));
+        fs.querySelectorAll<HTMLElement>('.quiz__exp').forEach((e) => (e.hidden = false));
+        conferir.hidden = true;
+        retorno.textContent = certa
+          ? 'Correto! Veja também por que as outras não servem.'
+          : 'Não é essa. A correta está marcada em verde; leia as explicações.';
+        retorno.focus();
+        if (certa) acertos++;
+        respondidas++;
+        if (respondidas === total) {
+          fim.hidden = false;
+          placar.textContent = mensagem(acertos);
+          atualizar((e) => {
+            const antes = e.quiz[id];
+            const primeira = antes ? (antes.primeira ?? antes.acertos) : acertos;
+            e.quiz[id] = { acertos, total, primeira, data: dataISO() };
+            marcarDia(e);
+          });
+        }
+      });
+    });
+
+    quiz.querySelector('[data-refazer]')!.addEventListener('click', () => {
+      acertos = 0;
+      respondidas = 0;
+      fim.hidden = true;
+      quiz.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach((fs) => {
+        fs.classList.remove('respondida');
+        fs.querySelectorAll('.escolhida').forEach((x) => x.classList.remove('escolhida'));
+        fs.querySelectorAll<HTMLInputElement>('input').forEach((i) => {
+          i.disabled = false;
+          i.checked = false;
+        });
+        fs.querySelectorAll<HTMLElement>('.quiz__exp').forEach((e) => (e.hidden = true));
+        fs.querySelector<HTMLElement>('.quiz__retorno')!.textContent = '';
+        const conferir = fs.querySelector<HTMLButtonElement>('[data-conferir]')!;
+        conferir.hidden = false;
+        conferir.disabled = true;
+        embaralhar(fs);
+      });
+      quiz.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  });
+</script>
+
+<style>
+  .quiz {
+    margin-top: var(--espaco-8);
+    padding-top: var(--espaco-5);
+    border-top: 1px solid var(--borda);
+    max-width: var(--largura-leitura);
+  }
+  .quiz__topo p {
+    margin-top: var(--espaco-2);
+    font-size: var(--texto-sm);
+  }
+  .quiz__pergunta {
+    margin: var(--espaco-6) 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  legend {
+    display: flex;
+    gap: var(--espaco-3);
+    padding: 0;
+    margin-bottom: var(--espaco-3);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .quiz__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--superficie-3);
+    font-size: var(--texto-xs);
+  }
+  .quiz__alternativas {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .quiz__alt {
+    position: relative;
+    display: flex;
+    gap: var(--espaco-3);
+    align-items: flex-start;
+    padding: var(--espaco-3) var(--espaco-4);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-2);
+    background: var(--superficie);
+    font-size: var(--texto-sm);
+    cursor: pointer;
+    transition:
+      border-color var(--transicao),
+      background var(--transicao);
+  }
+  .quiz__alt:hover {
+    border-color: var(--borda-forte);
+  }
+  .quiz__alt input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .quiz__alt:has(input:focus-visible) {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+  .quiz__letra {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--borda-forte);
+    font-size: var(--texto-xs);
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+  .quiz__exp {
+    display: block;
+    margin-top: var(--espaco-2);
+    color: var(--texto-2);
+    line-height: 1.55;
+  }
+  .respondida .quiz__alt {
+    cursor: default;
+  }
+  .respondida .quiz__alt input {
+    cursor: default;
+  }
+  .respondida .quiz__alt[data-correta='sim'] {
+    border-color: color-mix(in srgb, var(--sucesso) 55%, transparent);
+    background: var(--sucesso-fundo);
+  }
+  .respondida .quiz__alt[data-correta='sim'] .quiz__letra {
+    background: var(--sucesso);
+    border-color: var(--sucesso);
+    color: var(--fundo);
+  }
+  .respondida .quiz__alt.escolhida[data-correta='nao'] {
+    border-color: color-mix(in srgb, var(--erro) 55%, transparent);
+    background: var(--erro-fundo);
+  }
+  .respondida .quiz__alt.escolhida[data-correta='nao'] .quiz__letra {
+    background: var(--erro);
+    border-color: var(--erro);
+    color: var(--fundo);
+  }
+  .respondida .quiz__alt:not(.escolhida)[data-correta='nao'] {
+    opacity: 0.75;
+  }
+  .quiz__acao {
+    margin-top: var(--espaco-3);
+  }
+  .quiz__retorno {
+    outline: none;
+    font-size: var(--texto-sm);
+    font-weight: 600;
+  }
+  .quiz__fim {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-6);
+    padding: var(--espaco-4) var(--espaco-5);
+    border-radius: var(--raio-2);
+    background: var(--superficie-2);
+  }
+  .quiz__placar {
+    font-weight: 600;
+  }
+</style>

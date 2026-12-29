@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 15,
+  "ordem": 4,
+  "titulo": "Take-home e portfolio review",
+  "objetivo": "Entregar no escopo e apresentar",
+  "situacao": {
+    "pergunta": "Uma empresa (fictícia) pede um exercício para fazer em casa “em até 4 horas”. Você passa o fim de semana inteiro e entrega 25 telas em alta fidelidade. Na conversa, perguntam por que você escolheu aquele usuário, e você não tem resposta. O que deu errado?",
+    "resposta": "Você investiu no acabamento e não no raciocínio. Num take-home, o que se avalia é como você define o problema, as suposições e as decisões, dentro do tempo pedido. Poucas telas, um fluxo bem justificado e as suposições explícitas valem mais que muitas telas sem porquê."
+  },
+  "conceitos": [
+    "take-home",
+    "apresentacao-de-portfolio"
+  ],
+  "resumo": [
+    "No take-home, respeite o tempo e mostre suposições e decisões.",
+    "Na apresentação de portfólio, 1 ou 2 casos em profundidade.",
+    "Prepare-se para as perguntas: elas são metade da avaliação."
+  ],
+  "revisao": "Como você dividiria 4 horas de um take-home?",
+  "quiz": [
+    {
+      "pergunta": "O que é mais importante entregar num take-home?",
+      "alternativas": [
+        {
+          "texto": "O maior número de telas possível dentro do tempo combinado com a empresa",
+          "correta": false,
+          "explicacao": "Volume não substitui raciocínio."
+        },
+        {
+          "texto": "O protótipo mais bonito",
+          "correta": false,
+          "explicacao": "Acabamento é secundário."
+        },
+        {
+          "texto": "O raciocínio: problema, suposições, decisões e trade-offs",
+          "correta": true,
+          "explicacao": "É o que será discutido na conversa."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que respeitar o tempo pedido?",
+      "alternativas": [
+        {
+          "texto": "Porque eles cronometram e eliminam quem passa do horário combinado na vaga",
+          "correta": false,
+          "explicacao": "Normalmente não cronometram."
+        },
+        {
+          "texto": "Mostra que você trabalha dentro de restrições, como no dia a dia",
+          "correta": true,
+          "explicacao": "E torna a comparação justa entre candidatos."
+        },
+        {
+          "texto": "Porque mais tempo é sempre pior",
+          "correta": false,
+          "explicacao": "O ponto é escopo, não velocidade."
+        }
+      ]
+    },
+    {
+      "pergunta": "Numa apresentação de portfólio de 45 minutos, quantos casos mostrar?",
+      "alternativas": [
+        {
+          "texto": "1 ou 2, em profundidade, deixando tempo para perguntas",
+          "correta": true,
+          "explicacao": "As perguntas são parte da avaliação."
+        },
+        {
+          "texto": "Todos os do portfólio, com cerca de 5 minutos para cada um",
+          "correta": false,
+          "explicacao": "Fica raso e sem tempo para conversa."
+        },
+        {
+          "texto": "Nenhum; só falar da carreira",
+          "correta": false,
+          "explicacao": "A etapa existe para ver casos."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Frank Schmidt e John Hunter, The Validity and Utility of Selection Methods in Personnel Psychology (Psychological Bulletin, 1998)"
+    },
+    {
+      "titulo": "Paul Sackett e colegas, Revisiting Meta-Analytic Estimates of Validity in Personnel Selection (Journal of Applied Psychology, 2022)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+No <Termo id="take-home">take-home</Termo>, o tempo é parte do enunciado:
+
+<Diagrama tipo={"fluxo"} titulo={"Take-home de 4 horas"} passos={[{"titulo": "Entender", "texto": "reler, listar suposições (30 min)"}, {"titulo": "Definir", "texto": "usuário, tarefa, critério de sucesso (30 min)"}, {"titulo": "Explorar", "texto": "alternativas em baixa fidelidade (1 h)"}, {"titulo": "Detalhar", "texto": "o fluxo principal (1 h 30)"}, {"titulo": "Explicar", "texto": "decisões, trade-offs e próximos passos (30 min)"}]} />
+
+<CertoErrado titulo={"Entrega do take-home"} errado={"25 telas em alta fidelidade, sem texto"} certo={"5 telas do fluxo principal, suposições explícitas e 3 decisões justificadas"} porque={"A conversa vai ser sobre o porquê; quem não registrou o raciocínio não tem o que defender."} />
+
+Na <Termo id="apresentacao-de-portfolio">apresentação de portfólio</Termo>, divida o tempo:
+
+<Quadro titulo={"Apresentação de 45 minutos"} colunas={[{"titulo": "Abertura", "notas": ["quem é você, em 2 min"]}, {"titulo": "Caso 1", "notas": ["problema, decisões, resultado", "15 a 20 min"]}, {"titulo": "Caso 2 (opcional)", "notas": ["mais curto", "10 min"]}, {"titulo": "Perguntas", "notas": ["15 min ou mais", "metade da avaliação"]}]} />
+
+<Nota tipo="debate" titulo="Trabalho não pago">Há debate no mercado sobre take-homes longos, que são trabalho não remunerado. Uma prática comum é aceitar exercícios curtos e fictícios e perguntar, com educação, se o escopo pode ser reduzido quando o pedido é grande ou parece um problema real da empresa.</Nota>
+
+As mesmas 4 horas:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "tempo-visual", "rotulo": "Candidato A"}, {"tela": "cena", "estado": "tempo-certo", "rotulo": "Candidato B"}]} pergunta="Na conversa depois da entrega, quem tem mais a dizer?" abrir="Já pensei. Ver">
+
+**O B.** O A gastou mais de 80% do tempo em acabamento e só 25 minutos somados em explorar e explicar. O B chega com suposições, alternativas e motivos.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** a mesma disciplina de escopo vale para propostas a clientes: entregar o que foi pedido, bem justificado, em vez de exagerar sem cobrar.
+- **Em empresa:** saber apresentar e responder perguntas sobre decisões é a base das revisões de design do dia a dia.
+
+## Exemplo real
+
+**Amostras de trabalho.** Uma meta-análise clássica de Frank Schmidt e John Hunter (1998), que reuniu décadas de estudos sobre métodos de seleção, encontrou testes de amostra de trabalho entre os que melhor preveem desempenho. Em 2022, Paul Sackett e colegas refizeram as contas e reduziram várias dessas estimativas; na nova lista, a entrevista estruturada aparece em primeiro, e as amostras de trabalho seguem entre os métodos úteis. É por isso que empresas usam take-homes e desafios ao vivo, e também por isso que eles devem ser curtos e parecidos com o trabalho real.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Gastar o tempo todo no acabamento visual."} certo={"Gastar o tempo em entender, decidir e explicar, com poucas telas bem justificadas."} porque={"Avaliadores comparam raciocínio; acabamento extra não compensa decisões sem porquê."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"15.4"} tempo={"10 min"} tarefa={"Faça um take-home simulado de 1 hora: “Desenhe como um freelancer registra um pagamento recebido no Prumo”. Entregue suposições, 3 telas em baixa fidelidade e 3 decisões justificadas. Depois peça ao Claude que faça 5 perguntas de entrevistador sobre a entrega."} dica={"Cronometre. Gaste pelo menos 15 minutos em suposições e decisões."} gabarito={"Exemplo de suposições: o pagamento vem de uma cobrança já criada; pode ser parcial; o freelancer registra pelo celular. Decisões: 1) registrar a partir da cobrança, não de um menu genérico, porque é onde a pessoa está; 2) valor parcial permitido, com o restante em aberto; 3) recibo gerado automaticamente, com envio opcional. Perguntas prováveis: e se o cliente pagou a mais? Como saberia que deu certo?"} />

@@ -1,0 +1,157 @@
+---
+{
+  "modulo": 12,
+  "ordem": 4,
+  "titulo": "Componentes base",
+  "objetivo": "Botão, campo e seleção completos",
+  "situacao": {
+    "pergunta": "O botão principal do Prumo foi desenhado só no estado padrão. Na implementação, o dev inventou o hover, o foco ficou invisível e o “carregando” não existe: a pessoa clica duas vezes e envia duas propostas. Onde foi a falha?",
+    "resposta": "No componente incompleto. Um componente base precisa da matriz de estados inteira: padrão, hover, foco, pressionado, desativado e carregando. Sem isso, cada dev decide por conta própria, e o estado de carregando, que evita o duplo envio, fica de fora."
+  },
+  "conceitos": [
+    "componente",
+    "anatomia-de-componente",
+    "matriz-de-estados",
+    "variant",
+    "propriedade-de-componente"
+  ],
+  "resumo": [
+    "Componente base completo = anatomia + variações + todos os estados.",
+    "Desenhe a matriz de estados, inclusive foco e carregando.",
+    "Use propriedades para texto, ícone e estado, em vez de cópias."
+  ],
+  "revisao": "Quais estados faltam no botão e no campo do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "Qual estado do botão evita o envio duplicado?",
+      "alternativas": [
+        {
+          "texto": "Hover",
+          "correta": false,
+          "explicacao": "Só indica que dá para clicar."
+        },
+        {
+          "texto": "Padrão",
+          "correta": false,
+          "explicacao": "É o estado em repouso."
+        },
+        {
+          "texto": "Carregando",
+          "correta": true,
+          "explicacao": "Mostra que a ação está acontecendo e bloqueia novo clique."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que a anatomia de um componente documenta?",
+      "alternativas": [
+        {
+          "texto": "Só a cor",
+          "correta": false,
+          "explicacao": "É uma parte pequena."
+        },
+        {
+          "texto": "As partes e a função de cada uma",
+          "correta": true,
+          "explicacao": "Contêiner, rótulo, ícone, texto de apoio."
+        },
+        {
+          "texto": "O código de cada variação do componente",
+          "correta": false,
+          "explicacao": "A anatomia é do design."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um campo de texto precisa, no mínimo, de quais partes?",
+      "alternativas": [
+        {
+          "texto": "Rótulo visível, área de entrada e espaço para ajuda ou erro",
+          "correta": true,
+          "explicacao": "Sem rótulo visível, a pessoa esquece o que preencher."
+        },
+        {
+          "texto": "Placeholder explicando o que digitar e botão de limpar o texto",
+          "correta": false,
+          "explicacao": "Placeholder some ao digitar e não substitui o rótulo."
+        },
+        {
+          "texto": "Ícone e borda",
+          "correta": false,
+          "explicacao": "Não bastam para dizer o que preencher."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que usar propriedades em vez de criar uma cópia para cada texto?",
+      "alternativas": [
+        {
+          "texto": "Porque o Figma limita o número de cópias por arquivo",
+          "correta": false,
+          "explicacao": "Não limita; o problema é manter todas atualizadas."
+        },
+        {
+          "texto": "Para o painel de camadas ficar em ordem",
+          "correta": false,
+          "explicacao": "Ajuda pouco nisso."
+        },
+        {
+          "texto": "Para manter um componente só, fácil de atualizar",
+          "correta": true,
+          "explicacao": "Cópias se perdem quando o componente muda."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google, Material Design 3, Buttons",
+      "url": "https://m3.material.io/components/buttons/overview"
+    },
+    {
+      "titulo": "Figma, Create and use variants"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="componente">componente</Termo> base completo tem três coisas. Primeiro, a <Termo id="anatomia-de-componente">anatomia</Termo>:
+
+<Formula titulo={"Anatomia do campo de texto"} pecas={[{"rotulo": "Rótulo", "texto": "sempre visível"}, {"rotulo": "Entrada", "texto": "área de digitação"}, {"rotulo": "Ícone", "texto": "opcional"}, {"rotulo": "Ajuda ou erro", "texto": "abaixo do campo"}]} />
+
+Segundo, as variações, como <Termo id="variant">variants</Termo>: tipo (principal, secundário, texto), tamanho e ícone. Terceiro, a <Termo id="matriz-de-estados">matriz de estados</Termo>:
+
+<Quadro titulo={"Matriz de estados do botão"} colunas={[{"titulo": "Interação", "notas": ["Padrão", "Hover", "Pressionado"]}, {"titulo": "Teclado", "notas": ["Foco (contorno com 3:1)"]}, {"titulo": "Sistema", "notas": ["Desativado", "Carregando"]}]} />
+
+Veja uma matriz completa em outro componente, um interruptor:
+
+<ParDeTelas telas={[{ tela: "peca", estado: "matriz-switch", rotulo: "“Lembrete automático” em seis estados" }]} />
+
+E qual controle de seleção usar?
+
+<ParDeTelas telas={[{ tela: "peca", estado: "controles", rotulo: "Quatro controles, quatro trabalhos" }]} />
+
+<Nota tipo="atencao" titulo="Desativado com cuidado">Botão desativado sem explicação frustra: a pessoa não sabe o que falta. Muitas vezes é melhor deixar o botão ativo e mostrar o erro ao clicar, dizendo o que preencher.</Nota>
+
+Use <Termo id="propriedade-de-componente">propriedades</Termo> para texto, ícone e estado. Assim, o componente é um só, e uma mudança chega a todas as telas.
+
+## Por que importa na prática
+
+- **No dia a dia:** componentes completos encurtam cada projeto novo, porque você parte de peças prontas e testadas.
+- **Em empresa:** a matriz de estados é o que o dev mais procura no handoff; sem ela, chegam perguntas ou estados inventados.
+
+## Exemplo real
+
+**Material Design 3.** A documentação de botões do Google mostra cinco tipos (preenchido, tonal, contornado, de texto e elevado) e, para cada um, os estados: habilitado, hover, foco, pressionado e desativado, com as camadas de cor de cada estado. É um bom modelo do nível de detalhe que um componente base precisa.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Entregar o componente só no estado padrão."} certo={"Entregar a matriz completa, com foco, desativado e carregando."} porque={"O que não está desenhado é inventado na implementação, e cada dev inventa diferente."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.4"} tempo={"15 min"} tarefa={"Monte no Figma o botão principal do Prumo com os 6 estados e as variables da aula 12.3. O campo de texto fica para o desafio do módulo."} dica={"Desenhe primeiro o estado padrão e duplique: hover, pressionado, foco, desativado e carregando."} gabarito={"Confira: o foco tem contorno com 3:1 de contraste; o carregando mantém a largura do botão (sem pular o layout) e troca o texto por indicador + “Enviando…”; o desativado continua legível; e hover e pressionado mudam só o tom, sem mexer no tamanho."}>
+<ParDeTelas telas={[{ tela: "peca", estado: "matriz-botao", rotulo: "Uma matriz possível" }]} />
+</FacaAgora>

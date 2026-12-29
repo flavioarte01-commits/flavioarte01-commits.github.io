@@ -1,0 +1,121 @@
+---
+{
+  "modulo": 4,
+  "ordem": 8,
+  "titulo": "IA no processo de UX",
+  "objetivo": "Acelerar sem inventar usuários nem evidências",
+  "situacao": {
+    "pergunta": "Você pede ao Claude: “finja ser 5 freelancers e responda à minha entrevista”. Isso substitui a pesquisa do Módulo 2?",
+    "resposta": "Não. Serve para treinar o roteiro e levantar hipóteses, mas as respostas refletem padrões do texto em que o modelo foi treinado, não as pessoas do seu público. Nunca apresente isso como evidência."
+  },
+  "conceitos": [
+    "usuario-sintetico",
+    "sintese-assistida",
+    "alucinacao"
+  ],
+  "resumo": [
+    "IA acelera rascunhos, organização e variações.",
+    "Usuário sintético gera hipótese, nunca evidência.",
+    "Confira toda síntese com o material original."
+  ],
+  "revisao": "Em que etapas do seu processo a IA acelera e em qual ela não pode decidir?",
+  "quiz": [
+    {
+      "pergunta": "Qual uso de IA no processo de UX é seguro?",
+      "alternativas": [
+        {
+          "texto": "Apresentar respostas de usuários sintéticos como pesquisa",
+          "correta": false,
+          "explicacao": "É fabricar evidência."
+        },
+        {
+          "texto": "Pedir variações de texto de interface para escolher",
+          "correta": true,
+          "explicacao": "Você decide e confere."
+        },
+        {
+          "texto": "Deixar a IA escolher o problema do produto",
+          "correta": false,
+          "explicacao": "Decisão de produto exige evidência."
+        }
+      ]
+    },
+    {
+      "pergunta": "A IA resumiu as entrevistas-modelo em 5 insights. O que fazer?",
+      "alternativas": [
+        {
+          "texto": "Conferir cada insight contra as falas originais",
+          "correta": true,
+          "explicacao": "Só fica o que tem evidência."
+        },
+        {
+          "texto": "Copiar no estudo de caso, citando que a IA fez a síntese",
+          "correta": false,
+          "explicacao": "Pode haver alucinação."
+        },
+        {
+          "texto": "Pedir mais 5 insights",
+          "correta": false,
+          "explicacao": "Não resolve a verificação."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve um usuário sintético?",
+      "alternativas": [
+        {
+          "texto": "Substituir a pesquisa quando falta tempo",
+          "correta": false,
+          "explicacao": "Não substitui."
+        },
+        {
+          "texto": "Validar o MVP",
+          "correta": false,
+          "explicacao": "Validação exige comportamento real."
+        },
+        {
+          "texto": "Ensaiar o roteiro e levantar hipóteses",
+          "correta": true,
+          "explicacao": "Uso legítimo, sempre rotulado."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Maria Rosala e Kate Moran, Synthetic Users: If, When, and How to Use AI-Generated “Research” (Nielsen Norman Group, 2024)"
+    },
+    {
+      "titulo": "Figma, pausa do recurso Make Designs (julho de 2024)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Use IA onde ela acelera sem decidir por você.
+
+<Quadrantes titulo={"Onde a IA entra no processo"} itens={[{"titulo": "Acelera bem", "texto": "Rascunhos, variações, organização de notas", "destaque": true}, {"titulo": "Com conferência", "texto": "Síntese assistida, resumos"}, {"titulo": "Só como hipótese", "texto": "Usuário sintético, ensaio de roteiro"}, {"titulo": "Não delegue", "texto": "Escolher o problema, validar"}]} />
+
+O <Termo id="usuario-sintetico">usuário sintético</Termo> fala de forma plausível, mas é o modelo imaginando. A <Termo id="sintese-assistida">síntese assistida</Termo> economiza tempo, desde que você confira contra o original, por causa da <Termo id="alucinacao">alucinação</Termo>.
+
+Confira um resumo contra o original. Fala de P3 (fictícia): “Mandei três mensagens e o cliente aprovou na quarta.”
+
+<Classificar id="sintese" titulo="a frase do resumo se sustenta?" grupos={["Se sustenta", "Exagera", "Inventa"]} itens={[{"t": "P3 precisou insistir para ter a aprovação.", "g": 0, "p": "Três mensagens sustentam “insistir”."}, {"t": "Clientes nunca respondem na primeira mensagem.", "g": 1, "p": "Um caso virou “nunca” e “clientes”."}, {"t": "P3 ficou frustrado com a demora.", "g": 2, "p": "Ninguém falou de sentimento. É plausível, e por isso perigoso."}, {"t": "A aprovação veio numa quarta-feira.", "g": 0, "p": "Está na fala."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** saber os limites da IA no processo mostra maturidade.
+
+## Exemplo real
+
+**Figma, 2024.** A empresa pausou o recurso que gerava telas a partir de um pedido depois que usuários mostraram resultados muito parecidos com o app de clima da Apple. Gerar rápido não dispensa conferir de onde vem o resultado.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Usar respostas de usuários sintéticos como validação no portfólio."} certo={"Usar IA para rascunhar e organizar, rotular o que é simulado e conferir cada conclusão."} porque={"Rótulo honesto protege o seu estudo de caso."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.8"} tempo={"10 min"} tarefa={"Peça ao Claude um resumo das 5 entrevistas-modelo do desafio 2 e confira cada frase contra as falas originais. Quantas se sustentam?"} dica={"Marque o que foi inventado ou exagerado."} gabarito={"É comum que algumas frases generalizem (“todos usam WhatsApp”) além do que as falas mostram. Fique só com o que aponta para P1 a P5."} />

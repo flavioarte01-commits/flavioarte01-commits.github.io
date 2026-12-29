@@ -1,0 +1,73 @@
+/* Lista de aulas com estado (usada na trilha, no módulo e no painel). */
+.lista-aulas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espaco-1);
+}
+.item-aula {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: var(--espaco-3);
+  align-items: center;
+  padding: var(--espaco-3);
+  border-radius: var(--raio-2);
+  color: var(--texto);
+  text-decoration: none;
+}
+a.item-aula:hover {
+  background: var(--superficie-2);
+}
+.item-aula__marca {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--borda-forte);
+  color: var(--texto-suave);
+  font-size: 11px;
+  font-weight: 700;
+}
+.item-aula__marca svg {
+  display: none;
+}
+.item-aula__titulo {
+  font-weight: 600;
+  font-size: var(--texto-sm);
+}
+.item-aula__obj {
+  display: block;
+  font-size: var(--texto-xs);
+  color: var(--texto-suave);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.item-aula__lado {
+  font-size: var(--texto-xs);
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+[data-estado='concluida'] .item-aula__marca {
+  background: var(--sucesso);
+  border-color: var(--sucesso);
+  color: var(--fundo);
+}
+[data-estado='concluida'] .item-aula__marca span {
+  display: none;
+}
+[data-estado='concluida'] .item-aula__marca svg {
+  display: block;
+}
+[data-estado='proxima'] .item-aula__marca {
+  border-color: var(--destaque);
+  color: var(--destaque);
+  box-shadow: 0 0 0 4px var(--destaque-fundo);
+}
+[data-estado='proxima'].item-aula {
+  background: var(--destaque-fundo);
+}
+.item-aula--bloqueada {
+  opacity: 0.55;
+}

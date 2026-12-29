@@ -1,0 +1,128 @@
+---
+{
+  "modulo": 9,
+  "ordem": 3,
+  "titulo": "Estados vazios e onboarding",
+  "objetivo": "Ensinar no momento do uso",
+  "situacao": {
+    "pergunta": "No primeiro acesso, o Prumo abre um tutorial de 6 telas antes de mostrar qualquer coisa. Qual o risco?",
+    "resposta": "A maioria pula, e quem lê esquece antes de precisar. Ensinar funciona melhor no momento do uso: estados vazios que convidam à primeira ação e dicas que aparecem quando o recurso é útil."
+  },
+  "conceitos": [
+    "onboarding",
+    "engajamento-gradual",
+    "dica-contextual"
+  ],
+  "resumo": [
+    "Ensine no momento do uso, não antes.",
+    "O estado vazio é a primeira aula do produto.",
+    "Deixe a pessoa fazer algo de valor antes de pedir esforço."
+  ],
+  "revisao": "O que a tela inicial vazia do Prumo deveria ensinar e pedir?",
+  "quiz": [
+    {
+      "pergunta": "Por que tutoriais longos no primeiro acesso costumam falhar?",
+      "alternativas": [
+        {
+          "texto": "Muita gente pula, e quem lê esquece antes de precisar",
+          "correta": true,
+          "explicacao": "A informação chega fora de contexto."
+        },
+        {
+          "texto": "Porque são caros de desenhar e ficam desatualizados a cada versão",
+          "correta": false,
+          "explicacao": "O custo existe, mas não é por isso que falham com quem usa."
+        },
+        {
+          "texto": "Porque as pessoas não gostam de ler",
+          "correta": false,
+          "explicacao": "Elas leem o que ajuda na hora certa."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um bom estado vazio de primeiro uso tem:",
+      "alternativas": [
+        {
+          "texto": "Só a frase “Nenhum item”",
+          "correta": false,
+          "explicacao": "Informa, mas não ajuda a começar."
+        },
+        {
+          "texto": "Um tutorial em vídeo obrigatório mostrando todos os recursos antes de liberar a tela",
+          "correta": false,
+          "explicacao": "Bloqueia a pessoa."
+        },
+        {
+          "texto": "Explicação curta do que vai aparecer ali e um botão para a primeira ação",
+          "correta": true,
+          "explicacao": "Transforma o vazio em começo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Engajamento gradual significa:",
+      "alternativas": [
+        {
+          "texto": "Mostrar todos os recursos de uma vez, com prêmios a cada etapa cumprida",
+          "correta": false,
+          "explicacao": "É o oposto."
+        },
+        {
+          "texto": "Deixar a pessoa usar e ver valor antes de pedir cadastro ou dados",
+          "correta": true,
+          "explicacao": "O esforço vem depois do benefício."
+        },
+        {
+          "texto": "Cobrar aos poucos",
+          "correta": false,
+          "explicacao": "Não é sobre preço."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Nielsen Norman Group, Mobile-App Onboarding: An Analysis of Components and Techniques"
+    },
+    {
+      "titulo": "Luke Wroblewski, Web Form Design (2008)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="onboarding">Onboarding</Termo> é como o produto ajuda alguém a começar. A tendência é colocar tudo num tutorial na entrada, e ele costuma falhar. Prefira ensinar durante o uso:
+
+<Quadrantes titulo={"Onde ensinar"} eixoY={"Momento certo"} eixoX={"Esforço para quem usa"} itens={[{"titulo": "Estado vazio e dica contextual", "texto": "Ensinam na hora do uso e já levam à ação", "destaque": true}, {"titulo": "Guia passo a passo", "texto": "Útil em tarefas raras e complexas"}, {"titulo": "Pop-up de novidade", "texto": "Rápido de fechar, mas interrompe"}, {"titulo": "Tutorial na entrada", "texto": "Fora de hora e fácil de pular"}]} />
+
+O estado vazio (aula 6.4) vira a primeira aula. A <Termo id="dica-contextual">dica contextual</Termo> aparece no momento do uso. E o <Termo id="engajamento-gradual">engajamento gradual</Termo> deixa a pessoa experimentar antes de pedir esforço:
+
+<Diagrama tipo={"fluxo"} titulo={"Primeiro uso do Prumo (proposta)"} passos={[{"titulo": "Cola o pedido", "texto": "sem cadastro completo"}, {"titulo": "Vê a proposta", "texto": "valor imediato"}, {"titulo": "Salva", "texto": "pede só o e-mail"}, {"titulo": "Completa o perfil", "texto": "quando precisar"}]} />
+
+Dois primeiros minutos no Prumo:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "onb-carrossel", "rotulo": "Tutorial na entrada"}, {"tela": "cena", "estado": "onb-acao", "rotulo": "Começar fazendo"}]} pergunta="Depois de um minuto, o que a pessoa já tem em cada versão?" abrir="Já pensei. Ver">
+
+**Na primeira, seis telas lidas pela metade.** Na segunda, um contrato quase pronto. A dica sobre “rodada” aparece bem na hora em que a palavra aparece.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** quem entende rápido o valor volta; quem trava no primeiro dia raramente volta.
+- **Em empresa:** onboarding afeta ativação e retenção, as métricas que produto mais acompanha.
+
+## Exemplo real
+
+**Duolingo.** O app deixa você escolher o idioma e fazer a primeira lição antes de pedir cadastro. É o que Luke Wroblewski chamou de engajamento gradual: primeiro a pessoa vê o valor, depois o produto pede algo em troca. O pedido de conta chega quando já há progresso para salvar.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Abrir o produto com um carrossel de 6 telas explicando cada recurso."} certo={"Abrir na primeira ação de valor e explicar cada recurso quando ele for útil."} porque={"Ensinar antes do uso é falar com quem ainda não tem a dúvida."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"9.3"} tempo={"10 min"} tarefa={"Escreva o conteúdo de 3 estados vazios do Prumo: (1) lista de propostas no primeiro acesso; (2) busca de clientes sem resultado; (3) lista de cobranças quando tudo foi pago. Para cada um: título, uma frase e a ação."} dica={"Primeiro uso convida; sem resultado ajuda a ajustar; tudo resolvido comemora sem exagero."} gabarito={"(1) “Suas propostas aparecem aqui.” “Cole o pedido de um cliente e o assistente monta o primeiro rascunho.” [Criar proposta]. (2) “Nenhum cliente com “Ana Lma”.” “Confira a grafia ou busque pelo e-mail.” [Limpar busca]. (3) “Nada a receber agora.” “Quando uma cobrança vencer, ela aparece aqui.” [Ver recebidos]."} />

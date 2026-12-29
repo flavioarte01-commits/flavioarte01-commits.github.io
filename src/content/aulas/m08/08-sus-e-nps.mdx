@@ -1,0 +1,132 @@
+---
+{
+  "modulo": 8,
+  "ordem": 8,
+  "titulo": "SUS e NPS",
+  "objetivo": "Medir percepção e conhecer os limites",
+  "situacao": {
+    "pergunta": "Depois de usar o Prumo, uma pessoa dá nota 9 de 10 para “recomendaria a um amigo?”. Isso prova que o produto é fácil de usar?",
+    "resposta": "Não. Recomendação mede intenção e satisfação, não usabilidade, e uma nota sozinha diz pouco. Para percepção de usabilidade existe o SUS; e nenhum dos dois substitui ver a pessoa fazendo a tarefa."
+  },
+  "conceitos": [
+    "sus",
+    "nps"
+  ],
+  "resumo": [
+    "SUS mede a percepção de usabilidade de 0 a 100; a média de referência é 68.",
+    "NPS mede intenção de recomendar, de −100 a 100.",
+    "Questionário mostra o “quanto”; observação mostra o “porquê”."
+  ],
+  "revisao": "Que número o Prumo deveria acompanhar para usabilidade percebida, e por quê?",
+  "quiz": [
+    {
+      "pergunta": "O que é um SUS de 68?",
+      "alternativas": [
+        {
+          "texto": "68% das pessoas aprovaram",
+          "correta": false,
+          "explicacao": "O SUS não é percentual."
+        },
+        {
+          "texto": "Perto da média de referência",
+          "correta": true,
+          "explicacao": "68 é a média de centenas de estudos analisados por Sauro."
+        },
+        {
+          "texto": "Uma nota bem abaixo da média",
+          "correta": false,
+          "explicacao": "68 fica perto da média de referência, não abaixo."
+        }
+      ]
+    },
+    {
+      "pergunta": "No NPS, quem dá nota 7 ou 8 é:",
+      "alternativas": [
+        {
+          "texto": "Neutro",
+          "correta": true,
+          "explicacao": "Não entra na conta de promotores nem de detratores."
+        },
+        {
+          "texto": "Promotor",
+          "correta": false,
+          "explicacao": "Promotor dá 9 ou 10."
+        },
+        {
+          "texto": "Detrator",
+          "correta": false,
+          "explicacao": "Detrator dá de 0 a 6."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que não usar só questionário para avaliar usabilidade?",
+      "alternativas": [
+        {
+          "texto": "Porque custa caro e demora mais que um teste com pessoas",
+          "correta": false,
+          "explicacao": "Costuma ser barato e rápido."
+        },
+        {
+          "texto": "Porque é proibido pela LGPD sem autorização de cada participante do teste",
+          "correta": false,
+          "explicacao": "Não é proibido; exige cuidado com dados."
+        },
+        {
+          "texto": "Porque mostra o quanto, mas não onde nem por que a pessoa trava",
+          "correta": true,
+          "explicacao": "Combine com observação ou avaliação."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "John Brooke, SUS: A Quick and Dirty Usability Scale (1996)"
+    },
+    {
+      "titulo": "Jeff Sauro, Measuring Usability with the System Usability Scale (MeasuringU, 2011)",
+      "url": "https://measuringu.com/sus/"
+    },
+    {
+      "titulo": "Fred Reichheld, The One Number You Need to Grow (Harvard Business Review, 2003)",
+      "url": "https://hbr.org/2003/12/the-one-number-you-need-to-grow"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Dois questionários aparecem em todo lugar, e medem coisas diferentes:
+
+<Quadro titulo={"SUS x NPS"} colunas={[{"titulo": "SUS", "notas": ["10 afirmações, notas de 1 a 5", "Resultado de 0 a 100", "Mede usabilidade percebida"]}, {"titulo": "NPS", "notas": ["1 pergunta, nota de 0 a 10", "Resultado de −100 a 100", "Mede intenção de recomendar"]}]} />
+
+O cálculo do <Termo id="sus">SUS</Termo>:
+
+<Formula titulo={"Pontuação do SUS"} pecas={[{"rotulo": "Itens ímpares", "texto": "nota − 1"}, {"rotulo": "Itens pares", "texto": "5 − nota"}, {"rotulo": "Some tudo", "texto": "e multiplique por 2,5"}]} />
+
+O <Termo id="nps">NPS</Termo> subtrai o percentual de detratores (0 a 6) do de promotores (9 e 10).
+
+<Nota tipo="debate" titulo="O NPS é controverso">Reichheld apresentou o NPS em 2003 como o número que prevê crescimento. Pesquisadores contestaram essa relação, e o NPS diz pouco sobre o que melhorar. Use como termômetro de relacionamento, nunca como medida de usabilidade.</Nota>
+
+Veja a nota se mexer:
+
+<SusAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** saber calcular e ler o SUS evita conclusões como “68% gostaram”.
+- **Em empresa:** o NPS costuma estar no painel da diretoria; saber os limites dele protege as decisões de design.
+
+## Exemplo real
+
+**SUS (1986).** John Brooke criou a System Usability Scale na Digital Equipment Corporation, em 1986, e a publicou em 1996 como uma escala “rápida e suja”. Décadas depois, Jeff Sauro analisou centenas de estudos e chegou a uma média de cerca de 68: é a régua usada até hoje para dizer se um SUS está acima ou abaixo do comum.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Ler um SUS de 72 como “72% de aprovação”."} certo={"Ler 72 como um pouco acima da média de referência (68) e procurar onde ele trava na observação."} porque={"O SUS é uma escala, não um percentual."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.8"} tempo={"10 min"} tarefa={"Calcule o SUS desta resposta-modelo (itens 1 a 10): 4, 2, 4, 1, 5, 2, 4, 2, 4, 3. Depois calcule o NPS de 20 respostas-modelo: 9 promotores, 5 neutros e 6 detratores."} dica={"Ímpares: nota − 1. Pares: 5 − nota. Some e multiplique por 2,5."} gabarito={"SUS: ímpares (4−1)+(4−1)+(5−1)+(4−1)+(4−1) = 16; pares (5−2)+(5−1)+(5−2)+(5−2)+(5−3) = 15; total 31 × 2,5 = 77,5, acima da média de referência. NPS: promotores 9/20 = 45%; detratores 6/20 = 30%; NPS = 45 − 30 = 15. Lembre: são dados-modelo, não evidência."} />

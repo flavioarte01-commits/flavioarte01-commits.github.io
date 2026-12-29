@@ -1,0 +1,81 @@
+---
+/**
+ * Tela de lista do Prumo desenhada em HTML, num estado. É ilustração: nada nela é clicável.
+ * Uso no MDX: <TelaPrumo tela="propostas" estado="vazio" marcas />
+ * `marcas` mostra os números 1, 2 e 3 que a legenda explica. O conteúdo vem de src/data/telas.ts.
+ */
+import Icone from './Icone.astro';
+import MolduraPrumo from './MolduraPrumo.astro';
+import { telas, type Estado, type NomeTela, type TelaLista } from '../data/telas';
+
+interface Props { tela?: NomeTela; estado: Estado; marcas?: boolean }
+const { tela = 'propostas', estado, marcas = false } = Astro.props;
+const t: TelaLista = telas[tela];
+const linhas = estado === 'parcial' ? t.linhas.slice(0, 1) : t.linhas;
+const msg = estado === 'erro' ? t.erro : t.vazio;
+// Esperando: filtros e linhas ocupam exatamente o lugar do conteúdo final, para nada pular
+const esperando = estado === 'carregando' || estado === 'girando';
+const comFiltros = estado === 'ideal' || estado === 'vazio-ruim' || esperando;
+const comBotaoNova = ['ideal', 'parcial', 'carregando', 'girando', 'vazio-ruim'].includes(estado);
+
+// A tela é lida como uma imagem só, com uma descrição do que aparece nela
+const lista = linhas.map((l) => `${l.nome}, ${l.valor}, ${l.status}`).join('; ');
+const descricao = {
+  vazio: `“${t.vazio.titulo}. ${t.vazio.texto}” Botão “${t.vazio.acao}”.`,
+  carregando: 'menu e título já aparecem; no lugar dos filtros e da lista, blocos cinza com o mesmo formato.',
+  girando: 'menu e título já aparecem; no lugar da lista, só um ícone girando.',
+  parcial: `uma linha na lista (${lista}). Dica: “${t.dica}”`,
+  erro: `“${t.erro.titulo}. ${t.erro.texto}” Botão “${t.erro.acao}”.`,
+  ideal: `busca, filtros e a lista: ${lista}.`,
+  'vazio-ruim': 'busca, filtros e “0 resultados”. O resto da tela está em branco.',
+  'erro-ruim': 'só a frase “Erro 500”, sem explicação nem botão.',
+}[estado];
+---
+
+<MolduraPrumo secao={t.secao} titulo={t.titulo} descricao={descricao} marca={marcas && estado === 'carregando' ? 1 : undefined} girando={estado === 'girando'}>
+      {comBotaoNova && <span slot="acao" class="tela__botao">{marcas && (estado === 'parcial' || estado === 'ideal') && <b class="marca">3</b>}{t.nova}</span>}
+
+      {comFiltros && (
+        <div class:list={['tela__filtros', { 'tela__filtros--esqueleto': esperando }]}>
+          <span class="tela__busca">{marcas && !esperando && <b class="marca">1</b>}<Icone nome="glossario" tamanho={14} /> Buscar</span>
+          {t.filtros.map((f, i) => <span class:list={['tela__filtro', { atual: i === 0 }]}>{f}</span>)}
+        </div>
+      )}
+
+      {(estado === 'ideal' || estado === 'parcial') && (
+        <div class="tela__lista">
+          {linhas.map((l, i) => (
+            <div class="tela__linha">
+              <span class="tela__nome">{marcas && estado === 'parcial' && <b class="marca">1</b>}<strong>{l.nome}</strong><small>{l.detalhe}</small></span>
+              <span class="tela__valor">{l.valor}</span>
+              <span class:list={['tela__status', `tela__status--${l.tom}`]}>{marcas && estado === 'ideal' && i === 0 && <b class="marca">2</b>}{l.status}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {estado === 'parcial' && <div class="tela__dica">{marcas && <b class="marca">2</b>}<Icone nome="lampada" tamanho={16} /> {t.dica}</div>}
+
+      {esperando && (
+        <div class="tela__lista tela__lista--esqueleto">
+          {t.linhas.map((_, i) => (
+            <div class="tela__linha">
+              <span class="tela__nome">{marcas && i === 0 && <b class="marca">2</b>}<i style={`width:${[62, 48, 56, 52][i]}%`}></i><i style={`width:${[40, 34, 26, 36][i]}%`}></i></span>
+              <span class="tela__valor"><i></i></span>
+              <span class="tela__status"><i></i></span>
+            </div>
+          ))}
+        </div>
+      )}
+      {estado === 'girando' && <span class="tela__giro"></span>}
+
+      {(estado === 'vazio' || estado === 'erro') && (
+        <div class="tela__meio">
+          <span class:list={['tela__simbolo', { 'tela__simbolo--erro': estado === 'erro' }]}><Icone nome={estado === 'erro' ? 'alerta' : 'cartas'} tamanho={24} /></span>
+          <strong>{marcas && <b class="marca">1</b>}{msg.titulo}</strong>
+          <span class="tela__texto">{marcas && <b class="marca">2</b>}{msg.texto}</span>
+          <span class="tela__botao">{marcas && <b class="marca">3</b>}{msg.acao}</span>
+        </div>
+      )}
+      {estado === 'vazio-ruim' && <div class="tela__meio tela__meio--ruim">0 resultados</div>}
+      {estado === 'erro-ruim' && <div class="tela__meio tela__meio--ruim">Erro 500</div>}
+</MolduraPrumo>

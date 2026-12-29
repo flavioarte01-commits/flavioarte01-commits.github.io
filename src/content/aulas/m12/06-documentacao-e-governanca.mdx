@@ -1,0 +1,135 @@
+---
+{
+  "modulo": 12,
+  "ordem": 6,
+  "titulo": "Documentação e governança",
+  "objetivo": "Registrar uso e evoluir sem quebrar",
+  "situacao": {
+    "pergunta": "Uma designer nova no time (fictício) do Prumo usa o card de proposta para mostrar um aviso de erro, porque “era o que tinha”. Ninguém disse que não podia. O que faltou?",
+    "resposta": "Documentação e governança. A documentação diz quando usar e quando não usar cada componente. A governança diz como pedir um componente novo, como avaliar e como lançar sem quebrar as telas. Sem isso, as pessoas improvisam."
+  },
+  "conceitos": [
+    "documentacao-de-componente",
+    "governanca-de-design-system",
+    "versionamento-semantico"
+  ],
+  "resumo": [
+    "Documente quando usar, quando não usar, anatomia, estados e acessibilidade.",
+    "Defina como propor, avaliar e lançar mudanças.",
+    "Versione: mudança que quebra é anunciada antes."
+  ],
+  "revisao": "Como alguém do time do Prumo pediria um componente novo?",
+  "quiz": [
+    {
+      "pergunta": "Qual seção de documentação evita o uso errado de um componente?",
+      "alternativas": [
+        {
+          "texto": "Quando não usar",
+          "correta": true,
+          "explicacao": "Diz o limite e aponta a alternativa certa."
+        },
+        {
+          "texto": "Paleta de cores",
+          "correta": false,
+          "explicacao": "Não fala de uso."
+        },
+        {
+          "texto": "Histórico de versões",
+          "correta": false,
+          "explicacao": "Ajuda, mas não orienta o uso."
+        }
+      ]
+    },
+    {
+      "pergunta": "No modelo federado de Nathan Curtis, quem mantém o sistema?",
+      "alternativas": [
+        {
+          "texto": "Uma pessoa sozinha",
+          "correta": false,
+          "explicacao": "Esse é o modelo solitário."
+        },
+        {
+          "texto": "Só um time dedicado, que atende a empresa inteira",
+          "correta": false,
+          "explicacao": "Esse é o centralizado."
+        },
+        {
+          "texto": "Designers de vários times de produto, juntos",
+          "correta": true,
+          "explicacao": "Cada time contribui; ninguém fica isolado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Numa versão 3.2.1, o que indica a mudança para 4.0.0?",
+      "alternativas": [
+        {
+          "texto": "Uma correção pequena",
+          "correta": false,
+          "explicacao": "Isso mudaria o PATCH."
+        },
+        {
+          "texto": "Uma mudança que quebra compatibilidade",
+          "correta": true,
+          "explicacao": "MAJOR muda quando algo deixa de funcionar como antes."
+        },
+        {
+          "texto": "Um componente novo compatível",
+          "correta": false,
+          "explicacao": "Isso mudaria o MINOR."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/"
+    },
+    {
+      "titulo": "Nathan Curtis, Team Models for Scaling a Design System (EightShapes, 2015)"
+    },
+    {
+      "titulo": "Semantic Versioning 2.0.0",
+      "url": "https://semver.org/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Uma boa <Termo id="documentacao-de-componente">página de componente</Termo> responde às perguntas de quem vai usar:
+
+<Diagrama tipo={"fluxo"} titulo={"Página de um componente"} passos={[{"titulo": "Quando usar", "texto": "e quando não usar"}, {"titulo": "Anatomia", "texto": "partes e nomes"}, {"titulo": "Variações e estados", "texto": "com exemplos"}, {"titulo": "Conteúdo", "texto": "como escrever o texto"}, {"titulo": "Acessibilidade", "texto": "teclado, leitor de tela"}]} />
+
+A <Termo id="governanca-de-design-system">governança</Termo> decide quem cuida do sistema. Nathan Curtis descreve três modelos de time:
+
+<Quadro titulo={"Modelos de time (Nathan Curtis, 2015)"} colunas={[{"titulo": "Solitário", "notas": ["um time faz para si", "os outros copiam"]}, {"titulo": "Centralizado", "notas": ["time dedicado ao sistema", "atende os produtos"]}, {"titulo": "Federado", "notas": ["vários times contribuem", "decisão compartilhada"]}]} />
+
+E o caminho de uma mudança:
+
+<Diagrama tipo={"fluxo"} titulo={"Do pedido ao lançamento"} passos={[{"titulo": "Pedido", "texto": "problema real, com exemplos"}, {"titulo": "Avaliação", "texto": "já existe? serve a mais de um caso?"}, {"titulo": "Desenho e teste", "texto": "em telas reais"}, {"titulo": "Lançamento", "texto": "com versão e aviso"}]} />
+
+Use <Termo id="versionamento-semantico">versionamento semântico</Termo> para avisar o tamanho da mudança: MAJOR quebra, MINOR adiciona, PATCH corrige.
+
+Uma página pronta, a da etiqueta:
+
+<EstadosDaTela titulo="Página de componente (exemplo fictício)" tela="cena" estados={[{"estado": "doc-componente", "nome": "Etiqueta", "quando": "Cabe em uma tela e responde às dúvidas de quem vai usar.", "notas": ["Quando usar, com exemplos.", "Quando não usar, e o que usar no lugar.", "As partes e seus nomes.", "Como escrever o texto.", "O que garante o acesso."]}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** um cliente que recebe a biblioteca com documentação consegue manter o produto sem você, e isso vale como entregável premium.
+- **Em empresa:** participar da governança, propondo e revisando componentes, é uma das formas mais visíveis de crescer para sênior.
+
+## Exemplo real
+
+**GOV.UK Design System.** O sistema do governo britânico é público. Cada componente tem página com quando usar, quando não usar, como funciona e a pesquisa por trás. Qualquer pessoa pode propor um componente novo, que passa por critérios publicados antes de entrar. É um bom modelo para estudar documentação e contribuição.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Publicar só a biblioteca do Figma, sem orientação de uso."} certo={"Documentar quando usar e quando não usar, com exemplos certos e errados."} porque={"O visual mostra o que existe; só a documentação diz para que serve."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.6"} tempo={"10 min"} tarefa={"Escreva a página do componente “Aviso” (banner de alerta) do Prumo: quando usar, quando não usar, anatomia, variações e acessibilidade."} dica={"Compare com o card e o modal: o que o aviso faz que eles não fazem?"} gabarito={"Exemplo: quando usar, mensagem que vale para a tela toda (cobrança vencida); quando não usar, erro de um campo (use a mensagem do campo) ou decisão que exige resposta (use modal). Anatomia: ícone, título, texto, ação opcional, fechar. Variações: informação, sucesso, atenção, erro, sempre com ícone e texto, não só cor. Acessibilidade: avisos que surgem sem ação da pessoa precisam ser anunciados ao leitor de tela."} />

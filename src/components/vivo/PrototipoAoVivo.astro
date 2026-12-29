@@ -1,0 +1,87 @@
+---
+/** Navegar, overlay e trocar variant, num protótipo pequeno (7.6). */
+import '../../styles/prumo.css';
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+---
+<Experimento titulo="clique na área tracejada e veja o que cada ação faz" id="prototipo">
+  <Opcoes nome="pr-acao" legenda="Ação" opcoes={[{ valor: 'navegar', texto: 'Navegar' }, { valor: 'overlay', texto: 'Abrir overlay' }, { valor: 'variant', texto: 'Trocar variant' }]} />
+  <div class="tela" data-palco>
+    <div class="palco">
+      <div data-cena="lista">
+        <strong class="tela__titulo">Clientes</strong>
+        <div class="tela__cartao linha">
+          <button type="button" class="nome" data-hot="navegar">Padaria Aurora</button>
+          <button type="button" class="quad" data-hot="variant">Seguir</button>
+          <button type="button" class="quad" data-hot="overlay" aria-label="Mais ações" aria-expanded="false">⋯</button>
+        </div>
+        <div class="tela__cartao linha"><span>Café Nativo</span></div>
+        <div class="menu" data-menu hidden><button type="button">Nova proposta</button><button type="button">Arquivar</button></div>
+      </div>
+      <div data-cena="detalhe" hidden>
+        <button type="button" class="quad" data-voltar>← Voltar</button>
+        <strong class="tela__titulo">Padaria Aurora</strong>
+        <div class="tela__cartao">2 projetos ativos · R$ 4.800 em aberto</div>
+      </div>
+    </div>
+  </div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp=prototipo]').forEach((c) => {
+    const q = <T extends HTMLElement>(s: string) => c.querySelector<T>(s)!;
+    const nota = q('[data-nota]');
+    const menu = q('[data-menu]');
+    const mais = q('[data-hot=overlay]');
+    const seguir = q<HTMLButtonElement>('[data-hot=variant]');
+    let acao = 'navegar';
+    let relogio = 0;
+    const receita: Record<string, string> = {
+      navegar: 'Ao clicar → navegar para “Cliente”. Use para mudar de tela.',
+      overlay: 'Ao clicar → abrir overlay “menu mais”. Use para menus, modais e avisos.',
+      variant: 'Ao clicar → trocar para a variant “Seguindo”. Use para mudar só o componente.',
+    };
+    const cena = (n: string) => c.querySelectorAll<HTMLElement>('[data-cena]').forEach((e) => (e.hidden = e.dataset.cena !== n));
+    const fechar = () => { menu.hidden = true; mais.setAttribute('aria-expanded', 'false'); };
+    const zerar = () => {
+      clearTimeout(relogio);
+      acao = q<HTMLInputElement>('[name=pr-acao]:checked').value;
+      cena('lista'); fechar();
+      seguir.textContent = 'Seguir';
+      c.querySelectorAll<HTMLButtonElement>('[data-hot]').forEach((b) => { b.classList.toggle('quente', b.dataset.hot === acao); b.disabled = b.dataset.hot !== acao; });
+      nota.textContent = receita[acao];
+    };
+    q('[data-hot=navegar]').addEventListener('click', () => { cena('detalhe'); q('[data-voltar]').focus(); nota.textContent = 'A tela inteira mudou. Para retornar, a pessoa precisa de um caminho de volta.'; });
+    q('[data-voltar]').addEventListener('click', () => { cena('lista'); q('[data-hot=navegar]').focus(); nota.textContent = receita.navegar; });
+    mais.addEventListener('click', () => {
+      if (!menu.hidden) { fechar(); return; }
+      menu.hidden = false; mais.setAttribute('aria-expanded', 'true');
+      nota.textContent = 'O menu abriu por cima, e a lista continua atrás. Clique fora ou aperte Esc: você volta ao mesmo lugar.';
+    });
+    menu.addEventListener('click', () => { fechar(); mais.focus(); });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target as Node) && e.target !== mais) fechar(); });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { fechar(); mais.focus(); } });
+    seguir.addEventListener('click', () => {
+      if (seguir.textContent !== 'Seguir') { seguir.textContent = 'Seguir'; nota.textContent = receita.variant; return; }
+      seguir.textContent = 'Salvando…';
+      relogio = window.setTimeout(() => { seguir.textContent = '✓ Seguindo'; nota.textContent = 'Só o botão mudou. Nenhuma tela foi duplicada.'; }, 900);
+    });
+    c.addEventListener('change', zerar);
+    zerar();
+  });
+</script>
+<style>
+  .palco { position: relative; min-height: 236px; padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-fundo); color: var(--cor-texto-principal); font-size: 0.875rem; }
+  [data-cena]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--espaco-3); }
+  .tela__cartao { width: 100%; }
+  .linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); min-height: 60px; }
+  button { min-height: 44px; min-width: 44px; padding: 0 var(--espaco-3); border: 1px solid var(--cor-borda); border-radius: 6px; background: transparent; color: var(--cor-texto-principal); font: 600 0.875rem var(--fonte); }
+  button:disabled { color: var(--cor-texto-principal); }
+  button:not(:disabled) { cursor: pointer; }
+  .nome { flex: 1 1 110px; min-width: 0; padding-left: 6px; border-color: transparent; text-align: left; }
+  .quente { outline: 2px dashed var(--destaque); outline-offset: 2px; }
+  button:focus-visible { outline: 3px solid var(--foco); }
+  .menu { position: absolute; top: 118px; right: 26px; display: grid; min-width: 160px; padding: 4px; border-radius: 8px; background: var(--cor-menu); box-shadow: 0 8px 24px rgb(0 0 0 / 0.4); }
+  .menu[hidden] { display: none; }
+  .menu button { border: 0; text-align: left; }
+</style>

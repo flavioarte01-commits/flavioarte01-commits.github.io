@@ -1,0 +1,130 @@
+---
+{
+  "modulo": 5,
+  "ordem": 4,
+  "titulo": "Sitemap e navegação",
+  "objetivo": "Escolher a navegação pela escala e frequência de uso",
+  "situacao": {
+    "pergunta": "O Prumo vai ter menu lateral, abas no topo ou menu hambúrguer?",
+    "resposta": "Depende de quantas seções existem e de quanto são usadas. Poucas seções usadas o tempo todo pedem navegação sempre visível. Menu escondido serve para o que se usa pouco."
+  },
+  "conceitos": [
+    "sitemap",
+    "largura-profundidade",
+    "sistema-de-navegacao"
+  ],
+  "resumo": [
+    "Sitemap é o mapa das seções; decida largura e profundidade antes.",
+    "Uso frequente pede navegação visível; uso raro pode ficar escondido.",
+    "Prefira menos níveis com rótulos claros."
+  ],
+  "revisao": "O que fica sempre visível no menu do Prumo, e por quê?",
+  "quiz": [
+    {
+      "pergunta": "Dashboard com 6 seções usadas todo dia, no desktop. Qual navegação?",
+      "alternativas": [
+        {
+          "texto": "Menu hambúrguer, para liberar espaço na tela",
+          "correta": false,
+          "explicacao": "Esconde o que é usado todo dia."
+        },
+        {
+          "texto": "Só busca",
+          "correta": false,
+          "explicacao": "Busca ajuda quem sabe o nome; não mostra o que existe."
+        },
+        {
+          "texto": "Menu lateral sempre visível",
+          "correta": true,
+          "explicacao": "Mostra tudo o que se usa todo dia."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual a diferença entre sitemap e fluxo de usuário?",
+      "alternativas": [
+        {
+          "texto": "São a mesma coisa com nomes diferentes",
+          "correta": false,
+          "explicacao": "Respondem a perguntas diferentes."
+        },
+        {
+          "texto": "Sitemap mostra a estrutura; fluxo mostra o caminho de uma tarefa",
+          "correta": true,
+          "explicacao": "Mapa versus rota."
+        },
+        {
+          "texto": "Sitemap é usado em aplicativos de celular e fluxo é usado em sites e painéis",
+          "correta": false,
+          "explicacao": "Os dois servem para qualquer plataforma."
+        }
+      ]
+    },
+    {
+      "pergunta": "Em geral, o que funciona melhor?",
+      "alternativas": [
+        {
+          "texto": "Estrutura mais larga e rasa, com bons rótulos",
+          "correta": true,
+          "explicacao": "Pesquisas como a de Larson e Czerwinski (1998) favorecem menos níveis; rótulo claro continua essencial."
+        },
+        {
+          "texto": "Muitos níveis com poucos itens cada",
+          "correta": false,
+          "explicacao": "Cada nível a mais é uma chance de errar o caminho."
+        },
+        {
+          "texto": "Todos os itens numa lista única",
+          "correta": false,
+          "explicacao": "Largura extrema também atrapalha."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "NN/g, Hamburger Menus and Hidden Navigation Hurt UX Metrics (2016)",
+      "url": "https://www.nngroup.com/articles/hamburger-menus/"
+    },
+    {
+      "titulo": "Larson e Czerwinski, Web Page Design: Implications of Memory, Structure and Scent for Information Retrieval (CHI 1998)"
+    },
+    {
+      "titulo": "Material Design 3, Navigation bar",
+      "url": "https://m3.material.io/components/navigation-bar/overview"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="sitemap">sitemap</Termo> é o mapa das seções e telas. Antes de desenhá-lo, decida <Termo id="largura-profundidade">largura e profundidade</Termo>: quantos itens por nível e quantos níveis. Em geral, menos níveis funcionam melhor.
+
+<Arvore titulo={"Sitemap do Prumo (proposta)"} raiz={"Prumo"} niveis={["Produto", "Navegação global", "Telas"]} ramos={[{"titulo": "Início", "folhas": ["Resumo do dia"]}, {"titulo": "Clientes", "folhas": ["Lista", "Ficha do cliente"]}, {"titulo": "Projetos", "folhas": ["Lista", "Projeto: proposta, revisões, arquivos"]}, {"titulo": "Financeiro", "folhas": ["Contratos", "Cobranças", "Recibos"]}, {"titulo": "Assistentes (atalho)", "folhas": ["Propostas", "Feedback", "Cobrança"]}]} />
+
+O padrão de <Termo id="sistema-de-navegacao">navegação</Termo> vem da escala e da frequência de uso:
+
+<Quadrantes titulo={"Que navegação usar"} eixoX={"Mais seções"} eixoY={"Uso mais frequente"} itens={[{"titulo": "Abas ou barra fixa", "texto": "Poucos destinos, sempre visíveis. No celular, a barra inferior."}, {"titulo": "Menu lateral", "texto": "Muitas seções de uso diário, agrupadas. Padrão de dashboards.", "destaque": true}, {"titulo": "Menu da conta ou rodapé", "texto": "Ajustes, ajuda, perfil."}, {"titulo": "Busca e menu escondido", "texto": "Hambúrguer ou mega menu para o que é pouco usado."}]} />
+
+<Nota tipo="debate" titulo="Regra prática, não lei">O quadro resume convenções. O Material Design recomenda de 3 a 5 destinos na barra de navegação inferior; acima disso, o padrão muda. Em cada produto, o tree testing decide.</Nota>
+
+O mesmo menu em três formatos:
+
+<EstadosDaTela titulo="Onde fica a navegação (exemplo fictício)" tela="cena" estados={[{"estado": "nav-lateral", "nome": "Menu lateral", "quando": "Uso diário no computador.", "notas": ["Navegação global: as seções do produto, sempre no mesmo lugar.", "Navegação local: as partes deste projeto."]}, {"estado": "nav-hamburguer", "nome": "Escondido", "quando": "Mais espaço, menos pista.", "notas": ["O conteúdo ganhou espaço, mas nada diz que existem Clientes ou Financeiro."]}, {"estado": "nav-celular", "nome": "Barra inferior", "quando": "No celular, com até 5 destinos.", "notas": ["Os destinos mais usados, sempre à vista.", "O resto mora em “Mais”."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** o padrão de navegação define o esqueleto do produto por anos.
+
+## Exemplo real
+
+**NN/g, menus hambúrguer (2016).** A Nielsen Norman Group comparou navegação visível e escondida em sites reais. Com o menu escondido, as pessoas usavam menos a navegação, demoravam mais e achavam as tarefas mais difíceis, com efeito maior no desktop. Esconder custa descoberta.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Pôr as 5 seções principais do dashboard num menu hambúrguer para “limpar” o visual."} certo={"Deixar as seções de uso diário sempre visíveis e esconder só o que é raro, como ajustes e ajuda."} porque={"O que não se vê é usado menos."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"5.4"} tempo={"10 min"} tarefa={"Desenhe o sitemap do Prumo em até 3 níveis e marque o que é navegação global, o que é local e o que é atalho."} dica={"Global: o que você usa todo dia. Atalho: algo que já mora em outro lugar."} gabarito={"Uma resposta possível: global (menu lateral): Início, Clientes, Projetos, Financeiro. Local, dentro de um projeto: Proposta, Revisões, Arquivos. Atalho: Assistentes, levando ao assistente dentro do projeto aberto. No pé do menu: Ajustes e Ajuda. No máximo 3 níveis."} />

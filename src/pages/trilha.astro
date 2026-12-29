@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemAula from '../components/ItemAula.astro';
+import { carregar, paraCliente } from '../lib/dados';
+import '../styles/trilha.css';
+
+const dados = await carregar();
+---
+
+<Base titulo="Trilha" dados={paraCliente(dados)}>
+  <div class="pagina">
+    <header>
+      <h1>Trilha</h1>
+      <p class="suave intro">{dados.modulos.length} módulos e {dados.aulas.length} aulas. Cada módulo termina com um desafio aplicado ao Prumo.</p>
+    </header>
+
+    {
+      dados.modulos.map((m) => (
+        <section class="bloco" aria-labelledby={`m${m.numero}`}>
+          <div class="bloco__topo">
+            <div>
+              <p class="rotulo">Módulo {m.numero}</p>
+              <h2 id={`m${m.numero}`}>
+                <a href={`/modulo/${m.numero}/`}>{m.nome}</a>
+              </h2>
+            </div>
+            <div class="bloco__prog">
+              <span class="suave" data-modulo-txt>
+                {m.aulas.length} aulas
+              </span>
+              <span class="barra">
+                <span data-modulo-prog={m.numero} />
+              </span>
+            </div>
+          </div>
+          <ul class="lista-aulas">
+            {dados.aulas
+              .filter((a) => a.modulo === m.numero)
+              .map((a) => (
+                <ItemAula aula={a} objetivo />
+              ))}
+            <li>
+              <a class:list={['item-aula', 'item-aula--desafio', { 'item-aula--bloqueada': !m.desafioPublicado }]} href={`/desafio/${m.numero}/`}>
+                <span class="item-aula__marca" aria-hidden="true">
+                  ★
+                </span>
+                <span class="item-aula__titulo">
+                  Desafio: {m.desafio}
+                </span>
+                <span class="item-aula__lado">{m.desafioPublicado ? 'prática' : 'em breve'}</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  import { lerDados, pintarStatus } from '../lib/cliente';
+  import { ler } from '../lib/estado';
+  const d = lerDados();
+  const pintar = () => pintarStatus(d, ler());
+  pintar();
+  window.addEventListener('estado-mudou', pintar);
+</script>
+
+<style>
+  .pagina {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .intro {
+    margin-top: var(--espaco-2);
+  }
+  .bloco {
+    margin-top: var(--espaco-7);
+  }
+  .bloco__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-3);
+    padding-bottom: var(--espaco-3);
+    border-bottom: 1px solid var(--borda);
+  }
+  .bloco__topo h2 {
+    font-size: var(--texto-lg);
+    margin-top: var(--espaco-1);
+  }
+  .bloco__topo h2 a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .bloco__topo h2 a:hover {
+    color: var(--destaque);
+  }
+  .bloco__prog {
+    display: grid;
+    gap: var(--espaco-1);
+    width: 160px;
+    font-size: var(--texto-xs);
+    text-align: right;
+  }
+  .item-aula--desafio .item-aula__marca {
+    border-style: dashed;
+    color: var(--alerta);
+  }
+</style>

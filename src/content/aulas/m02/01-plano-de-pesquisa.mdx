@@ -1,0 +1,147 @@
+---
+{
+  "modulo": 2,
+  "ordem": 1,
+  "titulo": "Plano de pesquisa",
+  "objetivo": "Escolher o método (quali ou quanti) pelo que precisa descobrir",
+  "situacao": {
+    "pergunta": "Você quer começar a entrevistar freelancers amanhã. Um amigo pergunta: “o que exatamente você quer descobrir?”. Você responde em uma frase?",
+    "resposta": "Se a resposta foi “o que acham do Prumo”, ainda falta o plano. Uma boa resposta aponta uma decisão: “preciso decidir se o MVP começa pelas propostas ou pelas cobranças, então quero saber onde os freelancers perdem mais tempo e dinheiro em um projeto”."
+  },
+  "conceitos": [
+    "plano-de-pesquisa",
+    "pesquisa-qualitativa",
+    "pesquisa-quantitativa",
+    "atitudinal-comportamental"
+  ],
+  "resumo": [
+    "Pesquisa começa na decisão que você precisa tomar, não no método.",
+    "Qualitativa explica por quê; quantitativa mede quanto.",
+    "O que as pessoas dizem e o que fazem são dados diferentes: prefira ver o comportamento quando puder."
+  ],
+  "revisao": "Qual decisão do Prumo a sua pesquisa precisa informar, e que método responde a ela?",
+  "quiz": [
+    {
+      "pergunta": "Você não sabe por que os projetos dos freelancers atrasam no começo. Qual método usar primeiro?",
+      "alternativas": [
+        {
+          "texto": "Entrevistas em profundidade",
+          "correta": true,
+          "explicacao": "Quando a pergunta é “por quê” e você ainda não conhece as respostas, a pesquisa qualitativa é o ponto de partida."
+        },
+        {
+          "texto": "Survey com 200 pessoas",
+          "correta": false,
+          "explicacao": "Um questionário só oferece as causas que você já imaginou. Antes, é preciso descobri-las."
+        },
+        {
+          "texto": "Survey com os clientes deles",
+          "correta": false,
+          "explicacao": "Mede o que os clientes dizem, não o porquê do atraso do lado do freelancer."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual destes é um dado comportamental?",
+      "alternativas": [
+        {
+          "texto": "“Eu organizo tudo numa planilha.”",
+          "correta": false,
+          "explicacao": "É um relato. A planilha pode estar abandonada há meses."
+        },
+        {
+          "texto": "“Eu pagaria 50 reais por isso.”",
+          "correta": false,
+          "explicacao": "Intenção futura é o dado atitudinal menos confiável."
+        },
+        {
+          "texto": "A planilha mostra a última edição há 40 dias.",
+          "correta": true,
+          "explicacao": "É uma evidência do que a pessoa de fato fez."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que vem primeiro num plano de pesquisa?",
+      "alternativas": [
+        {
+          "texto": "A ferramenta de gravação",
+          "correta": false,
+          "explicacao": "Logística vem depois."
+        },
+        {
+          "texto": "A decisão que a pesquisa vai informar",
+          "correta": true,
+          "explicacao": "Sem uma decisão, qualquer achado parece interessante e nada muda."
+        },
+        {
+          "texto": "A lista de perguntas do roteiro",
+          "correta": false,
+          "explicacao": "O roteiro sai das perguntas de pesquisa, que vêm antes."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Christian Rohrer, When to Use Which User-Experience Research Methods (Nielsen Norman Group)",
+      "url": "https://www.nngroup.com/articles/which-ux-research-methods/"
+    },
+    {
+      "titulo": "Erika Hall, Just Enough Research"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="plano-de-pesquisa">plano de pesquisa</Termo> cabe em meia página e responde a cinco coisas:
+
+<Quadrantes titulo={"Qual método responde?"} eixoY={"O que as pessoas fazem x dizem"} eixoX={"Por quê x quanto"} itens={[{"titulo": "Observar", "texto": "Por que fazem assim?"}, {"titulo": "Analytics", "texto": "Quantos fazem?"}, {"titulo": "Entrevista", "texto": "Por que dizem isso?", "destaque": true}, {"titulo": "Survey", "texto": "Quantos dizem?"}]} />
+
+| Item | Pergunta |
+|---|---|
+| Decisão | O que vou decidir com o resultado? |
+| Perguntas de pesquisa | O que preciso saber para decidir? |
+| Método | Como vou descobrir? |
+| Participantes | Quem sabe isso? |
+| Prazo | Até quando? |
+
+Pergunta de pesquisa não é pergunta de entrevista. “Como freelancers recebem um pedido novo?” é o que **você** quer saber. “Me conta como chegou o seu último projeto” é o que você **pergunta**.
+
+### Escolha o método pela pergunta
+
+- <Termo id="pesquisa-qualitativa">Qualitativa</Termo>: **por que** e **como**. Poucas pessoas, muita profundidade.
+- <Termo id="pesquisa-quantitativa">Quantitativa</Termo>: **quanto** e **com que frequência**. Muita gente, respostas comparáveis.
+
+O segundo eixo é <Termo id="atitudinal-comportamental">o que dizem x o que fazem</Termo>:
+
+| | O que dizem | O que fazem |
+|---|---|---|
+| Qualitativa | Entrevista | Observação, teste de usabilidade |
+| Quantitativa | Survey | Analytics, teste A/B |
+
+<Diagrama tipo="fluxo" titulo="Ordem comum quando se sabe pouco" passos={[{ titulo: "Explorar", texto: "Desk research e entrevistas" }, { titulo: "Dimensionar", texto: "Survey para ver se o padrão se repete" }, { titulo: "Validar", texto: "Teste com protótipo e, depois, métricas" }]} />
+
+Um plano pronto cabe nisto:
+
+<EstadosDaTela titulo="Plano de meia página (exemplo fictício)" tela="cena" estados={[{"estado": "plano-pesquisa", "nome": "Plano", "quando": "Cada linha limita a seguinte.", "notas": ["A decisão vem primeiro. Sem ela, a pesquisa não termina.", "O que você quer saber, não o que vai perguntar.", "O método segue da pergunta: “o que acontece” pede relato.", "Quem viveu isso há pouco tempo lembra melhor.", "O prazo protege do “só mais uma conversa”."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** pesquisa sem decisão ligada a ela costuma virar relatório que ninguém abre.
+
+## Exemplo real
+
+**Intuit, Follow-Me-Home.** A empresa do Quicken passou a acompanhar clientes até a casa deles para ver a instalação e o primeiro uso. A pergunta era sobre comportamento no contexto real, então o método foi observar, não mandar questionário.
+
+## Erro comum
+
+<CertoErrado titulo="Objetivo da pesquisa" errado="Validar que freelancers precisam do Prumo." certo="Descobrir onde freelancers perdem mais tempo entre o primeiro contato e o início do trabalho, para escolher o primeiro módulo." porque="“Validar” já decide o resultado. Um bom objetivo pode terminar mostrando que você estava errado." />
+
+## Aplicação no Prumo
+
+Sua hipótese do Módulo 1 é a fonte das perguntas de pesquisa.
+
+<FacaAgora id="2.1" tempo="5 min" tarefa="Complete: “Vou decidir ___. Para isso preciso saber ___. Vou usar o método ___.” Use o Prumo." dica="Uma frase por lacuna basta." gabarito="Vou decidir se o MVP começa pelas propostas ou pelas cobranças. Preciso saber em que etapa do projeto o freelancer mais perde tempo e dinheiro. Vou usar entrevistas, porque ainda não conheço as causas." />

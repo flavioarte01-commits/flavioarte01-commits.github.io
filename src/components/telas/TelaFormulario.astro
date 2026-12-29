@@ -1,0 +1,60 @@
+---
+/** Formulários desenhados (aulas 6.7 e 9.2). Cada estado é uma lista de campos. */
+import Icone from '../Icone.astro';
+import MolduraPrumo from '../MolduraPrumo.astro';
+type Campo = { rotulo?: string; valor?: string; exemplo?: string; ajuda?: string; erro?: string; opcional?: boolean; curto?: boolean; grupo?: string; marcas?: (number | undefined)[] };
+interface Props { estado: string; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+
+const cobranca = (erro?: string, m?: (number | undefined)[]): Campo[] => [
+  { rotulo: 'Razão social', valor: 'Padaria Aurora Ltda.' },
+  { rotulo: 'CNPJ', valor: '12.345.678/0001', erro, marcas: m },
+  { rotulo: 'E-mail de cobrança', valor: 'contas@padariaaurora.com' },
+  { rotulo: 'Cidade', valor: 'Campinas' },
+];
+const projeto = [['Nome do projeto', 'Aurora'], ['Prazo, em dias', '12'], ['Rodadas de revisão', '2'], ['Valor, em reais', '4.800']];
+const formularios: Record<string, { titulo: string; secao: string; botao: string; aviso?: string; marcaAviso?: number; nota?: string; campos: Campo[]; descricao: string; solta?: boolean }> = {
+  anatomia: { titulo: 'Novo cliente', secao: 'Clientes', botao: '', solta: true, descricao: 'um campo com rótulo “E-mail”, ajuda “Para onde vai a proposta”, valor “ana@padaria” e erro “Falta o final do endereço, como .com”.',
+    campos: [{ rotulo: 'E-mail', ajuda: 'Para onde vai a proposta', valor: 'ana@padaria', erro: 'Falta o final do endereço, como “.com”', marcas: [1, 2, 3, 4] }] },
+  'sem-rotulo': { titulo: 'Novo projeto', secao: 'Projetos', botao: 'Criar projeto', descricao: 'quatro campos preenchidos e sem rótulo: “Aurora”, “12”, “2” e “4.800”.', campos: projeto.map(([, valor]) => ({ valor })) },
+  'com-rotulo': { titulo: 'Novo projeto', secao: 'Projetos', botao: 'Criar projeto', descricao: `quatro campos com rótulo: ${projeto.map((c) => c.join(': ')).join('; ')}.`, campos: projeto.map(([rotulo, valor], i) => ({ rotulo, valor, curto: i > 0 })) },
+  cliente: { titulo: 'Novo cliente', secao: 'Clientes', botao: 'Salvar cliente', nota: 'CNPJ, endereço e cobrança: só quando houver contrato.', descricao: 'duas seções. Contato: nome da marca, nome do contato, e-mail e telefone opcional. Negócio: setor, como chegou, site e redes opcionais.', campos: [
+    { grupo: 'Contato', rotulo: 'Nome da marca' }, { rotulo: 'Nome do contato' }, { rotulo: 'E-mail' }, { rotulo: 'Telefone', opcional: true },
+    { grupo: 'Negócio', rotulo: 'Setor' }, { rotulo: 'Como chegou', valor: 'Indicação' }, { rotulo: 'Site ou redes', opcional: true } ] },
+  'erro-generico': { titulo: 'Dados de cobrança', secao: 'Financeiro', botao: 'Salvar', aviso: 'Erro: dados inválidos', marcaAviso: 1, descricao: 'aviso no topo “Erro: dados inválidos”. Nenhum campo está marcado.', campos: cobranca() },
+  'erro-perto': { titulo: 'Dados de cobrança', secao: 'Financeiro', botao: 'Salvar', descricao: 'o campo CNPJ está marcado com ícone e a frase “CNPJ inválido”.', campos: cobranca('CNPJ inválido', [undefined, undefined, 1, 2]) },
+  'erro-util': { titulo: 'Dados de cobrança', secao: 'Financeiro', botao: 'Salvar', aviso: '1 campo precisa de ajuste', marcaAviso: 1, descricao: 'aviso no topo “1 campo precisa de ajuste”. No campo CNPJ, com o valor mantido: “O CNPJ tem 14 números. Faltam 2.”', campos: cobranca('O CNPJ tem 14 números. Faltam 2.', [undefined, undefined, 2, 3]) },
+};
+const f = formularios[estado];
+if (!f) throw new Error(`Estado desconhecido: ${estado}`);
+---
+<MolduraPrumo secao={f.secao} titulo={f.titulo} descricao={f.descricao} solta={f.solta}>
+  {f.aviso && <div class="aviso tela__comicone">{marcas && f.marcaAviso && <b class="marca">{f.marcaAviso}</b>}<Icone nome="alerta" tamanho={15} />{f.aviso}</div>}
+  <div class="campos">
+    {f.campos.map((c) => (
+      <>
+        {c.grupo && <strong class="grupo">{c.grupo}</strong>}
+        <div class:list={['campo-p', { curto: c.curto }]}>
+          {c.rotulo && <span class="rot">{marcas && c.marcas?.[0] && <b class="marca">{c.marcas[0]}</b>}{c.rotulo}{c.opcional && <span class="tela__suave"> (opcional)</span>}</span>}
+          {c.ajuda && <span class="tela__suave ajuda">{marcas && c.marcas?.[1] && <b class="marca">{c.marcas[1]}</b>}{c.ajuda}</span>}
+          <span class:list={['caixa', { 'caixa--erro': c.erro }]}>{marcas && c.marcas?.[2] && <b class="marca">{c.marcas[2]}</b>}{c.valor}</span>
+          {c.erro && <span class="erro-p tela__comicone">{marcas && c.marcas?.[3] && <b class="marca">{c.marcas[3]}</b>}<Icone nome="alerta" tamanho={13} />{c.erro}</span>}
+        </div>
+      </>
+    ))}
+  </div>
+  {f.nota && <div class="tela__dica">{f.nota}</div>}
+  {f.botao && <div><span class="tela__botao">{f.botao}</span></div>}
+</MolduraPrumo>
+<style>
+  .campos { display: grid; gap: var(--espaco-3); max-width: 360px; }
+  .grupo { font-size: 0.9375rem; }
+  .grupo:not(:first-child) { margin-top: var(--espaco-2); }
+  .campo-p { display: grid; gap: 4px; }
+  .rot { font-weight: 600; }
+  .caixa { display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border: 1px solid var(--cor-barra); border-radius: 6px; background: var(--cor-superficie); overflow-wrap: anywhere; }
+  .curto .caixa { max-width: 130px; }
+  .caixa--erro { border: 2px solid var(--cor-perigo); }
+  .erro-p { color: var(--cor-perigo); font-weight: 600; }
+  .aviso { padding: var(--espaco-2) var(--espaco-3); border-radius: 6px; background: color-mix(in srgb, var(--cor-perigo) 12%, transparent); color: var(--cor-perigo); font-weight: 600; }
+</style>

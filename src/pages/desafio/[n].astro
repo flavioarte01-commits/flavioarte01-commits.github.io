@@ -1,0 +1,229 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Termo from '../../components/Termo.astro';
+import CertoErrado from '../../components/CertoErrado.astro';
+import Diagrama from '../../components/Diagrama.astro';
+import Nota from '../../components/Nota.astro';
+import FacaAgora from '../../components/FacaAgora.astro';
+import Quadrantes from '../../components/Quadrantes.astro';
+import Quadro from '../../components/Quadro.astro';
+import Jornada from '../../components/Jornada.astro';
+import Conversa from '../../components/Conversa.astro';
+import Formula from '../../components/Formula.astro';
+import Arvore from '../../components/Arvore.astro';
+import Entrega from '../../components/Entrega.astro';
+import Senior from '../../components/Senior.astro';
+import { modulos } from '../../lib/cronograma';
+import Cena from '../../components/Cena.astro';
+import { exemplos, pedidos } from '../../data/desafios-extra';
+
+export function getStaticPaths() {
+  return modulos.map((m) => ({ params: { n: String(m.numero) } }));
+}
+
+const n = Number(Astro.params.n);
+const m = modulos.find((x) => x.numero === n)!;
+const desafio = (await getCollection('desafios')).find((d) => d.data.modulo === n);
+const Conteudo = desafio ? (await render(desafio)).Content : null;
+---
+
+<Base titulo={`Desafio do Módulo ${n}`}>
+  <div class="pagina">
+    <nav class="trilha-nav" aria-label="Você está em">
+      <a href="/trilha/">Trilha</a> <span aria-hidden="true">/</span> <a href={`/modulo/${n}/`}>Módulo {n} · {m.nome}</a>
+    </nav>
+
+    <header class="cabeca">
+      <p class="rotulo">Desafio prático · Módulo {n}</p>
+      <h1>{desafio?.data.titulo ?? m.desafio}</h1>
+      {desafio && <p class="cabeca__meta"><span class="selo"><Icone nome="relogio" tamanho={14} /> {desafio.data.tempo}</span> <span class="selo selo--destaque">Prumo</span></p>}
+    </header>
+
+    {
+      !desafio || !Conteudo ? (
+        <p class="suave">Este desafio ainda não foi escrito. Ele chega junto com as aulas do Módulo {n}.</p>
+      ) : (
+        <>
+          <section class="briefing">
+            <p class="rotulo">Briefing</p>
+            <p>{desafio.data.briefing}</p>
+          </section>
+
+          <details class="cartao extra">
+            <summary>Ver um exemplo do que entregar (outro projeto)</summary>
+            <p class="suave">Serve para ver o formato e o tamanho. O conteúdo é de uma livraria fictícia: o seu é do Prumo.</p>
+            <Cena dados={exemplos[n]} vivo />
+          </details>
+
+          <div class="colunas">
+            <section class="cartao" aria-labelledby="entregaveis-t">
+              <h2 id="entregaveis-t">Entregáveis no Figma</h2>
+              <ul>
+                {desafio.data.entregaveis.map((e) => (
+                  <li>{e}</li>
+                ))}
+              </ul>
+              <Entrega id={`d${n}`} rotulo="Terminei os entregáveis" />
+            </section>
+            <section class="cartao" aria-labelledby="checklist-t" data-checklist={`d${n}`}>
+              <h2 id="checklist-t">Checklist de autoavaliação</h2>
+              <p class="suave checklist__prog" aria-live="polite" />
+              <ul class="checklist">
+                {desafio.data.checklist.map((c, i) => (
+                  <li>
+                    <label>
+                      <input type="checkbox" data-item={`d${n}.${i}`} />
+                      <span>{c}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <section class="cartao extra" aria-labelledby="pedido-t">
+            <h2 id="pedido-t">Peça uma revisão ao Claude</h2>
+            <p class="pedido" id="pedido">{pedidos[n]}</p>
+            <button class="botao" type="button" id="copiar-pedido">Copiar pedido</button>
+            <p class="suave">Cole no Claude e, em seguida, o seu trabalho. Não envie dados pessoais de ninguém.</p>
+          </section>
+
+          <div class="prosa corpo">
+            <Conteudo components={{ Termo, CertoErrado, Diagrama, Nota, FacaAgora, Quadrantes, Quadro, Jornada, Conversa, Formula, Arvore, Senior }} />
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { atualizar, ler, marcarDia } from '../../lib/estado';
+
+  import { avisar } from '../../lib/cliente';
+
+  document.getElementById('copiar-pedido')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('pedido')!.textContent!.trim());
+      avisar('Pedido copiado.');
+    } catch {
+      avisar('Não consegui copiar. Selecione o texto e copie.');
+    }
+  });
+
+  const caixa = document.querySelector<HTMLElement>('[data-checklist]');
+  if (caixa) {
+    const itens = [...caixa.querySelectorAll<HTMLInputElement>('input[data-item]')];
+    const prog = caixa.querySelector<HTMLElement>('.checklist__prog')!;
+    const contar = () => {
+      const f = itens.filter((i) => i.checked).length;
+      prog.textContent = f === itens.length ? `Tudo marcado. Desafio concluído!` : `${f} de ${itens.length} itens`;
+    };
+    const e = ler();
+    itens.forEach((i) => (i.checked = Boolean(e.checklist[i.dataset.item!])));
+    contar();
+    itens.forEach((i) =>
+      i.addEventListener('change', () => {
+        atualizar((e) => {
+          e.checklist[i.dataset.item!] = i.checked;
+          if (i.checked) marcarDia(e);
+        });
+        contar();
+      }),
+    );
+  }
+</script>
+
+<style>
+  .extra { padding: var(--espaco-4); margin-bottom: var(--espaco-5); }
+  .extra summary { cursor: pointer; font-weight: 600; color: var(--destaque); }
+  .extra[open] summary { margin-bottom: var(--espaco-3); }
+  .pedido { padding: var(--espaco-3); border-radius: var(--raio-2); background: var(--superficie-2); margin: var(--espaco-3) 0; }
+  .pagina {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .trilha-nav {
+    display: flex;
+    gap: var(--espaco-2);
+    font-size: var(--texto-xs);
+    color: var(--texto-suave);
+  }
+  .trilha-nav a {
+    color: var(--texto-suave);
+  }
+  .cabeca {
+    margin: var(--espaco-4) 0 var(--espaco-6);
+  }
+  .cabeca h1 {
+    margin-top: var(--espaco-2);
+  }
+  .cabeca__meta {
+    flex-wrap: wrap;
+    display: flex;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-4);
+  }
+  .cabeca__meta .selo {
+    white-space: normal;
+  }
+  .briefing {
+    padding: var(--espaco-5);
+    border-left: 4px solid var(--destaque);
+    border-radius: var(--raio-2);
+    background: var(--superficie-2);
+    font-size: var(--texto-lg);
+    line-height: 1.5;
+  }
+  .briefing .rotulo {
+    margin-bottom: var(--espaco-2);
+  }
+  .colunas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-6);
+  }
+  .colunas h2 {
+    font-size: var(--texto-md);
+    margin-bottom: var(--espaco-3);
+  }
+  .colunas ul {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: var(--texto-sm);
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .checklist {
+    list-style: none;
+    padding: 0 !important;
+  }
+  .checklist label {
+    display: flex;
+    gap: var(--espaco-3);
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .checklist input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--destaque);
+  }
+  .checklist input:checked + span {
+    color: var(--texto-suave);
+    text-decoration: line-through;
+  }
+  .checklist__prog {
+    font-size: var(--texto-xs);
+    margin: calc(-1 * var(--espaco-2)) 0 var(--espaco-3);
+  }
+  .corpo {
+    margin-top: var(--espaco-4);
+    max-width: none;
+  }
+</style>

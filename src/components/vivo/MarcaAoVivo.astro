@@ -1,0 +1,35 @@
+---
+/** Troca de marca: com token semântico x cor direta (12.2). */
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+import TelaPrumo from '../TelaPrumo.astro';
+---
+<Experimento titulo="um cliente quer o Prumo com a cor dele" id="marca">
+  <Opcoes nome="mv-cor" legenda="cor-acao-principal aponta para" opcoes={[{ valor: 'laranja', texto: 'laranja' }, { valor: 'verde', texto: 'verde' }, { valor: 'azul', texto: 'azul' }]} />
+  <div class="exp__lados marca-viva">
+    <div><p class="exp__nome">Tudo usa o token</p><TelaPrumo tela="propostas" estado="vazio" /></div>
+    <div class="direta"><p class="exp__nome">Botão e ícone com cor direta</p><TelaPrumo tela="propostas" estado="vazio" /></div>
+  </div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp=marca]').forEach((c) => {
+    const pintar = () => {
+      const cor = c.querySelector<HTMLInputElement>('input:checked')!.value;
+      c.querySelectorAll<HTMLElement>('.tela').forEach((t) => (t.dataset.marca = cor));
+      c.querySelector('[data-nota]')!.textContent = cor === 'laranja'
+        ? 'Com o laranja original, as duas telas parecem iguais. O problema está escondido.'
+        : `À esquerda, uma troca mudou a tela inteira. À direita, o botão e o ícone ficaram laranja: alguém teria de caçar cada um.`;
+    };
+    c.addEventListener('change', pintar);
+    pintar();
+  });
+</script>
+<style is:global>
+  .marca-viva .tela[data-marca='verde'] { --cor-acao-principal: #86efac; }
+  .marca-viva .tela[data-marca='azul'] { --cor-acao-principal: #93c5fd; }
+  [data-tema='claro'] .marca-viva .tela[data-marca='verde'] { --cor-acao-principal: #15803d; }
+  [data-tema='claro'] .marca-viva .tela[data-marca='azul'] { --cor-acao-principal: #1d4ed8; }
+  .marca-viva .direta .tela :is(.tela__botao, .tela__simbolo) { --cor-acao-principal: var(--laranja-300); }
+  [data-tema='claro'] .marca-viva .direta .tela :is(.tela__botao, .tela__simbolo) { --cor-acao-principal: var(--laranja-600); }
+</style>

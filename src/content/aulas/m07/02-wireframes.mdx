@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 7,
+  "ordem": 2,
+  "titulo": "Wireframes",
+  "objetivo": "Resolver hierarquia e fluxo com conteúdo real",
+  "situacao": {
+    "pergunta": "O wireframe da proposta usa “Lorem ipsum” e caixas com X. O cliente aprova. O que pode dar errado?",
+    "resposta": "O conteúdo real não cabe. Títulos são maiores, aparecem campos que ninguém previu. Wireframe resolve hierarquia com conteúdo real, ou pelo menos realista."
+  },
+  "conceitos": [
+    "wireframe",
+    "conteudo-real"
+  ],
+  "resumo": [
+    "Wireframe decide hierarquia, ordem e ações; não decide estilo.",
+    "Use conteúdo realista, inclusive o pior caso.",
+    "Fluxo pode ser decidido em texto antes de virar tela."
+  ],
+  "revisao": "O que o wireframe da revisão da proposta precisa decidir?",
+  "quiz": [
+    {
+      "pergunta": "O que um wireframe decide?",
+      "alternativas": [
+        {
+          "texto": "Paleta de cores, ícones e estilo das imagens",
+          "correta": false,
+          "explicacao": "Isso fica para o visual."
+        },
+        {
+          "texto": "Hierarquia, ordem do conteúdo e ações",
+          "correta": true,
+          "explicacao": "É o esqueleto da tela."
+        },
+        {
+          "texto": "Animações",
+          "correta": false,
+          "explicacao": "Isso fica para o protótipo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que evitar Lorem ipsum?",
+      "alternativas": [
+        {
+          "texto": "Esconde o tamanho e a forma do conteúdo real",
+          "correta": true,
+          "explicacao": "O problema aparece só na implementação."
+        },
+        {
+          "texto": "Passa uma impressão pouco profissional para o cliente",
+          "correta": false,
+          "explicacao": "O problema não é a impressão, é o conteúdo que falta."
+        },
+        {
+          "texto": "Deixa o arquivo mais pesado",
+          "correta": false,
+          "explicacao": "Não deixa; o problema é outro."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um breadboard, do Shape Up, mostra:",
+      "alternativas": [
+        {
+          "texto": "Telas em alta fidelidade",
+          "correta": false,
+          "explicacao": "É o oposto."
+        },
+        {
+          "texto": "A paleta do produto",
+          "correta": false,
+          "explicacao": "Não trata de visual."
+        },
+        {
+          "texto": "Lugares, ações e conexões, em texto",
+          "correta": true,
+          "explicacao": "Fluxo sem desenhar telas."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Ryan Singer, Shape Up (Basecamp, 2019)",
+      "url": "https://basecamp.com/shapeup"
+    },
+    {
+      "titulo": "Dan Brown, Communicating Design, 2ª ed. (2010)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="wireframe">wireframe</Termo> é o esqueleto da tela. Ele tem um trabalho claro:
+
+<Quadro titulo={"O que o wireframe decide, e o que não"} colunas={[{"titulo": "Decide", "notas": ["Hierarquia", "Ordem do conteúdo", "Ações principais", "Estados"]}, {"titulo": "Não decide", "notas": ["Cor", "Fonte final", "Imagens", "Microinterações"]}]} />
+
+A regra mais importante: <Termo id="conteudo-real">conteúdo realista</Termo>. Nome de cliente comprido, proposta de verdade, lista com 1 e com 50 itens.
+
+Dá até para decidir o fluxo antes de desenhar, em texto:
+
+<Diagrama tipo={"fluxo"} titulo={"Breadboard: lugares e ações"} passos={[{"titulo": "Projeto", "texto": "lugar"}, {"titulo": "Gerar proposta", "texto": "ação"}, {"titulo": "Revisão", "texto": "lugar"}, {"titulo": "Aprovar", "texto": "ação"}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** o wireframe é onde produto e desenvolvimento entram na conversa, antes de o visual travar a discussão.
+
+## Exemplo real
+
+**Shape Up (2019).** Ryan Singer, da Basecamp, descreve dois atalhos. O breadboard: lugares, ações e conexões, em texto. E o fat marker sketch: esboço com caneta grossa, que impede detalhe demais. Os dois decidem o fluxo antes de qualquer pixel.
+
+## Erro comum
+
+Preencher o wireframe com Lorem ipsum e títulos de uma palavra:
+
+<ParDeTelas telas={[{ tela: "fidelidade", estado: "lorem", rotulo: "Com Lorem ipsum" }]} pergunta="Tudo se encaixa. Que problemas ele pode estar escondendo?" abrir="Já pensei. Trocar por conteúdo realista">
+
+<ParDeTelas telas={[{ tela: "fidelidade", estado: "real", rotulo: "O mesmo wireframe, com conteúdo realista" }]} />
+
+**O nome comprido ocupa várias linhas.** Quebra ou corta? **Falta o setor do Zé.** O que aparece no lugar? **“3 atrasados” não tem destaque.** Merece uma coluna? São decisões de estrutura, que o Lorem ipsum deixou para depois.
+
+</ParDeTelas>
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.2"} tempo={"10 min"} tarefa={"Faça o wireframe da tela de revisão da proposta com conteúdo realista (uma proposta fictícia completa). Use só cinzas e uma fonte."} dica={"Teste o pior caso: nome de cliente longo, escopo com 3 linhas."} gabarito={"Estrutura possível: topo com nome do cliente e status; à esquerda, a proposta em seções (contexto, escopo, entregáveis, prazo, investimento) com edição por seção; à direita, o painel do assistente com sugestões e “refazer seção”; no rodapé, “Enviar proposta” (primária) e “Salvar rascunho”. Teste: o nome de 40 caracteres quebra a linha? A seção longa recolhe?"}>
+<ParDeTelas telas={[{ tela: "fidelidade", estado: "revisao", rotulo: "Uma estrutura possível" }]} />
+</FacaAgora>

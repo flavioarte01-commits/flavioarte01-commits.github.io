@@ -1,0 +1,126 @@
+---
+{
+  "modulo": 5,
+  "ordem": 5,
+  "titulo": "Fluxos de usuário",
+  "objetivo": "Desenhar tarefas, decisões e exceções",
+  "situacao": {
+    "pergunta": "O fluxo “gerar proposta com o assistente” tem 4 telas e termina na proposta pronta. Está completo?",
+    "resposta": "Só o caminho feliz está. Falta o que acontece quando faltam dados do cliente, quando o assistente falha ou quando você quer voltar e editar. Um fluxo completo inclui decisões e exceções."
+  },
+  "conceitos": [
+    "fluxo-de-usuario",
+    "caminho-feliz",
+    "ponto-de-decisao",
+    "caso-de-borda"
+  ],
+  "resumo": [
+    "Fluxo mostra o caminho de uma tarefa, com decisões.",
+    "Caminho feliz é o começo, não o fluxo inteiro.",
+    "Desenhe erros e casos de borda antes que alguém improvise."
+  ],
+  "revisao": "Quais exceções o fluxo do organizador de feedback precisa tratar?",
+  "quiz": [
+    {
+      "pergunta": "O que um losango representa num fluxo?",
+      "alternativas": [
+        {
+          "texto": "Uma tela",
+          "correta": false,
+          "explicacao": "Tela costuma ser retângulo."
+        },
+        {
+          "texto": "Um ponto de decisão",
+          "correta": true,
+          "explicacao": "O caminho se divide ali."
+        },
+        {
+          "texto": "O fim do fluxo",
+          "correta": false,
+          "explicacao": "Início e fim costumam ser formas arredondadas."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é um caso de borda no gerador de propostas?",
+      "alternativas": [
+        {
+          "texto": "Colar um texto de 20 páginas no campo de contexto",
+          "correta": true,
+          "explicacao": "Extremo e raro, mas acontece."
+        },
+        {
+          "texto": "Preencher os campos e aprovar a proposta",
+          "correta": false,
+          "explicacao": "Isso é o caminho feliz."
+        },
+        {
+          "texto": "Salvar a proposta para terminar depois",
+          "correta": false,
+          "explicacao": "É uma situação comum, prevista no fluxo principal."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que o caso do “botão de 300 milhões” é sobre fluxo?",
+      "alternativas": [
+        {
+          "texto": "O botão ficou maior, mais colorido e passou a aparecer no topo da página de pagamento",
+          "correta": false,
+          "explicacao": "A mudança foi no passo, não no visual."
+        },
+        {
+          "texto": "A empresa lançou novos produtos",
+          "correta": false,
+          "explicacao": "Nada a ver com catálogo."
+        },
+        {
+          "texto": "O ganho veio de tirar um passo obrigatório, não de mudar a aparência",
+          "correta": true,
+          "explicacao": "O cadastro deixou de ser exigido antes de pagar."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jared Spool, The $300 Million Button (UIE, 2009)"
+    },
+    {
+      "titulo": "Kim Goodwin, Designing for the Digital Age (Wiley, 2009)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="fluxo-de-usuario">fluxo de usuário</Termo> é o caminho de uma tarefa, tela a tela. Comece pelo <Termo id="caminho-feliz">caminho feliz</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Caminho feliz: proposta com o assistente"} passos={[{"titulo": "Abrir projeto", "texto": "Cliente já cadastrado"}, {"titulo": "Dar contexto", "texto": "Escopo, prazo, orçamento"}, {"titulo": "Assistente gera", "texto": "Rascunho da proposta"}, {"titulo": "Revisar", "texto": "Você edita"}, {"titulo": "Aprovar", "texto": "Proposta salva no projeto"}]} />
+
+Depois, marque onde o fluxo se divide (<Termo id="ponto-de-decisao">pontos de decisão</Termo>) e onde pode quebrar (<Termo id="caso-de-borda">casos de borda</Termo>):
+
+<Quadro titulo={"Onde o fluxo se divide ou quebra"} colunas={[{"titulo": "Decisões", "notas": ["Cliente novo ou já cadastrado?", "Os dados bastam?", "Aprova ou pede outra versão?"]}, {"titulo": "Exceções", "notas": ["Assistente fora do ar", "Resposta incompleta", "Sessão expirou no meio"]}, {"titulo": "Casos de borda", "notas": ["Contexto de 3 palavras", "Texto colado de 20 páginas", "Cliente sem orçamento definido"]}]} />
+
+Notação simples: retângulo para tela ou ação, losango para decisão, seta para o caminho.
+
+Veja o mesmo fluxo ganhar cuidado:
+
+<EstadosDaTela titulo="Do caminho feliz ao fluxo completo" tela="fluxo" estados={[{"estado": "feliz", "nome": "Caminho feliz", "quando": "Quatro passos. Tudo dá certo.", "notas": []}, {"estado": "decisoes", "nome": "Com decisões", "quando": "Cada pergunta precisa de um caminho para o “não”.", "notas": ["Falta dado: o assistente pergunta em vez de inventar.", "Não gostou: pede outra versão sem recomeçar."]}, {"estado": "excecoes", "nome": "Com exceção", "quando": "E se o assistente falhar no meio?", "notas": ["O texto fica salvo, e o trabalho segue à mão."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** fluxos com exceções são um dos sinais de maturidade mais visíveis num portfólio.
+
+## Exemplo real
+
+**O botão de 300 milhões de dólares (Jared Spool).** Um grande e-commerce exigia cadastro antes do pagamento, e em testes as pessoas desistiam nesse passo. A equipe trocou por um botão “Continuar”, com a opção de comprar sem criar conta. Segundo Spool, a receita subiu cerca de US$ 300 milhões no primeiro ano. Mudou o fluxo, não o visual.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Entregar só as telas do caminho feliz e deixar o desenvolvedor decidir o resto."} certo={"Entregar o fluxo com decisões, erros e casos de borda, cada um com sua tela ou mensagem."} porque={"Toda exceção que você não desenha alguém resolve no improviso."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"5.5"} tempo={"10 min"} tarefa={"Desenhe o fluxo “organizar o feedback do cliente”: caminho feliz, 2 decisões e 3 exceções."} dica={"Use a aula 4.6 (erros e espera) e a 5.4 (onde o organizador de feedback mora)."} gabarito={"Caminho feliz: Projeto → Revisões → colar os comentários e escolher a rodada → o assistente gera a lista de alterações → conferir cada item → salvar a lista da rodada. Decisões: os comentários são claros? (se não, os itens ambíguos ficam “a confirmar” para perguntar ao cliente); a lista está completa? (se não, adicionar à mão ou pedir nova leitura). Exceções: assistente fora do ar (guardar os comentários e avisar); resposta demorada (mostrar progresso e permitir cancelar); pedido fora do escopo da proposta (aviso e opção de gerar um aditivo)."} />

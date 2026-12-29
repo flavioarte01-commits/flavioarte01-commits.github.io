@@ -1,0 +1,31 @@
+---
+/** Escolhe o desenho pelo nome da tela. É o que deixa EstadosDaTela e ParDeTelas servirem a qualquer aula. */
+import TelaPrumo from './TelaPrumo.astro';
+import TelaGeracao from './telas/TelaGeracao.astro';
+import TelaFormulario from './telas/TelaFormulario.astro';
+import TelaDialogo from './telas/TelaDialogo.astro';
+import TelaStatus from './telas/TelaStatus.astro';
+import TelaSuperficies from './telas/TelaSuperficies.astro';
+import TelaPainel from './telas/TelaPainel.astro';
+import TelaFidelidade from './telas/TelaFidelidade.astro';
+import TelaCrazy8 from './telas/TelaCrazy8.astro';
+import TelaMapa from './telas/TelaMapa.astro';
+import TelaInventario from './telas/TelaInventario.astro';
+import TelaPeca from './telas/TelaPeca.astro';
+import TelaFluxo from './telas/TelaFluxo.astro';
+import TelaMural from './telas/TelaMural.astro';
+import TelaDesenho from './telas/TelaDesenho.astro';
+import Cena from './Cena.astro';
+
+export interface Props { tela?: string; estado: string; marcas?: boolean }
+const { tela = 'propostas', estado, marcas } = Astro.props;
+const desenhos: Record<string, any> = {
+  propostas: TelaPrumo, cobrancas: TelaPrumo, geracao: TelaGeracao, formulario: TelaFormulario,
+  dialogo: TelaDialogo, status: TelaStatus, superficies: TelaSuperficies, painel: TelaPainel,
+  fidelidade: TelaFidelidade, crazy8: TelaCrazy8, mapa: TelaMapa, inventario: TelaInventario, peca: TelaPeca,
+  fluxo: TelaFluxo, mural: TelaMural, desenho: TelaDesenho, cena: Cena,
+};
+const Tela = desenhos[tela];
+if (!Tela) throw new Error(`Desenho desconhecido: ${tela}`);
+---
+<Tela tela={tela} estado={estado} marcas={marcas} />

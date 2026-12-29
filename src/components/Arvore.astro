@@ -1,0 +1,24 @@
+---
+/** Árvore de 3 níveis. <Arvore titulo raiz="..." ramos={[{titulo,folhas:[...]}]} niveis={['Outcome','Oportunidades','Soluções']} /> */
+interface Props { titulo?: string; raiz: string; niveis?: string[]; ramos: { titulo: string; folhas: string[] }[] }
+const { titulo, raiz, ramos, niveis = [] } = Astro.props;
+---
+<figure class="arvore">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+  <p class="no raiz">{niveis[0] && <span>{niveis[0]}</span>}{raiz}</p>
+  <ul class="ramos">
+    {ramos.map((r) => <li><p class="no">{niveis[1] && <span>{niveis[1]}</span>}{r.titulo}</p><ul class="folhas">{r.folhas.map((f) => <li class="no">{niveis[2] && <span>{niveis[2]}</span>}{f}</li>)}</ul></li>)}
+  </ul>
+</figure>
+<style>
+  .arvore { margin: var(--espaco-6) 0; }
+  figcaption { margin-bottom: var(--espaco-3); }
+  ul { list-style: none; margin: 0; padding: 0 !important; }
+  li { margin: 0 !important; }
+  .no { padding: var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-2); background: var(--superficie); font-size: var(--texto-sm); }
+  .no span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--texto-suave); }
+  .raiz { border-color: var(--destaque); background: var(--destaque-fundo); text-align: center; }
+  .ramos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .folhas { display: grid; gap: var(--espaco-2); margin-top: var(--espaco-2); padding-left: var(--espaco-4) !important; border-left: 2px solid var(--borda-forte); }
+  .folhas .no { font-size: var(--texto-xs); }
+</style>

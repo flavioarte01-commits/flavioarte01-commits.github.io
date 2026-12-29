@@ -1,0 +1,127 @@
+---
+{
+  "modulo": 7,
+  "ordem": 1,
+  "titulo": "Fidelidade e sketch",
+  "objetivo": "Gerar alternativas (Crazy 8s) antes de escolher",
+  "situacao": {
+    "pergunta": "Você abre o Figma e começa a primeira tela do gerador de propostas já com cor, fonte e sombra. Qual o risco?",
+    "resposta": "Apaixonar-se pela primeira ideia. Alta fidelidade cedo prende a atenção no visual e torna caro jogar fora. Comece no papel, com várias alternativas."
+  },
+  "conceitos": [
+    "fidelidade",
+    "crazy-8s"
+  ],
+  "resumo": [
+    "Comece em baixa fidelidade: é barato mudar.",
+    "Gere várias alternativas antes de escolher uma.",
+    "Suba a fidelidade só quando a pergunta exigir."
+  ],
+  "revisao": "Por que não começar o gerador de propostas em alta fidelidade?",
+  "quiz": [
+    {
+      "pergunta": "Por que começar em baixa fidelidade?",
+      "alternativas": [
+        {
+          "texto": "Porque o cliente costuma aprovar mais rápido quando vê um rascunho",
+          "correta": false,
+          "explicacao": "Muitas vezes ele prefere o bonito; e não é esse o motivo."
+        },
+        {
+          "texto": "Porque o visual final não importa",
+          "correta": false,
+          "explicacao": "Importa, mas vem depois da estrutura."
+        },
+        {
+          "texto": "É barato mudar e o feedback foca na ideia, não no visual",
+          "correta": true,
+          "explicacao": "Ninguém discute cor num rabisco."
+        }
+      ]
+    },
+    {
+      "pergunta": "No Crazy 8s, você faz:",
+      "alternativas": [
+        {
+          "texto": "8 telas em alta fidelidade",
+          "correta": false,
+          "explicacao": "Seria o oposto da ideia."
+        },
+        {
+          "texto": "8 esboços em 8 minutos",
+          "correta": true,
+          "explicacao": "Um por minuto, sem capricho."
+        },
+        {
+          "texto": "8 versões da mesma tela com cores diferentes",
+          "correta": false,
+          "explicacao": "Variação visual não é alternativa de solução."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual destes NÃO é uma dimensão de fidelidade?",
+      "alternativas": [
+        {
+          "texto": "Orçamento do projeto",
+          "correta": true,
+          "explicacao": "Fidelidade é sobre o protótipo, não o projeto."
+        },
+        {
+          "texto": "Acabamento visual",
+          "correta": false,
+          "explicacao": "É uma das dimensões."
+        },
+        {
+          "texto": "Nível de interação",
+          "correta": false,
+          "explicacao": "É uma das dimensões."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jake Knapp, John Zeratsky e Braden Kowitz, Sprint (2016)"
+    },
+    {
+      "titulo": "Bill Buxton, Sketching User Experiences (2007)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="fidelidade">Fidelidade</Termo> é quanto o protótipo se parece com o produto final. Suba os degraus com a mesma tela:
+
+<EstadosDaTela titulo="Uma tela, quatro fidelidades (dados fictícios)" tela="fidelidade" estados={[
+  { estado: "sketch", nome: "Sketch", quando: "Papel e minutos. Serve para comparar ideias.", notas: ["O traço torto avisa: ainda dá para mudar tudo."] },
+  { estado: "wireframe", nome: "Wireframe", quando: "Só cinza. Serve para acertar estrutura e conteúdo.", notas: ["O conteúdo já é real; a cor ainda não entrou na conversa."] },
+  { estado: "mockup", nome: "Mockup", quando: "Visual final, parado. Serve para decidir aparência.", notas: ["Agora se discute cor, tipo e espaço. Mudar a estrutura aqui sai mais caro."] },
+  { estado: "prototipo", nome: "Protótipo", quando: "Clicável. Serve para avaliar o caminho.", notas: ["O tracejado mostra o que leva a outra tela.", "Cada linha abre o cliente."] }
+]} />
+
+E tem três dimensões que podem subir separadas: visual, conteúdo e interação. Um wireframe com conteúdo real e cliques já testa muito.
+
+Antes de subir, gere alternativas. O <Termo id="crazy-8s">Crazy 8s</Termo> é o jeito mais rápido:
+
+<Formula titulo={"Crazy 8s"} pecas={[{"rotulo": "Dobre", "texto": "uma folha em 8 partes"}, {"rotulo": "Desenhe", "texto": "uma ideia por minuto"}, {"rotulo": "Escolha", "texto": "a melhor parte de cada"}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** mostrar alternativas na crítica de design é sinal de processo, e evita defender a única tela que você fez.
+
+## Exemplo real
+
+**Design Sprint (2016).** No método criado no Google Ventures e descrito por Jake Knapp no livro Sprint, cada pessoa faz um Crazy 8s: oito esboços em oito minutos. A pressa é proposital: tira o perfeccionismo e força variações.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Fazer uma única tela em alta fidelidade e pedir opinião."} certo={"Esboçar 8 alternativas rápidas, escolher 2 e só depois subir a fidelidade."} porque={"Opinião sobre tela bonita vira conversa de gosto."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.1"} tempo={"10 min"} tarefa={"Faça um Crazy 8s da tela inicial do gerador de propostas: 8 esboços em 8 minutos, em papel. Depois circule a melhor ideia de cada esboço."} dica={"Varie de verdade: formulário, conversa, cards, passo a passo, modelo pronto…"} gabarito={"Variações possíveis: 1) formulário numa tela; 2) passo a passo em 3 etapas; 3) conversa com o assistente; 4) começar de uma proposta antiga; 5) modelos por tipo de projeto; 6) colar o e-mail do cliente e o assistente extrai escopo e prazo; 7) cards de perguntas; 8) tabela de itens e preços. Uma boa combinação: 6 (colar e-mail) + 2 (passo a passo para revisar)."}>
+<ParDeTelas telas={[{ tela: "crazy8", estado: "oito", rotulo: "Os oito, em esboço" }]} />
+</FacaAgora>

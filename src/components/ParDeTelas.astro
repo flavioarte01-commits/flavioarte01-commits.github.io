@@ -1,0 +1,59 @@
+---
+/**
+ * Duas telas lado a lado. Com `pergunta`, o que está dentro da tag fica escondido até o aluno pensar.
+ * <ParDeTelas titulo telas={[{ tela, estado, rotulo }]} pergunta="…">resposta</ParDeTelas>
+ */
+import Desenho from './Desenho.astro';
+
+interface Props {
+  titulo?: string;
+  telas: { tela?: string; estado: string; rotulo: string }[];
+  pergunta?: string;
+  /** Texto que abre a resposta */
+  abrir?: string;
+}
+const { titulo, telas, pergunta, abrir = 'Já pensei. Comparar com a versão corrigida' } = Astro.props;
+---
+
+<div class="par">
+  {titulo && <p class="rotulo">{titulo}</p>}
+  <div class="par__telas">
+    {telas.map((t) => <figure><figcaption>{t.rotulo}</figcaption><Desenho tela={t.tela} estado={t.estado} /></figure>)}
+  </div>
+  {pergunta && (
+    <>
+      <p class="par__pergunta">{pergunta}</p>
+      <details><summary>{abrir}</summary><slot /></details>
+    </>
+  )}
+</div>
+
+<style>
+  .par { margin: var(--espaco-5) 0; }
+  .par__telas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-3);
+  }
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  figcaption {
+    margin-bottom: var(--espaco-2);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+  }
+  .par__pergunta {
+    margin-top: var(--espaco-4);
+    font-weight: 600;
+  }
+  summary {
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--destaque);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+  }
+</style>

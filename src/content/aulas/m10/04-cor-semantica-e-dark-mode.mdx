@@ -1,0 +1,154 @@
+---
+{
+  "modulo": 10,
+  "ordem": 4,
+  "titulo": "Cor semântica e dark mode",
+  "objetivo": "Dar função às cores e construir superfícies",
+  "situacao": {
+    "pergunta": "No Prumo, as propostas atrasadas aparecem só com o texto em vermelho. Quem não distingue vermelho de verde percebe o atraso?",
+    "resposta": "Talvez não. Cor sozinha nunca deve ser o único sinal, como pede a WCAG. Use cor com função (perigo, alerta, sucesso) e junte sempre um segundo sinal: ícone, texto ou forma."
+  },
+  "conceitos": [
+    "cor-semantica",
+    "contraste-de-cor",
+    "elevacao-no-escuro"
+  ],
+  "resumo": [
+    "Cor com função: cada cor semântica tem um significado só.",
+    "Nunca use cor como único sinal.",
+    "No escuro, profundidade vem de superfícies mais claras, não de sombra."
+  ],
+  "revisao": "Que cores semânticas o Prumo precisa, e qual segundo sinal acompanha cada uma?",
+  "quiz": [
+    {
+      "pergunta": "Por que não usar só cor para indicar “atrasado”?",
+      "alternativas": [
+        {
+          "texto": "Vermelho passa uma sensação ruim para quem está usando o produto",
+          "correta": false,
+          "explicacao": "Pode até passar, mas o problema é outro."
+        },
+        {
+          "texto": "Cores demais quebram a identidade da marca",
+          "correta": false,
+          "explicacao": "O ponto aqui é a leitura, não a marca."
+        },
+        {
+          "texto": "Quem tem dificuldade de distinguir cores pode não perceber",
+          "correta": true,
+          "explicacao": "A WCAG pede outro sinal além da cor."
+        }
+      ]
+    },
+    {
+      "pergunta": "No dark mode, como mostrar que um card está acima do fundo?",
+      "alternativas": [
+        {
+          "texto": "Aumentar a sombra preta",
+          "correta": false,
+          "explicacao": "Some no fundo escuro."
+        },
+        {
+          "texto": "Usar uma superfície um pouco mais clara",
+          "correta": true,
+          "explicacao": "Sombra quase não aparece em fundo escuro."
+        },
+        {
+          "texto": "Usar branco puro no card, para contrastar ao máximo",
+          "correta": false,
+          "explicacao": "Quebra o tema e ofusca."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é uma cor semântica?",
+      "alternativas": [
+        {
+          "texto": "Uma cor nomeada pela função, como “perigo” ou “sucesso”",
+          "correta": true,
+          "explicacao": "O nome diz para que serve, não qual tom é."
+        },
+        {
+          "texto": "A cor principal da marca, usada em botões e títulos do produto",
+          "correta": false,
+          "explicacao": "Essa é a cor da marca."
+        },
+        {
+          "texto": "Qualquer cor usada em texto",
+          "correta": false,
+          "explicacao": "Não é o uso que define, é a função."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "titulo": "Google, Material Design: Dark theme",
+      "url": "https://m2.material.io/design/color/dark-theme.html"
+    },
+    {
+      "titulo": "Google, Material Design 3",
+      "url": "https://m3.material.io/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Em produto, cor tem trabalho a fazer. A <Termo id="cor-semantica">cor semântica</Termo> é nomeada pela função:
+
+<Quadro titulo={"Cores semânticas e o segundo sinal"} colunas={[{"titulo": "Perigo", "notas": ["Excluir, atrasado", "+ ícone de alerta e texto"]}, {"titulo": "Alerta", "notas": ["Vence em breve", "+ ícone e prazo escrito"]}, {"titulo": "Sucesso", "notas": ["Pago, enviado", "+ ícone de check"]}, {"titulo": "Informação", "notas": ["Dica, novidade", "+ ícone de “i”"]}]} />
+
+Por que o segundo sinal? Faça o teste do cinza, que você já usa em peça gráfica:
+
+<EstadosDaTela titulo="Status das propostas (dados fictícios)" tela="status" estados={[
+  { estado: "so-cor", nome: "Só cor", quando: "Uma bolinha por proposta. Parece resolvido.", notas: ["Vermelho é atrasada, verde é aprovada, amarelo vence logo. Você precisou desta legenda."] },
+  { estado: "so-cor-cinza", nome: "Só cor, em cinza", quando: "A mesma tela sem cor. Qual está atrasada?", notas: ["Sobram tons de cinza sem significado. É a informação que se perde quando as cores não são distinguidas."] },
+  { estado: "dois-sinais-cinza", nome: "Dois sinais, em cinza", quando: "Ícone e texto entram. Ainda sem cor nenhuma.", notas: ["A informação sobrevive sem a cor."] },
+  { estado: "dois-sinais", nome: "Dois sinais", quando: "A cor volta como reforço.", notas: ["A cor acelera a leitura; o texto garante a leitura."] }
+]} />
+
+<Nota tipo="atencao" titulo="O cinza é um teste rápido">Ele mostra se a informação depende só da cor. Não imita o daltonismo, em que a maioria das pessoas ainda vê cores, mas confunde algumas.</Nota>
+
+Duas regras de <Termo id="contraste-de-cor">contraste</Termo> da WCAG: texto com 4,5:1 e componentes de interface (bordas de campo, ícones) com 3:1.
+
+No dark mode, a profundidade muda de lógica. Em vez de sombras, a <Termo id="elevacao-no-escuro">elevação no escuro</Termo> usa superfícies mais claras:
+
+<EstadosDaTela titulo="Profundidade no tema escuro" tela="superficies" estados={[
+  { estado: "camadas", nome: "Com superfícies", quando: "Quanto mais perto de quem olha, mais clara a superfície.", notas: ["Fundo: o mais escuro.", "Cartão: um pouco mais claro.", "Menu aberto: mais claro ainda. O texto é claro, sem branco puro."] },
+  { estado: "sombra", nome: "Só com sombra", quando: "O mesmo cinza em tudo, com sombra preta forte.", notas: ["Fundo.", "Cartão: a borda some no fundo.", "Menu: parece texto solto. Sombra preta quase não aparece no escuro."] }
+]} />
+
+<Nota tipo="dica" titulo="Cores no escuro">Cores muito saturadas “vibram” em fundo escuro. O Material recomenda versões menos saturadas no tema escuro e um fundo cinza muito escuro em vez de preto puro.</Nota>
+
+## Por que importa na prática
+
+- **No dia a dia:** o dark mode bem feito é um sistema de superfícies, não uma inversão de cores.
+- **Em empresa:** cores semânticas viram tokens com modo claro e escuro (aula 7.5), e acessibilidade de cor é checada em revisão de design.
+
+## Exemplo real
+
+**Material Design e o tema escuro (2019).** Quando o Android ganhou tema escuro, o Google publicou orientações: usar um cinza muito escuro (#121212) como fundo, mostrar elevação com superfícies progressivamente mais claras e dessaturar as cores principais. A orientação existe porque inverter as cores do tema claro gera contraste ruim e cores que ofuscam.
+
+## Erro comum
+
+Fazer o dark mode invertendo as cores do tema claro:
+
+<ParDeTelas telas={[{ tela: "superficies", estado: "clara", rotulo: "Tema claro" }, { tela: "superficies", estado: "invertida", rotulo: "Cores invertidas" }]} pergunta="O que se perdeu na inversão?">
+
+<ParDeTelas telas={[{ tela: "superficies", estado: "camadas", rotulo: "Tema escuro desenhado" }]} />
+
+**A hierarquia:** o cartão era mais claro que o fundo e virou mais escuro. **A marca:** o laranja virou azul. **O conforto:** fundo quase preto com texto quase branco. O tema escuro precisa das próprias superfícies, textos e cores semânticas, com o contraste conferido.
+
+</ParDeTelas>
+
+## Aplicação no Prumo
+
+<FacaAgora id={"10.4"} tempo={"10 min"} tarefa={"Defina as cores semânticas da tela “Cobranças” do Prumo (perigo, alerta, sucesso, informação) com o segundo sinal de cada uma, e as 3 superfícies do tema escuro (fundo, card, menu)."} dica={"Diga para que serve cada cor e onde ela aparece no produto."} gabarito={"Perigo: cobrança atrasada e excluir, com ícone de alerta e texto “Atrasada há 5 dias”. Alerta: vence em 3 dias, com ícone de relógio. Sucesso: pago e enviado, com check. Informação: dicas do assistente, com ícone “i”. Superfícies escuras: fundo #121212, card um tom acima, menu e modal mais um tom; texto principal em cinza bem claro, não branco puro. Conferir 4,5:1 para texto e 3:1 para ícones e bordas."}>
+<ParDeTelas telas={[{ tela: "status", estado: "cobrancas", rotulo: "Uma solução possível" }]} />
+</FacaAgora>

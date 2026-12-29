@@ -1,0 +1,132 @@
+---
+{
+  "modulo": 6,
+  "ordem": 6,
+  "titulo": "Jakob e carga cognitiva",
+  "objetivo": "Usar convenções e agrupar informação (sem o mito do 7±2)",
+  "situacao": {
+    "pergunta": "Você quer um menu original para o Prumo: ícones em círculo girando em volta do logo. Vale a pena?",
+    "resposta": "Quase nunca. Pela Lei de Jakob, as pessoas esperam que o produto funcione como os outros que já usam. Originalidade na navegação custa aprendizado; guarde para o que diferencia, como os assistentes de IA."
+  },
+  "conceitos": [
+    "carga-cognitiva",
+    "chunking",
+    "convencao"
+  ],
+  "resumo": [
+    "Siga convenções onde não há ganho em inovar.",
+    "Corte a carga criada pelo design, não a da tarefa.",
+    "Agrupe informação em blocos; o “7±2” não limita menus."
+  ],
+  "revisao": "Onde o Prumo deve seguir convenção, e onde vale ser original?",
+  "quiz": [
+    {
+      "pergunta": "O que a Lei de Jakob diz?",
+      "alternativas": [
+        {
+          "texto": "As pessoas esperam que o seu produto funcione como os que já conhecem",
+          "correta": true,
+          "explicacao": "Elas passam a maior parte do tempo em outros produtos."
+        },
+        {
+          "texto": "As pessoas preferem produtos com uma interface original, diferente dos concorrentes",
+          "correta": false,
+          "explicacao": "É quase o contrário."
+        },
+        {
+          "texto": "Menus devem ter até 7 itens",
+          "correta": false,
+          "explicacao": "Mito ligado ao Miller, e mal aplicado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Sobre o “7±2” de Miller em menus, é correto dizer:",
+      "alternativas": [
+        {
+          "texto": "Menus devem ter no máximo 7 itens, porque ninguém guarda mais que isso na cabeça de uma vez",
+          "correta": false,
+          "explicacao": "Leitura errada do estudo."
+        },
+        {
+          "texto": "É uma regra do WCAG",
+          "correta": false,
+          "explicacao": "O WCAG não fala disso."
+        },
+        {
+          "texto": "Não limita itens de menu, que ficam à vista e não precisam ser memorizados",
+          "correta": true,
+          "explicacao": "Miller falava de memória de trabalho."
+        }
+      ]
+    },
+    {
+      "pergunta": "Que carga o designer deve cortar?",
+      "alternativas": [
+        {
+          "texto": "A intrínseca",
+          "correta": false,
+          "explicacao": "Faz parte da própria tarefa."
+        },
+        {
+          "texto": "A estranha: confusão e ruído criados pela interface",
+          "correta": true,
+          "explicacao": "Essa não ajuda ninguém."
+        },
+        {
+          "texto": "Toda a carga, para que a pessoa não precise pensar em nada",
+          "correta": false,
+          "explicacao": "Parte do esforço é a tarefa em si."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, Jakob's Law of Internet User Experience (NN/g)"
+    },
+    {
+      "titulo": "George Miller, The Magical Number Seven, Plus or Minus Two (1956)"
+    },
+    {
+      "titulo": "Nelson Cowan, The magical number 4 in short-term memory (2001)"
+    },
+    {
+      "titulo": "NN/g, Minimize Cognitive Load to Maximize Usability",
+      "url": "https://www.nngroup.com/articles/minimize-cognitive-load/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<LeiUX id="jakob" />
+
+Seguir uma <Termo id="convencao">convenção</Termo> reduz a <Termo id="carga-cognitiva">carga cognitiva</Termo>, o esforço mental para usar algo. Nem toda carga é igual:
+
+<Quadro titulo={"Três tipos de carga"} colunas={[{"titulo": "Intrínseca", "notas": ["Dificuldade da própria tarefa", "Não dá para eliminar"]}, {"titulo": "Estranha", "notas": ["Criada pelo design: confusão, ruído", "Corte"]}, {"titulo": "Relevante", "notas": ["Esforço que ajuda a aprender", "Apoie"]}]} />
+
+<LeiUX id="miller" />
+
+O que fica de Miller é o <Termo id="chunking">agrupamento em blocos</Termo>: formulário em seções, número em grupos, menu em categorias.
+
+Teste a sua memória de trabalho:
+
+<MemoriaAoVivo />
+
+## Por que importa na prática
+
+- **Em empresa:** é o argumento para defender um padrão conhecido numa revisão de design.
+
+## Exemplo real
+
+**Snapchat (2018).** Em fevereiro de 2018, o Snapchat lançou um redesenho que mudou de lugar o conteúdo de amigos e de marcas. Mais de 1 milhão de pessoas assinaram uma petição pedindo a versão antiga, e a empresa recuou em parte das mudanças nos meses seguintes. Mudar o que as pessoas já aprenderam tem custo.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Inventar um padrão novo de menu para parecer inovador."} certo={"Seguir convenções na navegação e nos formulários; inovar no que é único do produto, como os assistentes de IA."} porque={"Cada padrão novo é mais uma coisa para aprender."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.6"} tempo={"10 min"} tarefa={"Liste 6 elementos do Prumo e marque: segue convenção ou é original? Para cada original, justifique o ganho."} dica={"Pergunte: quem usa ganha algo que compense aprender isso?"} gabarito={"Convenção: menu lateral, busca com lupa, lista de clientes com filtros, botão salvar, avatar no canto para a conta. Original com ganho: assistentes dentro de cada etapa do projeto, que são o diferencial. Original sem ganho: ícones sem rótulo no menu; troque por ícone + texto."} />

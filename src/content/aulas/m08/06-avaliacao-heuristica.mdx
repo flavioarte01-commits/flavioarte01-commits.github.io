@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 8,
+  "ordem": 6,
+  "titulo": "Avaliação heurística",
+  "objetivo": "Auditar e classificar severidade",
+  "situacao": {
+    "pergunta": "Você não vai testar com pessoas neste curso. Ainda dá para encontrar problemas de usabilidade no protótipo antes de mostrar a alguém?",
+    "resposta": "Dá, com a avaliação heurística: você percorre as telas comparando cada uma com as 10 heurísticas e dá uma nota de severidade a cada problema. Ela não substitui o teste com pessoas, mas encontra muitos problemas cedo e barato."
+  },
+  "conceitos": [
+    "avaliacao-heuristica",
+    "severidade"
+  ],
+  "resumo": [
+    "Percorra cada tarefa e compare com as 10 heurísticas.",
+    "Registre problema, heurística, severidade e correção.",
+    "Sozinho você acha menos: faça duas passadas em dias diferentes."
+  ],
+  "revisao": "Qual seria o problema de severidade mais alta no fluxo de proposta do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "Na escala de severidade de Nielsen, nota 4 significa:",
+      "alternativas": [
+        {
+          "texto": "Catástrofe: precisa corrigir antes de lançar",
+          "correta": true,
+          "explicacao": "Impede a tarefa ou causa dano sério."
+        },
+        {
+          "texto": "Problema só cosmético, que pode esperar uma folga no prazo",
+          "correta": false,
+          "explicacao": "Isso é nota 1."
+        },
+        {
+          "texto": "Não é problema",
+          "correta": false,
+          "explicacao": "Isso é nota 0."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que pesa na nota de severidade?",
+      "alternativas": [
+        {
+          "texto": "A opinião estética do avaliador",
+          "correta": false,
+          "explicacao": "Severidade não é gosto."
+        },
+        {
+          "texto": "O custo de corrigir",
+          "correta": false,
+          "explicacao": "Custo entra na priorização, não na severidade."
+        },
+        {
+          "texto": "Frequência, impacto e persistência",
+          "correta": true,
+          "explicacao": "Quantas vezes acontece, quanto atrapalha e se a pessoa supera."
+        }
+      ]
+    },
+    {
+      "pergunta": "Segundo Nielsen, um avaliador sozinho encontra em média:",
+      "alternativas": [
+        {
+          "texto": "Quase todos os problemas",
+          "correta": false,
+          "explicacao": "Cada avaliador vê problemas diferentes."
+        },
+        {
+          "texto": "Cerca de 35% dos problemas",
+          "correta": true,
+          "explicacao": "Por isso ele recomenda de 3 a 5 avaliadores."
+        },
+        {
+          "texto": "Cerca de 80% dos problemas",
+          "correta": false,
+          "explicacao": "É bem menos; por isso se somam avaliadores."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, How to Conduct a Heuristic Evaluation (NN/g, 1994)",
+      "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/"
+    },
+    {
+      "titulo": "Jakob Nielsen, Severity Ratings for Usability Problems (NN/g, 1994)",
+      "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/"
+    },
+    {
+      "titulo": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (NN/g, 1994, atualizado em 2020)",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Na <Termo id="avaliacao-heuristica">avaliação heurística</Termo>, você percorre a interface comparando-a com as 10 heurísticas. Cada achado vira uma linha:
+
+<Formula titulo={"Um achado bem registrado"} pecas={[{"rotulo": "Onde", "texto": "tela e elemento"}, {"rotulo": "Problema", "texto": "o que acontece"}, {"rotulo": "Heurística", "texto": "qual é violada"}, {"rotulo": "Severidade", "texto": "de 0 a 4"}, {"rotulo": "Correção", "texto": "sugestão concreta"}]} />
+
+A <Termo id="severidade">severidade</Termo> usa a escala de Nielsen. Para dar a nota, pense em três fatores: **frequência** (acontece muito ou pouco?), **impacto** (é fácil ou difícil de superar?) e **persistência** (atrapalha uma vez ou sempre?).
+
+<Diagrama tipo={"fluxo"} titulo={"Escala de severidade (Nielsen)"} passos={[{"titulo": "0", "texto": "Não é problema"}, {"titulo": "1", "texto": "Cosmético"}, {"titulo": "2", "texto": "Menor"}, {"titulo": "3", "texto": "Grave"}, {"titulo": "4", "texto": "Catástrofe"}]} />
+
+<Nota tipo="atencao" titulo="Sozinho, você vê menos">Nielsen recomenda de 3 a 5 avaliadores, porque cada um encontra problemas diferentes. Como aqui você avalia sozinho, compense: faça uma passada por tarefa e outra por heurística, em dias diferentes, e trate o resultado como lista inicial, não completa.</Nota>
+
+Um achado completo fica assim:
+
+<EstadosDaTela titulo="Ficha de achado (exemplo fictício)" tela="cena" estados={[{"estado": "achado", "nome": "Ficha", "quando": "Quem não estava com você consegue agir só com isto.", "notas": ["Tela e elemento, sem “na tela de contratos em geral”.", "O que acontece, sem adjetivo.", "A regra que sustenta a crítica.", "A nota e o porquê dela.", "Uma mudança concreta e pequena."]}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** é a forma mais barata de revisar uma tela antes de entregar, inclusive o trabalho de outra pessoa.
+- **Em empresa:** muitos times fazem avaliação heurística antes do teste com pessoas, para não gastar sessões com problemas óbvios.
+
+## Exemplo real
+
+**Nielsen e Molich (1990).** Jakob Nielsen e Rolf Molich criaram a avaliação heurística como método “de desconto”: barato, rápido e possível sem laboratório. Nos estudos de Nielsen, um avaliador sozinho achava em média cerca de 35% dos problemas, e de 3 a 5 avaliadores chegavam a uma cobertura bem maior. A lista atual de 10 heurísticas é de 1994.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Listar problemas sem heurística nem severidade: “a tela está confusa”."} certo={"“Revisão: ‘Enviar’ não dá retorno · H1 status · severidade 3 · mostrar ‘Proposta enviada’.”"} porque={"Sem severidade, tudo parece igualmente urgente e nada é priorizado."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.6"} tempo={"10 min"} tarefa={"Avalie a tela-modelo de revisão de proposta do Prumo: o botão “Enviar” fica no topo e o “Excluir” logo ao lado, do mesmo tamanho; o prazo aparece como “2026-12-30T00:00”; não há indicação de que a proposta já foi salva; e o texto do assistente vem sem marcação de que é sugestão. Registre 4 achados com heurística e severidade."} dica={"Pense no pior que pode acontecer em cada caso para dar a nota."} gabarito={"1) “Excluir” ao lado de “Enviar”, igual: H5 prevenção · 4 (pode apagar a proposta sem querer) · afastar, deixar secundário e pedir confirmação. 2) Data em formato de sistema: H2 mundo real · 2 · “30 de dezembro de 2026”. 3) Sem indicação de salvo: H1 status · 2 · “Salvo às 14:32”. 4) Texto da IA sem marcação: H1 e confiança (aula 4.4) · 3 · marcar “Sugestão do assistente” até a pessoa revisar."} />

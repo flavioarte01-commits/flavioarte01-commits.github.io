@@ -1,0 +1,34 @@
+---
+/** Profundidade no tema escuro (aula 10.4). O tema é fixo: não segue o do site. */
+import MolduraPrumo from '../MolduraPrumo.astro';
+interface Props { estado: 'camadas' | 'sombra' | 'invertida' | 'clara'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const descricao = {
+  camadas: 'fundo cinza muito escuro, cartão um pouco mais claro e menu aberto mais claro ainda.',
+  sombra: 'fundo, cartão e menu aberto têm o mesmo cinza; as sombras quase não aparecem.',
+  invertida: 'tema claro com as cores invertidas: o cartão ficou mais escuro que o fundo e o botão laranja virou azul.',
+  clara: 'tema claro: fundo cinza claro, cartão branco e botão laranja.',
+}[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+const claro = estado === 'invertida' || estado === 'clara';
+---
+<div class={estado}>
+  <MolduraPrumo secao="Clientes" titulo="Clientes" descricao={descricao} tema={claro ? 'claro' : 'escuro'}>
+    <span slot="acao" class="tela__botao">Novo cliente</span>
+    <span class="tela__suave">{marcas && <b class="marca">1</b>}3 clientes ativos</span>
+    <div class="cartao-s">
+      <strong>{marcas && <b class="marca">2</b>}Padaria Aurora</strong>
+      <span class="tela__suave">2 projetos · último contato ontem</span>
+      <div class="menu-s">
+        <span>{marcas && <b class="marca">3</b>}Abrir projeto</span><span>Nova proposta</span><span>Arquivar</span>
+      </div>
+    </div>
+  </MolduraPrumo>
+</div>
+<style>
+  .invertida { filter: invert(1); }
+  .cartao-s { position: relative; display: grid; gap: 4px; min-height: 176px; align-content: start; padding: var(--espaco-4); border-radius: 10px; background: var(--cor-superficie); box-shadow: 0 6px 16px rgb(0 0 0 / 0.14); }
+  .menu-s { position: absolute; right: var(--espaco-3); bottom: var(--espaco-3); display: grid; min-width: 150px; padding: 4px 0; border-radius: 8px; background: var(--cor-menu); box-shadow: 0 8px 20px rgb(0 0 0 / 0.28); }
+  .menu-s span { padding: 6px 12px; }
+  .sombra .cartao-s, .sombra .menu-s { background: var(--cor-fundo); box-shadow: 0 8px 20px rgb(0 0 0 / 0.6); }
+</style>

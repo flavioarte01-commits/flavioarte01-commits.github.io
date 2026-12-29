@@ -1,0 +1,87 @@
+---
+/** Ícone girando x esqueleto, com o mesmo tempo de espera. <DuasEsperas segundos={3} /> */
+import TelaPrumo from './TelaPrumo.astro';
+interface Props { segundos?: number }
+const { segundos = 3 } = Astro.props;
+---
+
+<div class="esperas" data-esperas={segundos}>
+  <p class="rotulo">Experimente: a mesma espera, duas formas</p>
+  <div class="esperas__telas">
+    {([['Ícone girando', 'girando'], ['Esqueleto', 'carregando']] as const).map(([nome, estado]) => (
+      <figure>
+        <figcaption>{nome}</figcaption>
+        <div data-antes><TelaPrumo estado={estado} /></div>
+        <div data-depois hidden><TelaPrumo estado="ideal" /></div>
+      </figure>
+    ))}
+  </div>
+  <div class="esperas__acao">
+    <button type="button" class="botao" data-iniciar>Carregar as duas</button>
+    <p role="status">Aperte e repare: qual parece terminar primeiro?</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-esperas]').forEach((caixa) => {
+    const segundos = Number(caixa.dataset.esperas);
+    const botao = caixa.querySelector<HTMLButtonElement>('[data-iniciar]')!;
+    const status = caixa.querySelector<HTMLElement>('[role=status]')!;
+    const mostrar = (pronto: boolean) => {
+      caixa.querySelectorAll<HTMLElement>('[data-antes]').forEach((e) => (e.hidden = pronto));
+      caixa.querySelectorAll<HTMLElement>('[data-depois]').forEach((e) => (e.hidden = !pronto));
+    };
+    let rodando = false;
+    botao.addEventListener('click', () => {
+      if (rodando) return;
+      rodando = true;
+      // Esconde e mostra de novo para as duas animações recomeçarem juntas
+      mostrar(true);
+      void caixa.offsetWidth;
+      mostrar(false);
+      botao.setAttribute('aria-disabled', 'true');
+      status.textContent = 'Carregando…';
+      setTimeout(() => {
+        mostrar(true);
+        rodando = false;
+        botao.removeAttribute('aria-disabled');
+        botao.textContent = 'Repetir';
+        status.textContent = `As duas levaram os mesmos ${segundos} segundos. O que muda é o que você olha enquanto espera.`;
+      }, segundos * 1000);
+    });
+  });
+</script>
+
+<style>
+  .esperas {
+    margin: var(--espaco-6) 0;
+    padding: var(--espaco-4);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+  }
+  .esperas__telas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: var(--espaco-4);
+    margin: var(--espaco-3) 0 var(--espaco-4);
+  }
+  figure { margin: 0; min-width: 0; }
+  figcaption {
+    margin-bottom: var(--espaco-2);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+  }
+  .esperas__acao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-3);
+  }
+  .esperas__acao p {
+    flex: 1 1 260px;
+    font-size: var(--texto-sm);
+    color: var(--texto-2);
+  }
+  [aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+</style>

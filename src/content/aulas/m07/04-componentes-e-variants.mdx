@@ -1,0 +1,127 @@
+---
+{
+  "modulo": 7,
+  "ordem": 4,
+  "titulo": "Componentes e variants",
+  "objetivo": "Reutilizar e modelar estados",
+  "situacao": {
+    "pergunta": "O botão primário aparece em 30 telas. O cliente pede cantos mais retos. Quantos cliques?",
+    "resposta": "Um, se for componente: muda o principal e todas as instâncias acompanham. Sem componente, são 30 edições e alguma esquecida."
+  },
+  "conceitos": [
+    "componente",
+    "variant",
+    "propriedade-de-componente"
+  ],
+  "resumo": [
+    "Componente principal define; instâncias acompanham.",
+    "Variants para o que muda a estrutura; propriedades para o resto.",
+    "Menos variants, mesmo poder, manutenção mais fácil."
+  ],
+  "revisao": "Que variants e propriedades o botão do Prumo precisa?",
+  "quiz": [
+    {
+      "pergunta": "Mudar o componente principal afeta:",
+      "alternativas": [
+        {
+          "texto": "Só a instância selecionada",
+          "correta": false,
+          "explicacao": "É o contrário."
+        },
+        {
+          "texto": "Nada, até você atualizar cada tela onde ele aparece, uma por uma",
+          "correta": false,
+          "explicacao": "Evitar esse trabalho é a vantagem do componente."
+        },
+        {
+          "texto": "Todas as instâncias, exceto o que foi sobrescrito nelas",
+          "correta": true,
+          "explicacao": "Overrides locais são mantidos."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para mostrar ou esconder um ícone no botão, o melhor é:",
+      "alternativas": [
+        {
+          "texto": "Uma variant nova para cada caso",
+          "correta": false,
+          "explicacao": "Multiplica variants sem necessidade."
+        },
+        {
+          "texto": "Propriedade boolean",
+          "correta": true,
+          "explicacao": "Liga e desliga sem nova variant."
+        },
+        {
+          "texto": "Desanexar a instância",
+          "correta": false,
+          "explicacao": "Quebra a ligação com o componente."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é uma variant?",
+      "alternativas": [
+        {
+          "texto": "Uma versão de um componente num conjunto, definida por propriedades",
+          "correta": true,
+          "explicacao": "Ex.: Tipo = Primário, Estado = Hover."
+        },
+        {
+          "texto": "Uma cópia solta do componente, que você edita à vontade sem afetar o original",
+          "correta": false,
+          "explicacao": "Isso é cópia desanexada."
+        },
+        {
+          "texto": "Um estilo de cor",
+          "correta": false,
+          "explicacao": "Estilo e variable são outra coisa."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Figma, Help Center: Guide to components"
+    },
+    {
+      "titulo": "Figma, Help Center: Create and use variants"
+    },
+    {
+      "titulo": "Material Design 3, Buttons",
+      "url": "https://m3.material.io/components/buttons/overview"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="componente">componente</Termo> é um elemento reutilizável: o principal define o padrão e cada instância acompanha. As <Termo id="variant">variants</Termo> organizam as versões num conjunto:
+
+<Arvore titulo={"Um botão em variants"} raiz={"Botão"} niveis={["Conjunto", "Propriedade", "Valores"]} ramos={[{"titulo": "Tipo", "folhas": ["Primário", "Secundário", "Texto"]}, {"titulo": "Tamanho", "folhas": ["P", "M", "G"]}, {"titulo": "Estado", "folhas": ["Padrão", "Hover", "Desativado", "Carregando"]}]} />
+
+<ComponenteAoVivo />
+
+Nem tudo precisa virar variant. As <Termo id="propriedade-de-componente">propriedades de componente</Termo> cuidam do resto:
+
+<Quadro titulo={"Tipos de propriedade"} colunas={[{"titulo": "Variant", "notas": ["Troca de versão: tipo, tamanho, estado"]}, {"titulo": "Boolean", "notas": ["Liga e desliga: com ícone ou sem"]}, {"titulo": "Texto", "notas": ["Edita o rótulo pelo painel"]}, {"titulo": "Troca de instância", "notas": ["Troca o ícone ou um subcomponente"]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** componentes bem modelados são a base de um design system; é o que mais aparece em testes técnicos de Figma.
+
+## Exemplo real
+
+**Material Design 3.** O sistema do Google define cinco botões comuns: elevated, filled, tonal, outlined e text, cada um com estados como hover, foco, pressionado e desativado. É o raciocínio das variants: poucas propriedades combinadas cobrem todos os casos.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Criar uma variant para cada combinação possível, até ter 200 botões."} certo={"Variants para o que muda a estrutura (tipo, tamanho, estado); boolean e texto para o resto."} porque={"Menos variants, mesmo poder, manutenção mais fácil."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.4"} tempo={"10 min"} tarefa={"No Figma, crie o componente Botão do Prumo com variants de tipo (primário, secundário) e estado (padrão, hover, desativado, carregando), mais uma propriedade boolean para o ícone."} dica={"Monte primeiro o botão com auto layout (aula 7.3); depois crie o componente e adicione as variants."} gabarito={"Conjunto “Botão”: Tipo = Primário / Secundário; Estado = Padrão / Hover / Desativado / Carregando (8 variants). Boolean “Ícone” mostra ou esconde o ícone à esquerda; propriedade de texto “Rótulo”. No estado Carregando, troque o ícone por um indicador e mantenha a largura, para o botão não pular."}>
+<ParDeTelas telas={[{ tela: "peca", estado: "matriz-botao", rotulo: "Tipo Primário: os seus 4 estados e mais dois, que você verá na aula 12.4" }]} />
+</FacaAgora>

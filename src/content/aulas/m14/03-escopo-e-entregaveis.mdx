@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 14,
+  "ordem": 3,
+  "titulo": "Escopo e entregáveis",
+  "objetivo": "Delimitar o que entra e o que não entra",
+  "situacao": {
+    "pergunta": "No meio do projeto, o cliente (fictício) pede “só mais uma telinha”, depois “só uma versão para tablet” e “só uma animação no onboarding”. Você fez tudo e estourou o prazo em três semanas. Onde estava o problema?",
+    "resposta": "No escopo. Sem escopo detalhado, com quantidades e o que está fora, cada pedido pequeno parece razoável. Com ele, você responde: “Isso está fora do escopo. Faço com um pedido de mudança: mais 3 dias e mais R$ X”. O cliente decide, e o projeto continua saudável."
+  },
+  "conceitos": [
+    "escopo-de-projeto",
+    "aumento-de-escopo",
+    "pedido-de-mudanca"
+  ],
+  "resumo": [
+    "Escopo bom tem quantidades, limites e uma lista do que está fora.",
+    "Pedido fora do escopo vira pedido de mudança, com prazo e preço.",
+    "Diga sim ao cliente e ao processo: “faço, com este impacto”."
+  ],
+  "revisao": "O que estaria fora do escopo de uma auditoria do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "O que é aumento de escopo (scope creep)?",
+      "alternativas": [
+        {
+          "texto": "Crescimento do escopo sem ajuste de prazo ou preço",
+          "correta": true,
+          "explicacao": "Normalmente em pedidos pequenos e informais."
+        },
+        {
+          "texto": "Um projeto maior que o anterior",
+          "correta": false,
+          "explicacao": "Projeto maior com preço maior é só um projeto maior."
+        },
+        {
+          "texto": "O atraso do cliente em responder",
+          "correta": false,
+          "explicacao": "É outro problema."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual escopo é mais seguro?",
+      "alternativas": [
+        {
+          "texto": "“Telas do aplicativo”",
+          "correta": false,
+          "explicacao": "Não diz quantas nem quais."
+        },
+        {
+          "texto": "“O que for necessário para o app ficar bom, dentro do prazo combinado”",
+          "correta": false,
+          "explicacao": "Não tem fim."
+        },
+        {
+          "texto": "“Até 8 telas de celular, 2 rodadas de revisão; tablet fora do escopo”",
+          "correta": true,
+          "explicacao": "Tem quantidade, limite e exclusão."
+        }
+      ]
+    },
+    {
+      "pergunta": "O cliente pede algo fora do escopo. Qual é a melhor resposta?",
+      "alternativas": [
+        {
+          "texto": "Fazer sem cobrar, para agradar e garantir a próxima contratação do mesmo cliente",
+          "correta": false,
+          "explicacao": "Vira padrão e corrói a margem."
+        },
+        {
+          "texto": "“Consigo, sim. Fica fora do escopo atual: são mais 3 dias e R$ X. Aprova?”",
+          "correta": true,
+          "explicacao": "Diz sim com o impacto claro."
+        },
+        {
+          "texto": "“Não faço.”",
+          "correta": false,
+          "explicacao": "Fecha a porta sem oferecer caminho."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Project Management Institute, PMBOK Guide"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="escopo-de-projeto">escopo</Termo> bem escrito tem quatro partes:
+
+<Formula titulo={"Escopo à prova de “só mais uma”"} pecas={[{"rotulo": "Entregáveis", "texto": "o que você entrega"}, {"rotulo": "Quantidades", "texto": "quantas telas, fluxos e revisões"}, {"rotulo": "Limites", "texto": "plataformas, idiomas e prazos de resposta"}, {"rotulo": "Fora do escopo", "texto": "o que não está incluído"}]} />
+
+O <Termo id="aumento-de-escopo">aumento de escopo</Termo> acontece aos poucos:
+
+<Jornada titulo={"Como o escopo cresce (exemplo fictício)"} passos={[{"etapa": "Semana 1", "fala": "Projeto começa no prazo", "emocao": 5}, {"etapa": "Semana 3", "fala": "Só mais uma telinha", "emocao": 4}, {"etapa": "Semana 5", "fala": "Faz uma versão para tablet?", "emocao": 3}, {"etapa": "Semana 7", "fala": "E uma animação no onboarding?", "emocao": 2}, {"etapa": "Semana 10", "fala": "Prazo estourado, sem pagamento extra", "emocao": 1}]} />
+
+A saída é o <Termo id="pedido-de-mudanca">pedido de mudança</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Pedido de mudança"} passos={[{"titulo": "Pedido", "texto": "o cliente pede algo novo"}, {"titulo": "Comparar", "texto": "está no escopo?"}, {"titulo": "Impacto", "texto": "prazo e preço extras"}, {"titulo": "Aprovação", "texto": "por escrito, antes de fazer"}]} />
+
+<Nota tipo="dica" titulo="Revisões contam">Defina o que é uma rodada de revisão: um conjunto de comentários consolidados, enviados de uma vez. Comentários soltos durante a semana não podem virar rodadas infinitas.</Nota>
+
+No meio do projeto, o cliente pede uma loja virtual:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "escopo-vago", "rotulo": "Escopo A"}, {"tela": "cena", "estado": "escopo-claro", "rotulo": "Escopo B"}]} pergunta="Em qual dos dois você consegue dizer que é um adicional?" abrir="Já pensei. Ver">
+
+**Só no B.** No A, “criação do site” e “ajustes necessários” aceitam qualquer coisa. No B, a loja virtual está escrita como fora do escopo, e a conversa passa a ser sobre prazo e valor.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** escopo claro é a principal proteção da sua margem; a maior parte dos projetos que dão prejuízo morre de pequenos acréscimos.
+- **Em empresa:** o mesmo raciocínio aparece no fatiamento de entregas com PMs (aula 13.3).
+
+## Exemplo real
+
+**PMBOK.** O guia de gerenciamento de projetos do Project Management Institute define scope creep como a expansão não controlada do escopo de um produto ou projeto sem ajustes de tempo, custo e recursos. O guia recomenda um processo formal de controle de mudanças, o mesmo princípio do pedido de mudança.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Escrever o escopo como uma lista vaga de atividades."} certo={"Escrever entregáveis com quantidades, limites e o que está fora."} porque={"O que não está escrito vira “achei que estava incluído” na cabeça do cliente."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"14.3"} tempo={"10 min"} tarefa={"Escreva o escopo de uma auditoria de UX para a equipe fictícia do Prumo: entregáveis, quantidades, limites, 5 itens fora do escopo e o texto do pedido de mudança para quando pedirem o redesenho de uma tela."} dica={"Pense no que um cliente provavelmente pediria “de brinde” depois de ver o relatório."} gabarito={"Exemplo de fora do escopo: redesenho de telas, teste com usuários, versão para tablet, implementação, reuniões além das duas previstas. Pedido de mudança: “O redesenho da tela de cadastro não está no escopo da auditoria. Posso fazer em 3 dias úteis, por R$ X, começando após a aprovação. Quer que eu inclua?”"} />

@@ -1,0 +1,71 @@
+---
+/** Componente principal, instâncias e propriedades (7.4). */
+import '../../styles/prumo.css';
+import Icone from '../Icone.astro';
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+const usos = [['Padaria Aurora', 'atraso', 'Atrasada'], ['Café Nativo', 'ok', 'Aprovada'], ['Clínica Vértice', 'espera', 'Vence logo']];
+---
+<Experimento titulo="edite o componente “Etiqueta”" id="componente">
+  <div class="exp__lados">
+    <div class="ctl">
+      <p class="exp__nome">Componente principal</p>
+      <Opcoes nome="cp-raio" legenda="Cantos" opcoes={['Redondos', 'Retos']} />
+      <Opcoes nome="cp-peso" legenda="Fundo" opcoes={['Suave', 'Só contorno']} />
+      <p class="exp__nome sep">Uma instância: Padaria Aurora</p>
+      <Opcoes nome="cp-tipo" legenda="Variant · Tipo" opcoes={[{ valor: 'atraso', texto: 'Atrasada' }, { valor: 'espera', texto: 'Vence logo' }, { valor: 'ok', texto: 'Aprovada' }]} />
+      <Opcoes nome="cp-icone" legenda="Boolean · Ícone" opcoes={['Ligado', 'Desligado']} />
+      <label class="texto">Texto · Rótulo<input class="campo" type="text" maxlength="24" value="Atrasada" autocomplete="off" /></label>
+    </div>
+    <div class="tela" data-palco>
+      <div class="tela__lista">
+        {usos.map(([n, tom, r], i) => <div class="item"><strong>{n}</strong><span class="etq" data-tom={tom} data-instancia={i === 0 ? '' : undefined}><span data-ic><Icone nome={tom === 'ok' ? 'check' : tom === 'espera' ? 'relogio' : 'alerta'} tamanho={13} /></span><span data-r>{r}</span></span></div>)}
+      </div>
+    </div>
+  </div>
+  <p class="exp__nota" role="status" data-nota>Mude os cantos no componente principal e olhe as três etiquetas.</p>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp=componente]').forEach((c) => {
+    const palco = c.querySelector<HTMLElement>('[data-palco]')!;
+    const inst = c.querySelector<HTMLElement>('[data-instancia]')!;
+    const texto = c.querySelector<HTMLInputElement>('.texto input')!;
+    const icones = Object.fromEntries([...c.querySelectorAll<HTMLElement>('.etq')].map((e) => [e.dataset.tom!, e.querySelector('[data-ic]')!.innerHTML]));
+    const nomes: Record<string, string> = { atraso: 'Atrasada', espera: 'Vence logo', ok: 'Aprovada' };
+    c.addEventListener('input', (ev) => {
+      const alvo = ev.target as HTMLInputElement;
+      const nota = c.querySelector('[data-nota]')!;
+      if (alvo.name === 'cp-raio') palco.dataset.raio = alvo.value;
+      if (alvo.name === 'cp-peso') palco.dataset.peso = alvo.value;
+      if (alvo.name === 'cp-tipo') {
+        inst.dataset.tom = alvo.value;
+        inst.querySelector('[data-ic]')!.innerHTML = icones[alvo.value];
+        texto.value = nomes[alvo.value];
+        inst.querySelector('[data-r]')!.textContent = texto.value;
+      }
+      if (alvo.name === 'cp-icone') inst.querySelector<HTMLElement>('[data-ic]')!.hidden = alvo.value === 'Desligado';
+      if (alvo === texto) inst.querySelector('[data-r]')!.textContent = texto.value || 'Rótulo';
+      nota.textContent = alvo.name === 'cp-raio' || alvo.name === 'cp-peso'
+        ? 'Você mexeu uma vez, e as três instâncias mudaram.'
+        : alvo.name === 'cp-tipo' ? 'A variant troca cor, ícone e rótulo de uma vez, só nesta instância.'
+        : 'Boolean e texto ajustam esta instância. Não foi preciso criar outra variant.';
+    });
+  });
+</script>
+<style>
+  .ctl { display: grid; align-content: start; gap: var(--espaco-3); }
+  .ctl .exp__nome { margin: 0; }
+  .sep { padding-top: var(--espaco-3); border-top: 1px solid var(--borda); }
+  .texto { display: grid; gap: var(--espaco-1); font-size: var(--texto-xs); font-weight: 600; color: var(--texto-2); }
+  .texto input { min-height: 44px; }
+  [data-palco] { align-self: center; color: var(--cor-texto-principal); font-size: 0.875rem; }
+  .item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2); min-height: 60px; padding: var(--espaco-2) var(--espaco-3); }
+  .item + .item { border-top: 1px solid var(--cor-borda); }
+  .etq { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border: 1px solid transparent; border-radius: 99px; background: color-mix(in srgb, currentColor 6%, transparent); font-size: 0.8125rem; font-weight: 600; overflow-wrap: anywhere; }
+  .etq [data-ic] { display: inline-flex; }
+  .etq[data-tom='atraso'] { color: var(--cor-perigo); }
+  .etq[data-tom='ok'] { color: var(--cor-sucesso); }
+  .etq[data-tom='espera'] { color: var(--cor-alerta); }
+  [data-raio='Retos'] .etq { border-radius: 3px; }
+  [data-peso='Só contorno'] .etq { background: transparent; border-color: currentColor; }
+</style>

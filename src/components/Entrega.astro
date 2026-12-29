@@ -1,0 +1,60 @@
+---
+/** Registro do trabalho feito fora do site (Figma ou papel): marcar como feito e guardar o link. */
+interface Props {
+  id: string;
+  rotulo?: string;
+}
+const { id, rotulo = 'Fiz no Figma ou no papel' } = Astro.props;
+const campo = `entrega-${id.replace(/\W/g, '-')}`;
+---
+
+<div class="entrega" data-entrega={id}>
+  <label class="entrega__feito"><input type="checkbox" /> <span>{rotulo}</span></label>
+  <label class="entrega__rotulo" for={campo}>Link do arquivo (opcional)</label>
+  <input id={campo} class="campo" type="url" inputmode="url" placeholder="https://www.figma.com/…" />
+</div>
+
+<script>
+  import { atualizar, ler, marcarDia } from '../lib/estado';
+
+  document.querySelectorAll<HTMLElement>('[data-entrega]').forEach((caixa) => {
+    const id = caixa.dataset.entrega!;
+    const feito = caixa.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+    const link = caixa.querySelector<HTMLInputElement>('input[type="url"]')!;
+    const salvo = ler().entregas[id];
+    feito.checked = Boolean(salvo?.feito);
+    link.value = salvo?.link ?? '';
+    const salvar = () =>
+      atualizar((e) => {
+        e.entregas[id] = { feito: feito.checked, link: link.value.trim() };
+        if (feito.checked) marcarDia(e);
+      });
+    feito.addEventListener('change', salvar);
+    link.addEventListener('change', salvar);
+  });
+</script>
+
+<style>
+  .entrega {
+    display: grid;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-3);
+  }
+  .entrega__feito {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .entrega__feito input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--destaque);
+  }
+  .entrega__rotulo {
+    font-size: var(--texto-sm);
+    color: var(--texto-2);
+  }
+</style>

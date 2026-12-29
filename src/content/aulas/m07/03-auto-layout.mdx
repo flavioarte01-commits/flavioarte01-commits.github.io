@@ -1,0 +1,123 @@
+---
+{
+  "modulo": 7,
+  "ordem": 3,
+  "titulo": "Auto layout",
+  "objetivo": "Montar telas que se adaptam",
+  "situacao": {
+    "pergunta": "Você muda o texto de um botão e precisa redimensionar o retângulo à mão. Em 40 botões. Como evitar?",
+    "resposta": "Com auto layout: o frame cresce com o conteúdo e mantém os espaçamentos. Muda o texto, o botão se ajusta sozinho."
+  },
+  "conceitos": [
+    "auto-layout",
+    "dimensionamento-hug-fill"
+  ],
+  "resumo": [
+    "Auto layout organiza em linha ou coluna, com espaço e padding.",
+    "Hug abraça o conteúdo, Fill ocupa o espaço, Fixed trava.",
+    "Tela é uma pilha de auto layouts aninhados."
+  ],
+  "revisao": "Que modo de tamanho usa um botão, um campo e um avatar?",
+  "quiz": [
+    {
+      "pergunta": "Qual opção faz o botão crescer com o texto?",
+      "alternativas": [
+        {
+          "texto": "Hug",
+          "correta": true,
+          "explicacao": "Abraça o conteúdo."
+        },
+        {
+          "texto": "Fixed",
+          "correta": false,
+          "explicacao": "Trava a medida."
+        },
+        {
+          "texto": "Fill",
+          "correta": false,
+          "explicacao": "Ocupa o espaço do pai, não acompanha o texto."
+        }
+      ]
+    },
+    {
+      "pergunta": "O auto layout se parece com qual recurso do CSS?",
+      "alternativas": [
+        {
+          "texto": "Float",
+          "correta": false,
+          "explicacao": "Técnica antiga, sem essa lógica."
+        },
+        {
+          "texto": "Tabela",
+          "correta": false,
+          "explicacao": "Outra lógica de layout."
+        },
+        {
+          "texto": "Flexbox",
+          "correta": true,
+          "explicacao": "Direção, espaço, alinhamento e preenchimento."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um campo que ocupa toda a largura do formulário usa:",
+      "alternativas": [
+        {
+          "texto": "Hug",
+          "correta": false,
+          "explicacao": "Ficaria do tamanho do conteúdo."
+        },
+        {
+          "texto": "Fill",
+          "correta": true,
+          "explicacao": "Preenche o espaço do pai."
+        },
+        {
+          "texto": "Fixed",
+          "correta": false,
+          "explicacao": "Não se adapta à largura."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Figma, Help Center: Guide to auto layout"
+    },
+    {
+      "titulo": "MDN, CSS flexible box layout",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="auto-layout">Auto layout</Termo> organiza elementos em linha, em coluna ou em grade, com espaço entre eles e padding em volta. O frame se adapta ao conteúdo. Comece por linha e coluna, que resolvem quase tudo; a grade (Grid) é a opção mais nova e serve para galerias e painéis.
+
+<Quadro titulo={"Três modos de tamanho"} colunas={[{"titulo": "Hug", "notas": ["Abraça o conteúdo", "Botão, etiqueta"]}, {"titulo": "Fill", "notas": ["Ocupa o espaço do pai", "Campo, card em grade"]}, {"titulo": "Fixed", "notas": ["Medida travada", "Ícone, avatar"]}]} />
+
+<AutoLayoutAoVivo />
+
+Os <Termo id="dimensionamento-hug-fill">modos de tamanho</Termo> combinados resolvem quase tudo. Um botão, por exemplo:
+
+<Formula titulo={"Receita de um botão"} pecas={[{"rotulo": "Direção", "texto": "horizontal"}, {"rotulo": "Espaço", "texto": "8 entre ícone e texto"}, {"rotulo": "Padding", "texto": "12 em cima e embaixo, 20 dos lados"}, {"rotulo": "Largura", "texto": "Hug"}]} />
+
+Uma tela inteira é uma pilha vertical de seções, cada uma com o próprio auto layout. Largura mínima e máxima evitam que o conteúdo estique demais.
+
+## Por que importa na prática
+
+- **Em empresa:** auto layout é o mínimo esperado num arquivo de produto, e deixa a estrutura próxima do código.
+
+## Exemplo real
+
+**Flexbox no Figma.** O auto layout segue a lógica do flexbox, o sistema de layout do CSS: direção, espaço entre itens, alinhamento e preenchimento. Quando o arquivo usa auto layout, o desenvolvedor reconhece a estrutura e traduz quase direto para código.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Agrupar com Ctrl+G e posicionar tudo à mão."} certo={"Usar frames com auto layout aninhados: a tela é uma pilha de seções, e cada seção tem o próprio auto layout."} porque={"Grupo não se adapta; auto layout sim."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.3"} tempo={"10 min"} tarefa={"No Figma, monte um card de cliente com auto layout: avatar, nome, setor e um botão. Troque o nome por um de 40 caracteres e veja o card se ajustar."} dica={"Card: vertical, largura Fill. Linha de avatar e nome: horizontal. Botão: Hug."} gabarito={"Estrutura: Card (vertical, padding 16, espaço 12, largura Fill) > Linha (horizontal, espaço 12, alinhada ao centro) > Avatar (Fixed 40) + bloco de texto (vertical, Fill) com Nome e Setor; abaixo, Botão (horizontal, padding 8 × 16, Hug). Nome longo: defina se o texto quebra a linha ou corta com reticências."} />

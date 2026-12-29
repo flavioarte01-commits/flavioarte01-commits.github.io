@@ -1,0 +1,117 @@
+---
+{
+  "modulo": 3,
+  "ordem": 1,
+  "titulo": "Problem statement",
+  "objetivo": "Formular o problema sem embutir a solução",
+  "situacao": {
+    "pergunta": "“Os freelancers precisam de um app com IA para fazer propostas.” Isso é um problema?",
+    "resposta": "Não: é uma solução escrita como problema. O problema seria algo como “freelancers começam projetos com informação faltando e refazem trabalho”. Dele podem sair várias soluções, inclusive algumas sem app."
+  },
+  "conceitos": [
+    "problem-statement",
+    "reenquadramento"
+  ],
+  "resumo": [
+    "Problema não cita solução.",
+    "Diga quem, o quê, quando e qual a consequência.",
+    "Mudar o enquadramento muda as soluções possíveis."
+  ],
+  "revisao": "Escreva o problema do Prumo sem usar as palavras app, dashboard ou IA.",
+  "quiz": [
+    {
+      "pergunta": "Qual é o melhor problem statement?",
+      "alternativas": [
+        {
+          "texto": "Freelancers refazem trabalho porque começam com pedidos incompletos.",
+          "correta": true,
+          "explicacao": "Diz quem, o quê, por quê e a consequência."
+        },
+        {
+          "texto": "Freelancers precisam de um dashboard que reúna todos os pedidos dos clientes.",
+          "correta": false,
+          "explicacao": "Já traz a solução."
+        },
+        {
+          "texto": "Freelancers querem produtividade.",
+          "correta": false,
+          "explicacao": "Genérico: não orienta decisão."
+        }
+      ]
+    },
+    {
+      "pergunta": "Como saber se a solução está escondida no problema?",
+      "alternativas": [
+        {
+          "texto": "Se a frase é curta e fácil de entender",
+          "correta": false,
+          "explicacao": "Tamanho não indica isso."
+        },
+        {
+          "texto": "Se menciona o usuário",
+          "correta": false,
+          "explicacao": "Mencionar o usuário é desejável."
+        },
+        {
+          "texto": "Se só existe um jeito de resolvê-lo",
+          "correta": true,
+          "explicacao": "Se há uma única saída, você escreveu a solução."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é reenquadrar?",
+      "alternativas": [
+        {
+          "texto": "Reescrever a frase com palavras mais claras para o time",
+          "correta": false,
+          "explicacao": "Clareza ajuda, mas o ângulo continua o mesmo."
+        },
+        {
+          "texto": "Mudar o ângulo do problema para abrir outras soluções",
+          "correta": true,
+          "explicacao": "Outro ângulo revela outros caminhos."
+        },
+        {
+          "texto": "Trocar de público sem evidência",
+          "correta": false,
+          "explicacao": "Seria fugir do problema."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Alex Stone, Why Waiting Is Torture (The New York Times, 2012)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="problem-statement">problem statement</Termo> tem quatro peças. Monte assim:
+
+<Formula titulo={"Exemplo ilustrativo"} pecas={[{"rotulo": "Quem", "texto": "Freelancers de design"}, {"rotulo": "O quê", "texto": "começam com informação faltando"}, {"rotulo": "Quando", "texto": "o pedido chega solto por mensagem"}, {"rotulo": "Consequência", "texto": "refazem peças e atrasam"}]} />
+
+Depois, teste um <Termo id="reenquadramento">reenquadramento</Termo>: e se o problema não for coletar informação, e sim **recuperar** o que já foi dito?
+
+Muita solução chega vestida de problema:
+
+<Classificar id="problema" titulo="problema ou solução disfarçada?" grupos={["Problema", "Solução disfarçada"]} itens={[{"t": "A livraria precisa de um chatbot.", "g": 1, "p": "Chatbot é resposta. Resposta a quê?"}, {"t": "Quem procura um evento desiste antes de achar a data.", "g": 0, "p": "Diz quem e o que acontece. Cabem várias soluções."}, {"t": "Falta um botão de filtro na agenda.", "g": 1, "p": "“Falta X” quase sempre esconde uma solução."}, {"t": "Pais perdem a oficina infantil porque só descobrem depois.", "g": 0, "p": "Quem, o quê, quando e consequência."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** um problema bem escrito evita semanas de discussão sobre soluções.
+
+## Exemplo real
+
+**Aeroporto de Houston.** Passageiros reclamavam da espera pelas malas. Acelerar não acabou com as queixas, então o aeroporto aumentou a caminhada até a esteira. As pessoas passaram menos tempo paradas e as reclamações caíram. O problema percebido era a espera ociosa.
+
+## Erro comum
+
+<CertoErrado errado={"Precisamos de um gerador de propostas."} certo={"Freelancers refazem trabalho porque começam sem o essencial."} porque={"A segunda permite comparar várias soluções."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"3.1"} tempo={"10 min"} tarefa={"Corrija: “Agências pequenas precisam de um CRM com IA.”"} dica={"Quem, o quê, quando, consequência."} gabarito={"Agências pequenas perdem acordos feitos com o cliente quando quem atende não é quem executa, e refazem entregas."} />

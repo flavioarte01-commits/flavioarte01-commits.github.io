@@ -1,0 +1,56 @@
+---
+/** Botão “Gerar proposta” ao longo do tempo (aula 6.3). */
+import Icone from '../Icone.astro';
+import MolduraPrumo from '../MolduraPrumo.astro';
+interface Props { estado: 'antes' | 'instante' | 'progresso' | 'demora' | 'fim'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const descricao = {
+  antes: 'pedido do cliente colado e botão “Gerar proposta”.',
+  instante: 'o botão virou “Gerando…” e ficou desativado.',
+  progresso: 'etapas do trabalho: pedido lido, escopo em andamento, preço a seguir.',
+  demora: 'aviso “Ainda trabalhando”, com o botão “Cancelar”.',
+  fim: 'rascunho pronto, com escopo e valor, e o botão “Revisar proposta”.',
+}[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+const etapas = estado === 'progresso' ? ['ok', 'agora', 'depois'] : ['ok', 'ok', 'agora'];
+---
+<MolduraPrumo secao="Projetos" titulo="Nova proposta" descricao={descricao}>
+  <div class="tela__cartao"><span class="tela__suave">Pedido do cliente</span><br />“Oi! Preciso de logo e cardápio novos para a padaria. Dá para entregar em fevereiro?”</div>
+  <div class="linha">
+    {estado === 'antes' && <span class="tela__botao">{marcas && <b class="marca">1</b>}Gerar proposta</span>}
+    {estado === 'fim' && <span class="tela__botao tela__botao--neutro">Gerar de novo</span>}
+    {!['antes', 'fim'].includes(estado) && <span class="tela__botao ocupado">{marcas && estado === 'instante' && <b class="marca">1</b>}<span class="mini"></span>Gerando…</span>}
+    {estado === 'demora' && <span class="tela__botao tela__botao--neutro">{marcas && <b class="marca">2</b>}Cancelar</span>}
+  </div>
+  {(estado === 'progresso' || estado === 'demora') && (
+    <div class="tela__cartao etapas">
+      {['Pedido lido', 'Escopo e entregas', 'Prazo e preço'].map((n, i) => (
+        <span class={etapas[i]}>{marcas && estado === 'progresso' && i === 1 && <b class="marca">1</b>}<span class="bolha">{etapas[i] === 'ok' && <Icone nome="check" tamanho={12} />}</span>{n}{etapas[i] === 'agora' && '…'}</span>
+      ))}
+    </div>
+  )}
+  {estado === 'demora' && <div class="tela__dica">{marcas && <b class="marca">1</b>}Ainda trabalhando. Você pode sair desta tela: avisamos quando terminar.</div>}
+  {estado === 'fim' && (
+    <div class="tela__cartao fim">
+      <span class="pronto tela__comicone">{marcas && <b class="marca">1</b>}<Icone nome="check" tamanho={14} />Rascunho pronto</span>
+      <strong>Padaria Aurora · Logo e cardápio</strong>
+      <span class="tela__suave">4 semanas · 2 rodadas de revisão · R$ 4.800</span>
+      <span class="tela__botao">{marcas && <b class="marca">2</b>}Revisar proposta</span>
+    </div>
+  )}
+</MolduraPrumo>
+<style>
+  .linha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .ocupado { display: inline-flex; align-items: center; gap: 6px; background: var(--cor-esqueleto); color: var(--cor-texto-principal); }
+  .mini { width: 12px; height: 12px; border: 2px solid var(--cor-barra); border-top-color: var(--cor-acao-principal); border-radius: 50%; animation: girar 0.9s linear 4; }
+  .etapas { display: grid; gap: var(--espaco-2); }
+  .etapas > span { display: flex; align-items: center; gap: var(--espaco-2); color: var(--cor-texto-secundario); }
+  .etapas .marca { margin-right: 0; }
+  .etapas .agora { color: var(--cor-texto-principal); font-weight: 600; }
+  .bolha { display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--cor-barra); border-radius: 50%; }
+  .ok .bolha { border-color: var(--cor-sucesso); color: var(--cor-sucesso); }
+  .agora .bolha { border-color: var(--cor-acao-principal); }
+  .fim { display: grid; justify-items: start; gap: var(--espaco-1); }
+  .fim .tela__botao { margin-top: var(--espaco-2); }
+  .pronto { color: var(--cor-sucesso); font-weight: 600; }
+</style>

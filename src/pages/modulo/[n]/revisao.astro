@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Quiz from '../../../components/Quiz.astro';
+import perguntas from '../../../data/revisao-modulo.json';
+import { modulos } from '../../../lib/cronograma';
+
+export function getStaticPaths() {
+  return modulos.map((m) => ({ params: { n: String(m.numero) } }));
+}
+const n = Number(Astro.params.n);
+const m = modulos.find((x) => x.numero === n)!;
+---
+
+<Base titulo={`Revisão do Módulo ${n}`}>
+  <div class="pagina">
+    <nav aria-label="Você está em"><a href="/trilha/">Trilha</a> / <a href={`/modulo/${n}/`}>Módulo {n} · {m.nome}</a></nav>
+    <h1>Revisão do módulo</h1>
+    <p class="suave">{n > 1 ? 'Quatro situações: três deste módulo e uma que retoma um anterior.' : 'Quatro situações que misturam as aulas deste módulo.'} Faça depois da última aula, e de novo uma semana depois.</p>
+    <Quiz id={`r${n}`} perguntas={perguntas[String(n) as keyof typeof perguntas]} />
+  </div>
+</Base>
+<style>
+  .pagina { max-width: 760px; margin: 0 auto; display: grid; gap: var(--espaco-4); }
+</style>

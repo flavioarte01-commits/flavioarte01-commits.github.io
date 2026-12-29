@@ -1,0 +1,48 @@
+---
+/** Status só com cor x com dois sinais, em cores e em tons de cinza (aula 10.4). */
+import Icone from '../Icone.astro';
+import MolduraPrumo from '../MolduraPrumo.astro';
+interface Props { estado: 'so-cor' | 'so-cor-cinza' | 'dois-sinais-cinza' | 'dois-sinais' | 'cobrancas'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+type L = [string, string, 'ok' | 'espera' | 'atraso', 'check' | 'relogio' | 'alerta', string];
+const propostas: L[] = [
+  ['Padaria Aurora', 'Identidade visual', 'atraso', 'alerta', 'Atrasada há 5 dias'],
+  ['Café Nativo', 'Posts do mês', 'ok', 'check', 'Aprovada'],
+  ['Clínica Vértice', 'Site', 'espera', 'relogio', 'Vence em 2 dias'],
+  ['Livraria Marés', 'Embalagem', 'ok', 'check', 'Aprovada'],
+];
+const cobrancas: L[] = [
+  ['Padaria Aurora', 'R$ 2.400', 'atraso', 'alerta', 'Atrasada há 5 dias'],
+  ['Café Nativo', 'R$ 1.600', 'espera', 'relogio', 'Vence em 3 dias'],
+  ['Livraria Marés', 'R$ 3.100', 'ok', 'check', 'Paga'],
+];
+const ehCobranca = estado === 'cobrancas';
+const linhas = ehCobranca ? cobrancas : propostas;
+const cinza = estado.endsWith('cinza');
+const soCor = estado.startsWith('so-cor');
+const cores = { ok: 'verde', espera: 'amarela', atraso: 'vermelha' };
+const descricao = `${cinza ? 'em tons de cinza, ' : ''}${soCor ? `cada linha tem só uma bolinha${cinza ? ' cinza, todas parecidas' : ` colorida: ${linhas.map((l) => `${l[0]}, ${cores[l[2]]}`).join('; ')}`}` : `cada linha tem ícone e texto: ${linhas.map((l) => `${l[0]}, ${l[4]}`).join('; ')}`}.`;
+---
+<div class:list={{ cinza }}>
+  <MolduraPrumo secao={ehCobranca ? 'Financeiro' : 'Projetos'} titulo={ehCobranca ? 'Cobranças' : 'Propostas'} descricao={descricao}>
+    <div class="tela__lista">
+      {linhas.map(([nome, detalhe, tom, icone, texto], i) => (
+        <div class="item">
+          <span class="tela__nome"><strong>{nome}</strong><small>{detalhe}</small></span>
+          <span class:list={['tela__status', `tela__status--${tom}`]}>
+            {marcas && i === 0 && <b class="marca">1</b>}
+            {soCor ? <span class="ponto"></span> : <><Icone nome={icone} tamanho={14} />{texto}</>}
+          </span>
+        </div>
+      ))}
+    </div>
+    {ehCobranca && <div class="tela__dica"><span class="info">i</span> O assistente rascunhou 1 lembrete. Revise antes de enviar.</div>}
+  </MolduraPrumo>
+</div>
+<style>
+  .cinza { filter: grayscale(1); }
+  .item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--espaco-3); min-height: 54px; padding: 7px var(--espaco-3); }
+  .item + .item { border-top: 1px solid var(--cor-borda); }
+  .ponto { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+  .info { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%; font-weight: 700; font-size: 0.75rem; }
+</style>

@@ -1,0 +1,121 @@
+---
+{
+  "modulo": 6,
+  "ordem": 2,
+  "titulo": "Affordance e signifiers",
+  "objetivo": "Deixar claro o que dá para fazer",
+  "situacao": {
+    "pergunta": "Na lista de clientes, o nome do cliente é clicável, mas parece texto comum. Alguém vai descobrir?",
+    "resposta": "Pouca gente. Clicar é possível (affordance), mas não há sinal (signifier). Cor de link, sublinhado, seta ou ícone dizem “aqui dá para clicar”."
+  },
+  "conceitos": [
+    "affordance",
+    "signifier"
+  ],
+  "resumo": [
+    "Affordance é o que dá para fazer; signifier é o sinal que mostra isso.",
+    "Ação sem sinal fica escondida; sinal sem ação engana.",
+    "Mantenha os sinais consistentes no produto todo."
+  ],
+  "revisao": "Que elemento do Prumo é clicável e não parece?",
+  "quiz": [
+    {
+      "pergunta": "Qual a diferença entre affordance e signifier?",
+      "alternativas": [
+        {
+          "texto": "São sinônimos",
+          "correta": false,
+          "explicacao": "Norman separou os termos justamente pela confusão."
+        },
+        {
+          "texto": "Affordance é o que dá para fazer; signifier é o sinal que mostra isso",
+          "correta": true,
+          "explicacao": "Distinção de Norman na edição de 2013."
+        },
+        {
+          "texto": "Affordance é o que se vê na tela; signifier é o som ou a vibração que acompanha o gesto",
+          "correta": false,
+          "explicacao": "Os dois podem ser de qualquer tipo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um texto sublinhado que não é link é:",
+      "alternativas": [
+        {
+          "texto": "Um sinal enganoso",
+          "correta": true,
+          "explicacao": "Promete uma ação que não existe."
+        },
+        {
+          "texto": "Uma affordance escondida",
+          "correta": false,
+          "explicacao": "Escondida é ação sem sinal."
+        },
+        {
+          "texto": "Uma boa prática de destaque",
+          "correta": false,
+          "explicacao": "Sublinhado na web lê-se como link."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é um signifier de “arrastar”?",
+      "alternativas": [
+        {
+          "texto": "Título do item em negrito, maior que os demais",
+          "correta": false,
+          "explicacao": "Negrito destaca, não indica arrasto."
+        },
+        {
+          "texto": "Cor de fundo do card",
+          "correta": false,
+          "explicacao": "Não sugere movimento."
+        },
+        {
+          "texto": "Alça de pontinhos ao lado do item",
+          "correta": true,
+          "explicacao": "Padrão reconhecido para reordenar."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Don Norman, The Design of Everyday Things, edição revista (2013)"
+    },
+    {
+      "titulo": "Kate Moran, Flat UI Elements Attract Less Attention and Cause Uncertainty (NN/g, 2017)",
+      "url": "https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Norman separa duas ideias. <Termo id="affordance">Affordance</Termo> é o que dá para fazer com algo. <Termo id="signifier">Signifier</Termo> é o sinal que mostra isso. Em tela quase tudo é clicável, então o sinal é o que importa.
+
+<Quadrantes titulo={"Ação e sinal"} eixoX={"Tem sinal"} eixoY={"Dá para fazer"} itens={[{"titulo": "Escondido", "texto": "Funciona, mas ninguém acha. Ex.: card clicável sem pista."}, {"titulo": "Claro", "texto": "Botão que parece botão. É o objetivo.", "destaque": true}, {"titulo": "Neutro", "texto": "Texto comum, que é só texto."}, {"titulo": "Enganoso", "texto": "Parece clicável e não é: sublinhado decorativo."}]} />
+
+<Quadro titulo={"Sinais comuns"} colunas={[{"titulo": "Clicar", "notas": ["Cor de link", "Contorno ou fundo de botão", "Seta no card"]}, {"titulo": "Arrastar", "notas": ["Alça de pontinhos", "Cursor de mover"]}, {"titulo": "Editar", "notas": ["Ícone de lápis", "Borda ao passar o mouse"]}]} />
+
+Treine o olho:
+
+<CacaAoErro cena="caca-sinais" pergunta="O que é clicável sem parecer, ou parece e não é?" />
+
+## Por que importa na prática
+
+- **Em empresa:** a discussão “minimalista x claro” aparece toda semana; saber nomear affordance e signifier dá argumento além do gosto.
+
+## Exemplo real
+
+**NN/g, interfaces flat (2017).** Kate Moran acompanhou com rastreamento do olhar pessoas usando páginas com sinais de clique fracos e fortes. Com sinais fracos, as pessoas demoraram mais e passaram mais tempo procurando o que clicar.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Tirar contorno e cor dos botões secundários para o dashboard ficar “mais limpo”."} certo={"Manter um sinal mínimo e consistente: contorno sutil, cor de link ou ícone, sempre igual no produto."} porque={"O que não parece clicável não é clicado."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.2"} tempo={"10 min"} tarefa={"Abra uma tela sua (de um projeto seu ou um rascunho do Prumo). Marque 3 elementos clicáveis sem sinal e 1 que parece clicável e não é."} dica={"Use o 2×2: procure os cantos “escondido” e “enganoso”."} gabarito={"Achados típicos: nome do cliente em texto comum (escondido); card inteiro clicável sem pista (escondido); ícone sem rótulo (escondido); título sublinhado só por estilo (enganoso). Correções: cor de link ou seta no card, rótulo no ícone e tirar o sublinhado decorativo."} />

@@ -1,0 +1,129 @@
+---
+{
+  "modulo": 14,
+  "ordem": 1,
+  "titulo": "Ofertas de UX",
+  "objetivo": "Pacotes: auditoria, sprint e projeto",
+  "situacao": {
+    "pergunta": "Uma empresa (fictícia) pergunta quanto você cobra para “melhorar o UX do app”. Você não sabe por onde começar o orçamento. O que falta?",
+    "resposta": "Uma oferta clara. “Melhorar o UX” não tem fim nem preço. Com ofertas definidas (auditoria, sprint ou projeto), você responde: “Posso começar por uma auditoria de duas semanas, que entrega os 10 problemas mais graves e o que corrigir primeiro”."
+  },
+  "conceitos": [
+    "servico-produtizado",
+    "auditoria-de-ux",
+    "design-sprint"
+  ],
+  "resumo": [
+    "Venda ofertas com escopo, prazo e entregável definidos.",
+    "Três degraus: auditoria, sprint e projeto.",
+    "A oferta de entrada abre caminho para as maiores."
+  ],
+  "revisao": "Qual seria a oferta de entrada de um serviço de UI/UX como o que você quer vender?",
+  "quiz": [
+    {
+      "pergunta": "O que caracteriza um serviço produtizado?",
+      "alternativas": [
+        {
+          "texto": "Ser vendido por hora, com um relatório de tempo ao fim",
+          "correta": false,
+          "explicacao": "Hora não define o que o cliente recebe."
+        },
+        {
+          "texto": "Ter um app próprio",
+          "correta": false,
+          "explicacao": "Não tem relação."
+        },
+        {
+          "texto": "Escopo, prazo, entregáveis e preço definidos antes",
+          "correta": true,
+          "explicacao": "Fica fácil explicar, comparar e comprar."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que a auditoria é uma boa oferta de entrada?",
+      "alternativas": [
+        {
+          "texto": "Porque é a oferta mais cara e paga o resto do ano",
+          "correta": false,
+          "explicacao": "Normalmente é a mais barata."
+        },
+        {
+          "texto": "É curta, tem entregável claro e revela o próximo trabalho",
+          "correta": true,
+          "explicacao": "O relatório mostra o que precisa ser feito depois."
+        },
+        {
+          "texto": "Porque não exige método: basta a sua experiência visual e bom senso",
+          "correta": false,
+          "explicacao": "Exige heurísticas, acessibilidade e critério."
+        }
+      ]
+    },
+    {
+      "pergunta": "O Design Sprint é indicado quando:",
+      "alternativas": [
+        {
+          "texto": "Há um problema crítico e é preciso testar uma solução rápido",
+          "correta": true,
+          "explicacao": "Cinco dias do problema ao protótipo testado."
+        },
+        {
+          "texto": "O cliente quer um site institucional",
+          "correta": false,
+          "explicacao": "É um projeto de execução, não de decisão."
+        },
+        {
+          "texto": "Não há nenhuma pessoa do cliente disponível",
+          "correta": false,
+          "explicacao": "O sprint exige a equipe do cliente presente."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jake Knapp, John Zeratsky e Braden Kowitz, Sprint (2016)"
+    },
+    {
+      "titulo": "Nielsen Norman Group, UX Expert Reviews",
+      "url": "https://www.nngroup.com/articles/ux-expert-reviews/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Cliente não compra “UX”: compra a solução de um problema, com prazo e preço. Por isso, monte ofertas como <Termo id="servico-produtizado">serviços produtizados</Termo>, em degraus:
+
+<Quadro titulo={"Três degraus de oferta"} colunas={[{"titulo": "Auditoria", "notas": ["1 a 2 semanas", "relatório priorizado", "entrada"]}, {"titulo": "Sprint", "notas": ["1 a 2 semanas", "protótipo e decisão", "problema crítico"]}, {"titulo": "Projeto", "notas": ["1 a 3 meses", "fluxos e telas prontos", "execução completa"]}]} />
+
+A <Termo id="auditoria-de-ux">auditoria de UX</Termo> junta o que você aprendeu nos Módulos 8 e 11: heurísticas, acessibilidade e fluxos. O <Termo id="design-sprint">Design Sprint</Termo> é um formato conhecido para decisões rápidas:
+
+<Diagrama tipo={"fluxo"} titulo={"Design Sprint (Knapp)"} passos={[{"titulo": "Segunda", "texto": "mapear o problema"}, {"titulo": "Terça", "texto": "esboçar soluções"}, {"titulo": "Quarta", "texto": "decidir"}, {"titulo": "Quinta", "texto": "prototipar"}, {"titulo": "Sexta", "texto": "testar"}]} />
+
+<Formula titulo={"Uma oferta em uma frase"} pecas={[{"rotulo": "Para quem", "texto": "apps com muitos abandonos"}, {"rotulo": "O quê", "texto": "auditoria de UX"}, {"rotulo": "Em quanto tempo", "texto": "10 dias úteis"}, {"rotulo": "Entregável", "texto": "os 10 problemas mais graves, priorizados"}]} />
+
+<Nota tipo="dica" titulo="Escada de valor">Cada oferta prepara a seguinte: a auditoria mostra os problemas, o sprint testa a solução do mais grave, e o projeto executa. Um contrato recorrente (aula 14.4) mantém a evolução.</Nota>
+
+Encaixe cada pedido numa oferta:
+
+<Classificar id="ofertas" titulo="que oferta combina?" grupos={["Auditoria", "Sprint", "Projeto"]} itens={[{"t": "“O app está no ar, as reservas caíram e não sabemos por quê.”", "g": 0, "p": "Falta diagnóstico, e o produto já existe para ser avaliado."}, {"t": "“Estamos divididos entre dois jeitos de reservar e precisamos decidir este mês.”", "g": 1, "p": "Uma decisão crítica, com prazo curto."}, {"t": "“Temos o diagnóstico e o fluxo decidido. Falta desenhar tudo.”", "g": 2, "p": "O caminho está claro: é execução."}, {"t": "“Queremos refazer o site inteiro. Ele está feio.”", "g": 0, "p": "“Feio” ainda não é problema. Comece pela auditoria e deixe o achado guiar o projeto."}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** ofertas fechadas encurtam a venda; o cliente compara uma coisa clara em vez de pedir “um orçamento de UX”.
+- **Em empresa:** a mesma lógica vale internamente; designers que propõem formatos claros (uma auditoria, um sprint) conseguem espaço na agenda dos times.
+
+## Exemplo real
+
+**O livro Sprint (2016).** Jake Knapp criou o Design Sprint no Google e o levou ao Google Ventures, onde rodou sprints com empresas investidas. O livro conta, por exemplo, o sprint com a Blue Bottle Coffee para a loja on-line. O formato virou um serviço vendido por consultorias do mundo todo, justamente por ter prazo e entregável definidos.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Responder “depende” e montar um orçamento do zero para cada pedido."} certo={"Ter ofertas prontas e encaixar o pedido na mais adequada."} porque={"Orçamento sob medida toda vez consome horas não pagas e confunde o cliente."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"14.1"} tempo={"10 min"} tarefa={"Escreva as três ofertas (auditoria, sprint e projeto) de um serviço de UI/UX, imaginando que a equipe (fictícia) do Prumo é a cliente. Para cada uma: para quem, o quê, prazo, entregáveis e o que não inclui."} dica={"Use o formato da fórmula. O “não inclui” é tão importante quanto o que inclui."} gabarito={"Exemplo de auditoria: para produtos já no ar com queda de conversão; avaliação heurística, acessibilidade (WCAG AA) e análise de 3 fluxos principais; 10 dias úteis; relatório com os 10 problemas priorizados e recomendações; não inclui redesenho de telas nem teste com usuários."} />

@@ -1,0 +1,151 @@
+---
+{
+  "modulo": 13,
+  "ordem": 2,
+  "titulo": "HEART e North Star",
+  "objetivo": "Ligar objetivos, sinais e métricas",
+  "situacao": {
+    "pergunta": "A meta do time do Prumo é “melhorar a experiência do assistente de propostas”. Ninguém sabe dizer, ao fim do trimestre, se melhorou. Como transformar essa meta em algo medível?",
+    "resposta": "Com o HEART e o processo objetivo, sinal e métrica. Primeiro, o objetivo (propostas prontas mais rápido e com menos edição). Depois, o sinal (a pessoa envia sem reescrever tudo). Por fim, a métrica (porcentagem de propostas enviadas com menos de 20% do texto editado). Agora dá para saber se melhorou."
+  },
+  "conceitos": [
+    "heart",
+    "objetivos-sinais-metricas",
+    "north-star",
+    "metrica-de-guarda"
+  ],
+  "resumo": [
+    "HEART: satisfação, engajamento, adoção, retenção e sucesso na tarefa.",
+    "Vá do objetivo ao sinal e só então à métrica.",
+    "A North Star resume o valor entregue; as métricas de entrada são o que os times mexem."
+  ],
+  "revisao": "Qual seria a métrica North Star do Prumo, e quais métricas de entrada a movem?",
+  "quiz": [
+    {
+      "pergunta": "O que significa o T do HEART?",
+      "alternativas": [
+        {
+          "texto": "Tempo na tela",
+          "correta": false,
+          "explicacao": "Tempo na tela não é uma letra do HEART, e muitas vezes engana."
+        },
+        {
+          "texto": "Task success, sucesso na tarefa",
+          "correta": true,
+          "explicacao": "Mede se a pessoa consegue fazer o que veio fazer."
+        },
+        {
+          "texto": "Tráfego vindo de cada canal de aquisição",
+          "correta": false,
+          "explicacao": "Não faz parte."
+        }
+      ]
+    },
+    {
+      "pergunta": "No processo do HEART, o que vem antes da métrica?",
+      "alternativas": [
+        {
+          "texto": "O objetivo e o sinal",
+          "correta": true,
+          "explicacao": "Métrica sem objetivo vira número solto."
+        },
+        {
+          "texto": "O painel de dados",
+          "correta": false,
+          "explicacao": "O painel vem depois."
+        },
+        {
+          "texto": "A meta de receita",
+          "correta": false,
+          "explicacao": "O processo começa pelo objetivo do usuário e do produto."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que faz uma boa métrica North Star?",
+      "alternativas": [
+        {
+          "texto": "Ser um número que sempre sobe, para motivar o time a cada trimestre",
+          "correta": false,
+          "explicacao": "Número que sempre sobe costuma ser vaidade."
+        },
+        {
+          "texto": "Medir o tempo de uso, sempre",
+          "correta": false,
+          "explicacao": "Tempo de uso pode subir porque o produto está confuso."
+        },
+        {
+          "texto": "Resumir o valor entregue ao cliente e antecipar a receita",
+          "correta": true,
+          "explicacao": "Ela liga o que o cliente ganha ao que o negócio ganha."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que acompanhar uma métrica de guarda junto?",
+      "alternativas": [
+        {
+          "texto": "Para ter mais gráficos",
+          "correta": false,
+          "explicacao": "Não é o objetivo."
+        },
+        {
+          "texto": "Para garantir que a melhora não está piorando outra coisa",
+          "correta": true,
+          "explicacao": "Ex.: propostas mais rápidas, mas com mais cancelamentos."
+        },
+        {
+          "texto": "Porque o HEART exige seis métricas em cada projeto de produto",
+          "correta": false,
+          "explicacao": "Não exige."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Kerry Rodden, Hilary Hutchinson e Xin Fu, Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications (CHI 2010)"
+    },
+    {
+      "titulo": "Amplitude, The North Star Playbook"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="heart">HEART</Termo> foi criado no Google para medir a experiência em escala. São cinco categorias:
+
+<Quadro titulo={"HEART aplicado ao assistente de propostas"} colunas={[{"titulo": "Happiness", "notas": ["satisfação", "nota após gerar a proposta"]}, {"titulo": "Engagement", "notas": ["engajamento", "propostas geradas por semana"]}, {"titulo": "Adoption", "notas": ["adoção", "% de novos que usam o assistente"]}, {"titulo": "Retention", "notas": ["retenção", "% que usa de novo no mês seguinte"]}, {"titulo": "Task success", "notas": ["sucesso na tarefa", "% enviadas sem reescrever tudo"]}]} />
+
+Você não precisa das cinco. Escolha as que importam e siga o processo de <Termo id="objetivos-sinais-metricas">objetivos, sinais e métricas</Termo>:
+
+<Formula titulo={"Do objetivo à métrica"} pecas={[{"rotulo": "Objetivo", "texto": "proposta pronta com pouca edição"}, {"rotulo": "Sinal", "texto": "envia sem reescrever"}, {"rotulo": "Métrica", "texto": "% enviadas com menos de 20% editado"}]} />
+
+Acima de tudo isso, muitos times escolhem uma <Termo id="north-star">métrica North Star</Termo>: uma só, que resume o valor entregue.
+
+<Arvore titulo={"North Star do Prumo (exemplo)"} raiz={"Propostas aprovadas por clientes, por semana"} niveis={[]} ramos={[{"titulo": "Métricas de entrada", "folhas": ["Propostas enviadas", "Tempo até enviar", "Taxa de aprovação"]}, {"titulo": "Guarda", "folhas": ["Cancelamentos", "Reclamações de cliente"]}]} />
+
+<Nota tipo="debate" titulo="Uma métrica só?">A North Star ajuda a alinhar, mas críticos lembram que nenhum número resume tudo e que times podem otimizar a métrica em vez do valor. Por isso ela vem acompanhada de uma <Termo id="metrica-de-guarda">métrica de guarda</Termo>, que não pode piorar.</Nota>
+
+Treine com a agenda da livraria:
+
+<Classificar id="osm" titulo="objetivo, sinal ou métrica?" grupos={["Objetivo", "Sinal", "Métrica"]} itens={[{"t": "A pessoa acha um evento que combina com ela.", "g": 0, "p": "É o que você quer que aconteça."}, {"t": "Abre o detalhe de um evento e reserva.", "g": 1, "p": "É o comportamento que mostra o objetivo cumprido."}, {"t": "% de visitas à agenda que terminam em reserva.", "g": 2, "p": "O sinal contado, comparável no tempo."}, {"t": "Volta ao calendário várias vezes sem abrir nada.", "g": 1, "p": "Também é sinal, só que de problema."}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** uma proposta que promete melhorar uma métrica HEART específica vende mais que “melhorar a experiência”.
+- **Em empresa:** metas trimestrais (OKRs) usam métricas assim; o designer que propõe a métrica certa participa da decisão.
+
+## Exemplo real
+
+**HEART no Google (2010).** Kerry Rodden, Hilary Hutchinson e Xin Fu publicaram o modelo num artigo da conferência CHI de 2010. Eles contam que métricas de tráfego, como visualizações de página, diziam pouco sobre a experiência, e propõem o HEART junto com o processo objetivos, sinais e métricas, aplicado a produtos do próprio Google.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Escolher a métrica primeiro (“vamos medir tempo de uso”) e depois achar um objetivo para ela."} certo={"Partir do objetivo, achar o sinal e só então a métrica."} porque={"Tempo de uso pode subir porque o produto ficou confuso; a métrica precisa medir o objetivo."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"13.2"} tempo={"10 min"} tarefa={"Monte um plano HEART para o assistente de cobrança do Prumo: escolha 3 categorias e, para cada uma, escreva objetivo, sinal e métrica. Acrescente uma métrica de guarda."} dica={"Pense no que é sucesso para quem cobra: receber sem constranger o cliente."} gabarito={"Exemplo: Task success: objetivo, cobrar sem esforço; sinal, envia o lembrete sugerido com pouca edição; métrica, % de lembretes enviados com edição mínima. Adoption: objetivo, usar o assistente; sinal, primeiro lembrete gerado; métrica, % de contas com cobrança vencida que usam o assistente. Retention: % que usa de novo no mês seguinte. Guarda: % de clientes que respondem com reclamação."} />

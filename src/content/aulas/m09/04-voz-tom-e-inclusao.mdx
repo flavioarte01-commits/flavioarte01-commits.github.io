@@ -1,0 +1,135 @@
+---
+{
+  "modulo": 9,
+  "ordem": 4,
+  "titulo": "Voz, tom e inclusão",
+  "objetivo": "Manter a voz e ajustar o tom",
+  "situacao": {
+    "pergunta": "O Prumo comemora com “Arrasou! 🎉” quando a proposta é enviada. Na tela de cobrança atrasada, usa o mesmo tom: “Opa! Rolou um atraso 😅”. Algo errado?",
+    "resposta": "Sim. A voz do produto pode ser sempre a mesma, mas o tom precisa mudar com a situação. Dinheiro atrasado é assunto sério para quem usa: pede clareza e respeito, não piada."
+  },
+  "conceitos": [
+    "voz-e-tom",
+    "dimensoes-de-tom",
+    "linguagem-inclusiva"
+  ],
+  "resumo": [
+    "A voz é constante; o tom muda com o momento.",
+    "Descreva a voz com “é / não é”.",
+    "Escreva para todos: neutro, claro e sem suposições."
+  ],
+  "revisao": "Como o tom do Prumo deveria mudar entre “proposta enviada” e “cobrança atrasada”?",
+  "quiz": [
+    {
+      "pergunta": "Qual é a diferença entre voz e tom?",
+      "alternativas": [
+        {
+          "texto": "São sinônimos",
+          "correta": false,
+          "explicacao": "São coisas diferentes."
+        },
+        {
+          "texto": "O tom é definido uma vez pela marca; a voz muda conforme a situação",
+          "correta": false,
+          "explicacao": "É o contrário."
+        },
+        {
+          "texto": "A voz é a personalidade constante; o tom se ajusta à situação",
+          "correta": true,
+          "explicacao": "Você é a mesma pessoa num velório e numa festa, mas fala diferente."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual destas é uma das quatro dimensões de tom da NN/g?",
+      "alternativas": [
+        {
+          "texto": "Grande x pequeno",
+          "correta": false,
+          "explicacao": "Não é dimensão de tom."
+        },
+        {
+          "texto": "Formal x casual",
+          "correta": true,
+          "explicacao": "As outras: engraçado x sério, respeitoso x irreverente, entusiasmado x objetivo."
+        },
+        {
+          "texto": "Claro x escuro",
+          "correta": false,
+          "explicacao": "É tema visual."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual saudação é mais inclusiva?",
+      "alternativas": [
+        {
+          "texto": "“Boas-vindas, Ana!”",
+          "correta": true,
+          "explicacao": "Neutra e acolhe qualquer pessoa."
+        },
+        {
+          "texto": "“Bem-vindo, Ana!”",
+          "correta": false,
+          "explicacao": "Supõe o gênero."
+        },
+        {
+          "texto": "“Bem-vindo(a), Ana!”",
+          "correta": false,
+          "explicacao": "Funciona, mas pesa a leitura e o leitor de tela."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Kate Moran, The Four Dimensions of Tone of Voice (NN/g, 2016)",
+      "url": "https://www.nngroup.com/articles/tone-of-voice-dimensions/"
+    },
+    {
+      "titulo": "Mailchimp, Content Style Guide",
+      "url": "https://styleguide.mailchimp.com/"
+    },
+    {
+      "titulo": "Torrey Podmajersky, Strategic Writing for UX (O'Reilly, 2019)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="voz-e-tom">Voz e tom</Termo> são coisas diferentes. A voz é a personalidade do produto e não muda. O tom muda com o momento de quem lê.
+
+A NN/g descreve tom em quatro <Termo id="dimensoes-de-tom">dimensões</Termo>:
+
+<Quadro titulo={"As 4 dimensões de tom"} colunas={[{"titulo": "Engraçado x sério", "notas": ["Humor só em momento leve"]}, {"titulo": "Formal x casual", "notas": ["Próximo, sem gíria demais"]}, {"titulo": "Respeitoso x irreverente", "notas": ["Respeito sempre que há risco"]}, {"titulo": "Entusiasmado x objetivo", "notas": ["Objetivo em dinheiro e erro"]}]} />
+
+<Jornada titulo={"O tom ao longo do uso (ilustrativo)"} passos={[{"etapa": "Proposta enviada", "fala": "Pode comemorar", "emocao": 5}, {"etapa": "Revisão longa", "fala": "Direto ao ponto", "emocao": 3}, {"etapa": "Cobrança atrasada", "fala": "Sério e claro", "emocao": 2}, {"etapa": "Pagamento recebido", "fala": "Leve de novo", "emocao": 4}]} />
+
+E escreva com <Termo id="linguagem-inclusiva">linguagem inclusiva</Termo>: formas neutras (“Boas-vindas”, “quem usa”), sem expressões regionais ou que excluam, e com texto de link que faça sentido sozinho.
+
+A mesma falha, dois tons:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "tom-errado", "rotulo": "Tom A"}, {"tela": "cena", "estado": "tom-certo", "rotulo": "Tom B"}]} pergunta="Você tem reunião com a cliente em 5 minutos. O que precisa ler?" abrir="Já pensei. Ver">
+
+**“Nada foi perdido” e um botão.** No tom A, a piada ocupa o lugar da informação. A voz do Prumo pode ser leve; aqui, o tom baixa.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** um guia de voz de uma página mantém o produto coerente mesmo com várias pessoas escrevendo.
+- **Em empresa:** guias de voz e tom são parte do design system, junto com cores e componentes.
+
+## Exemplo real
+
+**Mailchimp.** A Mailchimp publicou seu guia de voz e tom e, depois, um guia de conteúdo completo, aberto a qualquer pessoa. O guia descreve a voz da marca e mostra como o tom muda conforme o estado de quem lê: alguém comemorando uma campanha enviada não está no mesmo humor de alguém com um pagamento recusado.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Usar o mesmo humor em todas as telas, porque “é a nossa marca”."} certo={"Manter a voz e baixar o tom quando o assunto é erro, dinheiro ou dado pessoal."} porque={"Piada no momento errado soa como descaso."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"9.4"} tempo={"10 min"} tarefa={"Escreva um mini guia de voz do Prumo: 3 traços no formato “é / não é” e reescreva as duas mensagens da situação inicial (proposta enviada e cobrança atrasada) no tom certo."} dica={"Ex.: “Próximo, não íntimo.” Depois ajuste o tom de cada mensagem ao momento."} gabarito={"Voz: “Próximo, não íntimo.” “Direto, não seco.” “Confiante, não arrogante.” Proposta enviada: “Proposta enviada para Ana Lima. Avisamos quando ela abrir.” Cobrança atrasada: “A cobrança de R$ 2.400 para Ana Lima venceu há 5 dias. Quer enviar um lembrete?” [Revisar lembrete]."} />

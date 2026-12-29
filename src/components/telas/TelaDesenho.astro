@@ -1,0 +1,39 @@
+---
+/** Desenhos em SVG: evolução do MVP (1.4) e curvas de retenção (13.1). */
+interface Props { estado: 'mvp-pecas' | 'mvp-usavel' | 'coortes' | 'formas'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const roda = (x: number, y: number, r = 7) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
+const carro = `M8 42v-10l12-3l9-11h24l11 11l8 3v10z ${roda(22, 42)} ${roda(58, 42)}`;
+const pecas: [string, string, string][] = [['Rodas', `${roda(24, 38)} ${roda(54, 38)}`, 'não anda'], ['Chassi', `M10 34h60 ${roda(22, 42)} ${roda(58, 42)}`, 'não anda'], ['Carroceria', 'M8 42v-10l12-3l9-11h24l11 11l8 3v10z', 'não anda'], ['Carro', carro, 'anda']];
+const usavel: [string, string, string][] = [['Skate', `M12 34q28 6 56 0 ${roda(24, 43, 4)} ${roda(56, 43, 4)}`, 'anda'], ['Patinete', `M20 40h38l-6-30h-10 ${roda(18, 43, 5)} ${roda(60, 43, 5)}`, 'anda'], ['Bicicleta', `${roda(20, 38, 10)} ${roda(60, 38, 10)} M20 38l12-18h22l6 18M32 20l10 18h-22M42 38l12-18M54 20l-2-6h8M28 16h8`, 'anda'], ['Carro', carro, 'anda']];
+const mvp = estado === 'mvp-pecas' ? pecas : estado === 'mvp-usavel' ? usavel : null;
+const X = (s: number) => 34 + (s - 1) * 32;
+const Y = (v: number) => 130 - v * 1.15;
+const series = estado === 'coortes'
+  ? [{ n: 'jan.', c: 'var(--cor-barra)', v: [[1, 100], [4, 18], [8, 9]] }, { n: 'fev.', c: 'var(--cor-alerta)', v: [[1, 100], [4, 25], [8, 15]] }, { n: 'mar.', c: 'var(--cor-sucesso)', v: [[1, 100], [4, 31], [8, 22]] }]
+  : [{ n: 'Estabiliza', c: 'var(--cor-sucesso)', v: [[1, 100], [2, 62], [3, 46], [4, 39], [5, 36], [6, 35], [8, 35]] }, { n: 'Vai a zero', c: 'var(--cor-perigo)', v: [[1, 100], [2, 60], [3, 38], [4, 24], [5, 14], [6, 7], [8, 1]] }];
+const descricao = { 'mvp-pecas': 'Quatro etapas: rodas, chassi, carroceria e carro. Só a última anda.', 'mvp-usavel': 'Quatro etapas: skate, patinete, bicicleta e carro. Todas andam.', coortes: 'Três curvas de retenção que caem da semana 1 à 8: janeiro termina em 9%, fevereiro em 15% e março em 22%.', formas: 'Duas curvas que começam iguais. Uma estabiliza acima de zero; a outra cai até zero.' }[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+---
+<div class="tela" role="img" aria-label={descricao}>
+  <div class="quadro">
+    {mvp ? <div class="passos">{mvp.map(([n, d, a]) => <div><svg viewBox="0 0 80 54"><path d={d} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>{n}</strong><span class={a === 'anda' ? 'sim' : 'nao'}>{a === 'anda' ? '✓ anda' : '✕ não anda'}</span></div>)}</div> : <>
+      <svg viewBox="0 0 330 158"><path d="M34 12v118h286" fill="none" stroke="var(--cor-barra)" /><text x="30" y="20" text-anchor="end">100%</text><text x="30" y="133" text-anchor="end">0</text>
+        {(estado === 'coortes' ? [1, 4, 8] : [1, 8]).map((s) => <text x={X(s)} y="146" text-anchor="middle">sem. {s}</text>)}
+        {series.map((s) => <><polyline points={s.v.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')} fill="none" stroke={s.c} stroke-width="3" stroke-linejoin="round" />{estado === 'coortes' && s.v.map(([a, b]) => <circle cx={X(a)} cy={Y(b)} r="3.5" fill={s.c} />)}<text x={X(8) + 8} y={({ 'jan.': 126, 'fev.': 114, 'mar.': 102 } as Record<string, number>)[s.n] ?? 0} class="fim">{estado === 'coortes' ? `${s.n} ${s.v.at(-1)![1]}%` : ''}</text></>)}
+      </svg>
+      <div class="legenda">{series.map((s, i) => <span>{marcas && <b class="marca">{i + 1}</b>}<span class="cor" style={`background:${s.c}`}></span>{estado === 'coortes' ? `Começou em ${s.n}` : s.n}</span>)}</div></>}
+  </div>
+</div>
+<style>
+  .quadro { padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-superficie); color: var(--cor-texto-principal); font-size: 0.8125rem; }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: var(--espaco-3); text-align: center; }
+  .passos > div { display: grid; }
+  svg { display: block; width: 100%; max-width: 560px; margin: 0 auto; }
+  text { fill: var(--cor-texto-secundario); font-size: 10px; }
+  .fim { fill: var(--cor-texto-principal); font-weight: 700; }
+  .sim { color: var(--cor-sucesso); font-weight: 600; }
+  .nao { color: var(--cor-perigo); font-weight: 600; }
+  .legenda { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin-top: var(--espaco-2); }
+  .cor { display: inline-block; width: 14px; height: 4px; margin-right: 6px; border-radius: 2px; vertical-align: 3px; }
+</style>

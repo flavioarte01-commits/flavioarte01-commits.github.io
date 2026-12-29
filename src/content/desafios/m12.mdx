@@ -1,0 +1,42 @@
+---
+modulo: 12
+titulo: "Design system do Prumo documentado, com handoff"
+briefing: "Transforme as telas do Prumo num design system pequeno e documentado: tokens em variables, dois componentes base completos, um composto e a especificação de handoff de uma tela. Tudo sozinho, no Figma."
+tempo: "~2 h em 6 sessões de 20 min"
+entregaveis:
+  - "Inventário de interface com as inconsistências encontradas e o que foi unificado (aula 12.1)"
+  - "Variables em duas coleções (Primitivos e Semânticos), com os modos Claro e Escuro (12.2 e 12.3)"
+  - "Botão e campo de texto com anatomia e matriz de estados completa (12.4)"
+  - "Card de proposta ou modal de envio, um dos dois, com comportamento escrito (12.5)"
+  - "Página de documentação do botão, com quando usar e quando não usar (12.6)"
+  - "Especificação de handoff da tela de revisão de proposta, com critérios de aceite (12.7)"
+checklist:
+  - "Nenhuma tela usa cor, espaço ou raio fora das variables."
+  - "Trocar o modo para Escuro muda tudo sem ajuste manual."
+  - "Todo componente interativo tem foco, desativado e, quando cabe, carregando."
+  - "Cada componente documentado diz quando não usar e qual usar no lugar."
+  - "O handoff cobre estados, casos de borda, comportamento e textos finais."
+---
+
+## Passo a passo
+
+1. **Domingo:** inventário e tabela de tokens (aulas 12.1 e 12.2).
+2. **Terça:** variables com coleções e modos no Figma (12.3).
+3. **Quinta:** campo de texto com matriz de estados; o botão você já fez na aula 12.4.
+4. **Domingo seguinte:** card de proposta ou modal de envio (12.5).
+5. **Terça:** documentação do botão (12.6).
+6. **Quinta:** especificação de handoff da tela de revisão de proposta (12.7).
+
+### Como revisar sozinho
+
+Faça o “teste da pessoa nova”: abra a biblioteca como se nunca a tivesse visto e tente montar um formulário curto, com campo e botão, só com o que está documentado. Toda vez que precisar adivinhar algo (qual botão usar, qual espaço, o que o modal faz), anote: é uma lacuna da documentação. Depois peça ao Claude que leia sua especificação de handoff como um dev e liste as perguntas que ele faria.
+
+<Senior>
+
+**Começa pequeno e fala disso.** Um sistema com 3 componentes bem documentados vale mais que 60 sem orientação. No estudo de caso, o sênior mostra o inventário (o antes), as decisões de tokens e um componente completo, não a biblioteca inteira.
+
+**Nomeia pela função.** Os tokens se chamam cor-acao-principal e cor-perigo, não laranja-botao. Isso prova que o sistema aguenta uma troca de marca.
+
+**Trata o handoff como conversa.** A especificação traz critérios de aceite e uma lista de perguntas para revisar com o dev, e o design QA já está no plano.
+
+</Senior>

@@ -1,0 +1,127 @@
+---
+{
+  "modulo": 4,
+  "ordem": 3,
+  "titulo": "Entrada e contexto",
+  "objetivo": "Ajudar o usuário a pedir bem",
+  "situacao": {
+    "pergunta": "Na tela vazia do gerador, a pessoa vê só “Como posso ajudar?”. O que ela digita?",
+    "resposta": "Muitas vezes, nada útil: não sabe o que o sistema faz nem o que pedir. Exemplos prontos, campos guiados e contexto automático ajudam mais que uma caixa em branco."
+  },
+  "conceitos": [
+    "prompt",
+    "contexto-da-ia",
+    "estado-vazio"
+  ],
+  "resumo": [
+    "A caixa em branco transfere o trabalho para quem usa.",
+    "Exemplos e campos guiados ensinam o que pedir.",
+    "Passe ao modelo o contexto que o sistema já tem."
+  ],
+  "revisao": "Que contexto o Prumo já tem e poderia passar ao assistente sem a pessoa digitar?",
+  "quiz": [
+    {
+      "pergunta": "Qual estado vazio ajuda mais?",
+      "alternativas": [
+        {
+          "texto": "Três exemplos de pedido clicáveis, ligados a tarefas reais",
+          "correta": true,
+          "explicacao": "Ensina e já começa."
+        },
+        {
+          "texto": "“Como posso ajudar?”",
+          "correta": false,
+          "explicacao": "Não diz o que o sistema faz."
+        },
+        {
+          "texto": "Um tutorial de 5 telas explicando cada recurso antes de começar",
+          "correta": false,
+          "explicacao": "Ninguém lê antes de usar."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é um exemplo de contexto automático?",
+      "alternativas": [
+        {
+          "texto": "Pedir que a pessoa cole o histórico do cliente antes de cada pedido ao assistente",
+          "correta": false,
+          "explicacao": "O sistema já tem isso."
+        },
+        {
+          "texto": "Oferecer três tons de resposta para escolher",
+          "correta": false,
+          "explicacao": "É uma escolha da pessoa, não contexto automático."
+        },
+        {
+          "texto": "Enviar ao assistente o histórico e o setor do cliente já cadastrados",
+          "correta": true,
+          "explicacao": "Menos digitação e respostas melhores."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que oferecer campos guiados em vez de só texto livre?",
+      "alternativas": [
+        {
+          "texto": "Porque o modelo não entende texto livre",
+          "correta": false,
+          "explicacao": "Entende; o problema é a pessoa esquecer de dizer o que importa."
+        },
+        {
+          "texto": "Porque ajudam a dar as informações que mudam a resposta",
+          "correta": true,
+          "explicacao": "Ex.: tom, público, restrições."
+        },
+        {
+          "texto": "Para coletar dados de marketing sobre o perfil de quem usa o produto",
+          "correta": false,
+          "explicacao": "Não é o objetivo."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google PAIR, People + AI Guidebook",
+      "url": "https://pair.withgoogle.com/guidebook/"
+    },
+    {
+      "titulo": "Amershi et al., Guidelines for Human-AI Interaction (CHI 2019, Microsoft)",
+      "url": "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+A qualidade da resposta depende do <Termo id="prompt">prompt</Termo> e do <Termo id="contexto-da-ia">contexto</Termo>. O design pode carregar parte desse peso.
+
+<Formula titulo={"Pedido que a interface monta pela pessoa (organizador de feedback)"} pecas={[{"rotulo": "Tarefa", "texto": "listar as alterações pedidas"}, {"rotulo": "Contexto automático", "texto": "proposta aprovada e rodada atual"}, {"rotulo": "Escolha guiada", "texto": "agrupar por tela"}, {"rotulo": "Restrição", "texto": "não repetir o que já foi feito"}]} />
+
+No <Termo id="estado-vazio">estado vazio</Termo>, mostre o que funciona bem com exemplos clicáveis.
+
+Compare dois começos do assistente de cobrança:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "cob-vazio-ruim", "rotulo": "Folha em branco"}, {"tela": "cena", "estado": "cob-vazio-bom", "rotulo": "Com contexto e exemplos"}]} pergunta="O que a segunda tela já resolveu antes de você digitar?" abrir="Já pensei. Ver">
+
+**De quem é a cobrança**, há quantos dias venceu e se já houve lembrete. **O que dá para pedir**, em exemplos clicáveis. **O tom**, que muda a resposta e quase ninguém lembra de dizer.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** desenhar entrada guiada é um trabalho típico de designer em produto com IA.
+
+## Exemplo real
+
+**Assistentes como ChatGPT e Claude.** A tela inicial mostra sugestões de pedido clicáveis em vez de só uma caixa vazia. Elas ensinam o que o sistema faz e reduzem o esforço do primeiro uso.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Uma caixa de texto e “Pergunte qualquer coisa”."} certo={"Exemplos ligados às tarefas do usuário, campos para o que muda a resposta e contexto preenchido."} porque={"Ajudar a pedir é parte da interface."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.3"} tempo={"10 min"} tarefa={"Desenhe o estado vazio do organizador de feedback: 3 exemplos de entrada e 3 campos guiados."} dica={"Pense em como os comentários do cliente costumam chegar."} gabarito={"Exemplos: “cole o e-mail com os comentários”, “cole a transcrição do áudio”, “cole as notas do PDF revisado”. Campos: rodada de revisão, entrega a que se refere, agrupar por (tela ou prioridade)."} />

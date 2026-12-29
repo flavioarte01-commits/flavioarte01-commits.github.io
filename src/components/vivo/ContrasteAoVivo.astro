@@ -1,0 +1,38 @@
+---
+/** Medidor de contraste (11.2). */
+import Experimento from '../Experimento.astro';
+import Regua from '../Regua.astro';
+import Opcoes from '../Opcoes.astro';
+---
+<Experimento titulo="ache o cinza mais claro que ainda passa" id="contraste">
+  <Opcoes nome="ct" legenda="Fundo" opcoes={[{ valor: '#ffffff', texto: 'Branco' }, { valor: '#1e1e1e', texto: 'Escuro' }]} />
+  <Regua nome="lz" texto="Claridade do texto" min={0} max={100} valor={70} sufixo="%" />
+  <div class="amostra" data-am><p class="m">Vence em 12 de janeiro</p><p class="g">R$ 1.600</p></div>
+  <p class="razao"><strong data-r></strong><span data-t></span><span data-gd></span></p>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar, numero } from '../../lib/exp';
+  const lum = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  montar('contraste', (c, q, valor) => {
+    const pintar = () => {
+      const g = Math.round(Number(q<HTMLInputElement>('[type=range]').value) * 2.55);
+      const f = valor('ct'); const a = lum(g), b = lum(parseInt(f.slice(1, 3), 16));
+      // Arredonda para baixo: 4,499 não passa em 4,5.
+      const r = Math.floor(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100;
+      const am = q('[data-am]'); am.style.background = f; am.style.color = `rgb(${g},${g},${g})`;
+      q('[data-r]').textContent = `${numero(r, 2)}:1`;
+      q('[data-t]').textContent = `${r >= 4.5 ? '✓' : '✕'} Texto normal (4,5)`; q('[data-gd]').textContent = `${r >= 3 ? '✓' : '✕'} Texto grande (3)`;
+      q('[data-nota]').textContent = r >= 4.5 ? 'Passa nos dois.' : r >= 3 ? 'Só o valor grande passa. O texto da data precisa de mais contraste.' : 'Não passa em nenhum. Bonito no monitor, invisível no sol.';
+    };
+    c.addEventListener('input', pintar); pintar();
+  });
+</script>
+<style>
+  .amostra { padding: var(--espaco-5); border: 1px solid var(--borda-forte); border-radius: var(--raio-2); }
+  .amostra p { margin: 0; }
+  .m { font-size: 1rem; }
+  .g { font-size: 1.75rem; font-weight: 700; }
+  .razao { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espaco-2) var(--espaco-4); font-size: var(--texto-sm); }
+  .razao strong { font-size: var(--texto-xl); font-variant-numeric: tabular-nums; }
+</style>

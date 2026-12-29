@@ -1,0 +1,39 @@
+---
+/** Post-its: affinity map (2.8) e votação de workshop (14.6). */
+interface Props { estado: 'soltas' | 'agrupadas' | 'nomeadas' | 'ideias' | 'votos' | 'decisao'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+type G = { nome?: string; notas: (string | [string, number])[]; destaque?: boolean };
+const a = ['P2: aprovou pelo celular, sem zoom', 'P6: abriu a versão errada'];
+const b = ['P1: esperou 9 dias por um “ok”', 'P3: mandou 3 mensagens cobrando'];
+const c = ['P4: aprova tudo na reunião'];
+const cenas: Record<string, { d: string; g: G[] }> = {
+  soltas: { d: 'cinco anotações misturadas, cada uma com o código do participante.', g: [{ notas: [b[0], a[1], c[0], a[0], b[1]] }] },
+  agrupadas: { d: 'as cinco anotações em três grupos por semelhança, ainda sem nome.', g: [{ notas: a }, { notas: b }, { notas: c }] },
+  nomeadas: { d: 'os grupos com nome em frase: “Não sei se estou vendo a versão certa”, “O silêncio me trava” e um que contradiz a ideia.', g: [{ nome: '“Não sei se estou vendo a versão certa”', notas: a }, { nome: '“O silêncio me trava”', notas: b }, { nome: 'Contradiz a ideia', notas: c }] },
+  ideias: { d: 'cinco problemas escritos em silêncio, sem autor.', g: [{ notas: ['Agenda difícil de achar', 'Reserva pede login', 'Site lento', 'Fotos antigas', 'Não dá para cancelar'] }] },
+  votos: { d: 'os mesmos problemas com votos: Reserva pede login recebe 5, Agenda difícil de achar 4, os outros 0 ou 1.', g: [{ notas: [['Agenda difícil de achar', 4], ['Reserva pede login', 5], ['Site lento', 1], ['Fotos antigas', 0], ['Não dá para cancelar', 1]] }] },
+  decisao: { d: 'Agenda difícil de achar foi escolhida pelo decisor, com o motivo escrito; Reserva pede login fica para depois.', g: [{ nome: 'Fazemos agora', notas: [['Agenda difícil de achar', 4]], destaque: true }, { nome: 'Em seguida', notas: [['Reserva pede login', 5]] }] },
+};
+const cena = cenas[estado];
+if (!cena) throw new Error(`Estado desconhecido: ${estado}`);
+---
+<div class="tela" data-prumo="claro" role="img" aria-label={`Mural: ${cena.d}`}>
+  <div class:list={['mural', { junto: cena.g.length === 1 }]}>
+    {cena.g.map((g, i) => <div class:list={['grupo', { destaque: g.destaque }]}>{g.nome && <strong>{marcas && <b class="marca">{i + 1}</b>}{g.nome}</strong>}<div class="notas">{g.notas.map((n) => { const [t, v] = Array.isArray(n) ? n : [n, 0]; return <span class={`post c${i % 3}`}>{t}{v > 0 && <span class="votos">{'●'.repeat(v)}</span>}</span>; })}</div></div>)}
+    {estado === 'decisao' && <p>Motivo do decisor: sem achar o evento, ninguém chega à reserva.</p>}
+  </div>
+</div>
+<style>
+  .mural { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espaco-4); min-height: 210px; align-content: start; padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: #eceae5; color: #1c1917; font-size: 0.8125rem; line-height: 1.35; }
+  .junto { grid-template-columns: 1fr; }
+  .notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-2); }
+  .post { display: grid; align-content: space-between; gap: 6px; min-height: 74px; padding: 10px; background: #fde68a; box-shadow: 0 2px 5px rgb(0 0 0 / 0.16); }
+  .c1 { background: #bfdbfe; }
+  .c2 { background: #fecaca; }
+  .junto .post { background: #fde68a; }
+  .junto .post:nth-child(odd) { transform: rotate(-1.5deg); }
+  .junto .post:nth-child(even) { transform: rotate(1.2deg); }
+  .votos { color: #9a3412; letter-spacing: 2px; }
+  .destaque { padding: 8px; outline: 2px solid #9a3412; border-radius: 6px; }
+  p { grid-column: 1 / -1; font-weight: 600; }
+</style>

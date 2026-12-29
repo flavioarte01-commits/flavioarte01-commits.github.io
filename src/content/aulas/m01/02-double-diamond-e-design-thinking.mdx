@@ -1,0 +1,142 @@
+---
+modulo: 1
+ordem: 2
+titulo: "Double Diamond e Design Thinking"
+objetivo: "Saber quando abrir e quando fechar o problema, e usar os dois modelos sem virar teatro de post-it"
+situacao:
+  pergunta: "Você tem duas semanas para criar o gerador de propostas do Prumo. Opção A: começar já pelas telas. Opção B: passar 3 dias conversando com freelancers e clientes. Qual você escolhe, e o que faria você mudar de ideia?"
+  resposta: "Depende do que você já sabe. Se você não sabe como as propostas dão errado hoje, 3 dias descobrindo evitam duas semanas construindo a coisa errada. Se você já tem evidência recente e forte, pode encurtar a descoberta. O Double Diamond chama isso de primeiro losango: garantir que está resolvendo o problema certo antes de resolvê-lo bem."
+conceitos: [double-diamond, divergir-convergir, design-thinking]
+resumo:
+  - "O Double Diamond tem dois espaços: o do problema (Descobrir e Definir) e o da solução (Desenvolver e Entregar). Cada losango abre e depois fecha."
+  - "Divergir e convergir são momentos diferentes: primeiro gere sem julgar, depois escolha com critérios."
+  - "Os modelos são mapas, não receitas: o processo vai e volta sempre que você aprende algo que muda o problema."
+revisao: "Em que losango do Double Diamond o Prumo está hoje, e qual é o risco de pular para o outro?"
+quiz:
+  - pergunta: "Você está entrevistando freelancers para entender como eles montam propostas hoje. Em qual fase do Double Diamond você está?"
+    alternativas:
+      - texto: "Descobrir"
+        correta: true
+        explicacao: "Você está abrindo o entendimento do problema, sem ainda escolher qual problema atacar. É o início do primeiro losango."
+      - texto: "Definir"
+        explicacao: "Definir vem depois: é quando você fecha as descobertas num problema claro e priorizado."
+      - texto: "Desenvolver"
+        explicacao: "Desenvolver é gerar soluções. Aqui você ainda está entendendo o problema."
+      - texto: "Entregar"
+        explicacao: "Entregar é refinar e lançar uma solução já testada."
+  - pergunta: "O que significa “convergir” no Double Diamond?"
+    alternativas:
+      - texto: "Juntar o time numa sala para gerar o máximo de ideias, sem julgar nenhuma delas."
+        explicacao: "Isso é divergir: abrir possibilidades sem julgamento."
+      - texto: "Escolher, com critérios, o que levar adiante entre as possibilidades abertas."
+        correta: true
+        explicacao: "Convergir é fechar: sintetizar descobertas num problema ou escolher as soluções mais promissoras, usando critérios explícitos."
+      - texto: "Aprovar o layout final com o cliente."
+        explicacao: "Aprovação pode acontecer ao convergir, mas convergir é escolher com critério em qualquer fase, não só no fim."
+  - pergunta: "Qual losango responde a “estamos fazendo a coisa certa?”"
+    alternativas:
+      - texto: "O primeiro, do espaço do problema."
+        correta: true
+        explicacao: "Descobrir e Definir garantem que o problema escolhido é real e importante. O segundo losango cuida de fazer a coisa do jeito certo."
+      - texto: "O segundo, do espaço da solução."
+        explicacao: "O segundo losango garante que a solução funciona bem. Ele não salva um produto que resolve o problema errado."
+      - texto: "Nenhum: isso é responsabilidade só do gerente de produto."
+        explicacao: "Escolher o problema certo é trabalho do trio inteiro, e o design tem papel central com a pesquisa."
+  - pergunta: "Qual crítica ao Design Thinking é mais bem fundamentada?"
+    alternativas:
+      - texto: "As etapas estão na ordem errada e deveriam ser trocadas por um processo fixo, igual para todos os projetos."
+        explicacao: "As etapas descrevem bem atividades reais de design. As críticas costumam mirar a execução."
+      - texto: "Muitas empresas fazem o ritual (workshops e post-its) sem pesquisa real nem teste, e chamam isso de processo."
+        correta: true
+        explicacao: "É o chamado “teatro do design thinking”. O valor está em falar com pessoas reais e testar; sem isso, sobra só a encenação."
+      - texto: "Design Thinking só serve para produtos físicos."
+        explicacao: "Ele é usado em serviços, produtos digitais e até políticas públicas."
+      - texto: "Ele é linear demais para funcionar."
+        explicacao: "Os próprios autores dizem que as etapas não são lineares. Tratá-las como sequência rígida é erro de quem aplica."
+fontes:
+  - titulo: "Design Council: The Double Diamond"
+    url: "https://www.designcouncil.org.uk/our-resources/the-double-diamond/"
+  - titulo: "Nielsen Norman Group: Design Thinking 101"
+    url: "https://www.nngroup.com/articles/design-thinking/"
+  - titulo: "Natasha Jen, “Design Thinking is Bullsh*t” (palestra, 99U, 2017)"
+---
+
+## Conceito central
+
+O <Termo id="double-diamond">Double Diamond</Termo>, criado pelo Design Council britânico em 2005, divide o trabalho em dois espaços e quatro fases.
+
+<Quadrantes titulo={"Abrir e fechar, duas vezes"} itens={[{"titulo": "1. Descobrir ↔", "texto": "Muitas perguntas, muitas fontes"}, {"titulo": "2. Definir →←", "texto": "Um problema escolhido", "destaque": true}, {"titulo": "3. Desenvolver ↔", "texto": "Muitas ideias"}, {"titulo": "4. Entregar →←", "texto": "Uma solução refinada", "destaque": true}]} />
+
+<Diagrama tipo="duplo-diamante" titulo="Double Diamond" />
+
+O formato de losango mostra o movimento de <Termo id="divergir-convergir">divergir e convergir</Termo>:
+
+- **Divergir (abrir):** gerar muitas possibilidades sem julgar. Ouvir muitas pessoas, rascunhar muitas ideias.
+- **Convergir (fechar):** escolher com critérios. Sintetizar em um problema, escolher as poucas ideias que vão ser testadas.
+
+Você já faz isso na criação: rafes e geração de alternativas (diverge), depois o comitê escolhe (converge). A novidade aqui é fazer isso **também com o problema**, e não só com a solução.
+
+### E o Design Thinking?
+
+<Termo id="design-thinking">Design Thinking</Termo> é uma forma de resolver problemas centrada em pessoas, popularizada pela IDEO e pela d.school de Stanford. O modelo da d.school tem cinco etapas, que se encaixam no Double Diamond:
+
+| Double Diamond | Design Thinking (d.school) |
+|---|---|
+| Descobrir | Empatizar |
+| Definir | Definir |
+| Desenvolver | Idear e Prototipar |
+| Entregar | Testar (e implementar) |
+
+Os dois descrevem o mesmo raciocínio com nomes diferentes. Use o que fizer mais sentido para quem está ouvindo.
+
+<Nota tipo="debate" titulo="O “teatro de post-its”">
+  <p>Em 2017, a designer Natasha Jen (Pentagram) criticou o Design Thinking por ter virado um ritual de workshop sem crítica, sem pesquisa e sem teste. A crítica é sobre a execução, não sobre a ideia: um workshop sem contato com usuários reais é encenação.</p>
+</Nota>
+
+Em que fase cada atividade costuma cair?
+
+<Classificar id="diamante" titulo="abrir ou fechar?" grupos={["Descobrir", "Definir", "Desenvolver", "Entregar"]} itens={[{"t": "Ler as reclamações da padaria nas lojas de aplicativos.", "g": 0, "p": "Você ainda abre: junta sinais do problema, sem escolher."}, {"t": "Escrever em uma frase o problema que o time vai atacar.", "g": 1, "p": "Fecha o primeiro losango: uma escolha."}, {"t": "Rascunhar oito jeitos de avisar que o pão está pronto.", "g": 2, "p": "Abre de novo, agora em soluções."}, {"t": "Corrigir o aviso depois de avaliar o protótipo.", "g": 3, "p": "Fecha o segundo losango: refina uma solução."}]} />
+
+## Por que importa na prática
+
+- **Evita resolver o problema errado.** O erro mais caro em produto não é uma tela ruim; é construir com perfeição algo de que ninguém precisa.
+- **Dá vocabulário para vender e escopar.** Num projeto para cliente, cada losango pode virar uma fase da proposta: “Descoberta (2 semanas)” e “Solução (4 semanas)”. O cliente entende por que pagar antes de ver telas.
+- **Organiza o time.** Em empresas, saber em qual losango o projeto está evita discutir cor de botão quando nem o problema está claro.
+
+## Exemplo real
+
+**Airbnb, 2009.** Os fundadores perceberam que os anúncios em Nova York não vendiam. Em vez de mexer no site, foram até lá, se hospedaram com anfitriões e notaram que as fotos dos apartamentos eram ruins. Alugaram uma câmera e fotografaram os imóveis eles mesmos. Segundo Joe Gebbia, cofundador, a receita semanal da cidade dobrou pouco depois.
+
+Lendo com o Double Diamond:
+
+- **Descobrir:** sair do escritório e ver o problema de perto.
+- **Definir:** o problema era de confiança e apresentação, não de preço nem de site.
+- **Desenvolver:** testar a solução da forma mais barata possível, com uma câmera e eles mesmos.
+- **Entregar:** depois de comprovado, o teste virou um programa de fotografia profissional para anfitriões.
+
+## Erro comum
+
+Pular direto para o segundo losango. Isso acontece muito em agência, porque o cliente já chega com a solução pronta.
+
+<CertoErrado
+  titulo="Começo de projeto"
+  errado="O cliente pediu um app de agendamento. Começo pelas telas e ajusto nas revisões."
+  certo="Antes de desenhar, faço uma descoberta curta: como agendam hoje, onde perdem clientes, o que precisa mudar. Depois decido se o app é mesmo a resposta."
+  porque="Às vezes a resposta é um link de agenda ou uma mensagem automática no WhatsApp. Descobrir isso cedo custa dias; descobrir tarde custa o projeto inteiro."
+/>
+
+O erro oposto também existe: tratar o modelo como uma receita linear, preenchendo todas as fases por obrigação. Se um teste mostra que o problema era outro, você **volta** para o primeiro losango. O Design Council deixou isso explícito ao atualizar o modelo em 2019.
+
+## Aplicação no Prumo
+
+O Prumo ainda não existe, então você está no começo do primeiro losango, **Descobrir**, mesmo que já tenha telas na cabeça. O Módulo 2 inteiro acontece aqui.
+
+<FacaAgora
+  id="1.2"
+  tempo="8 min"
+  tarefa="Faça duas listas. Na primeira, “O que eu acho que sei sobre como freelancers montam propostas e lidam com clientes”. Na segunda, “O que eu preciso descobrir”. Escreva pelo menos 5 itens em cada e marque com ★ o item da segunda lista que, se você estiver errado, mais atrapalha o produto."
+  gabarito="Exemplo de ★: “Freelancers aceitam uma proposta gerada por IA como ponto de partida”. É um bom candidato porque o produto inteiro depende disso e hoje a única evidência é a intuição de quem teve a ideia."
+  dica="Seja honesto: muito do que está na primeira lista provavelmente é a sua experiência pessoal, não evidência sobre outras pessoas."
+/>
+
+O item marcado com ★ é um candidato à sua **suposição mais arriscada**, assunto da próxima aula.

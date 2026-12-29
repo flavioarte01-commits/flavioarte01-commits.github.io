@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import LeiUX from '../components/LeiUX.astro';
+import Nota from '../components/Nota.astro';
+import leis from '../data/leis.json';
+---
+
+<Base titulo="Leis de UX">
+  <div class="pagina">
+    <header>
+      <h1>Leis de UX</h1>
+      <p class="suave intro">
+        Princípios da psicologia que ajudam a prever como as pessoas usam interfaces. Você estuda cada uma a fundo no Módulo 6. Use esta página como consulta rápida.
+      </p>
+    </header>
+    <Nota tipo="atencao" titulo="São heurísticas, não leis da física">
+      <p>Elas vêm de experimentos em contextos específicos. Use como ponto de partida e confirme com teste quando a decisão for importante.</p>
+    </Nota>
+    <div class="grade">
+      {leis.map((l) => <LeiUX id={l.id} />)}
+    </div>
+    <p class="suave fonte">Referência de organização: Jon Yablonski, <a href="https://lawsofux.com/" target="_blank" rel="noopener noreferrer">Laws of UX</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .pagina {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .intro {
+    margin-top: var(--espaco-2);
+    max-width: 70ch;
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--espaco-4);
+  }
+  .fonte {
+    margin-top: var(--espaco-6);
+    font-size: var(--texto-xs);
+  }
+</style>

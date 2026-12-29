@@ -1,0 +1,123 @@
+---
+{
+  "modulo": 10,
+  "ordem": 7,
+  "titulo": "Tabelas, filtros e CRM",
+  "objetivo": "Desenhar telas densas e usáveis",
+  "situacao": {
+    "pergunta": "A lista de clientes do Prumo tem 340 linhas. A pessoa quer cobrar todos que estão com pagamento atrasado há mais de 30 dias. Quantos cliques isso leva hoje?",
+    "resposta": "Se ela precisa abrir cliente por cliente, centenas. Telas densas pedem ferramentas de lista: filtro, ordenação e ação em massa. Com elas, a tarefa vira três passos: filtrar, selecionar todos e agir."
+  },
+  "conceitos": [
+    "tabela-de-dados",
+    "filtro",
+    "acao-em-massa"
+  ],
+  "resumo": [
+    "Tabelas servem a 4 tarefas: achar, comparar, ver ou editar e agir.",
+    "Texto à esquerda, números à direita, cabeçalho fixo.",
+    "Filtro mostra o que está ativo; ação em massa aparece ao selecionar."
+  ],
+  "revisao": "Que filtros e ações em massa a lista de clientes do Prumo precisa?",
+  "quiz": [
+    {
+      "pergunta": "Como alinhar uma coluna de valores numa tabela?",
+      "alternativas": [
+        {
+          "texto": "Centralizada",
+          "correta": false,
+          "explicacao": "Dificulta comparar a ordem de grandeza."
+        },
+        {
+          "texto": "À esquerda, como o texto",
+          "correta": false,
+          "explicacao": "Desalinha as casas."
+        },
+        {
+          "texto": "À direita, com números tabulares",
+          "correta": true,
+          "explicacao": "As casas decimais se alinham e a comparação fica fácil."
+        }
+      ]
+    },
+    {
+      "pergunta": "Depois de aplicar filtros, o que a tela precisa mostrar?",
+      "alternativas": [
+        {
+          "texto": "Nada; o resultado filtrado já mostra que o filtro funcionou",
+          "correta": false,
+          "explicacao": "Filtro escondido gera confusão."
+        },
+        {
+          "texto": "Quais filtros estão ativos e como limpá-los",
+          "correta": true,
+          "explicacao": "Sem isso, a pessoa acha que os dados sumiram."
+        },
+        {
+          "texto": "Um tutorial de filtros",
+          "correta": false,
+          "explicacao": "Basta mostrar o estado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando a barra de ação em massa deve aparecer?",
+      "alternativas": [
+        {
+          "texto": "Quando há itens selecionados",
+          "correta": true,
+          "explicacao": "Aparece no momento em que faz sentido."
+        },
+        {
+          "texto": "Sempre, fixa no topo",
+          "correta": false,
+          "explicacao": "Ocupa espaço e confunde sem seleção."
+        },
+        {
+          "texto": "Nunca; ação é sempre item a item",
+          "correta": false,
+          "explicacao": "Seria lento em listas grandes."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Nielsen Norman Group, Data Tables: Four Major User Tasks"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Uma <Termo id="tabela-de-dados">tabela de dados</Termo> serve a quatro tarefas, segundo a NN/g: achar registros, comparar dados, ver ou editar um item e agir sobre registros. Cada uma pede um recurso:
+
+<Quadro titulo={"Tarefa → recurso"} colunas={[{"titulo": "Achar", "notas": ["Busca", "Filtros"]}, {"titulo": "Comparar", "notas": ["Ordenação", "Números alinhados"]}, {"titulo": "Ver ou editar", "notas": ["Linha clicável", "Painel de detalhe"]}, {"titulo": "Agir", "notas": ["Ação na linha", "Ação em massa"]}]} />
+
+O <Termo id="filtro">filtro</Termo> precisa mostrar o que está ativo. A <Termo id="acao-em-massa">ação em massa</Termo> aparece quando algo é selecionado:
+
+<Diagrama tipo={"fluxo"} titulo={"Cobrar todos os atrasados"} passos={[{"titulo": "Filtrar", "texto": "Atrasado > 30 dias"}, {"titulo": "Ver", "texto": "12 clientes, chips ativos"}, {"titulo": "Selecionar", "texto": "todos de uma vez"}, {"titulo": "Agir", "texto": "Revisar lembretes"}]} />
+
+<Nota tipo="dica" titulo="Detalhes que fazem diferença">Cabeçalho fixo ao rolar; texto à esquerda e números à direita; primeira coluna com o nome, que identifica a linha; e estado vazio próprio para filtro sem resultado (“Nenhum cliente com esses filtros. Limpar filtros”).</Nota>
+
+Experimente as quatro tarefas numa tabela só:
+
+<TabelaAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** quase todo produto tem uma tela de lista; ela é onde a pessoa passa mais tempo.
+- **Em empresa:** sistemas internos e B2B são feitos de tabelas; desenhar bem tela densa é habilidade valorizada e rara.
+
+## Exemplo real
+
+**Gmail e a ação em massa.** No Gmail, você marca a caixa de seleção de várias conversas e a barra do topo troca para ações em lote: arquivar, excluir, marcar como lido. Ao selecionar tudo, ele oferece selecionar também as conversas das outras páginas. É o padrão que milhões de pessoas já conhecem, e por isso, pela Lei de Jakob, vale repetir em listas de produto.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Mostrar 340 linhas sem filtro, com ações só dentro de cada cliente."} certo={"Filtros visíveis, ordenação por coluna e ação em massa ao selecionar."} porque={"Lista grande sem ferramentas transforma uma tarefa em centenas de cliques."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"10.7"} tempo={"10 min"} tarefa={"Desenhe em texto a lista de clientes do Prumo: as colunas, 3 filtros, a ordenação padrão, o estado de filtro sem resultado e a ação em massa principal."} dica={"Comece pela tarefa mais frequente: cobrar e acompanhar propostas."} gabarito={"Colunas: nome (fixa, à esquerda), situação (chip com ícone e texto), propostas abertas, a receber (R$, à direita, tabular), último contato. Filtros: situação (em dia, vence em breve, atrasado), período sem contato, valor a receber. Ordenação padrão: maior valor atrasado primeiro. Filtro sem resultado: “Nenhum cliente com esses filtros.” [Limpar filtros]. Ação em massa: “Revisar lembretes de cobrança”, sempre com aprovação antes do envio (aula 4.5)."} />

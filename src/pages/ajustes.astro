@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Ajustes">
+  <div class="pagina">
+    <h1>Ajustes</h1>
+
+    <section class="cartao" aria-labelledby="voce-t">
+      <h2 id="voce-t">Você e seu ritmo</h2>
+      <p class="suave">Vale só neste aparelho.</p>
+      <div class="linha">
+        <label>Seu nome <input class="campo" id="nome" maxlength="30" autocomplete="given-name" /></label>
+        <label>Aulas por semana
+          <select class="campo" id="ritmo">
+            <option value="3">3 (recomendado)</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+      </div>
+      <p class="suave retorno" id="voce-msg" aria-live="polite"></p>
+    </section>
+
+    <section class="cartao" aria-labelledby="app-t">
+      <h2 id="app-t">Usar como app</h2>
+      <p class="suave">Depois de instalado, o curso abre com ícone próprio e funciona sem internet.</p>
+      <button class="botao botao--primario" type="button" id="instalar" hidden>Instalar neste aparelho</button>
+      <ul class="suave">
+        <li><strong>Android ou computador:</strong> no menu do Chrome ou Edge, escolha “Instalar app”.</li>
+        <li><strong>iPhone:</strong> no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”.</li>
+      </ul>
+    </section>
+
+    <section class="cartao" aria-labelledby="inicio-t">
+      <h2 id="inicio-t">Início do cronograma</h2>
+      <p class="suave">Mude se for começar em outra data. Use um sábado: as semanas vão de sábado a sexta.</p>
+      <form class="linha" id="form-inicio">
+        <label class="visualmente-oculto" for="inicio">Data de início</label>
+        <input class="campo" type="date" id="inicio" required />
+        <button class="botao" type="submit">Salvar data</button>
+        <button class="botao botao--fantasma" type="button" id="inicio-padrao">Começar nesta semana</button>
+      </form>
+      <p class="suave retorno" id="inicio-msg" aria-live="polite"></p>
+    </section>
+
+    <section class="cartao" aria-labelledby="backup-t">
+      <h2 id="backup-t">Backup do progresso</h2>
+      <p class="suave">
+        Seu progresso fica só neste navegador. Exporte de vez em quando. O arquivo <code>progresso.json</code>, salvo na pasta do projeto, também leva status e respostas para as notas do Obsidian.
+      </p>
+      <div class="linha">
+        <button class="botao botao--primario" type="button" id="exportar">Exportar progresso.json</button>
+        <label class="botao">
+          Importar arquivo
+          <input type="file" accept="application/json,.json" id="importar" class="visualmente-oculto" />
+        </label>
+      </div>
+      <p class="suave retorno" id="backup-msg" aria-live="polite"></p>
+    </section>
+
+    <section class="cartao perigo" aria-labelledby="zerar-t">
+      <h2 id="zerar-t">Apagar progresso</h2>
+      <p class="suave">Remove aulas concluídas, respostas, flashcards e sequência deste navegador. Exporte antes se quiser guardar.</p>
+      <button class="botao" type="button" id="zerar">Apagar todo o progresso…</button>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { CHAVE, ler, salvar, type Estado } from '../lib/estado';
+  import { INICIO_PADRAO } from '../lib/cronograma';
+  import { dataISO, deISO, longa, sabadoAnterior } from '../lib/datas';
+  import { avisar } from '../lib/cliente';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const campo = $<HTMLInputElement>('inicio');
+  campo.value = ler().inicio ?? INICIO_PADRAO;
+
+  $<HTMLFormElement>('form-inicio').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = campo.value;
+    if (deISO(v).getDay() !== 6) {
+      $('inicio-msg').textContent = `${longa(v)} não é sábado. Escolha um sábado para as semanas baterem com a rotina.`;
+      campo.focus();
+      return;
+    }
+    const e = ler();
+    e.inicio = v === INICIO_PADRAO ? undefined : v;
+    salvar(e);
+    $('inicio-msg').textContent = `Salvo. O curso começa em ${longa(v)}.`;
+  });
+  $('inicio-padrao').addEventListener('click', () => {
+    const e = ler();
+    e.inicio = sabadoAnterior(dataISO());
+    salvar(e);
+    campo.value = e.inicio;
+    $('inicio-msg').textContent = 'O cronograma agora começa nesta semana.';
+  });
+
+  const nome = $<HTMLInputElement>('nome');
+  const ritmo = $<HTMLSelectElement>('ritmo');
+  nome.value = ler().nome ?? '';
+  ritmo.value = String(ler().ritmo ?? 3);
+  [nome, ritmo].forEach((x) =>
+    x.addEventListener('change', () => {
+      const e = ler();
+      e.nome = nome.value.trim() || undefined;
+      e.ritmo = Number(ritmo.value) === 3 ? undefined : Number(ritmo.value);
+      salvar(e);
+      $('voce-msg').textContent = 'Salvo.';
+    }),
+  );
+
+  const instalar = $<HTMLButtonElement>('instalar');
+  const mostrar = () => (instalar.hidden = !(window as any).pedirInstalacao);
+  mostrar();
+  window.addEventListener('pode-instalar', mostrar);
+  instalar.addEventListener('click', async () => {
+    await (window as any).pedirInstalacao?.prompt();
+    delete (window as any).pedirInstalacao;
+    mostrar();
+  });
+
+  $('exportar').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ exportadoEm: new Date().toISOString(), ...ler() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'progresso.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    $('backup-msg').textContent = `Exportado em ${dataISO().split('-').reverse().join('/')}. Mova o arquivo para a pasta do projeto antes de rodar o sync-obsidian.`;
+  });
+
+  $<HTMLInputElement>('importar').addEventListener('change', async (ev) => {
+    const f = (ev.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try {
+      const dados = JSON.parse(await f.text()) as Estado & { exportadoEm?: string };
+      if (dados.versao !== 1 || typeof dados.concluidas !== 'object') throw new Error();
+      if (!confirm('Substituir o progresso atual por este arquivo?')) return;
+      delete dados.exportadoEm;
+      salvar(dados);
+      $('backup-msg').textContent = `Importado: ${Object.keys(dados.concluidas).length} aulas concluídas, ${Object.keys(dados.cards).length} flashcards.`;
+      campo.value = dados.inicio ?? INICIO_PADRAO;
+    } catch {
+      $('backup-msg').textContent = 'Esse arquivo não parece um progresso exportado por este site.';
+    }
+  });
+
+  $('zerar').addEventListener('click', () => {
+    if (!confirm('Apagar todo o progresso deste navegador? Isso não pode ser desfeito.')) return;
+    localStorage.removeItem(CHAVE);
+    salvar(ler());
+    campo.value = INICIO_PADRAO;
+    avisar('Progresso apagado.');
+  });
+</script>
+
+<style>
+  .pagina {
+    max-width: 720px;
+    margin: 0 auto;
+    display: grid;
+    gap: var(--espaco-5);
+  }
+  h2 {
+    font-size: var(--texto-md);
+  }
+  .cartao > p {
+    margin-top: var(--espaco-2);
+    font-size: var(--texto-sm);
+  }
+  .linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-4);
+  }
+  .linha .campo {
+    width: auto;
+  }
+  .retorno {
+    min-height: 1.4em;
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-xs);
+  }
+  .perigo #zerar {
+    margin-top: var(--espaco-4);
+    color: var(--erro);
+  }
+  label.botao:focus-within {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+</style>

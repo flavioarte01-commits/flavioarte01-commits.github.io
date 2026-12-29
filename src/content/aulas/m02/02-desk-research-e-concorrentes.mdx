@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 2,
+  "ordem": 2,
+  "titulo": "Desk research e concorrentes",
+  "objetivo": "Aproveitar o que já existe e achar lacunas",
+  "situacao": {
+    "pergunta": "Antes de entrevistar, você tem 1 hora para pesquisar sem falar com ninguém. O que procura?",
+    "resposta": "Um designer experiente procura o que as pessoas já dizem espontaneamente: avaliações ruins de ferramentas de proposta e de gestão para freelancers, discussões em comunidades de freelancers e como concorrentes resolvem a primeira tarefa. O objetivo é chegar às entrevistas com perguntas melhores."
+  },
+  "conceitos": [
+    "desk-research",
+    "analise-de-concorrentes",
+    "substituto"
+  ],
+  "resumo": [
+    "Desk research usa o que já existe para você não perguntar o óbvio.",
+    "Compare concorrentes por tarefas, não por lista de funcionalidades.",
+    "Seu maior concorrente pode ser o WhatsApp com uma planilha."
+  ],
+  "revisao": "Qual tarefa você vai comparar entre os concorrentes do Prumo, e quais são os substitutos?",
+  "quiz": [
+    {
+      "pergunta": "Para que serve a desk research antes das entrevistas?",
+      "alternativas": [
+        {
+          "texto": "Chegar com perguntas melhores e não perguntar o que já se sabe",
+          "correta": true,
+          "explicacao": "Ela prepara a pesquisa primária e economiza o tempo dos participantes."
+        },
+        {
+          "texto": "Substituir as entrevistas quando o prazo ou o orçamento está apertado",
+          "correta": false,
+          "explicacao": "Ela traz o que outros já publicaram, não o contexto do seu público."
+        },
+        {
+          "texto": "Copiar o fluxo do líder de mercado",
+          "correta": false,
+          "explicacao": "Copiar sem entender o problema leva junto as falhas."
+        }
+      ]
+    },
+    {
+      "pergunta": "Numa análise de concorrentes para UX, o que comparar?",
+      "alternativas": [
+        {
+          "texto": "Quantas funcionalidades cada um tem",
+          "correta": false,
+          "explicacao": "Mais funcionalidades não significa resolver melhor."
+        },
+        {
+          "texto": "A qualidade da identidade visual",
+          "correta": false,
+          "explicacao": "Importa pouco para descobrir onde a experiência falha."
+        },
+        {
+          "texto": "Como cada um leva o usuário a concluir a mesma tarefa",
+          "correta": true,
+          "explicacao": "A tarefa mostra atrito, clareza e lacunas."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um freelancer organiza clientes no WhatsApp e numa planilha. Isso é:",
+      "alternativas": [
+        {
+          "texto": "Irrelevante, pois não é um software de CRM",
+          "correta": false,
+          "explicacao": "Ignorar o substituto é o erro mais comum."
+        },
+        {
+          "texto": "Um concorrente substituto",
+          "correta": true,
+          "explicacao": "É como ele resolve o problema hoje, e é isso que você precisa superar."
+        },
+        {
+          "texto": "Prova de que ele não tem o problema",
+          "correta": false,
+          "explicacao": "Gambiarra costuma ser sinal de problema real."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Netflix, carta aos acionistas do 4º trimestre de 2018"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="desk-research">Desk research</Termo> é pesquisar o que já existe. Boas fontes:
+
+<Quadro titulo={"Quem disputa com o gerador de propostas"} colunas={[{"titulo": "Direto", "notas": ["Ferramenta de propostas para criativos"]}, {"titulo": "Indireto", "notas": ["Gerador de documentos genérico", "Editor de texto com modelos"]}, {"titulo": "Substituto", "notas": ["Proposta antiga copiada", "Planilha", "WhatsApp"]}]} />
+
+- avaliações de apps (leia as de 2 e 3 estrelas, que costumam explicar o motivo);
+- comunidades e fóruns do seu público;
+- relatórios do setor (confira quem pagou e quando);
+- o que você já tem: e-mails, mensagens e propostas antigas.
+
+A <Termo id="analise-de-concorrentes">análise de concorrentes</Termo> responde: como outros resolvem a mesma tarefa, e onde falham?
+
+| Tipo | No seu caso |
+|---|---|
+| Direto | Ferramentas de gestão para criativos |
+| Indireto | CRMs genéricos, geradores de documento |
+| <Termo id="substituto">Substituto</Termo> | WhatsApp, planilha, reunião, memória |
+
+<Diagrama tipo="fluxo" titulo="Análise em 4 passos" passos={[{ titulo: "Escolha a tarefa", texto: "Ex.: criar uma proposta a partir de um pedido" }, { titulo: "Escolha 3 a 4", texto: "Inclua um substituto" }, { titulo: "Faça a tarefa", texto: "Capture telas e anote atritos" }, { titulo: "Ache a lacuna", texto: "O que ninguém resolve bem?" }]} />
+
+Treine com outro produto, um app de marmitas:
+
+<Classificar id="concorrentes" titulo="que tipo de concorrente é?" grupos={["Direto", "Indireto", "Substituto"]} itens={[{"t": "Outro app de marmitas da mesma cidade.", "g": 0, "p": "Mesma tarefa, mesmo tipo de solução."}, {"t": "Um app de entrega de restaurantes.", "g": 1, "p": "Resolve a mesma fome de um jeito mais amplo."}, {"t": "Cozinhar no domingo e congelar.", "g": 2, "p": "Não é produto, mas é o que muita gente faz no lugar."}, {"t": "Pular o almoço.", "g": 2, "p": "“Não fazer nada” também concorre, e costuma ser forte."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** evita que o time “descubra” algo que o suporte já sabia.
+
+## Exemplo real
+
+**Netflix.** Em carta aos acionistas, a empresa escreveu que competia mais com o jogo Fortnite do que com a HBO. A disputa real era pelo tempo livre das pessoas, não só entre serviços de vídeo.
+
+## Erro comum
+
+<CertoErrado titulo="Como registrar um concorrente" errado="Ferramenta X: tem CRM, IA, relatórios e app. Design moderno." certo="Ferramenta X: para criar uma proposta são 3 telas e 14 campos obrigatórios; não aceita colar a mensagem do cliente." porque="A segunda versão aponta atrito e oportunidade. A primeira é catálogo." />
+
+## Aplicação no Prumo
+
+<FacaAgora id="2.2" tempo="10 min" tarefa="Pense na última proposta que você montou. Anote a ferramenta usada, o passo que mais travou e um substituto que você usou sem perceber." dica="WhatsApp, bloco de notas e memória contam." gabarito="Ferramenta: documento copiado do projeto anterior. Travou: definir escopo e preço sem saber direito o que o cliente queria. Substituto: rolar a conversa no WhatsApp." />

@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 10,
+  "ordem": 3,
+  "titulo": "Tipografia para interface",
+  "objetivo": "Escala legível e funcional",
+  "situacao": {
+    "pergunta": "O painel do Prumo usa uma fonte display linda em 13 px para os valores das propostas. Os números parecem dançar na coluna. O que mudar?",
+    "resposta": "Fonte de interface precisa ser legível em tamanho pequeno, e números em coluna pedem algarismos de mesma largura. Troque por uma fonte de texto com números tabulares e reserve a display para títulos grandes, se houver."
+  },
+  "conceitos": [
+    "escala-tipografica",
+    "comprimento-de-linha",
+    "numeros-tabulares"
+  ],
+  "resumo": [
+    "Use poucos tamanhos, numa escala definida.",
+    "Corpo de texto em torno de 16 px na web, com altura de linha confortável.",
+    "Números em tabela usam algarismos tabulares, alinhados à direita."
+  ],
+  "revisao": "Que tamanhos de texto o Prumo precisa, e onde ele usa números tabulares?",
+  "quiz": [
+    {
+      "pergunta": "Por que usar números tabulares numa coluna de valores?",
+      "alternativas": [
+        {
+          "texto": "Todos os algarismos têm a mesma largura, e as casas se alinham",
+          "correta": true,
+          "explicacao": "Facilita comparar valores de cima para baixo."
+        },
+        {
+          "texto": "São mais bonitos",
+          "correta": false,
+          "explicacao": "O motivo é funcional."
+        },
+        {
+          "texto": "Ocupam menos espaço, e a coluna pode ficar mais estreita na tela",
+          "correta": false,
+          "explicacao": "Não necessariamente."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual comprimento de linha é mais confortável para ler um texto corrido?",
+      "alternativas": [
+        {
+          "texto": "150 caracteres",
+          "correta": false,
+          "explicacao": "Linhas longas cansam e fazem perder a próxima linha."
+        },
+        {
+          "texto": "15 caracteres",
+          "correta": false,
+          "explicacao": "Linhas curtas demais quebram a leitura."
+        },
+        {
+          "texto": "Entre 45 e 75 caracteres",
+          "correta": true,
+          "explicacao": "Referência clássica da tipografia, citada por Bringhurst."
+        }
+      ]
+    },
+    {
+      "pergunta": "Pela WCAG (nível AA), qual é o contraste mínimo de texto normal com o fundo?",
+      "alternativas": [
+        {
+          "texto": "2:1",
+          "correta": false,
+          "explicacao": "Abaixo do mínimo."
+        },
+        {
+          "texto": "4,5:1",
+          "correta": true,
+          "explicacao": "Texto grande pode ter 3:1."
+        },
+        {
+          "texto": "10:1",
+          "correta": false,
+          "explicacao": "É mais que o exigido."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Robert Bringhurst, Elementos do estilo tipográfico"
+    },
+    {
+      "titulo": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "titulo": "Apple, Human Interface Guidelines: Typography",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Tipografia de interface é tipografia de leitura rápida. Comece por uma <Termo id="escala-tipografica">escala tipográfica</Termo> curta:
+
+<Quadro titulo={"Escala mínima de um produto"} colunas={[{"titulo": "Título da tela", "notas": ["24 a 32 px", "Peso forte"]}, {"titulo": "Título de seção", "notas": ["18 a 20 px", "Peso médio"]}, {"titulo": "Corpo", "notas": ["16 px na web", "Altura de linha ~1,5"]}, {"titulo": "Apoio", "notas": ["12 a 14 px", "Rótulos e legendas"]}]} />
+
+Em texto corrido, cuide do <Termo id="comprimento-de-linha">comprimento de linha</Termo>: entre 45 e 75 caracteres é a referência clássica. Mais que isso, o olho se perde ao voltar; menos, a leitura fica picotada. Em dados, use <Termo id="numeros-tabulares">números tabulares</Termo>:
+
+<Formula titulo={"Coluna de valores legível"} pecas={[{"rotulo": "Algarismos", "texto": "tabulares"}, {"rotulo": "Alinhamento", "texto": "à direita"}, {"rotulo": "Casas", "texto": "sempre as mesmas"}, {"rotulo": "Unidade", "texto": "no cabeçalho, não em cada linha"}]} />
+
+<Nota tipo="atencao" titulo="Contraste é regra, não gosto">A WCAG pede contraste mínimo de 4,5:1 para texto normal e 3:1 para texto grande. Cinza-claro elegante sobre fundo escuro costuma reprovar.</Nota>
+
+Mexa e compare:
+
+<TipoAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** tipografia funcional é onde quem vem do gráfico mais se destaca, desde que troque expressão por legibilidade no texto pequeno.
+- **Em empresa:** a escala vira token, e cada tamanho novo precisa de um motivo.
+
+## Exemplo real
+
+**Dynamic Type, da Apple.** No iPhone, a pessoa pode aumentar ou diminuir o tamanho do texto do sistema, e apps bem feitos acompanham. A Apple orienta usar os estilos de texto do sistema para isso funcionar. A lição para qualquer produto: o tamanho do texto não é fixo como num impresso; o layout precisa aguentar letras maiores.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Usar a fonte display da marca em todos os tamanhos, inclusive em tabelas."} certo={"Usar a display só em títulos grandes e uma fonte de texto legível no resto."} porque={"Fonte expressiva em tamanho pequeno vira ruído."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"10.3"} tempo={"10 min"} tarefa={"Monte a escala tipográfica do Prumo com no máximo 5 tamanhos e diga onde cada um é usado. Depois escolha como os valores em reais aparecem na lista de propostas."} dica={"Pense em título da tela, seção, corpo, apoio e número de destaque."} gabarito={"Exemplo: 32 (número de destaque no painel), 24 (título da tela), 18 (título de seção e de card), 16 (corpo e campos), 13 (rótulos e datas). Valores: algarismos tabulares, alinhados à direita, sempre com duas casas, e “R$” no cabeçalho da coluna."} />

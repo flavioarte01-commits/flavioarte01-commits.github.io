@@ -1,0 +1,134 @@
+---
+{
+  "modulo": 2,
+  "ordem": 5,
+  "titulo": "Conduzir a entrevista",
+  "objetivo": "Ouvir, aprofundar e não vender a ideia",
+  "situacao": {
+    "pergunta": "No meio da entrevista, a pessoa diz: “Ah, brief é sempre um caos”. O que você faz?",
+    "resposta": "Não concorde nem apresente sua solução. Peça o caso concreto: “me conta o último caos”. Depois faça silêncio. “Caos” pode significar prazo, preço, aprovação ou arquivo perdido, e cada um leva a um produto diferente."
+  },
+  "conceitos": [
+    "entrevista-com-usuarios",
+    "sondagem",
+    "saturacao"
+  ],
+  "resumo": [
+    "Fale pouco: o participante deve ocupar quase toda a conversa.",
+    "Aprofunde generalizações pedindo o último caso concreto.",
+    "Pare quando um perfil deixa de trazer temas novos."
+  ],
+  "revisao": "Que frase vaga você vai ouvir nas entrevistas e como vai aprofundá-la?",
+  "quiz": [
+    {
+      "pergunta": "A pessoa fica em silêncio pensando. Melhor atitude?",
+      "alternativas": [
+        {
+          "texto": "Esperar alguns segundos",
+          "correta": true,
+          "explicacao": "O silêncio costuma trazer a parte mais sincera."
+        },
+        {
+          "texto": "Sugerir uma resposta para ajudar",
+          "correta": false,
+          "explicacao": "Você passa a ouvir a própria hipótese."
+        },
+        {
+          "texto": "Passar para a próxima pergunta",
+          "correta": false,
+          "explicacao": "Corta a lembrança no meio."
+        }
+      ]
+    },
+    {
+      "pergunta": "Ela pergunta: “o que você está criando?”",
+      "alternativas": [
+        {
+          "texto": "Explico tudo com entusiasmo, para a pessoa entender o contexto e ajudar melhor",
+          "correta": false,
+          "explicacao": "A partir daí ela responde para te agradar."
+        },
+        {
+          "texto": "Digo que não estou criando nada",
+          "correta": false,
+          "explicacao": "Não minta a um participante."
+        },
+        {
+          "texto": "Digo que conto no final, para não influenciar, e sigo",
+          "correta": true,
+          "explicacao": "Honesto e protege o relato."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando considerar parar?",
+      "alternativas": [
+        {
+          "texto": "Após exatamente 5 pessoas",
+          "correta": false,
+          "explicacao": "Cinco é um bom começo, não uma regra para entrevistas."
+        },
+        {
+          "texto": "Quando novas conversas do mesmo perfil quase não trazem temas novos",
+          "correta": true,
+          "explicacao": "É a ideia de saturação."
+        },
+        {
+          "texto": "Quando alguém confirmar com clareza a hipótese que você levou para a conversa",
+          "correta": false,
+          "explicacao": "Isso é viés de confirmação."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Guest, Bunce e Johnson, How Many Interviews Are Enough? (Field Methods, 2006)"
+    },
+    {
+      "titulo": "Steve Portigal, Interviewing Users"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Numa <Termo id="entrevista-com-usuarios">entrevista</Termo>, seu trabalho é ouvir. Quatro técnicas de <Termo id="sondagem">sondagem</Termo>:
+
+<Conversa titulo={"Como aprofundar (exemplo fictício)"} falas={[{"quem": "pessoa", "texto": "Brief é sempre um caos.", "nota": "Frase vaga"}, {"quem": "voce", "texto": "Me conta o último.", "nota": "Pede o caso"}, {"quem": "pessoa", "texto": "O cliente mandou um áudio e esqueceu o prazo."}, {"quem": "voce", "texto": "E o que você fez?", "nota": "Segue a linha do tempo"}, {"quem": "pessoa", "texto": "Só perguntei três dias depois. Atrasou.", "nota": "Agora há um problema concreto"}]} />
+
+| Técnica | Exemplo |
+|---|---|
+| Pedir o caso | “Me conta a última vez.” |
+| Ecoar | “Um caos?” |
+| Seguir a linha do tempo | “E o que aconteceu depois?” |
+| Pedir para mostrar | “Pode abrir essa conversa ou planilha?” |
+
+E a quinta: **ficar em silêncio**.
+
+<Diagrama tipo="ciclo" titulo="Cada resposta" passos={[{ titulo: "Perguntar", texto: "Uma coisa só" }, { titulo: "Esperar", texto: "Sem completar a frase" }, { titulo: "Aprofundar", texto: "Com as palavras da pessoa" }]} />
+
+Grave (com permissão) e anote só marcas de tempo. Se puder, leve alguém para anotar. Escreva 5 observações logo depois, enquanto lembra.
+
+Quantas entrevistas? Até a <Termo id="saturacao">saturação</Termo>. Neste curso, você treina com entrevistas-modelo; num projeto real, planeje algumas conversas por perfil.
+
+Agora é com você:
+
+<EscolhaAFala id="entrevista" titulo="conduza a entrevista" situacao="Entrevista-modelo (fictícia) sobre aprovação de peças." fala="“Aprovar arte é sempre uma novela.”" opcoes={[{"t": "“Nossa, imagino! Todo mundo reclama disso.”", "r": "“Pois é. É assim mesmo.”", "n": "Concordar encerra o assunto. Você ficou sem nenhum fato.", "boa": false}, {"t": "“Me conta a última novela.”", "r": "“Foi na semana passada. Mandei na segunda, e o ok veio na outra quarta, depois de três mensagens.”", "n": "Usa a palavra da pessoa e pede um caso. Agora há dias e mensagens para explorar.", "boa": true}, {"t": "“E se um app cobrasse a aprovação por você?”", "r": "“Ah, seria ótimo!”", "n": "Vendeu a ideia e ganhou um elogio. Elogio não é evidência.", "boa": false}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** moderar bem é uma das habilidades mais raras de quem vem só do visual.
+
+## Exemplo real
+
+**A entrevista do colchão.** Bob Moesta e colegas gravaram uma demonstração em que entrevistam um comprador sobre a compra de um colchão. Ao reconstruir a linha do tempo, aparecem gatilhos e dúvidas que a pessoa não citaria se apenas perguntassem por que comprou.
+
+## Erro comum
+
+<CertoErrado titulo="Reação a uma queixa" errado="Total! Por isso estou fazendo um agente que resolve isso. O que acha?" certo="Entendi. Me conta como foi a última vez que isso aconteceu." porque="Concordar e vender encerram a descoberta." />
+
+## Aplicação no Prumo
+
+<FacaAgora id="2.5" tempo="5 min" tarefa="O entrevistado diz: “Brief é sempre um caos”. Escreva as suas 3 próximas falas." dica="Nenhuma delas pode concordar ou vender." gabarito="“Um caos?” Depois: “Me conta a última vez.” E então: “O que você fez quando percebeu?”" />

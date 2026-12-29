@@ -1,0 +1,26 @@
+---
+/** Grade 2×2 (ou 4 blocos). <Quadrantes titulo itens={[{titulo,texto,destaque}]} eixoX eixoY /> na ordem: cima-esq, cima-dir, baixo-esq, baixo-dir. */
+interface Props { titulo?: string; eixoX?: string; eixoY?: string; itens: { titulo: string; texto: string; destaque?: boolean }[] }
+const { titulo, itens } = Astro.props;
+// As setas são do componente; tira as que vierem no texto
+const limpar = (t?: string) => t?.replace(/[↑→]/g, '').trim();
+const eixoX = limpar(Astro.props.eixoX);
+const eixoY = limpar(Astro.props.eixoY);
+---
+<figure class="vis">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+  {eixoY && <p class="eixo">↑ {eixoY}</p>}
+  <ul>{itens.map((i) => <li class:list={{ forte: i.destaque }}><strong>{i.titulo}</strong><span>{i.texto}</span></li>)}</ul>
+  {eixoX && <p class="eixo direita">{eixoX} →</p>}
+</figure>
+<style>
+  .vis { margin: var(--espaco-6) 0; }
+  figcaption { margin-bottom: var(--espaco-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+  li { margin: 0 !important; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-2); background: var(--superficie); font-size: var(--texto-sm); }
+  li.forte { background: var(--destaque-fundo); border-color: var(--destaque); }
+  strong, span { display: block; }
+  span { color: var(--texto-2); font-size: var(--texto-xs); margin-top: var(--espaco-1); }
+  .eixo { font-size: var(--texto-xs); color: var(--texto-suave); margin: var(--espaco-1) 0; }
+  .direita { text-align: right; }
+</style>

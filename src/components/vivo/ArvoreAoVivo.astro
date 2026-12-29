@@ -1,0 +1,45 @@
+---
+/** O aluno faz um tree testing (5.3). */
+import Experimento from '../Experimento.astro';
+const arvore = { Clientes: ['Lista', 'Ficha do cliente', 'Histórico'], Projetos: ['Proposta', 'Revisões', 'Arquivos'], Financeiro: ['Contratos', 'Cobranças', 'Recibos'] };
+---
+<Experimento titulo="faça um tree testing" id="arvore">
+  <p class="tarefa">Um cliente pagou e pediu um comprovante para o contador. Onde você procura?</p>
+  <div class="arv">{Object.entries(arvore).map(([s, f]) => <div><button type="button" class="botao" aria-expanded="false" data-s={s}>{s}</button><div class="folhas" hidden>{f.map((x) => <button type="button" class="botao botao--fantasma" data-f={x}>{x}</button>)}</div></div>)}</div>
+  <p class="exp__nota" role="status" data-nota>Só texto, sem visual. É de propósito.</p>
+  <button type="button" class="botao" data-refazer hidden>Refazer</button>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  montar('arvore', (c, q) => {
+    let caminho: string[] = [];
+    const secoes = [...c.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    const fechar = () => secoes.forEach((b) => { b.setAttribute('aria-expanded', 'false'); (b.nextElementSibling as HTMLElement).hidden = true; });
+    secoes.forEach((b) => b.addEventListener('click', () => {
+      const abrir = b.getAttribute('aria-expanded') === 'false';
+      fechar();
+      if (abrir) { caminho.push(b.dataset.s!); b.setAttribute('aria-expanded', 'true'); (b.nextElementSibling as HTMLElement).hidden = false; }
+    }));
+    c.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      const ok = b.dataset.f === 'Recibos';
+      const direto = ok && caminho.length === 1;
+      q('[data-nota]').textContent = `Você foi em: ${[...caminho, b.dataset.f].join(' → ')}. Primeiro clique: ${caminho[0] === 'Financeiro' ? 'certo' : 'em outra seção'}. Sucesso: ${ok ? 'sim' : 'não (era Financeiro → Recibos)'}. Direto: ${direto ? 'sim' : 'não'}.`;
+      c.querySelectorAll<HTMLButtonElement>('.arv button').forEach((x) => (x.disabled = true));
+      q('[data-refazer]').hidden = false;
+    }));
+    q('[data-refazer]').addEventListener('click', () => {
+      caminho = []; fechar(); q('[data-refazer]').hidden = true;
+      c.querySelectorAll<HTMLButtonElement>('.arv button').forEach((x) => (x.disabled = false));
+      q('[data-nota]').textContent = 'Só texto, sem visual. É de propósito.'; secoes[0].focus();
+    });
+  });
+</script>
+<style>
+  .tarefa { font-weight: 600; }
+  .arv { display: grid; gap: var(--espaco-2); }
+  .folhas:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--espaco-2); padding: var(--espaco-2) 0 var(--espaco-2) var(--espaco-4); }
+  [data-s]::after { content: ' ▸'; }
+  [data-s][aria-expanded='true']::after { content: ' ▾'; }
+  .arv button:disabled { opacity: 1; color: var(--texto-suave); }
+  [data-refazer] { justify-self: start; }
+</style>

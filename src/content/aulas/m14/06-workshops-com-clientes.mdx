@@ -1,0 +1,127 @@
+---
+{
+  "modulo": 14,
+  "ordem": 6,
+  "titulo": "Workshops com clientes",
+  "objetivo": "Facilitar decisões em grupo",
+  "situacao": {
+    "pergunta": "Você reúne os três sócios (fictícios) de um cliente para decidir o foco do redesenho. A reunião dura duas horas, o sócio que fala mais alto decide tudo, e na semana seguinte os outros discordam. Como conduzir de outro jeito?",
+    "resposta": "Com um workshop facilitado: objetivo claro, tempo controlado, trabalho individual em silêncio antes da discussão, votação por pontos e um decisor definido. Assim todos contribuem, a decisão sai no fim e fica registrada."
+  },
+  "conceitos": [
+    "workshop-de-design",
+    "votacao-por-pontos",
+    "divergir-convergir",
+    "how-might-we"
+  ],
+  "resumo": [
+    "Workshop bom tem objetivo, tempo e decisão no fim.",
+    "Trabalho individual e silencioso antes de discutir.",
+    "Votação por pontos revela o grupo; o decisor fecha."
+  ],
+  "revisao": "Que decisão um workshop com a equipe do Prumo deveria produzir?",
+  "quiz": [
+    {
+      "pergunta": "Por que pedir que cada pessoa escreva em silêncio antes de discutir?",
+      "alternativas": [
+        {
+          "texto": "Para que todos contribuam sem ser influenciados por quem fala primeiro ou mais alto",
+          "correta": true,
+          "explicacao": "Ideias de todos entram na mesa."
+        },
+        {
+          "texto": "Para a reunião terminar antes do horário e ninguém precisar apresentar a própria ideia",
+          "correta": false,
+          "explicacao": "Pode até encurtar, mas não é o motivo; as ideias são mostradas depois."
+        },
+        {
+          "texto": "Porque discutir atrapalha a decisão",
+          "correta": false,
+          "explicacao": "A discussão vem depois, com tudo à vista."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é o papel do decisor num Design Sprint?",
+      "alternativas": [
+        {
+          "texto": "Facilitar a reunião, cuidando do tempo e da ordem das falas",
+          "correta": false,
+          "explicacao": "Facilitador e decisor são papéis diferentes."
+        },
+        {
+          "texto": "Anotar as ideias",
+          "correta": false,
+          "explicacao": "Isso qualquer um faz."
+        },
+        {
+          "texto": "Tomar a decisão final quando o grupo não chega a consenso",
+          "correta": true,
+          "explicacao": "Evita que a reunião termine sem decisão."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que um workshop sempre deve entregar?",
+      "alternativas": [
+        {
+          "texto": "Muitos post-its",
+          "correta": false,
+          "explicacao": "Post-it é meio, não fim."
+        },
+        {
+          "texto": "Uma decisão concreta e registrada",
+          "correta": true,
+          "explicacao": "Sem ela, foi só uma conversa."
+        },
+        {
+          "texto": "Um protótipo pronto para testar com usuários",
+          "correta": false,
+          "explicacao": "Depende do objetivo; nem sempre."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jake Knapp, John Zeratsky e Braden Kowitz, Sprint (2016)"
+    },
+    {
+      "titulo": "Dave Gray, Sunni Brown e James Macanufo, Gamestorming (2010)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="workshop-de-design">workshop de design</Termo> é uma reunião com método. A estrutura segue o padrão de <Termo id="divergir-convergir">divergir e convergir</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Workshop de decisão (90 min)"} passos={[{"titulo": "Objetivo", "texto": "a pergunta a decidir (5 min)"}, {"titulo": "Problemas", "texto": "cada um escreve, em silêncio (10 min)"}, {"titulo": "Agrupar e votar", "texto": "votação por pontos (15 min)"}, {"titulo": "Como poderíamos", "texto": "perguntas HMW (15 min)"}, {"titulo": "Soluções e decisão", "texto": "votar e o decisor fecha (30 min)"}, {"titulo": "Próximos passos", "texto": "quem faz o quê (15 min)"}]} />
+
+As perguntas <Termo id="how-might-we">“Como poderíamos…?”</Termo> (aula 3.2) transformam problemas em oportunidades. A <Termo id="votacao-por-pontos">votação por pontos</Termo> revela a preferência do grupo sem discussão longa.
+
+<Quadro titulo={"Papéis do workshop"} colunas={[{"titulo": "Facilitador", "notas": ["conduz e controla o tempo", "não opina no conteúdo"]}, {"titulo": "Decisor", "notas": ["fecha quando não há consenso", "normalmente quem responde pelo resultado"]}, {"titulo": "Participantes", "notas": ["trazem conhecimento", "trabalham em silêncio, depois discutem"]}]} />
+
+<Nota tipo="dica" titulo="Trabalhar juntos, sozinhos">O Design Sprint chama isso de “together alone”: todos na mesma sala, cada um pensando sozinho antes. Reduz o peso de quem fala primeiro e da pessoa mais influente.</Nota>
+
+Do silêncio à decisão:
+
+<EstadosDaTela titulo="Mural de um workshop (exemplo fictício)" tela="mural" estados={[{"estado": "ideias", "nome": "Escrever", "quando": "Cada um escreve sozinho. Ninguém sabe de quem é a nota.", "notas": []}, {"estado": "votos", "nome": "Votar", "quando": "Pontos no lugar de discussão. Dois temas se destacam.", "notas": []}, {"estado": "decisao", "nome": "Decidir", "quando": "O voto informa; o decisor fecha.", "notas": ["Não foi o mais votado, e o motivo está escrito.", "O outro tema não se perdeu."]}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** workshop é um serviço vendável por si só e destrava projetos parados por falta de decisão do cliente.
+- **Em empresa:** facilitar decisões entre áreas é uma das habilidades que mais pesam para chegar a sênior e a líder.
+
+## Exemplo real
+
+**O decisor no Sprint.** No livro Sprint, Jake Knapp descreve o papel do decisor: em geral o CEO ou o responsável pelo produto, que dá a palavra final nas votações. O grupo vota primeiro, em silêncio, com adesivos; depois o decisor faz a escolha final, que pode seguir ou não o voto do grupo. Isso evita reuniões que terminam em “vamos pensar mais”.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Começar o workshop com discussão aberta e deixar que a conversa encontre o caminho."} certo={"Começar com trabalho individual e terminar com decisão do decisor."} porque={"Sem estrutura, quem fala mais decide, e os outros discordam depois."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"14.6"} tempo={"10 min"} tarefa={"Monte a pauta de um workshop de 90 minutos para a equipe fictícia do Prumo decidir “qual fluxo redesenhar primeiro”: etapas, tempo, técnica e o que sai de cada uma. Depois, peça ao Claude que simule os três sócios e rode a pauta por escrito."} dica={"Use as técnicas do curso: problemas em silêncio, votação por pontos, How Might We, matriz impacto x esforço."} gabarito={"Exemplo: 1) objetivo e regras (5 min); 2) cada um escreve problemas em post-its, em silêncio (10 min); 3) agrupar e votar com 3 pontos cada (15 min); 4) transformar os 3 mais votados em HMW (15 min); 5) posicionar soluções na matriz impacto x esforço e votar (25 min); 6) decisor escolhe o fluxo (5 min); 7) responsáveis e prazos (15 min). Sai: fluxo escolhido, justificativa e próximos passos registrados."} />

@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 16,
+  "ordem": 2,
+  "titulo": "Apresentação",
+  "objetivo": "Defender o caso em 10 minutos",
+  "situacao": {
+    "pergunta": "Você vai apresentar o caso do Prumo em 10 minutos. Prepara 40 slides e, aos 10 minutos, está no slide 15, correndo. O que planejar diferente?",
+    "resposta": "O tempo, de trás para frente. Em 10 minutos cabem a abertura, 3 decisões e o fechamento, com cerca de um slide por minuto. Defina a frase que a pessoa deve lembrar, corte o que não leva a ela e ensaie com cronômetro. Prepare um anexo para as perguntas."
+  },
+  "conceitos": [
+    "principio-da-piramide",
+    "racional-de-design"
+  ],
+  "resumo": [
+    "Planeje de trás para frente: o que a pessoa deve lembrar?",
+    "Abertura, 3 decisões, fechamento: cerca de um slide por minuto.",
+    "Ensaie com cronômetro e deixe detalhes para as perguntas."
+  ],
+  "revisao": "Qual é a frase que alguém deve lembrar depois da sua apresentação do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "Por onde começar a preparar uma apresentação de 10 minutos?",
+      "alternativas": [
+        {
+          "texto": "Pelo template de slides",
+          "correta": false,
+          "explicacao": "Visual vem depois do conteúdo."
+        },
+        {
+          "texto": "Pela mensagem que a pessoa deve lembrar",
+          "correta": true,
+          "explicacao": "Tudo o mais serve a ela."
+        },
+        {
+          "texto": "Pela lista de tudo o que foi feito",
+          "correta": false,
+          "explicacao": "Vira um relatório falado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quantas decisões cabem bem em 10 minutos?",
+      "alternativas": [
+        {
+          "texto": "Cerca de 3",
+          "correta": true,
+          "explicacao": "Dá para contar problema, evidência e escolha de cada uma."
+        },
+        {
+          "texto": "Todas as do projeto",
+          "correta": false,
+          "explicacao": "Não cabem; vira uma lista apressada."
+        },
+        {
+          "texto": "Nenhuma; só as telas",
+          "correta": false,
+          "explicacao": "Telas sem decisão não mostram o raciocínio."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que fazer com os detalhes que não couberam?",
+      "alternativas": [
+        {
+          "texto": "Falar mais rápido para caber",
+          "correta": false,
+          "explicacao": "Ninguém acompanha."
+        },
+        {
+          "texto": "Colocar em letra menor no slide",
+          "correta": false,
+          "explicacao": "Ninguém lê letra miúda projetada, e ela disputa atenção."
+        },
+        {
+          "texto": "Guardar num anexo para as perguntas",
+          "correta": true,
+          "explicacao": "Mostra domínio sem estourar o tempo."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Barbara Minto, The Pyramid Principle (1987)"
+    },
+    {
+      "titulo": "Chris Anderson, TED Talks: o guia oficial do TED para falar em público (2016)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Planeje a apresentação de trás para frente, pelo <Termo id="principio-da-piramide">princípio da pirâmide</Termo>: primeiro a mensagem, depois o que a sustenta.
+
+<Quadro titulo={"10 minutos, minuto a minuto"} colunas={[{"titulo": "Abertura (2 min)", "notas": ["problema e por que importa", "o que você vai mostrar"]}, {"titulo": "Decisões (6 min)", "notas": ["3 decisões, 2 min cada", "problema, evidência, escolha"]}, {"titulo": "Fechamento (2 min)", "notas": ["resultado e limitações", "próximos passos"]}]} />
+
+Cada decisão é contada com o <Termo id="racional-de-design">racional</Termo>, em três slides no máximo:
+
+<Diagrama tipo={"fluxo"} titulo={"Uma decisão em 2 minutos"} passos={[{"titulo": "Problema", "texto": "o que estava errado"}, {"titulo": "Evidência", "texto": "o que mostrou isso"}, {"titulo": "Antes e depois", "texto": "a tela que mudou"}, {"titulo": "Por quê", "texto": "o critério da escolha"}]} />
+
+<Diagrama tipo={"fluxo"} titulo={"Ensaio"} passos={[{"titulo": "1º ensaio", "texto": "em voz alta, com cronômetro"}, {"titulo": "Cortar", "texto": "o que passou do tempo"}, {"titulo": "2º ensaio", "texto": "gravado; assista"}, {"titulo": "Perguntas", "texto": "liste as 5 mais difíceis e responda"}]} />
+
+<Nota tipo="dica" titulo="Anexo para as perguntas">Prepare slides extras com mapas, testes e telas que não couberam. Se perguntarem, você mostra; se não, eles não roubam o tempo.</Nota>
+
+A mesma decisão em dois slides:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "slide-cheio", "rotulo": "Slide A"}, {"tela": "cena", "estado": "slide-limpo", "rotulo": "Slide B"}]} pergunta="Em qual deles a plateia escuta você?" abrir="Já pensei. Ver">
+
+**No B.** No A, as pessoas leem enquanto você fala, e perdem os dois. No B, a frase é a mensagem, a imagem é a prova, e o resto sai da sua boca.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** clientes decidem em reuniões curtas; apresentar em 10 minutos é a mesma habilidade de fechar uma proposta.
+- **Em empresa:** a apresentação de portfólio e as revisões de design com liderança costumam ter pouco tempo; quem sintetiza bem é lembrado.
+
+## Exemplo real
+
+**O limite de 18 minutos do TED.** Chris Anderson, curador do TED, conta no guia oficial do evento que as palestras têm no máximo 18 minutos porque o limite obriga o palestrante a escolher o essencial, e porque é um tempo em que o público consegue manter a atenção. A lição vale para o seu caso: a restrição de tempo é o que força a clareza.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Levar todos os slides do projeto e falar mais rápido para caber."} certo={"Escolher 3 decisões, ensaiar com cronômetro e deixar o resto no anexo."} porque={"Quem corre perde a audiência; quem escolhe mostra que sabe o que importa."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"16.2"} tempo={"10 min"} tarefa={"Monte o roteiro da apresentação do Prumo em 10 slides (um por minuto): título e uma frase do que você diz em cada um. Escreva a mensagem final e as 3 perguntas mais difíceis que esperaria, com resposta."} dica={"Comece pela mensagem final e volte. As perguntas difíceis costumam ser sobre a pesquisa simulada e sobre resultados."} gabarito={"Exemplo: 1) Prumo em uma frase; 2) o problema; 3) o que a pesquisa (simulada) sugeriu; 4 a 5) decisão 1, IA com aprovação humana; 6 a 7) decisão 2, painel “o que resolver hoje”; 8) decisão 3, design system acessível; 9) limitações e como validaria; 10) mensagem final. Pergunta difícil: “Como sabe que funciona?” Resposta: “Não sei ainda: a avaliação foi heurística e simulada. Meu próximo passo seria um teste de usabilidade, medindo o tempo até enviar a primeira proposta.”"} />

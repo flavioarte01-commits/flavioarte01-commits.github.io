@@ -1,0 +1,322 @@
+---
+import '../styles/global.css';
+import Icone from '../components/Icone.astro';
+import type { Dados } from '../lib/dados';
+import versoes from '../data/versoes.json';
+import pacote from '../../package.json';
+
+const versao = versoes[0].versao;
+if (pacote.version !== `${versao}.0`) throw new Error(`package.json está em ${pacote.version}, mas versoes.json diz ${versao}`);
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+  dados?: Dados;
+}
+const { titulo, descricao = 'Curso de UI/UX aplicado ao Prumo', dados } = Astro.props;
+const atual = Astro.url.pathname;
+
+const nav = [
+  { href: '/', rotulo: 'Painel', icone: 'painel' },
+  { href: '/trilha/', rotulo: 'Trilha', icone: 'trilha' },
+  { href: '/revisao/', rotulo: 'Revisão', icone: 'revisao', contador: true },
+  { href: '/caderno/', rotulo: 'Caderno', icone: 'caderno' },
+  { href: '/buscar/', rotulo: 'Buscar', icone: 'buscar' },
+  { href: '/glossario/', rotulo: 'Glossário', icone: 'glossario' },
+  { href: '/leis/', rotulo: 'Leis de UX', icone: 'leis' },
+  { href: '/cronograma/', rotulo: 'Cronograma', icone: 'cronograma' },
+  { href: '/ajustes/', rotulo: 'Ajustes', icone: 'ajustes' },
+] as const;
+
+const ativo = (href: string) =>
+  href === '/' ? atual === '/' : atual.startsWith(href) || (href === '/trilha/' && /^\/(aula|modulo|desafio)\//.test(atual));
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    <title>{titulo === 'Painel' ? 'Curso UI/UX' : `${titulo} · Curso UI/UX`}</title>
+    <link rel="icon" href="/icones/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icones/apple-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <script is:inline>
+      // Escuro por padrão. Aplica o tema salvo antes de pintar a tela, para não piscar.
+      try {
+        if (JSON.parse(localStorage.getItem('uiux-curso:tema') ?? 'null') === 'claro') document.documentElement.dataset.tema = 'claro';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="casca">
+      <header class="topo">
+        <a class="marca" href="/">
+          <span class="marca__ponto" aria-hidden="true"></span>
+          <span><strong>UI/UX</strong></span>
+        </a>
+        <button class="botao botao--fantasma botao--pequeno topo__menu" aria-expanded="false" aria-controls="navegacao" id="abrir-menu">
+          <Icone nome="menu" /> Menu
+        </button>
+      </header>
+
+      <nav class="lateral" id="navegacao" aria-label="Principal">
+        <a class="marca marca--lateral" href="/">
+          <span class="marca__ponto" aria-hidden="true"></span>
+          <span><strong>UI/UX</strong></span>
+        </a>
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={ativo(item.href) ? 'page' : undefined}>
+                  <Icone nome={item.icone} />
+                  <span>{item.rotulo}</span>
+                  {'contador' in item && <span class="contador" data-contador-revisao hidden />}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="lateral__rodape">
+          <button class="botao botao--fantasma botao--pequeno" id="trocar-tema" type="button">
+            <span class="so-escuro"><Icone nome="sol" tamanho={18} /> Tema claro</span>
+            <span class="so-claro"><Icone nome="lua" tamanho={18} /> Tema escuro</span>
+          </button>
+          <a class="versao" href="/versoes/" aria-current={ativo('/versoes/') ? 'page' : undefined}>Versão {versao}</a>
+        </div>
+      </nav>
+
+      <main id="conteudo" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    {dados && <script type="application/json" id="dados-curso" set:html={JSON.stringify(dados)} />}
+
+    <script>
+      import { ler, pendentes } from '../lib/estado';
+
+      const raiz = document.documentElement;
+      document.getElementById('trocar-tema')?.addEventListener('click', () => {
+        const claro = raiz.dataset.tema !== 'claro';
+        if (claro) raiz.dataset.tema = 'claro';
+        else delete raiz.dataset.tema;
+        localStorage.setItem('uiux-curso:tema', JSON.stringify(claro ? 'claro' : 'escuro'));
+      });
+
+      const botao = document.getElementById('abrir-menu');
+      const nav = document.getElementById('navegacao');
+      botao?.addEventListener('click', () => {
+        const aberto = botao.getAttribute('aria-expanded') === 'true';
+        botao.setAttribute('aria-expanded', String(!aberto));
+        nav?.classList.toggle('aberta', !aberto);
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && nav?.classList.contains('aberta')) {
+          nav.classList.remove('aberta');
+          botao?.setAttribute('aria-expanded', 'false');
+          botao?.focus();
+        }
+      });
+
+      const contar = () => {
+        const n = pendentes(ler()).length;
+        document.querySelectorAll<HTMLElement>('[data-contador-revisao]').forEach((c) => {
+          c.hidden = n === 0;
+          c.textContent = String(n);
+          c.setAttribute('aria-label', `${n} para revisar`);
+        });
+      };
+      contar();
+      window.addEventListener('estado-mudou', contar);
+
+      // App instalável e sem internet. Só na versão publicada: no desenvolvimento o cache atrapalha.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+      window.addEventListener('beforeinstallprompt', (ev) => {
+        ev.preventDefault();
+        (window as any).pedirInstalacao = ev;
+        window.dispatchEvent(new Event('pode-instalar'));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .pular {
+    position: absolute;
+    left: var(--espaco-4);
+    top: -100px;
+    z-index: 100;
+    padding: var(--espaco-2) var(--espaco-4);
+    background: var(--destaque);
+    color: var(--destaque-texto);
+    border-radius: var(--raio-2);
+    font-weight: 600;
+  }
+  .pular:focus {
+    top: var(--espaco-4);
+  }
+
+  .casca {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    color: var(--texto);
+    text-decoration: none;
+    font-size: var(--texto-sm);
+  }
+  .marca__ponto {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--destaque);
+    box-shadow: 0 0 0 4px var(--destaque-fundo);
+  }
+
+  .topo {
+    display: none;
+  }
+
+  .lateral {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-5);
+    padding: var(--espaco-5) var(--espaco-3);
+    border-right: 1px solid var(--borda);
+    background: var(--superficie);
+  }
+  .marca--lateral {
+    padding: 0 var(--espaco-3);
+  }
+  .lateral ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .lateral a[href]:not(.marca) {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    min-height: 40px;
+    padding: 0 var(--espaco-3);
+    border-radius: var(--raio-2);
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-size: var(--texto-sm);
+    font-weight: 500;
+    transition:
+      background var(--transicao),
+      color var(--transicao);
+  }
+  .lateral a[href]:not(.marca):hover {
+    background: var(--superficie-2);
+    color: var(--texto);
+  }
+  .lateral a[aria-current='page'] {
+    background: var(--destaque-fundo);
+    color: var(--texto) !important;
+  }
+  .lateral a[aria-current='page'] :global(.icone) {
+    color: var(--destaque);
+  }
+  .contador {
+    margin-left: auto;
+    min-width: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--destaque);
+    color: var(--destaque-texto);
+    font-size: var(--texto-xs);
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+  }
+  .lateral__rodape {
+    margin-top: auto;
+  }
+  :global([data-tema='claro']) .so-escuro,
+  :global(html:not([data-tema='claro'])) .so-claro {
+    display: none;
+  }
+  .so-escuro,
+  .so-claro {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+  }
+
+  main {
+    padding: var(--espaco-7) clamp(var(--espaco-4), 5vw, var(--espaco-8)) var(--espaco-8);
+    outline: none;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: var(--espaco-5);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    max-width: min(90vw, 480px);
+    padding: var(--espaco-3) var(--espaco-5);
+    border: 1px solid var(--borda-forte);
+    border-radius: var(--raio-2);
+    background: var(--superficie-3);
+    box-shadow: var(--sombra);
+    font-size: var(--texto-sm);
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .casca {
+      grid-template-columns: 1fr;
+    }
+    .topo {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--espaco-2) var(--espaco-4);
+      border-bottom: 1px solid var(--borda);
+      background: var(--superficie);
+    }
+    .lateral {
+      display: none;
+      position: fixed;
+      inset: 53px 0 auto 0;
+      height: auto;
+      z-index: 19;
+      border-right: 0;
+      border-bottom: 1px solid var(--borda);
+      box-shadow: var(--sombra);
+    }
+    .lateral.aberta {
+      display: flex;
+    }
+    .marca--lateral {
+      display: none;
+    }
+    main {
+      padding-top: var(--espaco-6);
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+/** RICE com três ideias (3.4). */
+import Experimento from '../Experimento.astro';
+import Regua from '../Regua.astro';
+---
+<Experimento titulo="mude a nota da ideia B e veja a fila" id="rice">
+  <div class="exp__lados">
+    <div>
+      <p class="exp__nome">Ideia B · Resumo da reunião</p>
+      <Regua nome="al" texto="Alcance (pessoas por mês)" min={20} max={300} passo={10} valor={100} />
+      <Regua nome="im" texto="Impacto (de 0,5 a 3)" min={0.5} max={3} passo={0.5} valor={2} />
+      <Regua nome="co" texto="Confiança" min={20} max={100} passo={10} valor={50} sufixo="%" />
+      <Regua nome="es" texto="Esforço (semanas)" min={1} max={8} valor={2} />
+    </div>
+    <div><p class="exp__nome">Fila</p><ol data-fila></ol></div>
+  </div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar, numero } from '../../lib/exp';
+  montar('rice', (c, q) => {
+    const v = (n: string) => Number(q<HTMLInputElement>(`[name=${n}]`).value);
+    const pintar = () => {
+      const b = (v('al') * v('im') * v('co')) / 100 / v('es');
+      const fila = [{ n: 'A · Aprovar pelo celular', r: 90 }, { n: 'B · Resumo da reunião', r: b }, { n: 'C · Tema claro', r: 30 }].sort((x, y) => y.r - x.r);
+      const max = fila[0].r;
+      q('[data-fila]').innerHTML = fila.map((f) => `<li class="${f.n[0] === 'B' ? 'minha' : ''}"><span>${f.n}<b>${numero(f.r)}</b></span><i style="width:${Math.max(3, (f.r / max) * 100)}%"></i></li>`).join('');
+      const lugar = fila.findIndex((f) => f.n[0] === 'B') + 1;
+      q('[data-nota]').textContent = v('co') <= 40 ? 'Confiança baixa derruba a nota. Antes de construir, vale buscar evidência.' : `B está em ${lugar}º lugar. Dobre o esforço e a nota cai pela metade.`;
+    };
+    c.addEventListener('input', pintar); pintar();
+  });
+</script>
+<style>
+  ol { margin: 0; padding: 0 !important; list-style: none; }
+  ol :global(li) { margin: 0 0 var(--espaco-4); font-size: var(--texto-sm); }
+  ol :global(span) { display: flex; justify-content: space-between; }
+  ol :global(i) { display: block; height: 12px; margin-top: 4px; border-radius: 4px; background: var(--borda-forte); }
+  ol :global(.minha i) { background: var(--destaque); }
+</style>

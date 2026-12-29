@@ -1,0 +1,121 @@
+---
+{
+  "modulo": 7,
+  "ordem": 6,
+  "titulo": "Prototyping",
+  "objetivo": "Ligar telas, overlays e interações",
+  "situacao": {
+    "pergunta": "No protótipo do gerador de propostas, cada clique abre uma tela nova, até o menu “mais”. Ficou pesado. O que muda?",
+    "resposta": "Nem tudo é tela. Menus, confirmações e painéis são overlays, que abrem por cima. E os estados do botão podem ser interações no próprio componente, sem duplicar telas."
+  },
+  "conceitos": [
+    "prototipo-navegavel",
+    "overlay",
+    "interacao-de-prototipo"
+  ],
+  "resumo": [
+    "Interação = gatilho + ação + animação.",
+    "Menus e modais são overlays, não telas novas.",
+    "Estados de botão ficam no componente."
+  ],
+  "revisao": "O que no protótipo da proposta deveria ser overlay?",
+  "quiz": [
+    {
+      "pergunta": "Um menu suspenso no protótipo deve ser:",
+      "alternativas": [
+        {
+          "texto": "Overlay",
+          "correta": true,
+          "explicacao": "Abre por cima e fecha voltando ao mesmo lugar."
+        },
+        {
+          "texto": "Uma tela nova",
+          "correta": false,
+          "explicacao": "Duplica tela sem necessidade."
+        },
+        {
+          "texto": "Um componente desanexado",
+          "correta": false,
+          "explicacao": "Não resolve a interação."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para mostrar o hover de um botão sem duplicar telas:",
+      "alternativas": [
+        {
+          "texto": "Uma tela por estado, ligadas por interações de mouse",
+          "correta": false,
+          "explicacao": "Pesa e fica difícil de manter."
+        },
+        {
+          "texto": "Um vídeo",
+          "correta": false,
+          "explicacao": "Não é interativo."
+        },
+        {
+          "texto": "Interação no componente, trocando de variant",
+          "correta": true,
+          "explicacao": "O estado vive no componente."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que a história do Palm Pilot ensina?",
+      "alternativas": [
+        {
+          "texto": "Um protótipo só serve se for clicável e parecido com o produto final",
+          "correta": false,
+          "explicacao": "O bloco não era nenhum dos dois."
+        },
+        {
+          "texto": "Protótipo é o que responde à pergunta, até um bloco de madeira",
+          "correta": true,
+          "explicacao": "A pergunta define a fidelidade."
+        },
+        {
+          "texto": "Só alta fidelidade serve",
+          "correta": false,
+          "explicacao": "O bloco era fidelidade mínima."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Figma, Help Center: Guide to prototyping"
+    },
+    {
+      "titulo": "Alberto Savoia, The Right It (2019)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="prototipo-navegavel">protótipo navegável</Termo> liga telas com interações. Toda <Termo id="interacao-de-prototipo">interação</Termo> tem a mesma forma:
+
+<Formula titulo={"Anatomia de uma interação"} pecas={[{"rotulo": "Gatilho", "texto": "Ao clicar"}, {"rotulo": "Ação", "texto": "abrir overlay"}, {"rotulo": "Destino", "texto": "menu “mais”"}, {"rotulo": "Animação", "texto": "dissolver, 150 ms"}]} />
+
+<Quadro titulo={"Que ação usar"} colunas={[{"titulo": "Navegar", "notas": ["Mudar de tela"]}, {"titulo": "Overlay", "notas": ["Menus, modais, avisos"]}, {"titulo": "Rolar até", "notas": ["Âncoras na mesma tela"]}, {"titulo": "Trocar variant", "notas": ["Hover, alternar, carregando"]}]} />
+
+<PrototipoAoVivo />
+
+Um <Termo id="overlay">overlay</Termo> abre por cima e devolve a pessoa ao mesmo lugar. Para lógica mais rica, o Figma também aceita variables e condições no protótipo.
+
+## Por que importa na prática
+
+- **Em empresa:** o protótipo comunica comportamento ao desenvolvimento melhor que qualquer anotação.
+
+## Exemplo real
+
+**Palm Pilot.** Antes de lançar o Palm Pilot (1996), Jeff Hawkins carregou no bolso um bloco de madeira do tamanho do aparelho, com um palito como caneta. Em reuniões, “anotava” nele para testar se o tamanho e o uso faziam sentido no dia a dia. Alberto Savoia conta a história como exemplo de protótipo mínimo.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Duplicar a tela inteira para mostrar o hover de um botão."} certo={"Usar interação no próprio componente (trocar de variant ao passar o mouse) e overlays para menus e modais."} porque={"Menos telas, protótipo mais leve e fácil de manter."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.6"} tempo={"10 min"} tarefa={"No Figma, ligue 3 telas do gerador de propostas (lista → nova proposta → revisão), com um menu “mais” em overlay e o botão “Gerar” passando pelo estado carregando."} dica={"O botão usa a variant Carregando da aula 7.4, com uma interação após um tempo."} gabarito={"Lista: clique em “Nova proposta” → navegar para Nova proposta. Nova proposta: clique em “Gerar” → o componente troca para Carregando; depois de 1.500 ms → navegar para Revisão. Revisão: clique em “mais” → abrir overlay ao lado do botão, fechando ao clicar fora. Ponto de início do fluxo na Lista, com nome."} />

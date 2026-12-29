@@ -1,0 +1,126 @@
+---
+{
+  "modulo": 2,
+  "ordem": 6,
+  "titulo": "Vieses",
+  "objetivo": "Reconhecer e reduzir os vieses mais comuns",
+  "situacao": {
+    "pergunta": "De 5 entrevistados, 2 amaram a ideia do gerador de propostas. Você anotou os dois com destaque e os outros três como “não são o público”. O que houve?",
+    "resposta": "Viés de confirmação. O perfil do público deve ser definido antes das entrevistas. Mudar o critério depois, para excluir quem discorda, fabrica a validação."
+  },
+  "conceitos": [
+    "vies-de-confirmacao",
+    "pergunta-indutora",
+    "vies-de-desejabilidade-social",
+    "vies-de-memoria",
+    "vies-de-amostragem"
+  ],
+  "resumo": [
+    "Viés não se elimina: se reduz com método.",
+    "Perguntas neutras, casos recentes e provas concretas diminuem a distorção.",
+    "Antes de entrevistar, escreva o que mostraria que você está errado."
+  ],
+  "revisao": "Qual viés é o maior risco para você, que é ao mesmo tempo criador e usuário do produto?",
+  "quiz": [
+    {
+      "pergunta": "“O quanto você odeia planilhas?” é exemplo de:",
+      "alternativas": [
+        {
+          "texto": "Pergunta indutora",
+          "correta": true,
+          "explicacao": "Pressupõe o ódio. Melhor: “como é usar essa planilha?”."
+        },
+        {
+          "texto": "Viés de amostragem",
+          "correta": false,
+          "explicacao": "Amostragem trata de quem participa."
+        },
+        {
+          "texto": "Viés de memória",
+          "correta": false,
+          "explicacao": "O problema está na formulação."
+        }
+      ]
+    },
+    {
+      "pergunta": "A pessoa elogia tudo o que você mostra. O mais provável é:",
+      "alternativas": [
+        {
+          "texto": "O produto está validado",
+          "correta": false,
+          "explicacao": "Elogio não é comportamento."
+        },
+        {
+          "texto": "Saturação",
+          "correta": false,
+          "explicacao": "Saturação é não surgirem temas novos."
+        },
+        {
+          "texto": "Desejabilidade social",
+          "correta": true,
+          "explicacao": "Ela quer ser gentil. Procure compromisso: tempo, uso ou pagamento."
+        }
+      ]
+    },
+    {
+      "pergunta": "Como reduzir o viés de memória?",
+      "alternativas": [
+        {
+          "texto": "Perguntar “em geral, como você faz?”",
+          "correta": false,
+          "explicacao": "Generalização é onde a memória mais idealiza."
+        },
+        {
+          "texto": "Ancorar na última vez e pedir para ver os registros",
+          "correta": true,
+          "explicacao": "Caso recente e evidência concreta."
+        },
+        {
+          "texto": "Pedir que responda rápido",
+          "correta": false,
+          "explicacao": "Pressa não melhora a lembrança."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Daniel Kahneman, Rápido e Devagar (2011)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Viés é um desvio sistemático. Os cinco que mais estragam pesquisa pequena:
+
+<Quadro titulo={"Mesma fala, duas leituras"} colunas={[{"titulo": "A fala", "notas": ["“Adorei, eu usaria muito!”"]}, {"titulo": "Leitura enviesada", "notas": ["Está validado"]}, {"titulo": "Leitura cuidadosa", "notas": ["É gentileza até haver uso, tempo ou dinheiro"]}]} />
+
+| Viés | Sinal | Antídoto |
+|---|---|---|
+| <Termo id="vies-de-confirmacao">Confirmação</Termo> | Só o favorável vira destaque | Escreva antes o que derrubaria a hipótese |
+| <Termo id="pergunta-indutora">Indução</Termo> | A pergunta traz a resposta | Perguntas neutras |
+| <Termo id="vies-de-desejabilidade-social">Desejabilidade social</Termo> | Elogios fáceis | Pergunte o que fez, não o que acha |
+| <Termo id="vies-de-memoria">Memória</Termo> | “Eu sempre...” | Último caso e provas |
+| <Termo id="vies-de-amostragem">Amostragem</Termo> | Só amigos ou entusiastas | Screener e perfis variados |
+
+Reconheça pelo sinal:
+
+<Classificar id="vieses" titulo="que viés está agindo?" grupos={["Confirmação", "Desejabilidade social", "Memória", "Amostragem"]} itens={[{"t": "“Eu sempre leio o contrato inteiro.”", "g": 2, "p": "“Sempre” é resumo de memória. Peça o último contrato e veja."}, {"t": "Falei com quatro amigos designers, e todos aprovaram.", "g": 3, "p": "Amigos da mesma área não representam o público."}, {"t": "Separei as três falas que apoiam a minha ideia.", "g": 0, "p": "E as que contradizem? Escreva-as primeiro."}, {"t": "“Claro que eu faço cópia de segurança toda semana.”", "g": 1, "p": "A resposta que pega bem. Pergunte quando foi a última."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** dizer como você controlou vieses dá credibilidade ao achado.
+
+## Exemplo real
+
+**New Coke, 1985.** Testes de sabor indicavam preferência pela fórmula nova. No lançamento, muitos consumidores rejeitaram a troca e a Coca-Cola trouxe a original de volta em poucos meses. Os testes mediam o gole, não o apego ao produto que seria retirado.
+
+## Erro comum
+
+<CertoErrado titulo="Achar que só os outros têm viés" errado="Sou imparcial, vou anotar o que importa." certo="Anoto tudo como foi dito, separo o que contradiz minha hipótese e reviso no dia seguinte com a lista de vieses ao lado." porque="Saber que o viés existe não protege. Processo protege." />
+
+## Aplicação no Prumo
+
+<FacaAgora id="2.6" tempo="5 min" tarefa="Complete: “Vou considerar minha hipótese errada se ___.”" dica="Use um comportamento que dá para observar." gabarito="Se as pessoas resolverem a falta de informação em uma mensagem e não tiverem criado nenhum jeito de evitar que aconteça de novo." />

@@ -1,0 +1,128 @@
+---
+{
+  "modulo": 8,
+  "ordem": 5,
+  "titulo": "Heurísticas de Nielsen 6 a 10",
+  "objetivo": "Completar o repertório",
+  "situacao": {
+    "pergunta": "Uma pessoa usa o Prumo todo dia e reclama: “Para gerar uma proposta eu passo por 4 telas, sempre as mesmas”. Quem está começando não se incomoda. O que fazer?",
+    "resposta": "Criar atalhos para quem já sabe, sem complicar para quem está chegando. É a heurística 7, flexibilidade e eficiência de uso: modelos salvos, atalhos de teclado ou “repetir a última proposta”."
+  },
+  "conceitos": [
+    "reconhecimento-x-memorizacao",
+    "flexibilidade-e-eficiencia",
+    "recuperacao-de-erros"
+  ],
+  "resumo": [
+    "De 6 a 10: reconhecimento, flexibilidade, minimalismo, recuperação e ajuda.",
+    "Mostre opções em vez de exigir memória.",
+    "Erro bom diz o que houve e como sair, em linguagem simples."
+  ],
+  "revisao": "Onde o Prumo exige memória e poderia mostrar opções?",
+  "quiz": [
+    {
+      "pergunta": "O campo “Cliente” pede o nome exato, sem sugerir nada. Qual heurística é violada?",
+      "alternativas": [
+        {
+          "texto": "Ajuda e documentação",
+          "correta": false,
+          "explicacao": "O problema não é falta de manual."
+        },
+        {
+          "texto": "Reconhecimento em vez de memorização",
+          "correta": true,
+          "explicacao": "Mostrar a lista de clientes evita depender da memória."
+        },
+        {
+          "texto": "Estética e minimalismo",
+          "correta": false,
+          "explicacao": "Não é excesso visual."
+        }
+      ]
+    },
+    {
+      "pergunta": "Atalhos de teclado que não atrapalham quem não os usa são exemplo de:",
+      "alternativas": [
+        {
+          "texto": "Flexibilidade e eficiência de uso",
+          "correta": true,
+          "explicacao": "Aceleram o experiente sem confundir o iniciante."
+        },
+        {
+          "texto": "Consistência e padrões",
+          "correta": false,
+          "explicacao": "Não é sobre manter igual."
+        },
+        {
+          "texto": "Prevenção de erros",
+          "correta": false,
+          "explicacao": "Não evitam erro."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual mensagem de erro segue a heurística 9?",
+      "alternativas": [
+        {
+          "texto": "“Erro 413.”",
+          "correta": false,
+          "explicacao": "Código não ajuda quem usa."
+        },
+        {
+          "texto": "“Ops! Algo deu errado com o seu arquivo. Tente de novo mais tarde.”",
+          "correta": false,
+          "explicacao": "Não diz o que houve nem o que fazer."
+        },
+        {
+          "texto": "“O arquivo passou de 20 MB. Comprima ou envie um link.”",
+          "correta": true,
+          "explicacao": "Diz o que houve e como resolver."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (NN/g, 1994, atualizado em 2020)",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+    },
+    {
+      "titulo": "Raluca Budiu, Memory Recognition and Recall in User Interfaces (NN/g, 2014)",
+      "url": "https://www.nngroup.com/articles/recognition-and-recall/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+As heurísticas 6 a 10 completam o repertório:
+
+<Quadro titulo={"Heurísticas 6 a 10"} colunas={[{"titulo": "6. Reconhecer", "notas": ["Mostre, não exija memória", "Ex.: sugerir clientes"]}, {"titulo": "7. Flexibilidade", "notas": ["Atalhos para quem sabe", "Ex.: modelos salvos"]}, {"titulo": "8. Minimalismo", "notas": ["Só o que importa agora", "Ex.: menos campos"]}, {"titulo": "9. Recuperar de erros", "notas": ["O que houve e o que fazer", "Ex.: “Comprima o arquivo”"]}, {"titulo": "10. Ajuda", "notas": ["Ajuda no lugar certo", "Ex.: dica ao lado do campo"]}]} />
+
+A 6, <Termo id="reconhecimento-x-memorizacao">reconhecimento em vez de memorização</Termo>, conversa com a carga cognitiva (aula 6.6). A 7, <Termo id="flexibilidade-e-eficiencia">flexibilidade e eficiência</Termo>, serve quem já é experiente. A 9, <Termo id="recuperacao-de-erros">recuperação de erros</Termo>, define a boa mensagem de erro:
+
+<Formula titulo={"Mensagem de erro que ajuda"} pecas={[{"rotulo": "O que houve", "texto": "em linguagem simples"}, {"rotulo": "Por quê", "texto": "se ajudar a resolver"}, {"rotulo": "O que fazer", "texto": "uma saída concreta"}]} />
+
+<Nota tipo="atencao" titulo="Minimalismo não é tirar tudo">A heurística 8 pede tirar o que compete com o essencial, não esconder o necessário. Tirar rótulos e sinais para limpar o visual viola outras heurísticas (veja a aula 6.2).</Nota>
+
+Ache as cinco restantes:
+
+<CacaAoErro cena="caca-h610" pergunta="Há um problema para cada heurística, de 6 a 10." />
+
+## Por que importa na prática
+
+- **No dia a dia:** a heurística 9 sozinha melhora muito produto: mensagens de erro costumam ser escritas por último e às pressas.
+- **Em empresa:** a 7 é o que segura quem usa o produto o dia inteiro; ignorar experientes faz o produto parecer lento.
+
+## Exemplo real
+
+**Paleta de comandos.** Editores como o VS Code (Ctrl+Shift+P) e o Sublime Text popularizaram a paleta de comandos: uma busca que executa qualquer ação pelo nome. Quem não conhece usa os menus normalmente; quem conhece ganha velocidade. É a heurística 7 sem custo para o iniciante, e também a 6, porque você reconhece o comando na lista em vez de lembrar o atalho.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Escrever “Erro inesperado. Tente mais tarde.” para todas as falhas."} certo={"Dizer o que houve e oferecer a próxima ação: “Sem conexão. A proposta foi salva no aparelho; envie quando voltar.”"} porque={"Mensagem genérica deixa a pessoa sem saída e gera chamado de suporte."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.5"} tempo={"10 min"} tarefa={"Reescreva 3 mensagens de erro do Prumo seguindo a heurística 9: (1) “Erro 500”; (2) “Campo inválido”; (3) “Falha no envio”."} dica={"Use a fórmula: o que houve, por quê (se ajudar) e o que fazer."} gabarito={"(1) “Não conseguimos gerar a proposta agora. Seu texto está salvo. Tente de novo em alguns minutos.” (2) “O e-mail precisa ter @, como nome@estudio.com.” (3) “A proposta não foi enviada porque o e-mail do cliente está incompleto. Corrija o e-mail e envie de novo.”"} />

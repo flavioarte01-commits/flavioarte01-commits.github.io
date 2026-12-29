@@ -1,0 +1,137 @@
+---
+{
+  "modulo": 10,
+  "ordem": 5,
+  "titulo": "Anatomia de dashboard",
+  "objetivo": "Partir da decisão que a tela apoia",
+  "situacao": {
+    "pergunta": "Você coloca 14 gráficos no painel inicial do Prumo, porque os dados existem. A pessoa abre o painel e… o que ela deveria fazer agora?",
+    "resposta": "Ninguém sabe. Um dashboard começa pela decisão que ele apoia, não pelos dados disponíveis. Para um freelancer, a pergunta da manhã é simples: “O que eu preciso resolver hoje?”."
+  },
+  "conceitos": [
+    "dashboard",
+    "kpi",
+    "tipos-de-dashboard"
+  ],
+  "resumo": [
+    "Comece pela decisão que a tela apoia.",
+    "Poucos indicadores no topo; detalhe embaixo.",
+    "Cada número leva a uma ação."
+  ],
+  "revisao": "Que decisão o painel inicial do Prumo apoia, e quais 3 números respondem a ela?",
+  "quiz": [
+    {
+      "pergunta": "Qual é o primeiro passo para desenhar um dashboard?",
+      "alternativas": [
+        {
+          "texto": "Listar todos os dados disponíveis",
+          "correta": false,
+          "explicacao": "Dado disponível não é dado útil."
+        },
+        {
+          "texto": "Definir a decisão ou pergunta que ele responde",
+          "correta": true,
+          "explicacao": "É ela que escolhe os dados, não o contrário."
+        },
+        {
+          "texto": "Escolher os tipos de gráfico",
+          "correta": false,
+          "explicacao": "O gráfico vem depois da pergunta."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é um KPI?",
+      "alternativas": [
+        {
+          "texto": "Um indicador que mostra se um objetivo está sendo atingido",
+          "correta": true,
+          "explicacao": "Key Performance Indicator: poucos e ligados a metas."
+        },
+        {
+          "texto": "Qualquer número que o sistema consegue calcular sozinho todo dia",
+          "correta": false,
+          "explicacao": "Nem todo número é indicador-chave."
+        },
+        {
+          "texto": "Um tipo de gráfico",
+          "correta": false,
+          "explicacao": "É a métrica, não a forma."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um painel que o freelancer abre de manhã para agir no dia é:",
+      "alternativas": [
+        {
+          "texto": "Estratégico",
+          "correta": false,
+          "explicacao": "Esse olha tendências de longo prazo."
+        },
+        {
+          "texto": "Analítico",
+          "correta": false,
+          "explicacao": "Esse serve para investigar causas."
+        },
+        {
+          "texto": "Operacional",
+          "correta": true,
+          "explicacao": "Monitora o agora e leva à ação."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Stephen Few, Information Dashboard Design (2006)"
+    },
+    {
+      "titulo": "Nielsen Norman Group, Dashboards: Making Charts and Graphs Easier to Understand"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Stephen Few define <Termo id="dashboard">dashboard</Termo> como uma tela que mostra, num relance, o que é preciso para atingir objetivos. A palavra-chave é objetivo.
+
+<Quadro titulo={"Tipos de dashboard"} colunas={[{"titulo": "Operacional", "notas": ["O que fazer agora", "Ex.: cobranças vencidas hoje"]}, {"titulo": "Analítico", "notas": ["Por que aconteceu", "Ex.: por que as propostas caíram"]}, {"titulo": "Estratégico", "notas": ["Para onde vamos", "Ex.: faturamento do ano"]}]} />
+
+Entender os <Termo id="tipos-de-dashboard">tipos de dashboard</Termo> evita misturar tudo numa tela. Uma estrutura que funciona bem vai do topo ao detalhe. Monte o painel Financeiro em quatro passos:
+
+<EstadosDaTela titulo="Painel Financeiro do Prumo (dados fictícios)" tela="painel" estados={[
+  { estado: "pergunta", nome: "1. Pergunta", quando: "Antes de qualquer número, a decisão que a tela apoia.", notas: ["Tudo o que entrar abaixo precisa ajudar a responder a isto."] },
+  { estado: "numeros", nome: "2. Números", quando: "De 3 a 5 indicadores que respondem à pergunta.", notas: ["Um número por cartão, com nome claro.", "Sempre com comparação: 6.400 sozinho não é bom nem ruim."] },
+  { estado: "tendencia", nome: "3. Tendência", quando: "Um gráfico mostra se este mês é normal.", notas: ["O título diz o que é medido e em que unidade.", "O mês incompleto está destacado, para ninguém ler como queda."] },
+  { estado: "completo", nome: "4. Ação", quando: "A lista diz o que fazer com a resposta.", notas: ["Os itens que faltam para bater a meta.", "Cada linha tem a própria ação."] }
+]} />
+
+Cada <Termo id="kpi">KPI</Termo> precisa de comparação (meta ou período anterior) e de um caminho para agir.
+
+## Por que importa na prática
+
+- **No dia a dia:** dashboard bonito e inútil é um dos erros mais comuns de quem vem do visual; começar pela decisão evita isso.
+- **Em empresa:** dashboards internos e de cliente são pedidos frequentes; a pergunta “que decisão isso apoia?” é a do designer sênior.
+
+## Exemplo real
+
+**Stephen Few (2006).** No livro Information Dashboard Design, Few define o dashboard como a apresentação visual das informações mais importantes para atingir objetivos, organizada numa única tela e monitorada num relance. Ele critica painéis cheios de medidores decorativos e cores fortes, que parecem informativos mas dificultam ver o que importa.
+
+## Erro comum
+
+Colocar no painel todo dado que o sistema consegue calcular:
+
+<ParDeTelas telas={[{ tela: "painel", estado: "excesso", rotulo: "14 gráficos, porque os dados existem" }]} pergunta="O que a pessoa deveria fazer agora?">
+
+<ParDeTelas telas={[{ tela: "painel", estado: "completo", rotulo: "Uma pergunta, 3 números, uma ação" }]} />
+
+**Mais números não ajudam a decidir;** disputam atenção. No primeiro painel, tudo tem o mesmo peso e nada leva a uma ação.
+
+</ParDeTelas>
+
+## Aplicação no Prumo
+
+<FacaAgora id={"10.5"} tempo={"10 min"} tarefa={"Agora a tela Início. Descreva o painel inicial do Prumo: a pergunta da tela, 3 KPIs com comparação, um gráfico e uma lista com ação."} dica={"Pense na manhã de um freelancer: o que precisa resolver hoje?"} gabarito={"Pergunta: “O que eu preciso resolver hoje?” KPIs: a receber neste mês (quanto falta para a meta); propostas esperando resposta (quantas há mais de 7 dias); cobranças vencidas (valor e quantidade). Gráfico: recebido por mês nos últimos 6 meses. Lista: “Para hoje”, com cobranças vencidas e propostas paradas, cada item com a ação ao lado (“Enviar lembrete”, “Ver proposta”)."}>
+<ParDeTelas telas={[{ tela: "painel", estado: "inicio", rotulo: "Uma solução possível" }]} />
+</FacaAgora>

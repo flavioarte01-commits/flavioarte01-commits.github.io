@@ -1,0 +1,715 @@
+{
+  "inicio": "2026-12-19",
+  "aulasPorSemana": 3,
+  "semanasDePratica": {
+    "2": "Síntese do caso",
+    "8": "Avaliação e correções",
+    "16": "Redação e publicação do caso"
+  },
+  "modulos": [
+    {
+      "numero": 1,
+      "nome": "Fundamentos",
+      "pasta": "01 Fundamentos",
+      "desafio": "Hipótese do Prumo em 1 página: problema, público, apostas e perfis do público",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "UX, UI e Product Design",
+          "objetivo": "Separar as disciplinas e os papéis do time",
+          "slug": "m01/01-ux-ui-e-product-design"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Double Diamond e Design Thinking",
+          "objetivo": "Saber quando abrir e quando fechar o problema",
+          "slug": "m01/02-double-diamond-e-design-thinking"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Lean UX",
+          "objetivo": "Transformar certezas em hipóteses testáveis",
+          "slug": "m01/03-lean-ux"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Produto digital e MVP",
+          "objetivo": "Entender discovery, delivery e iteração",
+          "slug": "m01/04-produto-digital-e-mvp"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nome": "Pesquisa com usuários",
+      "pasta": "02 Pesquisa com usuários",
+      "desafio": "Analisar 5 entrevistas-modelo e sintetizar em JTBD e jornada",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Plano de pesquisa",
+          "objetivo": "Escolher o método (quali ou quanti) pelo que precisa descobrir",
+          "slug": "m02/01-plano-de-pesquisa"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Desk research e concorrentes",
+          "objetivo": "Aproveitar o que já existe e achar lacunas",
+          "slug": "m02/02-desk-research-e-concorrentes"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Recrutamento e ética",
+          "objetivo": "Achar as pessoas certas, com consentimento (LGPD)",
+          "slug": "m02/03-recrutamento-e-etica"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Roteiro de entrevista",
+          "objetivo": "Perguntar sobre comportamento passado, não opinião",
+          "slug": "m02/04-roteiro-de-entrevista"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Conduzir a entrevista",
+          "objetivo": "Ouvir, aprofundar e não vender a ideia",
+          "slug": "m02/05-conduzir-a-entrevista"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Vieses",
+          "objetivo": "Reconhecer e reduzir os vieses mais comuns",
+          "slug": "m02/06-vieses"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Surveys",
+          "objetivo": "Criar questionários que não induzem resposta",
+          "slug": "m02/07-surveys"
+        },
+        {
+          "ordem": 8,
+          "titulo": "Affinity map e insights",
+          "objetivo": "Transformar anotações em achados que mudam decisões",
+          "slug": "m02/08-affinity-map-e-insights"
+        },
+        {
+          "ordem": 9,
+          "titulo": "Personas e mapa de empatia",
+          "objetivo": "Usar com evidência e conhecer as críticas",
+          "slug": "m02/09-personas-e-mapa-de-empatia"
+        },
+        {
+          "ordem": 10,
+          "titulo": "Jobs To Be Done",
+          "objetivo": "Descrever o progresso que a pessoa quer fazer",
+          "slug": "m02/10-jobs-to-be-done"
+        },
+        {
+          "ordem": 11,
+          "titulo": "Jornada do usuário",
+          "objetivo": "Mapear etapas, dores e oportunidades",
+          "slug": "m02/11-jornada-do-usuario"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nome": "Definição",
+      "pasta": "03 Definição",
+      "desafio": "Problem statement, HMWs, MVP priorizado e métricas de sucesso",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Problem statement",
+          "objetivo": "Formular o problema sem embutir a solução",
+          "slug": "m03/01-problem-statement"
+        },
+        {
+          "ordem": 2,
+          "titulo": "How Might We",
+          "objetivo": "Abrir caminhos de solução na amplitude certa",
+          "slug": "m03/02-how-might-we"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Opportunity Solution Tree",
+          "objetivo": "Ligar objetivo, oportunidades e soluções",
+          "slug": "m03/03-opportunity-solution-tree"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Priorização",
+          "objetivo": "MoSCoW, impacto x esforço e RICE, com seus limites",
+          "slug": "m03/04-priorizacao"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Métricas de sucesso",
+          "objetivo": "Definir como saber se funcionou",
+          "slug": "m03/05-metricas-de-sucesso"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "nome": "UX para produtos com IA",
+      "pasta": "04 UX para produtos com IA",
+      "desafio": "Conceito dos três assistentes de IA do Prumo, testado com o Claude simulando as respostas",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Projetar para incerteza",
+          "objetivo": "O que muda quando a resposta varia",
+          "slug": "m04/01-projetar-para-incerteza"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Padrões de interface de agentes",
+          "objetivo": "Escolher entre chat, formulário e ação direta",
+          "slug": "m04/02-padroes-de-interface-de-agentes"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Entrada e contexto",
+          "objetivo": "Ajudar o usuário a pedir bem",
+          "slug": "m04/03-entrada-e-contexto"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Confiança e transparência",
+          "objetivo": "Mostrar limites, fontes e incerteza",
+          "slug": "m04/04-confianca-e-transparencia"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Controle humano",
+          "objetivo": "Revisar, editar, desfazer e aprovar",
+          "slug": "m04/05-controle-humano"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Erros, espera e fallback",
+          "objetivo": "Desenhar falha, latência e plano B",
+          "slug": "m04/06-erros-espera-e-fallback"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Ética, privacidade e viés",
+          "objetivo": "Proteger dados e pessoas",
+          "slug": "m04/07-etica-privacidade-e-vies"
+        },
+        {
+          "ordem": 8,
+          "titulo": "IA no processo de UX",
+          "objetivo": "Acelerar sem inventar usuários nem evidências",
+          "slug": "m04/08-ia-no-processo-de-ux"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "nome": "Arquitetura de informação",
+      "pasta": "05 Arquitetura de informação",
+      "desafio": "Sitemap e fluxos principais, com os assistentes no lugar certo",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Princípios da arquitetura da informação",
+          "objetivo": "Organizar, rotular, navegar e buscar",
+          "slug": "m05/01-principios-de-ai"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Card sorting",
+          "objetivo": "Descobrir como as pessoas agrupam conteúdo",
+          "slug": "m05/02-card-sorting"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Tree testing",
+          "objetivo": "Testar se encontram o que procuram",
+          "slug": "m05/03-tree-testing"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Sitemap e navegação",
+          "objetivo": "Escolher a navegação pela escala e frequência de uso",
+          "slug": "m05/04-sitemap-e-navegacao"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Fluxos de usuário",
+          "objetivo": "Desenhar tarefas, decisões e exceções",
+          "slug": "m05/05-fluxos-de-usuario"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "nome": "Design de interação",
+      "pasta": "06 Design de interação",
+      "desafio": "Estados e interações da lista de clientes e do gerador de propostas",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Modelos mentais",
+          "objetivo": "Alinhar o produto ao que o usuário espera",
+          "slug": "m06/01-modelos-mentais"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Affordance e signifiers",
+          "objetivo": "Deixar claro o que dá para fazer",
+          "slug": "m06/02-affordance-e-signifiers"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Feedback e microinterações",
+          "objetivo": "Responder a cada ação no tempo certo",
+          "slug": "m06/03-feedback-e-microinteracoes"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Estados da interface",
+          "objetivo": "Vazio, loading, erro e sucesso",
+          "slug": "m06/04-estados-da-interface"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Fitts e Hick",
+          "objetivo": "Dimensionar alvos e reduzir o custo da escolha",
+          "slug": "m06/05-fitts-e-hick"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Jakob e carga cognitiva",
+          "objetivo": "Usar convenções e agrupar informação (sem o mito do 7±2)",
+          "slug": "m06/06-jakob-e-carga-cognitiva"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Formulários",
+          "objetivo": "Reduzir atrito no preenchimento",
+          "slug": "m06/07-formularios"
+        },
+        {
+          "ordem": 8,
+          "titulo": "Mobile x web",
+          "objetivo": "Adaptar padrões ao contexto e à entrada",
+          "slug": "m06/08-mobile-x-web"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "nome": "Wireframes e prototipagem",
+      "pasta": "07 Wireframes e prototipagem",
+      "desafio": "Protótipo navegável do fluxo principal",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Fidelidade e sketch",
+          "objetivo": "Gerar alternativas (Crazy 8s) antes de escolher",
+          "slug": "m07/01-fidelidade-e-sketch"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Wireframes",
+          "objetivo": "Resolver hierarquia e fluxo com conteúdo real",
+          "slug": "m07/02-wireframes"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Auto layout",
+          "objetivo": "Montar telas que se adaptam",
+          "slug": "m07/03-auto-layout"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Componentes e variants",
+          "objetivo": "Reutilizar e modelar estados",
+          "slug": "m07/04-componentes-e-variants"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Variables",
+          "objetivo": "Controlar temas e valores",
+          "slug": "m07/05-variables"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Prototyping",
+          "objetivo": "Ligar telas, overlays e interações",
+          "slug": "m07/06-prototyping"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Protótipo para teste",
+          "objetivo": "Preparar só o necessário para a tarefa",
+          "slug": "m07/07-prototipo-para-teste"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "nome": "Validação",
+      "pasta": "08 Validação",
+      "desafio": "Avaliação heurística do protótipo e roteiro de teste, tudo sozinho",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Planejar o teste",
+          "objetivo": "Definir objetivo, tarefas e critérios",
+          "slug": "m08/01-planejar-o-teste"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Moderar o teste",
+          "objetivo": "Observar sem ajudar",
+          "slug": "m08/02-moderar-o-teste"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Teste rápido e não moderado",
+          "objetivo": "Testar com pouco tempo e verba",
+          "slug": "m08/03-teste-rapido-e-nao-moderado"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Heurísticas de Nielsen 1 a 5",
+          "objetivo": "Identificar violações",
+          "slug": "m08/04-heuristicas-de-nielsen-1-a-5"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Heurísticas de Nielsen 6 a 10",
+          "objetivo": "Completar o repertório",
+          "slug": "m08/05-heuristicas-de-nielsen-6-a-10"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Avaliação heurística",
+          "objetivo": "Auditar e classificar severidade",
+          "slug": "m08/06-avaliacao-heuristica"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Da síntese à correção",
+          "objetivo": "Priorizar o que corrigir primeiro",
+          "slug": "m08/07-da-sintese-a-correcao"
+        },
+        {
+          "ordem": 8,
+          "titulo": "SUS e NPS",
+          "objetivo": "Medir percepção e conhecer os limites",
+          "slug": "m08/08-sus-e-nps"
+        },
+        {
+          "ordem": 9,
+          "titulo": "Analytics e testes A/B",
+          "objetivo": "Ler funis e testar com hipótese",
+          "slug": "m08/09-analytics-e-testes-a-b"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "nome": "UX Writing",
+      "pasta": "09 UX Writing",
+      "desafio": "Microcopy do produto revisado e guia de voz",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Microcopy e botões",
+          "objetivo": "Nomear ações sem ambiguidade",
+          "slug": "m09/01-microcopy-e-botoes"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Mensagens de erro",
+          "objetivo": "Dizer o que houve e como resolver",
+          "slug": "m09/02-mensagens-de-erro"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Estados vazios e onboarding",
+          "objetivo": "Ensinar no momento do uso",
+          "slug": "m09/03-estados-vazios-e-onboarding"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Voz, tom e inclusão",
+          "objetivo": "Manter a voz e ajustar o tom",
+          "slug": "m09/04-voz-tom-e-inclusao"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "nome": "UI para produto",
+      "pasta": "10 UI para produto",
+      "desafio": "Telas em alta fidelidade, dark mode e dashboard",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Do gráfico à interface",
+          "objetivo": "O que muda em relação ao design gráfico",
+          "slug": "m10/01-do-grafico-a-interface"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Grids e espaçamento",
+          "objetivo": "Breakpoints, escala e densidade",
+          "slug": "m10/02-grids-e-espacamento"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Tipografia para interface",
+          "objetivo": "Escala legível e funcional",
+          "slug": "m10/03-tipografia-para-interface"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Cor semântica e dark mode",
+          "objetivo": "Dar função às cores e construir superfícies",
+          "slug": "m10/04-cor-semantica-e-dark-mode"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Anatomia de dashboard",
+          "objetivo": "Partir da decisão que a tela apoia",
+          "slug": "m10/05-anatomia-de-dashboard"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Visualização de dados",
+          "objetivo": "Escolher o gráfico certo",
+          "slug": "m10/06-visualizacao-de-dados"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Tabelas, filtros e CRM",
+          "objetivo": "Desenhar telas densas e usáveis",
+          "slug": "m10/07-tabelas-filtros-e-crm"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "nome": "Acessibilidade",
+      "pasta": "11 Acessibilidade",
+      "desafio": "Auditoria WCAG 2.2 AA e correções",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "WCAG e POUR",
+          "objetivo": "Entender princípios e níveis",
+          "slug": "m11/01-wcag-e-pour"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Contraste, cor e alvos",
+          "objetivo": "Cumprir os mínimos",
+          "slug": "m11/02-contraste-cor-e-alvos"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Teclado, foco e leitores de tela",
+          "objetivo": "Garantir uso sem mouse e sem visão",
+          "slug": "m11/03-teclado-foco-e-leitores-de-tela"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Auditar acessibilidade",
+          "objetivo": "Combinar ferramentas e teste manual",
+          "slug": "m11/04-auditar-acessibilidade"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "nome": "Design Systems",
+      "pasta": "12 Design Systems",
+      "desafio": "Design system do Prumo documentado, com handoff",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Design system e inventário",
+          "objetivo": "Saber quando vale a pena e achar inconsistências",
+          "slug": "m12/01-design-system-e-inventario"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Tokens",
+          "objetivo": "Primitivos, semânticos e de componente",
+          "slug": "m12/02-tokens"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Tokens no Figma",
+          "objetivo": "Variables e modos",
+          "slug": "m12/03-tokens-no-figma"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Componentes base",
+          "objetivo": "Botão, campo e seleção completos",
+          "slug": "m12/04-componentes-base"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Componentes compostos",
+          "objetivo": "Card, tabela, modal e navegação",
+          "slug": "m12/05-componentes-compostos"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Documentação e governança",
+          "objetivo": "Registrar uso e evoluir sem quebrar",
+          "slug": "m12/06-documentacao-e-governanca"
+        },
+        {
+          "ordem": 7,
+          "titulo": "Handoff para dev",
+          "objetivo": "Especificar comportamento e acompanhar a entrega",
+          "slug": "m12/07-handoff-para-dev"
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "nome": "Produto e negócio",
+      "pasta": "13 Produto e negócio",
+      "desafio": "Plano de métricas HEART e apresentação das decisões",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Funil, ativação e retenção",
+          "objetivo": "Medir valor percebido e retorno",
+          "slug": "m13/01-funil-ativacao-e-retencao"
+        },
+        {
+          "ordem": 2,
+          "titulo": "HEART e North Star",
+          "objetivo": "Ligar objetivos, sinais e métricas",
+          "slug": "m13/02-heart-e-north-star"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Trabalhar com PMs e devs",
+          "objetivo": "Negociar escopo e viabilidade",
+          "slug": "m13/03-trabalhar-com-pms-e-devs"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Discovery contínuo",
+          "objetivo": "Manter contato regular com usuários",
+          "slug": "m13/04-discovery-continuo"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Apresentar e defender decisões",
+          "objetivo": "Conectar problema, evidência e escolha",
+          "slug": "m13/05-apresentar-e-defender-decisoes"
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "nome": "UX como serviço",
+      "pasta": "14 UX como serviço",
+      "desafio": "Oferta, proposta e tabela de preços de um serviço de UI/UX",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Ofertas de UX",
+          "objetivo": "Pacotes: auditoria, sprint e projeto",
+          "slug": "m14/01-ofertas-de-ux"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Diagnóstico e venda",
+          "objetivo": "Vender a partir do problema do cliente",
+          "slug": "m14/02-diagnostico-e-venda"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Escopo e entregáveis",
+          "objetivo": "Delimitar o que entra e o que não entra",
+          "slug": "m14/03-escopo-e-entregaveis"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Precificação",
+          "objetivo": "Por projeto, valor ou recorrência",
+          "slug": "m14/04-precificacao"
+        },
+        {
+          "ordem": 5,
+          "titulo": "Proposta e contrato",
+          "objetivo": "Proteger prazos, revisões e propriedade",
+          "slug": "m14/05-proposta-e-contrato"
+        },
+        {
+          "ordem": 6,
+          "titulo": "Workshops com clientes",
+          "objetivo": "Facilitar decisões em grupo",
+          "slug": "m14/06-workshops-com-clientes"
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "nome": "Carreira em empresa",
+      "pasta": "15 Carreira em empresa",
+      "desafio": "Portfólio e simulação de entrevista",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Portfólio e vagas",
+          "objetivo": "Comparar níveis e escolher trabalhos",
+          "slug": "m15/01-portfolio-e-vagas"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Estudo de caso",
+          "objetivo": "Contar processo, decisão e resultado",
+          "slug": "m15/02-estudo-de-caso"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Entrevistas e whiteboard",
+          "objetivo": "Responder e resolver ao vivo",
+          "slug": "m15/03-entrevistas-e-whiteboard"
+        },
+        {
+          "ordem": 4,
+          "titulo": "Take-home e portfolio review",
+          "objetivo": "Entregar no escopo e apresentar",
+          "slug": "m15/04-take-home-e-portfolio-review"
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "nome": "Projeto final",
+      "pasta": "16 Projeto final",
+      "desafio": "Estudo de caso completo do Prumo publicado",
+      "aulas": [
+        {
+          "ordem": 1,
+          "titulo": "Narrativa do caso",
+          "objetivo": "Montar a história com as evidências do curso",
+          "slug": "m16/01-narrativa-do-caso"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Apresentação",
+          "objetivo": "Defender o caso em 10 minutos",
+          "slug": "m16/02-apresentacao"
+        }
+      ]
+    }
+  ]
+}

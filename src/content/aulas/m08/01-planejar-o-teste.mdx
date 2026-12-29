@@ -1,0 +1,132 @@
+---
+{
+  "modulo": 8,
+  "ordem": 1,
+  "titulo": "Planejar o teste",
+  "objetivo": "Definir objetivo, tarefas e critérios",
+  "situacao": {
+    "pergunta": "Seu protótipo do Prumo está pronto. Alguém pergunta: “E aí, ficou bom?”. Como transformar essa pergunta vaga em algo que um teste consegue responder?",
+    "resposta": "Troque “ficou bom?” por um objetivo e tarefas. Por exemplo: “Quem nunca viu o Prumo consegue gerar e enviar uma proposta sem ajuda, em até 5 minutos?”. Com objetivo, tarefas e critério de sucesso definidos antes, o resultado deixa de ser opinião."
+  },
+  "conceitos": [
+    "teste-de-usabilidade",
+    "cenario-de-tarefa",
+    "criterio-de-sucesso"
+  ],
+  "resumo": [
+    "Comece pelo objetivo: que decisão o teste vai informar.",
+    "Escreva tarefas como cenários realistas, sem as palavras da interface.",
+    "Defina antes o que conta como sucesso."
+  ],
+  "revisao": "Qual é o objetivo de um teste do fluxo de proposta do Prumo, e qual seria o critério de sucesso?",
+  "quiz": [
+    {
+      "pergunta": "Qual tarefa está bem escrita para um teste?",
+      "alternativas": [
+        {
+          "texto": "“Clique em Nova proposta, preencha os campos e depois clique em Gerar.”",
+          "correta": false,
+          "explicacao": "Entrega o caminho: você testa se a pessoa sabe ler, não se a tela funciona."
+        },
+        {
+          "texto": "“O que você acha da tela de propostas?”",
+          "correta": false,
+          "explicacao": "Pede opinião; não há tarefa a cumprir."
+        },
+        {
+          "texto": "“Um cliente pediu um site institucional. Prepare a proposta e envie.”",
+          "correta": true,
+          "explicacao": "É uma situação realista e não entrega o caminho."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve o critério de sucesso definido antes?",
+      "alternativas": [
+        {
+          "texto": "Para o participante saber o que precisa fazer para passar no teste",
+          "correta": false,
+          "explicacao": "Ele nem deve ver o critério: quem está em teste é a interface."
+        },
+        {
+          "texto": "Para que o resultado não dependa da sua interpretação depois",
+          "correta": true,
+          "explicacao": "Com a régua combinada, não dá para mudar a meta para caber no resultado."
+        },
+        {
+          "texto": "Para escolher os participantes",
+          "correta": false,
+          "explicacao": "Isso é recrutamento."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual destes é objetivo de teste, e não de pesquisa exploratória?",
+      "alternativas": [
+        {
+          "texto": "Ver se as pessoas conseguem enviar uma proposta sem ajuda",
+          "correta": true,
+          "explicacao": "Avalia uma solução existente."
+        },
+        {
+          "texto": "Descobrir como freelancers montam propostas hoje",
+          "correta": false,
+          "explicacao": "Isso é descoberta (Módulo 2)."
+        },
+        {
+          "texto": "Entender o que frustra freelancers no trabalho",
+          "correta": false,
+          "explicacao": "Também é descoberta."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, Why You Only Need to Test with 5 Users (NN/g, 2000)",
+      "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+    },
+    {
+      "titulo": "Steve Krug, Rocket Surgery Made Easy (2010)"
+    },
+    {
+      "titulo": "Jeff Rubin e Dana Chisnell, Handbook of Usability Testing, 2ª ed. (2008)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="teste-de-usabilidade">teste de usabilidade</Termo> observa pessoas tentando fazer tarefas reais num produto ou protótipo. Ele não pergunta se gostaram: mede se conseguem.
+
+Um plano cabe em meia página:
+
+<Formula titulo={"Plano de teste em 4 peças"} pecas={[{"rotulo": "Objetivo", "texto": "a decisão que o teste informa"}, {"rotulo": "Tarefas", "texto": "3 a 5 cenários realistas"}, {"rotulo": "Critério", "texto": "o que conta como sucesso"}, {"rotulo": "Métricas", "texto": "sucesso, tempo, erros"}]} />
+
+A <Termo id="cenario-de-tarefa">tarefa</Termo> é escrita como situação, sem as palavras da interface. E o <Termo id="criterio-de-sucesso">critério de sucesso</Termo> é combinado antes de olhar qualquer resultado.
+
+<Quadro titulo={"Tarefa bem e mal escrita"} colunas={[{"titulo": "Entrega o caminho", "notas": ["“Clique em Nova proposta”", "“Use o botão Gerar”", "“Vá em Financeiro”"]}, {"titulo": "Situação realista", "notas": ["“Um cliente pediu um site. Prepare a proposta.”", "“O cliente achou caro. Mude só o prazo.”", "“Veja se o cliente já pagou.”"]}]} />
+
+<Nota tipo="debate" titulo="Quantas pessoas?">Nielsen (2000) defende 5 pessoas por rodada em teste qualitativo, repetindo depois de corrigir. A conta vem de um modelo matemático e supõe problemas comuns e um público homogêneo. Para medir números com precisão, como tempo médio, são necessárias bem mais pessoas.</Nota>
+
+Treine com um app de livraria:
+
+<Classificar id="tarefas" titulo="esta tarefa pode ir para o teste?" grupos={["Situação realista", "Entrega o caminho", "É opinião"]} itens={[{"t": "“Toque em Agenda e escolha sábado.”", "g": 1, "p": "Ensina o caminho. O teste vira ditado."}, {"t": "“Seu sobrinho de 6 anos vem no fim de semana. Ache algo para vocês fazerem na livraria.”", "g": 0, "p": "Tem contexto e objetivo, sem palavra da tela."}, {"t": "“O que você acha da cor da agenda?”", "g": 2, "p": "Não há tarefa, só gosto."}, {"t": "“Você não poderá mais ir à oficina que reservou. Resolva isso.”", "g": 0, "p": "A pessoa precisa achar sozinha como cancelar."}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** um plano escrito impede que o teste vire uma conversa sobre gosto.
+- **Em empresa:** o plano é o que você mostra ao time de produto antes, para combinar o que vai ser decidido com o resultado.
+
+## Exemplo real
+
+**Nielsen e os 5 usuários (2000).** No artigo “Why You Only Need to Test with 5 Users”, Jakob Nielsen mostra, a partir de um modelo de 1993 feito com Tom Landauer, que cerca de 5 pessoas encontram a maior parte dos problemas de um teste qualitativo. A recomendação dele é gastar o orçamento em várias rodadas pequenas, corrigindo entre uma e outra, e não numa grande.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Pedir “navegue à vontade e diga o que acha”."} certo={"Dar uma tarefa realista, com critério de sucesso combinado antes."} porque={"Sem tarefa, o teste vira opinião; com tarefa, você vê onde a pessoa trava."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.1"} tempo={"10 min"} tarefa={"Escreva o plano de teste do fluxo de proposta do Prumo: objetivo, 3 tarefas como cenário e o critério de sucesso de cada uma. Você não vai aplicar o teste; o plano é o exercício."} dica={"Reaproveite as tarefas da aula 7.7 e confira se nenhuma usa palavras dos botões."} gabarito={"Objetivo: saber se quem nunca viu o Prumo gera e envia uma proposta sem ajuda. Tarefas: 1) “Um cliente novo pediu um site institucional por e-mail. Prepare a proposta.” Sucesso: proposta gerada e salva em até 5 min, sem ajuda. 2) “O cliente achou o prazo curto. Aumente o prazo em uma semana sem mudar o resto.” Sucesso: só o prazo muda. 3) “Envie a proposta e confira se ela saiu.” Sucesso: encontra o status “enviada” em até 1 min."} />

@@ -1,0 +1,61 @@
+---
+/** A mesma tela em níveis de fidelidade (7.1) e wireframes com conteúdo (7.2). */
+import MolduraPrumo from '../MolduraPrumo.astro';
+type E = 'sketch' | 'wireframe' | 'mockup' | 'prototipo' | 'lorem' | 'real' | 'revisao';
+interface Props { estado: E; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const base: [string, string, string][] = [['Padaria Aurora', 'Alimentação', '2 projetos'], ['Café Nativo', 'Alimentação', '1 projeto'], ['Clínica Vértice', 'Saúde', '1 projeto']];
+const linhas: [string, string, string][] = estado === 'lorem' ? [['Lorem', 'Ipsum', 'Dolor'], ['Lorem', 'Ipsum', 'Dolor'], ['Lorem', 'Ipsum', 'Dolor']]
+  : estado === 'real' ? [['Associação dos Produtores de Café do Vale Verde', 'Alimentação e agricultura', '14 projetos, 3 atrasados'], ['Zé', '', 'Nenhum projeto'], ['Clínica Vértice', 'Saúde', '1 projeto']] : base;
+const nivel = ['lorem', 'real', 'revisao'].includes(estado) ? 'wireframe' : estado;
+const descricao = {
+  sketch: 'esboço à mão: título, botão e três linhas rabiscadas.',
+  wireframe: 'em cinza: título, botão “Novo cliente” e três clientes com setor e número de projetos.',
+  mockup: 'visual final, com cor e tipografia, sem interação.',
+  prototipo: 'visual final com as áreas clicáveis contornadas: o botão e as linhas da lista.',
+  lorem: 'wireframe com as palavras “Lorem”, “Ipsum” e “Dolor” repetidas em três linhas iguais.',
+  real: 'wireframe com um nome de 47 letras que ocupa várias linhas, um cliente chamado “Zé” sem setor e um com “14 projetos, 3 atrasados”.',
+  revisao: 'wireframe em duas colunas: seções da proposta à esquerda, sugestões do assistente à direita e os botões “Salvar rascunho” e “Enviar proposta”.',
+}[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+const secoes = [['Contexto', 'A padaria vai abrir a segunda loja em fevereiro e quer atualizar a marca antes.'], ['Escopo', 'Logo, cardápio impresso, cardápio para celular, sacola e fachada.'], ['Prazo', '4 semanas, com 2 rodadas de revisão'], ['Investimento', 'R$ 4.800, em 2 parcelas']];
+---
+<div class:list={['nivel', `nivel--${nivel}`]}>
+  {estado === 'sketch' && <svg width="0" height="0" aria-hidden="true" class="filtro"><filter id="rabisco"><feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="4" result="r" /><feDisplacementMap in="SourceGraphic" in2="r" scale="5" /></filter></svg>}
+  {estado === 'revisao' ? (
+    <MolduraPrumo secao="Projetos" titulo="Associação dos Produtores de Café do Vale Verde" descricao={descricao} tema="claro">
+      <div class="duas">
+        <div class="pilha">{secoes.map(([t, x]) => <div class="tela__cartao"><div class="topo-s"><strong>{t}</strong><span class="tela__suave">Editar</span></div>{x}</div>)}</div>
+        <div class="tela__cartao pilha"><strong>Assistente</strong><span>“Inclua a data de abertura da loja no prazo.”</span><span class="tela__botao tela__botao--neutro">Refazer seção</span></div>
+      </div>
+      <div class="linha"><span class="tela__botao tela__botao--neutro">Salvar rascunho</span><span class="tela__botao">Enviar proposta</span></div>
+    </MolduraPrumo>
+  ) : (
+    <MolduraPrumo secao="Clientes" titulo={estado === 'lorem' ? 'Título' : 'Clientes'} descricao={descricao} tema={['sketch', 'wireframe'].includes(nivel) ? 'claro' : undefined}>
+      <span slot="acao" class="tela__botao alvo">{marcas && estado === 'prototipo' && <b class="marca">1</b>}{estado === 'lorem' ? 'Botão' : 'Novo cliente'}</span>
+      <div class="tela__lista">
+        {linhas.map(([n, s, p], i) => <div class="item alvo"><span class="tela__nome"><strong>{marcas && i === 0 && estado !== 'prototipo' && <b class="marca">1</b>}{marcas && i === 0 && estado === 'prototipo' && <b class="marca">2</b>}{n}</strong><small>{s || (estado === 'real' ? '(sem setor)' : '')}</small></span><span class="tela__suave">{p}</span></div>)}
+      </div>
+    </MolduraPrumo>
+  )}
+</div>
+<style>
+  .filtro { position: absolute; }
+  .item { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: var(--espaco-3); min-height: 54px; padding: 7px var(--espaco-3); }
+  .item > :last-child { text-align: right; }
+  .item + .item { border-top: 1px solid var(--cor-borda); }
+  .nivel--wireframe.nivel--wireframe :global(.tela), .nivel--sketch.nivel--sketch :global(.tela) {
+    --cor-fundo: #f4f4f4; --cor-superficie: #ffffff; --cor-borda: #8a8a8a; --cor-texto-principal: #1f1f1f; --cor-texto-secundario: #555555; --cor-acao-principal: #3d3d3d; --cor-texto-na-acao: #ffffff;
+  }
+  .nivel--sketch.nivel--sketch :global(.tela) { --cor-fundo: #faf7ef; --cor-superficie: #faf7ef; --cor-borda: #3a3a3a; }
+  .nivel--sketch :global(.tela__app) { filter: url(#rabisco); font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive; border-width: 2px; }
+  .nivel--sketch .tela__botao { border: 2px solid #3a3a3a; background: transparent; color: #1f1f1f; }
+  .nivel--sketch .marca { font-family: var(--fonte); }
+  .nivel--prototipo .alvo { outline: 2px dashed var(--destaque); outline-offset: 2px; }
+  .nivel--prototipo .item.alvo { outline-offset: -4px; }
+  .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espaco-3); }
+  .pilha { display: grid; align-content: start; justify-items: start; gap: var(--espaco-2); }
+  .pilha > .tela__cartao { width: 100%; }
+  .topo-s { display: flex; justify-content: space-between; gap: var(--espaco-2); }
+  .linha { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--espaco-2); }
+</style>

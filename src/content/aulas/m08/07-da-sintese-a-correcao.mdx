@@ -1,0 +1,135 @@
+---
+{
+  "modulo": 8,
+  "ordem": 7,
+  "titulo": "Da síntese à correção",
+  "objetivo": "Priorizar o que corrigir primeiro",
+  "situacao": {
+    "pergunta": "A avaliação heurística gerou 23 achados. O prazo permite corrigir 5. Quais?",
+    "resposta": "Os de maior severidade nas tarefas mais importantes, e entre eles os mais baratos primeiro. Junte achados repetidos, ordene por severidade e frequência e só então olhe o esforço."
+  },
+  "conceitos": [
+    "rainbow-spreadsheet",
+    "matriz-severidade-frequencia"
+  ],
+  "resumo": [
+    "Junte achados repetidos antes de contar.",
+    "Priorize por severidade e frequência; depois, pelo esforço.",
+    "Corrija e avalie de novo a mesma tarefa."
+  ],
+  "revisao": "Dos achados do Prumo, quais 3 você corrigiria primeiro, e por quê?",
+  "quiz": [
+    {
+      "pergunta": "O que fazer primeiro com 23 achados soltos?",
+      "alternativas": [
+        {
+          "texto": "Corrigir na ordem em que foram anotados",
+          "correta": false,
+          "explicacao": "A ordem de anotação não diz nada sobre gravidade."
+        },
+        {
+          "texto": "Escolher os mais fáceis",
+          "correta": false,
+          "explicacao": "Fácil e irrelevante continua irrelevante."
+        },
+        {
+          "texto": "Juntar os que descrevem o mesmo problema",
+          "correta": true,
+          "explicacao": "Três achados sobre o mesmo botão são um problema só."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um problema de severidade 4 que atinge todo mundo deve:",
+      "alternativas": [
+        {
+          "texto": "Esperar a próxima versão, junto com os outros ajustes",
+          "correta": false,
+          "explicacao": "Catástrofe não espera."
+        },
+        {
+          "texto": "Ser corrigido primeiro, mesmo que custe mais",
+          "correta": true,
+          "explicacao": "Bloqueia a tarefa principal."
+        },
+        {
+          "texto": "Virar uma nota no manual",
+          "correta": false,
+          "explicacao": "Documentar não corrige."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve a rainbow spreadsheet?",
+      "alternativas": [
+        {
+          "texto": "Ver de uma vez quais problemas se repetem entre sessões ou avaliadores",
+          "correta": true,
+          "explicacao": "Cada coluna colorida é uma fonte; as linhas cheias saltam aos olhos."
+        },
+        {
+          "texto": "Definir as cores de cada componente antes de levar a paleta para o Figma",
+          "correta": false,
+          "explicacao": "Não tem relação com cor do produto."
+        },
+        {
+          "texto": "Calcular o SUS",
+          "correta": false,
+          "explicacao": "É uma planilha de achados."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Tomer Sharon, The Rainbow Spreadsheet: A Collaborative Lean UX Research Tool (Smashing Magazine, 2013)"
+    },
+    {
+      "titulo": "Jakob Nielsen, Severity Ratings for Usability Problems (NN/g, 1994)",
+      "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Depois de avaliar, vem a síntese. Primeiro junte os repetidos; depois cruze severidade e alcance na <Termo id="matriz-severidade-frequencia">matriz de severidade e frequência</Termo>:
+
+<Quadrantes titulo={"Severidade x frequência"} eixoY={"Severidade (impacto)"} eixoX={"Frequência observada"} itens={[{"titulo": "Corrija logo", "texto": "Grave, mas raro"}, {"titulo": "Corrija primeiro", "texto": "Grave e frequente", "destaque": true}, {"titulo": "Ignore por ora", "texto": "Leve e raro"}, {"titulo": "Lote de ajustes", "texto": "Leve, mas frequente"}]} />
+
+<Nota tipo="dica" titulo="A severidade já não incluía frequência?">Incluía, mas como estimativa sua (aula 8.6). Aqui a frequência vem do que foi **observado**: em quantas sessões ou passadas o problema apareceu. Para não contar duas vezes, no eixo vertical pense só no impacto: o quanto o problema atrapalha quem o encontra.</Nota>
+
+Uma ferramenta prática é a <Termo id="rainbow-spreadsheet">rainbow spreadsheet</Termo>: uma linha por problema e uma coluna colorida por fonte (sessão, avaliador ou passada). As linhas mais cheias são os padrões.
+
+<Nota tipo="atencao" titulo="Dados-modelo">Material fictício, criado para o exercício. Serve para treinar a leitura, não como evidência sobre o Prumo.</Nota>
+
+Colunas: 1ª e 2ª passada da avaliação, e severidade de 0 a 4.
+
+| Problema | 1ª | 2ª | Sev. |
+|---|---|---|---|
+| “Excluir” ao lado de “Enviar” | ● | ● | 4 |
+| Sem aviso de salvo | ● | ● | 2 |
+| Data em formato de sistema |  | ● | 2 |
+| Ícone sem rótulo no menu | ● |  | 1 |
+
+Veja a diferença que a ordem faz (outro material fictício):
+
+<EstadosDaTela titulo="A mesma lista, antes e depois da síntese" tela="cena" estados={[{"estado": "planilha-solta", "nome": "Como foi anotado", "quando": "Cinco linhas com o mesmo peso. Por onde começar?", "notas": []}, {"estado": "planilha-ordenada", "nome": "Depois da síntese", "quando": "A decisão já está pronta para o time.", "notas": ["Graves e vistos em quase todas as passadas.", "Leves: entram juntos, em outro momento."]}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** uma lista priorizada é o que transforma a avaliação em trabalho feito.
+- **Em empresa:** produto e desenvolvimento negociam escopo com base na severidade; uma tabela clara encurta essa conversa.
+
+## Exemplo real
+
+**Rainbow spreadsheet (2013).** Tomer Sharon, então pesquisador no Google, descreveu a planilha arco-íris na Smashing Magazine: o time assiste às sessões e marca, numa planilha compartilhada, cada observação com a cor do participante. No fim, as linhas com mais cores mostram os padrões, e o time chega à síntese junto, em vez de esperar um relatório.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Entregar os 23 achados numa lista corrida, sem ordem."} certo={"Entregar os 5 que entram agora, com severidade, alcance e correção, e o restante agrupado."} porque={"Lista sem prioridade passa a decisão para quem tem menos contexto."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.7"} tempo={"10 min"} tarefa={"Com a tabela-modelo acima, escolha os 2 achados que entram nesta rodada e escreva a correção mínima de cada um."} dica={"Severidade primeiro, depois se apareceu nas duas passadas."} gabarito={"1) “Excluir” ao lado de “Enviar” (severidade 4, nas duas passadas): afastar o “Excluir”, deixá-lo como ação secundária e pedir confirmação. 2) Sem aviso de salvo (severidade 2, nas duas passadas): mostrar “Salvo às 14:32” perto do título. A data em formato de sistema entra no lote seguinte; o ícone sem rótulo vai para o lote de ajustes."} />

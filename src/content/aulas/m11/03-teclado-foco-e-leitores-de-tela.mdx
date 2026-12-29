@@ -1,0 +1,159 @@
+---
+{
+  "modulo": 11,
+  "ordem": 3,
+  "titulo": "Teclado, foco e leitores de tela",
+  "objetivo": "Garantir uso sem mouse e sem visão",
+  "situacao": {
+    "pergunta": "Você tenta usar o protótipo do Prumo só com o teclado. O Tab some na tela, pula do topo para o rodapé e não chega ao botão “Enviar proposta”, que é uma imagem clicável. O que está acontecendo?",
+    "resposta": "Três falhas: o foco não está visível, a ordem de foco não segue a tela e o botão não é um botão de verdade, então não recebe foco nem tem nome para o leitor de tela. Quem usa teclado ou leitor de tela não consegue enviar a proposta."
+  },
+  "conceitos": [
+    "foco-visivel",
+    "ordem-de-foco",
+    "leitor-de-tela",
+    "texto-alternativo",
+    "nome-papel-estado",
+    "aria"
+  ],
+  "resumo": [
+    "Tudo o que se faz com mouse precisa funcionar com teclado.",
+    "O foco precisa estar visível e seguir a ordem da tela.",
+    "Leitores de tela dependem de nome, papel e estado de cada elemento."
+  ],
+  "revisao": "Qual é a ordem de foco ideal da tela de revisão de proposta do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "O que o critério “Foco visível” (2.4.7) pede?",
+      "alternativas": [
+        {
+          "texto": "Que o elemento com foco tenha um indicador visível",
+          "correta": true,
+          "explicacao": "Sem ele, quem usa teclado não sabe onde está."
+        },
+        {
+          "texto": "Que o foco comece sempre no primeiro campo",
+          "correta": false,
+          "explicacao": "O critério trata de enxergar o foco, não de onde ele começa."
+        },
+        {
+          "texto": "Que só os links recebam foco",
+          "correta": false,
+          "explicacao": "Todo controle interativo deve receber foco."
+        }
+      ]
+    },
+    {
+      "pergunta": "Uma imagem decorativa deve ter:",
+      "alternativas": [
+        {
+          "texto": "Uma descrição detalhada",
+          "correta": false,
+          "explicacao": "Descrever o decorativo só gera ruído."
+        },
+        {
+          "texto": "O nome do arquivo",
+          "correta": false,
+          "explicacao": "“img_0231.png” não ajuda ninguém."
+        },
+        {
+          "texto": "Texto alternativo vazio",
+          "correta": true,
+          "explicacao": "Assim o leitor de tela a ignora."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é a primeira regra do uso de ARIA?",
+      "alternativas": [
+        {
+          "texto": "Use ARIA em todos os elementos",
+          "correta": false,
+          "explicacao": "ARIA mal usado piora a acessibilidade."
+        },
+        {
+          "texto": "Se existe um elemento HTML nativo, use-o",
+          "correta": true,
+          "explicacao": "Um botão nativo já tem foco, papel e teclado de graça."
+        },
+        {
+          "texto": "ARIA substitui o teste manual",
+          "correta": false,
+          "explicacao": "Nada substitui o teste."
+        }
+      ]
+    },
+    {
+      "pergunta": "Que três informações o leitor de tela precisa de um controle?",
+      "alternativas": [
+        {
+          "texto": "Nome, papel e estado",
+          "correta": true,
+          "explicacao": "Ex.: “Enviar proposta, botão, desativado”."
+        },
+        {
+          "texto": "Cor, tamanho e posição",
+          "correta": false,
+          "explicacao": "São visuais; o leitor de tela não usa."
+        },
+        {
+          "texto": "Ícone, sombra e borda",
+          "correta": false,
+          "explicacao": "Também são só visuais."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "titulo": "W3C WAI, ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/"
+    },
+    {
+      "titulo": "WebAIM, Screen Reader User Survey",
+      "url": "https://webaim.org/projects/screenreadersurvey/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Muita gente não usa mouse: pessoas cegas, pessoas com limitação motora e usuários avançados que preferem atalhos. Para elas, a interface precisa funcionar com o teclado, numa sequência como esta:
+
+<Diagrama tipo={"fluxo"} titulo={"Navegação por teclado"} passos={[{"titulo": "Tab", "texto": "vai para o próximo elemento"}, {"titulo": "Shift + Tab", "texto": "volta"}, {"titulo": "Enter ou Espaço", "texto": "ativa"}, {"titulo": "Setas", "texto": "dentro de menus e listas"}, {"titulo": "Esc", "texto": "fecha o que abriu"}]} />
+
+Duas regras de design valem aqui. O <Termo id="foco-visivel">foco visível</Termo>: um contorno claro mostra onde a pessoa está. E a <Termo id="ordem-de-foco">ordem de foco</Termo>, que segue a ordem de leitura.
+
+Quem não vê usa um <Termo id="leitor-de-tela">leitor de tela</Termo>, como NVDA, VoiceOver ou TalkBack. Ele não vê o layout; ele lê o que o código expõe:
+
+<Quadro titulo={"O que o leitor de tela diz ao apertar Tab (exemplo)"} colunas={[{"titulo": "Botão bem feito", "notas": ["“Enviar proposta, botão”", "nome e papel: tudo certo"]}, {"titulo": "Botão só com ícone", "notas": ["“Botão”", "sem nome: ninguém sabe o que faz"]}, {"titulo": "Imagem clicável", "notas": ["“img_0231.png, imagem”", "sem texto alternativo nem papel de botão"]}]} />
+
+Todo controle precisa expor <Termo id="nome-papel-estado">nome, papel e estado</Termo>. Imagens precisam de <Termo id="texto-alternativo">texto alternativo</Termo>. E elementos personalizados podem usar <Termo id="aria">ARIA</Termo>, mas o elemento nativo vem primeiro.
+
+<Nota tipo="dica" titulo="O que o designer entrega">Anote no Figma a ordem de foco, o nome de cada botão de ícone, o texto alternativo das imagens e o que acontece com o foco ao abrir e fechar um modal. O dev não adivinha isso pelo layout.</Nota>
+
+“Ouça” a diferença:
+
+<LeitorAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** anotações de acessibilidade no handoff evitam a maior parte dos bugs de teclado e de leitor de tela.
+- **Em empresa:** em revisões de design, perguntar “e no teclado?” é sinal de maturidade.
+
+## Exemplo real
+
+**Leitor de tela no bolso.** O iPhone traz o VoiceOver desde o iPhone 3GS, de 2009, e o Android traz o TalkBack. No Windows, o NVDA é gratuito. Por isso qualquer designer pode testar a própria tela com um leitor de tela hoje, sem comprar nada. A pesquisa que a WebAIM repete de tempos em tempos com usuários de leitores de tela mostra que esses três estão entre os mais usados.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Tirar o contorno de foco porque “fica feio” e não pôr nada no lugar."} certo={"Desenhar um estado de foco bonito, com contraste de 3:1, para cada componente."} porque={"Sem foco visível, a pessoa que usa teclado navega às cegas."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"11.3"} tempo={"10 min"} tarefa={"Numere a ordem de foco da tela de revisão de proposta do Prumo e escreva o nome que o leitor de tela deve ler em cada botão de ícone (fechar, editar, mais opções, baixar PDF)."} dica={"Siga a ordem visual: de cima para baixo, da esquerda para a direita. Nome de botão diz a ação, não o ícone."} gabarito={"Exemplo: 1) Voltar; 2) título; 3) Editar proposta; 4) campos da proposta, em ordem; 5) Baixar PDF; 6) Enviar proposta. Nomes: “Fechar revisão” (não “X”), “Editar proposta”, “Mais opções da proposta”, “Baixar proposta em PDF”. Ao abrir o modal de envio, o foco vai para o título do modal; ao fechar, volta para o botão Enviar."} />

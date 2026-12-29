@@ -1,0 +1,133 @@
+---
+{
+  "modulo": 14,
+  "ordem": 5,
+  "titulo": "Proposta e contrato",
+  "objetivo": "Proteger prazos, revisões e propriedade",
+  "situacao": {
+    "pergunta": "O cliente (fictício) aprova a proposta por WhatsApp. No fim, pede os arquivos abertos, a marca registrada no nome dele e mais duas rodadas de revisão, e paga com 60 dias de atraso. O que um contrato teria evitado?",
+    "resposta": "Quase tudo. Um contrato define revisões, prazos de resposta, forma e datas de pagamento, o que acontece em caso de atraso ou cancelamento e o que é cedido ao cliente: direitos de uso, arquivos abertos ou não. A proposta vende; o contrato protege."
+  },
+  "conceitos": [
+    "cessao-de-direitos",
+    "taxa-de-cancelamento",
+    "escopo-de-projeto"
+  ],
+  "resumo": [
+    "A proposta vende: problema, solução, escopo, prazo e preço.",
+    "O contrato protege: revisões, pagamento, cancelamento e direitos.",
+    "Direitos autorais: a cessão total precisa ser por escrito."
+  ],
+  "revisao": "Que cláusulas um contrato de auditoria precisa ter, no mínimo?",
+  "quiz": [
+    {
+      "pergunta": "O que a Lei de Direitos Autorais (9.610/1998) exige para a cessão total dos direitos?",
+      "alternativas": [
+        {
+          "texto": "Nada: ao pagar, o cliente tem todos os direitos",
+          "correta": false,
+          "explicacao": "Pagar pelo serviço não transfere automaticamente todos os direitos."
+        },
+        {
+          "texto": "Que seja feita por escrito",
+          "correta": true,
+          "explicacao": "Sem contrato escrito, a cessão total não se presume."
+        },
+        {
+          "texto": "Registro em cartório, sempre",
+          "correta": false,
+          "explicacao": "A lei exige escrito, não cartório em todos os casos."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve a taxa de cancelamento?",
+      "alternativas": [
+        {
+          "texto": "Pagar o trabalho feito e o tempo reservado se o cliente cancelar",
+          "correta": true,
+          "explicacao": "Protege a agenda que você bloqueou."
+        },
+        {
+          "texto": "Multar o cliente por mudar de ideia sobre cores",
+          "correta": false,
+          "explicacao": "Isso é tratado por rodadas de revisão."
+        },
+        {
+          "texto": "Aumentar o preço do projeto",
+          "correta": false,
+          "explicacao": "Só se aplica em caso de cancelamento."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é a ordem mais clara para uma proposta?",
+      "alternativas": [
+        {
+          "texto": "Quem eu sou, portfólio, prêmios, clientes atendidos, preço e contato",
+          "correta": false,
+          "explicacao": "Fala de você antes do problema dele."
+        },
+        {
+          "texto": "Preço primeiro, sem contexto",
+          "correta": false,
+          "explicacao": "Preço sem valor parece caro."
+        },
+        {
+          "texto": "Problema do cliente, solução, escopo, prazo, preço e próximo passo",
+          "correta": true,
+          "explicacao": "Começa pelo que importa ao cliente."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Lei de Direitos Autorais, Lei nº 9.610/1998",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+    },
+    {
+      "titulo": "AIGA, Standard Form of Agreement for Design Services"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Proposta e contrato têm funções diferentes:
+
+<Quadro titulo={"Proposta x contrato"} colunas={[{"titulo": "Proposta", "notas": ["vende", "problema, solução, escopo, prazo, preço"]}, {"titulo": "Contrato", "notas": ["protege", "revisões, pagamento, cancelamento, direitos"]}]} />
+
+A proposta traz o <Termo id="escopo-de-projeto">escopo</Termo> definido na aula 14.3 e segue o raciocínio do cliente:
+
+<Diagrama tipo={"fluxo"} titulo={"Estrutura da proposta"} passos={[{"titulo": "Problema", "texto": "nas palavras do cliente"}, {"titulo": "Solução", "texto": "a oferta escolhida"}, {"titulo": "Escopo", "texto": "entregáveis e fora do escopo"}, {"titulo": "Prazo e preço", "texto": "com opções"}, {"titulo": "Próximo passo", "texto": "como aprovar"}]} />
+
+E as cláusulas que mais evitam problemas no contrato:
+
+<Quadro titulo={"Cláusulas essenciais"} colunas={[{"titulo": "Trabalho", "notas": ["escopo e fora do escopo", "rodadas de revisão", "prazo de resposta do cliente"]}, {"titulo": "Dinheiro", "notas": ["entrada e parcelas", "multa por atraso", "taxa de cancelamento"]}, {"titulo": "Direitos", "notas": ["o que é cedido", "arquivos abertos", "uso no portfólio"]}]} />
+
+A <Termo id="cessao-de-direitos">cessão de direitos autorais</Termo> merece atenção: diga o que é cedido, para qual uso e se inclui arquivos abertos. A <Termo id="taxa-de-cancelamento">taxa de cancelamento</Termo> paga o trabalho feito se o projeto parar.
+
+<Nota tipo="atencao" titulo="Não é consultoria jurídica">Esta aula mostra o que um contrato costuma cobrir. Para o seu modelo de contrato, consulte um advogado; a lei e a forma de cada cláusula dependem do caso.</Nota>
+
+Uma proposta de uma página:
+
+<EstadosDaTela titulo="Proposta para uma livraria (exemplo fictício)" tela="cena" estados={[{"estado": "proposta-doc", "nome": "Proposta", "quando": "Siga a ordem em que o cliente pensa.", "notas": ["Abre com a frase do cliente.", "A solução em uma linha, com o resultado.", "O que entra e o que não entra, juntos.", "Prazo e valor depois do sentido.", "O próximo passo é um só."]}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** um contrato com entrada antes de começar e cláusula de cancelamento evita a maior parte das dores de quem trabalha por projeto.
+- **Em empresa:** contratos de trabalho também tratam de propriedade do que você cria; vale ler antes de assinar e antes de pôr um projeto no portfólio.
+
+## Exemplo real
+
+**Lei 9.610/1998 e o modelo da AIGA.** A lei brasileira de direitos autorais prevê que a transmissão total e definitiva dos direitos só vale com estipulação contratual escrita. Nos Estados Unidos, a AIGA, associação profissional de design, publica um modelo de contrato para serviços de design com seções separadas para escopo, pagamento, direitos e cancelamento, útil como referência de estrutura.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Fechar o projeto só com o “aprovado” por mensagem."} certo={"Enviar a proposta e assinar um contrato com revisões, pagamento, cancelamento e direitos."} porque={"Na hora do conflito, vale o que está escrito, e mensagem solta raramente diz o necessário."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"14.5"} tempo={"10 min"} tarefa={"Monte a proposta (uma página) da auditoria de UX para a equipe fictícia do Prumo e liste as 8 cláusulas do contrato que você exigiria, com uma frase cada."} dica={"Use o diagnóstico da aula 14.2, o escopo da 14.3 e as opções da 14.4."} gabarito={"Exemplo de cláusulas: 1) escopo e fora do escopo conforme a proposta; 2) duas reuniões e uma rodada de ajustes no relatório; 3) cliente responde em até 2 dias úteis, senão o prazo se estende igual; 4) 50% de entrada e 50% na entrega; 5) multa e juros por atraso; 6) cancelamento: entrada não reembolsável e pagamento proporcional ao feito; 7) relatório cedido para uso interno do cliente; 8) uso do projeto no portfólio após o lançamento, sem dados confidenciais."} />

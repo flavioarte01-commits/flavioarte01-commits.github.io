@@ -1,0 +1,125 @@
+---
+{
+  "modulo": 8,
+  "ordem": 3,
+  "titulo": "Teste rápido e não moderado",
+  "objetivo": "Testar com pouco tempo e verba",
+  "situacao": {
+    "pergunta": "Você tem 2 dias e nenhuma verba. Ainda dá para testar o protótipo?",
+    "resposta": "Dá, com testes mais leves: não moderados, curtos, de primeiro clique ou de 5 segundos. Cada formato responde a uma pergunta menor. O segredo é escolher o formato pela pergunta, e não pela ferramenta da moda. (Neste curso você não aplica com pessoas: o exercício é montar o teste.)"
+  },
+  "conceitos": [
+    "teste-nao-moderado",
+    "teste-de-cinco-segundos",
+    "teste-de-guerrilha"
+  ],
+  "resumo": [
+    "Teste não moderado ganha escala, mas perde o “por quê”.",
+    "No não moderado, a instrução precisa funcionar sozinha.",
+    "Escolha o formato pela pergunta que quer responder."
+  ],
+  "revisao": "Que pergunta sobre o Prumo um teste de 5 segundos conseguiria responder?",
+  "quiz": [
+    {
+      "pergunta": "O que o teste não moderado perde em relação ao moderado?",
+      "alternativas": [
+        {
+          "texto": "A chance de perguntar “por quê” na hora",
+          "correta": true,
+          "explicacao": "Ninguém está lá para aprofundar."
+        },
+        {
+          "texto": "A gravação da tela",
+          "correta": false,
+          "explicacao": "As ferramentas costumam gravar."
+        },
+        {
+          "texto": "A possibilidade de usar tarefas",
+          "correta": false,
+          "explicacao": "Ele também usa tarefas."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um teste de 5 segundos responde bem a:",
+      "alternativas": [
+        {
+          "texto": "Se a pessoa consegue completar o fluxo inteiro sem cometer erros",
+          "correta": false,
+          "explicacao": "5 segundos não bastam para isso."
+        },
+        {
+          "texto": "Quanto ela pagaria pelo produto",
+          "correta": false,
+          "explicacao": "Não é pergunta de usabilidade."
+        },
+        {
+          "texto": "O que a pessoa entende e lembra da tela numa olhada",
+          "correta": true,
+          "explicacao": "Mede a primeira impressão e a clareza da mensagem."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que a instrução do teste não moderado precisa ser mais cuidadosa?",
+      "alternativas": [
+        {
+          "texto": "Porque é mais curta por regra",
+          "correta": false,
+          "explicacao": "Não há essa regra."
+        },
+        {
+          "texto": "Porque ninguém está lá para esclarecer dúvidas",
+          "correta": true,
+          "explicacao": "Instrução ambígua vira dado ruim."
+        },
+        {
+          "texto": "Porque a pessoa recebe pagamento",
+          "correta": false,
+          "explicacao": "Não muda a clareza exigida."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Kate Moran, Unmoderated User Tests: How and Why to Do Them (NN/g, 2019)",
+      "url": "https://www.nngroup.com/articles/unmoderated-usability-testing/"
+    },
+    {
+      "titulo": "Steve Krug, Rocket Surgery Made Easy (2010)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Nem todo teste precisa de uma sessão de uma hora. Existem formatos mais leves, cada um com seu limite:
+
+<Quadrantes titulo={"Formatos de teste"} eixoY={"Profundidade"} eixoX={"Escala"} itens={[{"titulo": "Moderado", "texto": "Entende o porquê; poucas pessoas"}, {"titulo": "Não moderado com tarefas", "texto": "Muitas pessoas, gravações sem conversa", "destaque": true}, {"titulo": "Guerrilha", "texto": "Rápido, informal, em local público"}, {"titulo": "5 segundos e primeiro clique", "texto": "Uma pergunta só, em escala", "destaque": true}]} />
+
+No <Termo id="teste-nao-moderado">teste não moderado</Termo>, a pessoa faz as tarefas sozinha, com instruções na tela. O <Termo id="teste-de-cinco-segundos">teste de 5 segundos</Termo> mostra a tela rapidamente e pergunta o que ficou. O <Termo id="teste-de-guerrilha">teste de guerrilha</Termo> aborda pessoas em lugares públicos por poucos minutos.
+
+<Diagrama tipo={"fluxo"} titulo={"Escolha pela pergunta"} passos={[{"titulo": "A mensagem é clara?", "texto": "5 segundos"}, {"titulo": "Onde clicam primeiro?", "texto": "Primeiro clique"}, {"titulo": "Completam o fluxo?", "texto": "Não moderado"}, {"titulo": "Por que travam?", "texto": "Moderado"}]} />
+
+Passe por um:
+
+<CincoSegundos />
+
+## Por que importa na prática
+
+- **No dia a dia:** o formato leve cabe em qualquer prazo, e algum teste é melhor que nenhum.
+- **Em empresa:** ferramentas de teste não moderado viraram rotina; saber escrever uma instrução que se sustenta sozinha é parte do trabalho.
+
+## Exemplo real
+
+**Krug e o teste de uma manhã (2010).** No livro Rocket Surgery Made Easy, Steve Krug propõe uma rotina simples: uma manhã por mês, três pessoas, o time assistindo e, depois do almoço, uma conversa para escolher os problemas mais graves. A ideia central: testar pouco e sempre vence o teste grande que nunca acontece.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Usar um teste de 5 segundos para saber se o fluxo inteiro funciona."} certo={"Usar o teste de 5 segundos só para clareza da mensagem, e tarefas para o fluxo."} porque={"Cada formato responde a uma pergunta; usado fora dela, gera conclusão falsa."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.3"} tempo={"10 min"} tarefa={"Escreva a instrução de uma tarefa não moderada do Prumo, para alguém que estará sozinho, sem ninguém para tirar dúvidas. Inclua o cenário, o que fazer ao terminar e o que fazer se travar."} dica={"Leia a sua instrução como se fosse um estranho: há alguma palavra que só quem desenhou entende?"} gabarito={"Exemplo: “Imagine que você é designer freelancer. Um cliente pediu por e-mail um site institucional de 5 páginas, para daqui a 30 dias. Use o app para preparar a proposta desse trabalho. Quando achar que terminou, clique em ‘Terminei’. Se não conseguir seguir, clique em ‘Desisti’: isso também nos ajuda.” Repare que não aparece nenhum nome de botão do produto."} />

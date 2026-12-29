@@ -1,0 +1,56 @@
+---
+/** Tabela com filtro, ordenação e ação em massa (10.7). */
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+const linhas: [string, string, number][] = [['Logo Aurora', 'Entregue', 42], ['Posts Nativo', 'Em revisão', 18], ['Site Vértice', 'Entregue', 96], ['Sacola Marés', 'Em criação', 12], ['Cardápio Aurora', 'Entregue', 27], ['Vídeo Nativo', 'Em revisão', 35]];
+---
+<Experimento titulo="arquive os projetos já entregues" id="tabela">
+  <Opcoes nome="tf" legenda="Etapa" opcoes={['Todas', 'Entregue', 'Em revisão', 'Em criação']} />
+  <div class="massa"><span data-sel>Nenhum selecionado</span><button type="button" class="botao" data-arq disabled>Arquivar</button><button type="button" class="botao botao--fantasma" data-desf hidden>Desfazer</button></div>
+  <table>
+    <thead><tr><th><input type="checkbox" data-todos aria-label="Selecionar todos os visíveis" /></th><th scope="col">Projeto</th><th scope="col">Etapa</th><th scope="col" class="n" aria-sort="none"><button type="button" data-ord>Horas ↕</button></th></tr></thead>
+    <tbody>{linhas.map(([n, e, h]) => <tr data-e={e} data-h={h}><td><input type="checkbox" data-um aria-label={`Selecionar ${n}`} /></td><td>{n}</td><td>{e}</td><td class="n">{h}</td></tr>)}</tbody>
+  </table>
+  <p class="exp__nota" role="status" data-nota>Faça sem filtro, no um a um. Depois filtre e selecione todos.</p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  montar('tabela', (c, q, valor) => {
+    const trs = [...c.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const todos = q<HTMLInputElement>('[data-todos]'); const arq = q<HTMLButtonElement>('[data-arq]'); const desf = q('[data-desf]'); const nota = q('[data-nota]');
+    const cx = (t: Element) => t.querySelector<HTMLInputElement>('[data-um]')!;
+    let ultimos: HTMLTableRowElement[] = []; const fora = new Set<HTMLTableRowElement>(); let ordem = 0;
+    const pintar = () => {
+      const f = valor('tf');
+      trs.forEach((t) => { t.hidden = fora.has(t) || (f !== 'Todas' && t.dataset.e !== f); if (t.hidden) cx(t).checked = false; });
+      const vis = trs.filter((t) => !t.hidden); const sel = vis.filter((t) => cx(t).checked);
+      q('[data-sel]').textContent = sel.length ? `${sel.length} de ${vis.length} ${sel.length === 1 ? 'selecionado' : 'selecionados'}` : vis.length ? 'Nenhum selecionado' : 'Nenhum projeto nesta etapa';
+      arq.disabled = !sel.length; todos.checked = !!vis.length && sel.length === vis.length; todos.indeterminate = sel.length > 0 && sel.length < vis.length;
+    };
+    todos.addEventListener('change', () => { const m = todos.checked; trs.forEach((t) => { if (!t.hidden) cx(t).checked = m; }); pintar(); });
+    c.addEventListener('change', (e) => { if (e.target !== todos) pintar(); });
+    q('[data-ord]').addEventListener('click', () => {
+      ordem = ordem === 1 ? -1 : 1;
+      q('[data-ord]').textContent = ordem === 1 ? 'Horas ↑' : 'Horas ↓'; q('[data-ord]').closest('th')!.setAttribute('aria-sort', ordem === 1 ? 'ascending' : 'descending');
+      [...trs].sort((a, b) => ordem * (Number(a.dataset.h) - Number(b.dataset.h))).forEach((t) => q('tbody').append(t));
+    });
+    arq.addEventListener('click', () => {
+      ultimos = trs.filter((t) => cx(t).checked); ultimos.forEach((t) => fora.add(t)); desf.hidden = false; desf.focus();
+      const errou = ultimos.some((t) => t.dataset.e !== 'Entregue');
+      nota.textContent = errou ? 'Foi junto um projeto que não estava entregue. Por isso a ação em massa precisa de “Desfazer”.' : `${ultimos.length} ${ultimos.length === 1 ? 'arquivado' : 'arquivados'}. Filtrar, selecionar tudo e agir: três cliques, com 3 ou com 300 projetos.`;
+      pintar();
+    });
+    desf.addEventListener('click', () => { ultimos.forEach((t) => fora.delete(t)); desf.hidden = true; nota.textContent = 'Desfeito.'; pintar(); todos.focus(); });
+    pintar();
+  });
+</script>
+<style>
+  .massa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); min-height: 56px; padding: 6px var(--espaco-3); border-radius: var(--raio-2); background: var(--superficie-2); font-size: var(--texto-sm); }
+  .massa span { flex: 1; }
+  table { display: table; width: 100%; min-width: 0; margin: 0; font-size: var(--texto-sm); }
+  th, td { padding: 6px 8px; vertical-align: middle; }
+  th:first-child, td:first-child { width: 40px; }
+  input { width: 24px; height: 24px; margin: 0; accent-color: var(--destaque); }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+  th button { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+</style>

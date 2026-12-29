@@ -1,0 +1,130 @@
+---
+{
+  "modulo": 4,
+  "ordem": 4,
+  "titulo": "Confiança e transparência",
+  "objetivo": "Mostrar limites, fontes e incerteza",
+  "situacao": {
+    "pergunta": "O assistente de propostas afirma, com total segurança, que “o preço médio de um site institucional é R$ 8.000”. Você usa na proposta?",
+    "resposta": "Não sem conferir. Tom confiante não é sinal de acerto. Uma boa interface mostra a fonte e deixa claro o que é sugestão."
+  },
+  "conceitos": [
+    "confianca-calibrada",
+    "explicabilidade",
+    "citacao-de-fonte"
+  ],
+  "resumo": [
+    "O objetivo é confiança calibrada, não máxima.",
+    "Mostre fontes e limites onde o erro custa caro.",
+    "Explique na linguagem de quem usa, no momento em que ajuda."
+  ],
+  "revisao": "Onde o assistente de propostas precisa mostrar fonte e onde pode só sugerir?",
+  "quiz": [
+    {
+      "pergunta": "O que é confiança calibrada?",
+      "alternativas": [
+        {
+          "texto": "Confiar sempre que a IA responder com segurança",
+          "correta": false,
+          "explicacao": "Tom seguro não é sinal de acerto: isso é confiança excessiva."
+        },
+        {
+          "texto": "Nunca confiar",
+          "correta": false,
+          "explicacao": "Desperdiça o que ela faz bem."
+        },
+        {
+          "texto": "Confiar na medida do que a IA realmente acerta",
+          "correta": true,
+          "explicacao": "Nem demais, nem de menos."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando a citação de fonte ajuda de verdade?",
+      "alternativas": [
+        {
+          "texto": "Sempre que aparece um número entre colchetes",
+          "correta": false,
+          "explicacao": "Fonte inventada é pior que nenhuma."
+        },
+        {
+          "texto": "Quando leva a uma fonte real que sustenta a afirmação",
+          "correta": true,
+          "explicacao": "A pessoa pode conferir."
+        },
+        {
+          "texto": "Quando há muitas fontes",
+          "correta": false,
+          "explicacao": "Quantidade não garante nada."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual explicação ajuda mais?",
+      "alternativas": [
+        {
+          "texto": "“Sugerido com base no escopo e no prazo desta proposta”",
+          "correta": true,
+          "explicacao": "Diz em que se baseou, na linguagem de quem usa."
+        },
+        {
+          "texto": "“Modelo de linguagem com 70 bilhões de parâmetros”",
+          "correta": false,
+          "explicacao": "Técnica e inútil para decidir."
+        },
+        {
+          "texto": "Nenhuma: a pessoa não quer saber",
+          "correta": false,
+          "explicacao": "Sem saber a base, não dá para calibrar."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google PAIR, People + AI Guidebook",
+      "url": "https://pair.withgoogle.com/guidebook/"
+    },
+    {
+      "titulo": "Amershi et al., Guidelines for Human-AI Interaction (CHI 2019, Microsoft)",
+      "url": "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
+    },
+    {
+      "titulo": "John D. Lee e Katrina A. See, Trust in Automation: Designing for Appropriate Reliance (Human Factors, 2004)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O objetivo não é fazer a pessoa confiar; é a <Termo id="confianca-calibrada">confiança calibrada</Termo>.
+
+<Quadrantes titulo={"Confiança x capacidade real"} eixoY={"Confiança da pessoa"} eixoX={"Acerto real da IA"} itens={[{"titulo": "Excesso", "texto": "Aceita erro sem olhar"}, {"titulo": "Calibrada", "texto": "Confia quando acerta", "destaque": true}, {"titulo": "Calibrada", "texto": "Desconfia quando erra", "destaque": true}, {"titulo": "Desperdício", "texto": "Ignora o que ajudaria"}]} />
+
+Ferramentas: <Termo id="citacao-de-fonte">citação de fonte</Termo>, <Termo id="explicabilidade">explicação</Termo> curta (“com base em...”) e aviso de limite onde o erro custa caro.
+
+A mesma pergunta, duas respostas:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "ia-sem-fonte", "rotulo": "Resposta A"}, {"tela": "cena", "estado": "ia-com-fonte", "rotulo": "Resposta B"}]} pergunta="Em qual você confiaria para responder à cliente?" abrir="Já escolhi. Ver">
+
+**Na B, porque dá para conferir em um clique.** A resposta A está errada (são 2 rodadas) e nada na tela avisa. Repare também que a B separa o fato do contrato da sugestão do assistente.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** confiança é o principal problema de adoção de recursos com IA.
+
+## Exemplo real
+
+**Perplexity.** O buscador com IA numera as afirmações e liga cada número à página de origem. A pessoa confere o que importa sem sair da resposta. O padrão se espalhou por outros assistentes.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Resposta confiante, sem fonte, num relatório para cliente."} certo={"Dados com fonte clicável; ideias marcadas como sugestão."} porque={"Separar fato de sugestão calibra a confiança."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.4"} tempo={"10 min"} tarefa={"Liste 3 tipos de saída do assistente de propostas e marque: precisa de fonte, precisa de aviso ou pode só sugerir."} dica={"Preço de mercado é o caso mais perigoso."} gabarito={"Preço médio de mercado: fonte obrigatória. Prazo estimado: aviso de que é estimativa. Texto de apresentação: só sugestão, marcada como tal."} />

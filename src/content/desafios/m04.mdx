@@ -1,0 +1,41 @@
+---
+modulo: 4
+titulo: "Projetar os três assistentes e testá-los com o Claude"
+briefing: "Defina como o assistente de propostas, o organizador de feedback e o assistente de cobrança do Prumo funcionam para quem usa e teste cada um com o Claude simulando as respostas. Tudo sozinho."
+tempo: "~1 h em 3 sessões de 20 min"
+entregaveis:
+  - "Uma ficha por assistente: tarefa, entradas, saída, padrão de interface e degrau de autonomia"
+  - "O estado vazio e o fluxo principal de um assistente, em wireframe"
+  - "Estados de espera, erro e plano B desse assistente"
+  - "Registro do teste: 5 pedidos fictícios, o que funcionou e o que falhou"
+checklist:
+  - "Cada assistente tem o pior erro plausível e o tratamento dele."
+  - "Nenhuma ação externa acontece sem a minha aprovação."
+  - "Dados pessoais de clientes não entram nos pedidos."
+  - "Separei fato com fonte de sugestão."
+  - "Marquei o teste como simulação."
+---
+
+## Passo a passo
+
+1. **Domingo:** fichas dos três assistentes (aulas 4.1 a 4.3).
+2. **Terça:** wireframe de um assistente, com estado vazio, espera e erro (4.4 a 4.6).
+3. **Quinta:** teste com o Claude e revisão de privacidade (4.7 e 4.8).
+
+### Como simular um assistente
+
+Cole no Claude, trocando o que está entre colchetes:
+
+> Você é o organizador de feedback do Prumo, um app fictício para freelancers criativos. Recebe: os comentários do cliente sobre uma entrega e a rodada de revisão. Devolve a lista numerada de alterações pedidas, cada uma com o trecho do comentário de origem. Se um comentário for ambíguo, marque “a confirmar” em vez de interpretar. Não invente pedidos. Comentários: [comentários fictícios].
+
+Rode 5 conjuntos de comentários fictícios, incluindo um vago e um contraditório, e anote onde a resposta ficou boa, onde inventou e onde deveria ter perguntado.
+
+<Senior>
+
+**Escolhe um assistente para aprofundar.** Três assistentes rasos valem menos que um bem resolvido. O organizador de feedback é o mais fácil de testar sozinho.
+
+**Escreve a ficha antes da tela:** “Organizador de feedback · formulário curto · sugere · pior erro: omitir ou inventar um pedido do cliente · tratamento: cada item mostra o trecho de origem, e os ambíguos ficam marcados “a confirmar”.”
+
+**Usa o teste para mudar o desenho.** Se o assistente inventou pedidos nos comentários vagos, a interface ganha campos obrigatórios. É essa mudança que vira o trecho mais forte do estudo de caso.
+
+</Senior>

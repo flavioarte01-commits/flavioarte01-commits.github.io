@@ -1,0 +1,128 @@
+---
+{
+  "modulo": 3,
+  "ordem": 4,
+  "titulo": "Priorização",
+  "objetivo": "MoSCoW, impacto x esforço e RICE, com seus limites",
+  "situacao": {
+    "pergunta": "Há 8 funcionalidades e pouco tempo por semana. O que entra no MVP?",
+    "resposta": "O mínimo que testa a aposta mais arriscada. Separe o essencial do desejável e compare valor com esforço. O que não testa a aposta fica fora, por escrito."
+  },
+  "conceitos": [
+    "moscow",
+    "matriz-impacto-esforco",
+    "rice",
+    "mvp"
+  ],
+  "resumo": [
+    "MoSCoW separa o essencial; o Won't é tão importante quanto o Must.",
+    "Impacto x esforço é rápido, mas subjetivo.",
+    "RICE ajuda a comparar, sem transformar chute em certeza."
+  ],
+  "revisao": "Qual item você vai colocar em Won't e por quê?",
+  "quiz": [
+    {
+      "pergunta": "Num MoSCoW, quase tudo virou Must. O que fazer?",
+      "alternativas": [
+        {
+          "texto": "Perguntar o que quebra o objetivo se ficar fora",
+          "correta": true,
+          "explicacao": "Só isso é Must."
+        },
+        {
+          "texto": "Aumentar o prazo até caber tudo o que foi pedido",
+          "correta": false,
+          "explicacao": "Não resolve a falta de escolha."
+        },
+        {
+          "texto": "Trocar o nome para Should",
+          "correta": false,
+          "explicacao": "Cosmético."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que vem primeiro na matriz?",
+      "alternativas": [
+        {
+          "texto": "Baixo impacto, baixo esforço",
+          "correta": false,
+          "explicacao": "Pode distrair."
+        },
+        {
+          "texto": "Alto esforço, baixo impacto",
+          "correta": false,
+          "explicacao": "Evite."
+        },
+        {
+          "texto": "Alto impacto, baixo esforço",
+          "correta": true,
+          "explicacao": "Maior retorno com menor custo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Na fórmula RICE, o que divide o resultado?",
+      "alternativas": [
+        {
+          "texto": "Confiança",
+          "correta": false,
+          "explicacao": "Ela multiplica."
+        },
+        {
+          "texto": "Esforço",
+          "correta": true,
+          "explicacao": "Quanto mais caro, menor a nota."
+        },
+        {
+          "texto": "Alcance",
+          "correta": false,
+          "explicacao": "Ele multiplica."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Sean McBride, RICE: Simple prioritization for product managers (Intercom)"
+    },
+    {
+      "titulo": "DSDM Consortium, MoSCoW prioritisation"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Priorizar é escolher o que entra no <Termo id="mvp">MVP</Termo>. Três ferramentas, da mais simples à mais detalhada: <Termo id="moscow">MoSCoW</Termo>, <Termo id="matriz-impacto-esforco">impacto x esforço</Termo> e <Termo id="rice">RICE</Termo>.
+
+<Quadrantes titulo={"Impacto x esforço (ilustrativo)"} eixoY={"Impacto"} eixoX={"Esforço"} itens={[{"titulo": "Faça primeiro", "texto": "Lista do que falta para orçar", "destaque": true}, {"titulo": "Planeje", "texto": "Gestão financeira completa"}, {"titulo": "Se sobrar tempo", "texto": "Tema claro"}, {"titulo": "Evite", "texto": "Três assistentes de IA de uma vez"}]} />
+
+<Quadro titulo={"MoSCoW (ilustrativo)"} colunas={[{"titulo": "Must", "notas": ["Colar o pedido do cliente", "Ver o que falta"]}, {"titulo": "Should", "notas": ["Salvar histórico"]}, {"titulo": "Could", "notas": ["Exportar PDF"]}, {"titulo": "Won't", "notas": ["Cobrança", "App móvel"]}]} />
+
+O RICE transforma a comparação em conta. Três fatores multiplicam e o esforço divide:
+
+<Formula titulo={"RICE = (alcance × impacto × confiança) ÷ esforço"} pecas={[{"rotulo": "Alcance", "texto": "200 pessoas por mês"}, {"rotulo": "× Impacto", "texto": "2 (alto)"}, {"rotulo": "× Confiança", "texto": "80%, porque há alguma evidência"}, {"rotulo": "÷ Esforço", "texto": "2 semanas → nota 160"}]} />
+
+Os números são ilustrativos. A nota só serve para comparar ideias entre si: dobrar o esforço corta a nota pela metade.
+
+Mexa nos quatro fatores:
+
+<RiceAoVivo />
+
+## Por que importa na prática
+
+- **Em empresa:** dá critério para negociar com o PM sem ser no grito.
+
+## Exemplo real
+
+**Intercom e o RICE.** O time de produto criou a pontuação para comparar iniciativas muito diferentes e reduzir o peso de preferências pessoais.
+
+## Erro comum
+
+<CertoErrado errado={"Tudo é prioridade."} certo={"Para testar a aposta, só duas coisas são essenciais. O resto espera."} porque={"Priorizar é dizer não."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"3.4"} tempo={"10 min"} tarefa={"Classifique em MoSCoW: colar pedido, login social, lista do que falta, gráfico de receita."} dica={"A aposta é reduzir retrabalho no começo."} gabarito={"Must: colar pedido e lista do que falta. Could: login social. Won't por agora: gráfico de receita."} />

@@ -1,0 +1,156 @@
+---
+{
+  "modulo": 11,
+  "ordem": 2,
+  "titulo": "Contraste, cor e alvos",
+  "objetivo": "Cumprir os mínimos",
+  "situacao": {
+    "pergunta": "A cor da marca do Prumo é um laranja claro, lindo, e os botões usam texto branco sobre ele. O contraste dá 2,6:1. A direção de arte não quer trocar a cor. Qual é a saída?",
+    "resposta": "Separar a cor da marca da cor do botão. Você mantém o laranja em áreas grandes e na identidade, e cria uma versão mais escura para fundo de botão com texto branco, ou usa texto escuro sobre o laranja. A marca continua presente, e o texto passa de 4,5:1."
+  },
+  "conceitos": [
+    "contraste-de-cor",
+    "uso-da-cor",
+    "tamanho-do-alvo"
+  ],
+  "resumo": [
+    "Texto normal pede 4,5:1; texto grande e componentes, 3:1.",
+    "Cor nunca pode ser o único sinal de uma informação.",
+    "Alvos de toque: no mínimo 24 × 24 px (AA); 44 × 44 é o recomendado."
+  ],
+  "revisao": "Que cores do Prumo passam nos contrastes mínimos, e qual precisa de uma variação?",
+  "quiz": [
+    {
+      "pergunta": "Qual é o contraste mínimo para texto normal no nível AA?",
+      "alternativas": [
+        {
+          "texto": "3:1",
+          "correta": false,
+          "explicacao": "Vale para texto grande e para componentes e ícones."
+        },
+        {
+          "texto": "4,5:1",
+          "correta": true,
+          "explicacao": "É o critério 1.4.3."
+        },
+        {
+          "texto": "7:1",
+          "correta": false,
+          "explicacao": "É o nível AAA."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um campo com erro só muda a borda para vermelho. O que falta?",
+      "alternativas": [
+        {
+          "texto": "Um sinal além da cor, como texto ou ícone",
+          "correta": true,
+          "explicacao": "O critério 1.4.1 proíbe depender só da cor."
+        },
+        {
+          "texto": "Um vermelho mais forte, com contraste de 4,5:1",
+          "correta": false,
+          "explicacao": "Continua dependendo só da cor."
+        },
+        {
+          "texto": "Uma animação",
+          "correta": false,
+          "explicacao": "Não resolve para quem não distingue a cor."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que o critério 2.5.8 da WCAG 2.2 pede?",
+      "alternativas": [
+        {
+          "texto": "Alvos de 48 × 48 px em todos os botões, links e ícones da tela",
+          "correta": false,
+          "explicacao": "48 é recomendação de alguns sistemas, não da WCAG."
+        },
+        {
+          "texto": "Que todo botão tenha ícone",
+          "correta": false,
+          "explicacao": "Não é o que o critério pede."
+        },
+        {
+          "texto": "Alvos de pelo menos 24 × 24 px CSS ou espaço equivalente",
+          "correta": true,
+          "explicacao": "É o mínimo AA, novo na versão 2.2."
+        }
+      ]
+    },
+    {
+      "pergunta": "A borda de um campo de texto precisa de que contraste com o fundo?",
+      "alternativas": [
+        {
+          "texto": "4,5:1",
+          "correta": false,
+          "explicacao": "Esse é o de texto normal."
+        },
+        {
+          "texto": "3:1",
+          "correta": true,
+          "explicacao": "Partes visuais de componentes seguem o critério 1.4.11."
+        },
+        {
+          "texto": "Nenhum",
+          "correta": false,
+          "explicacao": "Se a borda é o que mostra o campo, ela precisa ser percebida."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "titulo": "WebAIM, Contrast Checker",
+      "url": "https://webaim.org/resources/contrastchecker/"
+    },
+    {
+      "titulo": "WebAIM, The WebAIM Million",
+      "url": "https://webaim.org/projects/million/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Três critérios resolvem a maior parte dos problemas visuais. O primeiro é o <Termo id="contraste-de-cor">contraste</Termo>:
+
+<Quadro titulo={"Contrastes mínimos (nível AA)"} colunas={[{"titulo": "Texto normal", "notas": ["4,5:1", "critério 1.4.3"]}, {"titulo": "Texto grande", "notas": ["3:1", "a partir de 24 px, ou 18,66 px em negrito"]}, {"titulo": "Componentes e ícones", "notas": ["3:1", "bordas, foco, ícones que informam (1.4.11)"]}]} />
+
+O segundo é o <Termo id="uso-da-cor">uso da cor</Termo>: a cor pode reforçar, mas nunca ser o único sinal.
+
+<CertoErrado titulo={"Status de proposta"} errado={"Bolinha verde ou vermelha, sem texto"} certo={"Bolinha + texto “Aprovada” ou “Recusada”"} porque={"Daltonismo vermelho-verde é comum, sobretudo em homens; e sol na tela também apaga cores."} />
+
+O terceiro é o <Termo id="tamanho-do-alvo">tamanho do alvo</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Tamanho de alvo"} passos={[{"titulo": "24 × 24 px", "texto": "mínimo AA (WCAG 2.2, critério 2.5.8)"}, {"titulo": "44 × 44 px", "texto": "nível AAA e o recomendado pela Apple"}, {"titulo": "48 × 48 dp", "texto": "recomendação do Material"}]} />
+
+<Nota tipo="dica" titulo="Como checar no Figma">Use um plugin de contraste ou o Contrast Checker da WebAIM. Confira os dois temas: uma cor que passa no claro pode falhar no escuro.</Nota>
+
+Meça com os olhos e com o número:
+
+<ContrasteAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** contraste é o erro mais encontrado em sites. Resolver isso no começo evita trocar a paleta depois.
+- **Em empresa:** acessibilidade de cor vira token semântico (aula 10.4): o time escolhe uma vez e todos herdam.
+
+## Exemplo real
+
+**WebAIM Million.** Todo ano a organização WebAIM roda uma verificação automática nas home pages de um milhão de sites. Nos relatórios, quase todas as páginas têm alguma falha detectável, e texto com contraste baixo aparece como o problema mais comum, à frente de imagens sem texto alternativo e campos sem rótulo.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Aprovar a paleta da marca sem testar contraste com texto."} certo={"Criar variações da marca para texto e fundo de botão que passem em 4,5:1."} porque={"A marca segue reconhecível; só a função do texto exige outra versão da cor."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"11.2"} tempo={"10 min"} tarefa={"Teste 4 pares de cor do Prumo (texto do corpo, texto secundário, texto do botão principal e borda do campo) nos temas claro e escuro. Registre o contraste de cada um e corrija os que falham."} dica={"Use o Contrast Checker da WebAIM ou um plugin do Figma. Texto pede 4,5:1; borda, 3:1."} gabarito={"Falhas típicas: texto secundário cinza-claro (cerca de 3:1) → escurecer até 4,5:1; texto branco em botão de cor clara → escurecer o fundo ou usar texto escuro; borda do campo muito suave → subir para 3:1. No tema escuro, cuidado com cores saturadas que “vibram”: use versões menos saturadas."} />

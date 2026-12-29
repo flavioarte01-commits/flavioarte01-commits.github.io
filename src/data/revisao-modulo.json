@@ -1,0 +1,1314 @@
+{
+ "1": [
+  {
+   "pergunta": "Uma padaria pede “um app”. O que você faz primeiro, pensando como designer de produto?",
+   "alternativas": [
+    {
+     "texto": "Pergunto que problema o app precisa resolver",
+     "correta": true,
+     "explicacao": "O pedido é uma solução. Sem o problema, não há como saber se o app ajuda."
+    },
+    {
+     "texto": "Desenho três opções de tela inicial",
+     "correta": false,
+     "explicacao": "É abrir soluções antes de entender."
+    },
+    {
+     "texto": "Escolho a paleta a partir da fachada",
+     "correta": false,
+     "explicacao": "Aparência vem depois de saber o que a pessoa precisa fazer."
+    }
+   ]
+  },
+  {
+   "pergunta": "O time já juntou relatos de clientes e agora escolhe um único problema para atacar. Em que momento está?",
+   "alternativas": [
+    {
+     "texto": "Definir, fechando o primeiro losango",
+     "correta": true,
+     "explicacao": "Sair de muitos achados para uma escolha é convergir."
+    },
+    {
+     "texto": "Descobrir, abrindo possibilidades",
+     "correta": false,
+     "explicacao": "Descobrir é juntar sinais, sem escolher."
+    },
+    {
+     "texto": "Entregar, refinando a solução",
+     "correta": false,
+     "explicacao": "Ainda não há solução para refinar."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual frase dá para testar?",
+   "alternativas": [
+    {
+     "texto": "Se avisarmos a fornada, 3 em 10 buscam em 1 hora",
+     "correta": true,
+     "explicacao": "Tem ação, número e prazo, então pode dar errado."
+    },
+    {
+     "texto": "Os clientes vão adorar o aviso de fornada",
+     "correta": false,
+     "explicacao": "“Adorar” não se observa."
+    },
+    {
+     "texto": "O aviso deixa a padaria mais moderna",
+     "correta": false,
+     "explicacao": "Não há comportamento para medir."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual primeira versão ensina mais cedo?",
+   "alternativas": [
+    {
+     "texto": "Uma lista de pedidos pequena, mas que já funciona",
+     "correta": true,
+     "explicacao": "Entrega algo usável e gera uso real para observar."
+    },
+    {
+     "texto": "O banco de dados completo, sem nenhuma tela",
+     "correta": false,
+     "explicacao": "Ninguém consegue usar, então nada se aprende."
+    },
+    {
+     "texto": "Todas as telas desenhadas, sem poder pedir",
+     "correta": false,
+     "explicacao": "Mostra intenção, não uso."
+    }
+   ]
+  }
+ ],
+ "2": [
+  {
+   "pergunta": "Você quer saber por que clientes demoram a aprovar peças. Qual método responde melhor?",
+   "alternativas": [
+    {
+     "texto": "Entrevista sobre a última aprovação",
+     "correta": true,
+     "explicacao": "Pergunta de causa pede relato de um caso real."
+    },
+    {
+     "texto": "Enquete “você demora para aprovar?”",
+     "correta": false,
+     "explicacao": "Dá um número, sem o motivo."
+    },
+    {
+     "texto": "Análise da paleta dos concorrentes",
+     "correta": false,
+     "explicacao": "Não toca no comportamento."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual pergunta traz um fato?",
+   "alternativas": [
+    {
+     "texto": "“Como foi a última vez que você pediu um ajuste?”",
+     "correta": true,
+     "explicacao": "Fala do passado e de um caso concreto."
+    },
+    {
+     "texto": "“Você usaria um app de aprovação?”",
+     "correta": false,
+     "explicacao": "Pede previsão, que costuma sair gentil."
+    },
+    {
+     "texto": "“Aprovar pelo WhatsApp é ruim, né?”",
+     "correta": false,
+     "explicacao": "Já traz a resposta."
+    }
+   ]
+  },
+  {
+   "pergunta": "Depois das entrevistas, três notas falam de versão errada. O que fazer?",
+   "alternativas": [
+    {
+     "texto": "Agrupar e nomear com uma frase do usuário",
+     "correta": true,
+     "explicacao": "O padrão vira insight quando ganha nome e sentido."
+    },
+    {
+     "texto": "Criar uma persona com foto e hobbies",
+     "correta": false,
+     "explicacao": "Ficha decorativa não orienta a tela."
+    },
+    {
+     "texto": "Desenhar logo o seletor de versões",
+     "correta": false,
+     "explicacao": "Pula a síntese e fixa uma solução."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 1: os achados mostram outro problema, não o que você supunha. O que o processo pede?",
+   "alternativas": [
+    {
+     "texto": "Voltar a definir o problema antes de desenhar",
+     "correta": true,
+     "explicacao": "O processo permite voltar; é melhor que resolver o problema errado."
+    },
+    {
+     "texto": "Seguir o plano para não atrasar",
+     "correta": false,
+     "explicacao": "Entrega no prazo algo que não serve."
+    },
+    {
+     "texto": "Descartar as entrevistas divergentes",
+     "correta": false,
+     "explicacao": "É viés de confirmação."
+    }
+   ]
+  }
+ ],
+ "3": [
+  {
+   "pergunta": "Qual é um problema, e não uma solução disfarçada?",
+   "alternativas": [
+    {
+     "texto": "Pais só descobrem a oficina depois que ela passou",
+     "correta": true,
+     "explicacao": "Diz quem sofre e o que acontece."
+    },
+    {
+     "texto": "A livraria precisa de um aplicativo próprio",
+     "correta": false,
+     "explicacao": "Aplicativo é uma resposta."
+    },
+    {
+     "texto": "Falta um botão de filtro na agenda",
+     "correta": false,
+     "explicacao": "“Falta X” já escolhe a solução."
+    }
+   ]
+  },
+  {
+   "pergunta": "“Como poderíamos criar um botão verde de lembrete?” O que há de errado?",
+   "alternativas": [
+    {
+     "texto": "A pergunta está fechada em uma solução",
+     "correta": true,
+     "explicacao": "Ela deixa um único jeito de responder."
+    },
+    {
+     "texto": "A pergunta está larga demais",
+     "correta": false,
+     "explicacao": "Larga seria “melhorar a vida do freelancer”."
+    },
+    {
+     "texto": "Faltou citar a tecnologia",
+     "correta": false,
+     "explicacao": "Citar tecnologia fecharia ainda mais."
+    }
+   ]
+  },
+  {
+   "pergunta": "A ideia tem nota alta, mas a confiança é de 30%. O que isso sugere?",
+   "alternativas": [
+    {
+     "texto": "Buscar evidência antes de construir",
+     "correta": true,
+     "explicacao": "Confiança baixa indica aposta, e testar é mais barato que construir."
+    },
+    {
+     "texto": "Construir já, pois o impacto é alto",
+     "correta": false,
+     "explicacao": "O impacto também é uma estimativa."
+    },
+    {
+     "texto": "Descartar a ideia de vez",
+     "correta": false,
+     "explicacao": "Ela pode ser boa; falta saber."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 2: de onde devem sair as oportunidades da árvore?",
+   "alternativas": [
+    {
+     "texto": "De relatos e comportamentos observados na pesquisa",
+     "correta": true,
+     "explicacao": "Oportunidade é dor ou desejo que alguém tem."
+    },
+    {
+     "texto": "Da lista de recursos dos concorrentes",
+     "correta": false,
+     "explicacao": "Isso gera soluções, não oportunidades."
+    },
+    {
+     "texto": "Das preferências do time",
+     "correta": false,
+     "explicacao": "É suposição até ser verificada."
+    }
+   ]
+  }
+ ],
+ "4": [
+  {
+   "pergunta": "O assistente resume a conversa e inventa uma data. O que o design deve garantir?",
+   "alternativas": [
+    {
+     "texto": "Que a pessoa confira o resumo com o original",
+     "correta": true,
+     "explicacao": "Saída de IA pode variar e errar; conferir precisa ser fácil."
+    },
+    {
+     "texto": "Que o texto soe mais confiante",
+     "correta": false,
+     "explicacao": "Confiança sem base aumenta o erro."
+    },
+    {
+     "texto": "Que o original seja apagado depois",
+     "correta": false,
+     "explicacao": "Elimina a única forma de conferir."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual ação deve esperar a aprovação da pessoa?",
+   "alternativas": [
+    {
+     "texto": "Enviar um lembrete de cobrança ao cliente",
+     "correta": true,
+     "explicacao": "Sai do produto, afeta um relacionamento e não dá para desfazer."
+    },
+    {
+     "texto": "Criar miniaturas dos arquivos",
+     "correta": false,
+     "explicacao": "É interno e sem risco."
+    },
+    {
+     "texto": "Ordenar a lista por data",
+     "correta": false,
+     "explicacao": "É reversível na hora."
+    }
+   ]
+  },
+  {
+   "pergunta": "A geração falhou. Qual é a melhor resposta da tela?",
+   "alternativas": [
+    {
+     "texto": "Dizer o que foi salvo e oferecer um caminho manual",
+     "correta": true,
+     "explicacao": "A pessoa não perde trabalho nem fica presa."
+    },
+    {
+     "texto": "Mostrar o código técnico do erro",
+     "correta": false,
+     "explicacao": "Não ajuda a continuar."
+    },
+    {
+     "texto": "Recarregar sozinha sem avisar",
+     "correta": false,
+     "explicacao": "Pode apagar o que foi digitado."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 3: o cliente pede “um chat com IA”. Por onde começar?",
+   "alternativas": [
+    {
+     "texto": "Pelo problema que o chat deveria resolver",
+     "correta": true,
+     "explicacao": "IA é um meio; o problema decide o padrão."
+    },
+    {
+     "texto": "Pelo modelo de IA mais novo",
+     "correta": false,
+     "explicacao": "Tecnologia não define a necessidade."
+    },
+    {
+     "texto": "Pelo avatar do assistente",
+     "correta": false,
+     "explicacao": "É aparência antes de utilidade."
+    }
+   ]
+  }
+ ],
+ "5": [
+  {
+   "pergunta": "Os clientes chamam de “orçamento”, o menu diz “Gerador”. O que fazer?",
+   "alternativas": [
+    {
+     "texto": "Usar a palavra do cliente no menu",
+     "correta": true,
+     "explicacao": "O rótulo precisa ser reconhecido por quem usa."
+    },
+    {
+     "texto": "Manter e explicar num tutorial",
+     "correta": false,
+     "explicacao": "Exige aprender o nome do sistema."
+    },
+    {
+     "texto": "Trocar o texto por um ícone",
+     "correta": false,
+     "explicacao": "Ícone sozinho esconde ainda mais."
+    }
+   ]
+  },
+  {
+   "pergunta": "Você quer saber se as pessoas acham “recibos” na estrutura pronta. Qual método?",
+   "alternativas": [
+    {
+     "texto": "Tree testing",
+     "correta": true,
+     "explicacao": "Testa a busca numa árvore só de texto, sem o visual."
+    },
+    {
+     "texto": "Card sorting aberto",
+     "correta": false,
+     "explicacao": "Serve para criar grupos, não para testar o menu."
+    },
+    {
+     "texto": "Teste de cinco segundos",
+     "correta": false,
+     "explicacao": "Mede primeira impressão."
+    }
+   ]
+  },
+  {
+   "pergunta": "No celular, há quatro destinos usados todo dia. Qual navegação favorece o uso?",
+   "alternativas": [
+    {
+     "texto": "Barra inferior sempre visível",
+     "correta": true,
+     "explicacao": "Os destinos ficam à vista e perto do polegar."
+    },
+    {
+     "texto": "Menu hambúrguer",
+     "correta": false,
+     "explicacao": "Esconde os destinos."
+    },
+    {
+     "texto": "Links no rodapé do conteúdo",
+     "correta": false,
+     "explicacao": "Só aparecem depois de rolar."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 2: os grupos do card sorting se dividem ao meio num cartão. O que significa?",
+   "alternativas": [
+    {
+     "texto": "Há dois modelos de pensar, e um atalho pode atender ao segundo",
+     "correta": true,
+     "explicacao": "A divisão é informação, não erro."
+    },
+    {
+     "texto": "As pessoas fizeram o exercício errado",
+     "correta": false,
+     "explicacao": "Não existe grupo certo no card sorting."
+    },
+    {
+     "texto": "O cartão deve ser retirado do produto",
+     "correta": false,
+     "explicacao": "O conteúdo continua necessário."
+    }
+   ]
+  }
+ ],
+ "6": [
+  {
+   "pergunta": "A pessoa clica em “Salvar” e nada muda na tela. O que falta?",
+   "alternativas": [
+    {
+     "texto": "Feedback do sistema",
+     "correta": true,
+     "explicacao": "Sem resposta, ela não sabe se deu certo."
+    },
+    {
+     "texto": "Um tutorial de entrada",
+     "correta": false,
+     "explicacao": "Não resolve a falta de resposta."
+    },
+    {
+     "texto": "Um ícone maior",
+     "correta": false,
+     "explicacao": "O clique já aconteceu."
+    }
+   ]
+  },
+  {
+   "pergunta": "Um texto azul sublinhado não é clicável. Qual é o problema?",
+   "alternativas": [
+    {
+     "texto": "O signifier promete uma ação que não existe",
+     "correta": true,
+     "explicacao": "A aparência de link induz ao clique."
+    },
+    {
+     "texto": "O alvo é pequeno demais",
+     "correta": false,
+     "explicacao": "O tamanho não é a questão."
+    },
+    {
+     "texto": "Falta um estado de carregamento",
+     "correta": false,
+     "explicacao": "Não há nada carregando."
+    }
+   ]
+  },
+  {
+   "pergunta": "A lista não tem nenhum item ainda. O que a tela deve fazer?",
+   "alternativas": [
+    {
+     "texto": "Explicar o vazio e oferecer a primeira ação",
+     "correta": true,
+     "explicacao": "O estado vazio é um bom momento para orientar."
+    },
+    {
+     "texto": "Ficar em branco para parecer limpa",
+     "correta": false,
+     "explicacao": "Parece defeito."
+    },
+    {
+     "texto": "Mostrar um erro em vermelho",
+     "correta": false,
+     "explicacao": "Nada falhou."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 5: por que seguir o lugar comum do menu e da busca?",
+   "alternativas": [
+    {
+     "texto": "As pessoas trazem hábitos de outros produtos",
+     "correta": true,
+     "explicacao": "É a lei de Jakob: o conhecido dá menos trabalho."
+    },
+    {
+     "texto": "Porque é o único layout possível",
+     "correta": false,
+     "explicacao": "Há outros, mas custam aprendizado."
+    },
+    {
+     "texto": "Para parecer com o concorrente",
+     "correta": false,
+     "explicacao": "O motivo é o hábito do usuário."
+    }
+   ]
+  }
+ ],
+ "7": [
+  {
+   "pergunta": "Você ainda discute a ordem das seções. Qual fidelidade usar?",
+   "alternativas": [
+    {
+     "texto": "Baixa: caixas e texto",
+     "correta": true,
+     "explicacao": "É rápida de mudar e evita discutir cor cedo."
+    },
+    {
+     "texto": "Alta, com fotos finais",
+     "correta": false,
+     "explicacao": "Custa caro mudar e desvia a conversa."
+    },
+    {
+     "texto": "Protótipo com todas as animações",
+     "correta": false,
+     "explicacao": "A estrutura ainda não foi decidida."
+    }
+   ]
+  },
+  {
+   "pergunta": "O mesmo botão aparece em 30 telas e o texto muda. O que evita editar uma a uma?",
+   "alternativas": [
+    {
+     "texto": "Um componente com instâncias",
+     "correta": true,
+     "explicacao": "A mudança no principal se espalha."
+    },
+    {
+     "texto": "Um grupo copiado 30 vezes",
+     "correta": false,
+     "explicacao": "Cópias não se atualizam."
+    },
+    {
+     "texto": "Uma imagem do botão",
+     "correta": false,
+     "explicacao": "Não é editável."
+    }
+   ]
+  },
+  {
+   "pergunta": "Um cartão precisa crescer conforme o texto. Qual recurso do Figma ajuda?",
+   "alternativas": [
+    {
+     "texto": "Auto layout com altura “hug”",
+     "correta": true,
+     "explicacao": "O tamanho acompanha o conteúdo."
+    },
+    {
+     "texto": "Altura fixa e texto menor",
+     "correta": false,
+     "explicacao": "O conteúdo vai estourar."
+    },
+    {
+     "texto": "Uma máscara por cima",
+     "correta": false,
+     "explicacao": "Só esconde o excesso."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 6: o que o protótipo precisa mostrar além do caminho feliz?",
+   "alternativas": [
+    {
+     "texto": "Estados de erro, vazio e carregando",
+     "correta": true,
+     "explicacao": "É neles que as pessoas costumam travar."
+    },
+    {
+     "texto": "Mais variações de cor",
+     "correta": false,
+     "explicacao": "Não testa o comportamento."
+    },
+    {
+     "texto": "A animação do logo",
+     "correta": false,
+     "explicacao": "Não ajuda a tarefa."
+    }
+   ]
+  }
+ ],
+ "8": [
+  {
+   "pergunta": "Qual tarefa é boa para um teste de usabilidade?",
+   "alternativas": [
+    {
+     "texto": "“Você não vai poder ir à oficina. Resolva isso.”",
+     "correta": true,
+     "explicacao": "Dá contexto e objetivo sem ensinar o caminho."
+    },
+    {
+     "texto": "“Clique em Minhas reservas e cancele.”",
+     "correta": false,
+     "explicacao": "Entrega o caminho."
+    },
+    {
+     "texto": "“O que acha desta tela?”",
+     "correta": false,
+     "explicacao": "Pede opinião, não uso."
+    }
+   ]
+  },
+  {
+   "pergunta": "A pessoa pergunta: “é aqui que eu clico?”. O que você responde?",
+   "alternativas": [
+    {
+     "texto": "“O que você esperaria que acontecesse?”",
+     "correta": true,
+     "explicacao": "Devolve a pergunta sem conduzir."
+    },
+    {
+     "texto": "“Isso, pode clicar.”",
+     "correta": false,
+     "explicacao": "Esconde o problema."
+    },
+    {
+     "texto": "“Quase, é no botão de cima.”",
+     "correta": false,
+     "explicacao": "Vira instrução."
+    }
+   ]
+  },
+  {
+   "pergunta": "Cinco passadas acharam muitos problemas. Por onde começar?",
+   "alternativas": [
+    {
+     "texto": "Pelos graves e que mais se repetem",
+     "correta": true,
+     "explicacao": "Une impacto e frequência."
+    },
+    {
+     "texto": "Pelos mais fáceis de desenhar",
+     "correta": false,
+     "explicacao": "Pode deixar a trava principal."
+    },
+    {
+     "texto": "Pela ordem em que apareceram",
+     "correta": false,
+     "explicacao": "A ordem não diz a importância."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 7: quando testar um wireframe simples?",
+   "alternativas": [
+    {
+     "texto": "Quando a dúvida é sobre fluxo e estrutura",
+     "correta": true,
+     "explicacao": "Não precisa de acabamento para ver se a pessoa se acha."
+    },
+    {
+     "texto": "Nunca, pois parece inacabado",
+     "correta": false,
+     "explicacao": "O ar inacabado até facilita a crítica."
+    },
+    {
+     "texto": "Só depois do visual aprovado",
+     "correta": false,
+     "explicacao": "Aí mudar custa mais."
+    }
+   ]
+  }
+ ],
+ "9": [
+  {
+   "pergunta": "Qual rótulo de botão é o melhor?",
+   "alternativas": [
+    {
+     "texto": "“Enviar proposta”",
+     "correta": true,
+     "explicacao": "Diz a ação e o objeto."
+    },
+    {
+     "texto": "“OK”",
+     "correta": false,
+     "explicacao": "Não diz o que acontece."
+    },
+    {
+     "texto": "“Clique aqui”",
+     "correta": false,
+     "explicacao": "Descreve o gesto, não o resultado."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual mensagem de erro ajuda?",
+   "alternativas": [
+    {
+     "texto": "“Falta o e-mail do cliente. Preencha para enviar.”",
+     "correta": true,
+     "explicacao": "Diz o que houve e o que fazer."
+    },
+    {
+     "texto": "“Erro 422: entidade inválida.”",
+     "correta": false,
+     "explicacao": "Fala a língua do sistema."
+    },
+    {
+     "texto": "“Ops! Algo deu errado.”",
+     "correta": false,
+     "explicacao": "Não orienta a saída."
+    }
+   ]
+  },
+  {
+   "pergunta": "O pagamento de um cliente falhou. Que tom usar?",
+   "alternativas": [
+    {
+     "texto": "Claro e calmo, sem piada",
+     "correta": true,
+     "explicacao": "A voz se mantém; o tom se ajusta à tensão."
+    },
+    {
+     "texto": "Divertido, para aliviar",
+     "correta": false,
+     "explicacao": "Piada em problema de dinheiro irrita."
+    },
+    {
+     "texto": "Formal e jurídico",
+     "correta": false,
+     "explicacao": "Dificulta entender o que fazer."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 8: como saber se um texto novo funciona?",
+   "alternativas": [
+    {
+     "texto": "Observar se a pessoa age certo ao lê-lo",
+     "correta": true,
+     "explicacao": "O teste é o comportamento."
+    },
+    {
+     "texto": "Perguntar se o texto é bonito",
+     "correta": false,
+     "explicacao": "Gosto não mostra compreensão."
+    },
+    {
+     "texto": "Contar os caracteres",
+     "correta": false,
+     "explicacao": "Curto nem sempre é claro."
+    }
+   ]
+  }
+ ],
+ "10": [
+  {
+   "pergunta": "O layout fica ótimo com nomes curtos. O que falta testar?",
+   "alternativas": [
+    {
+     "texto": "Nomes longos, listas vazias e sem foto",
+     "correta": true,
+     "explicacao": "Conteúdo real quebra o que o mock esconde."
+    },
+    {
+     "texto": "Outra família tipográfica",
+     "correta": false,
+     "explicacao": "Não revela os casos extremos."
+    },
+    {
+     "texto": "Uma sombra mais suave",
+     "correta": false,
+     "explicacao": "É acabamento."
+    }
+   ]
+  },
+  {
+   "pergunta": "Numa coluna de valores, o que ajuda a comparar?",
+   "alternativas": [
+    {
+     "texto": "Algarismos tabulares alinhados à direita",
+     "correta": true,
+     "explicacao": "Unidades e milhares ficam empilhados."
+    },
+    {
+     "texto": "Texto centralizado",
+     "correta": false,
+     "explicacao": "As casas se desencontram."
+    },
+    {
+     "texto": "Cada valor em uma cor",
+     "correta": false,
+     "explicacao": "A cor não ordena grandeza."
+    }
+   ]
+  },
+  {
+   "pergunta": "Para comparar cinco categorias parecidas, qual gráfico usar?",
+   "alternativas": [
+    {
+     "texto": "Barras começando no zero",
+     "correta": true,
+     "explicacao": "Comprimentos na mesma base são fáceis de comparar."
+    },
+    {
+     "texto": "Pizza com legenda",
+     "correta": false,
+     "explicacao": "Ângulos parecidos confundem."
+    },
+    {
+     "texto": "Barras com a base cortada",
+     "correta": false,
+     "explicacao": "Exagera a diferença."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 9: a tabela está vazia por causa de um filtro. O que escrever?",
+   "alternativas": [
+    {
+     "texto": "Que o filtro não achou nada, com “Limpar filtro”",
+     "correta": true,
+     "explicacao": "Explica a causa e dá a saída."
+    },
+    {
+     "texto": "“Sem dados”",
+     "correta": false,
+     "explicacao": "Parece que tudo sumiu."
+    },
+    {
+     "texto": "“Cadastre o primeiro item”",
+     "correta": false,
+     "explicacao": "Os itens existem."
+    }
+   ]
+  }
+ ],
+ "11": [
+  {
+   "pergunta": "Um campo obrigatório é marcado só de vermelho. Qual é o problema?",
+   "alternativas": [
+    {
+     "texto": "Quem não distingue a cor não percebe",
+     "correta": true,
+     "explicacao": "Informação nunca deve depender só de cor."
+    },
+    {
+     "texto": "O vermelho é feio em formulário",
+     "correta": false,
+     "explicacao": "A questão é de acesso, não de gosto."
+    },
+    {
+     "texto": "Falta animação no campo",
+     "correta": false,
+     "explicacao": "Movimento não substitui o texto."
+    }
+   ]
+  },
+  {
+   "pergunta": "Um botão só com ícone de lixeira precisa de quê?",
+   "alternativas": [
+    {
+     "texto": "Um nome acessível, como “Excluir contrato”",
+     "correta": true,
+     "explicacao": "O leitor de tela anuncia nome e papel."
+    },
+    {
+     "texto": "Um ícone maior",
+     "correta": false,
+     "explicacao": "Continua sem nome."
+    },
+    {
+     "texto": "Uma cor de destaque",
+     "correta": false,
+     "explicacao": "O leitor de tela não usa a cor."
+    }
+   ]
+  },
+  {
+   "pergunta": "Como conferir o foco do teclado?",
+   "alternativas": [
+    {
+     "texto": "Usar Tab e ver onde o contorno está",
+     "correta": true,
+     "explicacao": "A ordem e a visibilidade aparecem na prática."
+    },
+    {
+     "texto": "Passar o mouse nos botões",
+     "correta": false,
+     "explicacao": "Isso mostra o hover."
+    },
+    {
+     "texto": "Rodar só o verificador de contraste",
+     "correta": false,
+     "explicacao": "Contraste não mostra a ordem."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 10: que texto cinza-claro pequeno causa?",
+   "alternativas": [
+    {
+     "texto": "Some no sol e para baixa visão",
+     "correta": true,
+     "explicacao": "Contraste baixo afeta muita gente, em várias situações."
+    },
+    {
+     "texto": "Fica elegante para todos",
+     "correta": false,
+     "explicacao": "Elegância não garante leitura."
+    },
+    {
+     "texto": "Só afeta quem usa leitor de tela",
+     "correta": false,
+     "explicacao": "Leitor de tela lê mesmo sem contraste."
+    }
+   ]
+  }
+ ],
+ "12": [
+  {
+   "pergunta": "O que um token semântico nomeia?",
+   "alternativas": [
+    {
+     "texto": "A função, como “cor da ação principal”",
+     "correta": true,
+     "explicacao": "Permite trocar o valor sem renomear o uso."
+    },
+    {
+     "texto": "O valor, como “laranja 600”",
+     "correta": false,
+     "explicacao": "Esse é o token primitivo."
+    },
+    {
+     "texto": "A tela onde aparece",
+     "correta": false,
+     "explicacao": "Prende o token a um lugar."
+    }
+   ]
+  },
+  {
+   "pergunta": "Um componente novo pode ser usado errado. O que evita isso?",
+   "alternativas": [
+    {
+     "texto": "Documentar quando usar e quando não usar",
+     "correta": true,
+     "explicacao": "A decisão fica junto da peça."
+    },
+    {
+     "texto": "Criar mais variantes",
+     "correta": false,
+     "explicacao": "Mais opções aumentam a dúvida."
+    },
+    {
+     "texto": "Esconder o componente",
+     "correta": false,
+     "explicacao": "Leva a cópias soltas."
+    }
+   ]
+  },
+  {
+   "pergunta": "Antes de criar um design system num produto pronto, o que fazer?",
+   "alternativas": [
+    {
+     "texto": "Inventariar as peças que já existem",
+     "correta": true,
+     "explicacao": "Mostra repetições e inconsistências."
+    },
+    {
+     "texto": "Desenhar tudo do zero",
+     "correta": false,
+     "explicacao": "Ignora o que o produto já usa."
+    },
+    {
+     "texto": "Escolher um nome para o sistema",
+     "correta": false,
+     "explicacao": "Não revela o problema."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 11: onde a acessibilidade deve entrar no sistema?",
+   "alternativas": [
+    {
+     "texto": "Dentro de cada componente",
+     "correta": true,
+     "explicacao": "Quem usa a peça já herda foco, nome e contraste."
+    },
+    {
+     "texto": "Numa revisão no fim do projeto",
+     "correta": false,
+     "explicacao": "Corrigir tarde custa mais."
+    },
+    {
+     "texto": "Só nas telas públicas",
+     "correta": false,
+     "explicacao": "Telas internas também são usadas."
+    }
+   ]
+  }
+ ],
+ "13": [
+  {
+   "pergunta": "Os cadastros sobem, mas quase ninguém volta. Onde está o problema?",
+   "alternativas": [
+    {
+     "texto": "Na retenção",
+     "correta": true,
+     "explicacao": "A pessoa chega e não encontra valor para voltar."
+    },
+    {
+     "texto": "Na aquisição",
+     "correta": false,
+     "explicacao": "Os cadastros estão chegando."
+    },
+    {
+     "texto": "No preço do anúncio",
+     "correta": false,
+     "explicacao": "Não explica o abandono."
+    }
+   ]
+  },
+  {
+   "pergunta": "Qual é uma métrica de vaidade?",
+   "alternativas": [
+    {
+     "texto": "Total de cadastros desde o início",
+     "correta": true,
+     "explicacao": "Só cresce e não muda decisão."
+    },
+    {
+     "texto": "Contratos enviados por semana",
+     "correta": false,
+     "explicacao": "Mostra uso do produto."
+    },
+    {
+     "texto": "Propostas aceitas no mês",
+     "correta": false,
+     "explicacao": "Liga-se ao valor entregue."
+    }
+   ]
+  },
+  {
+   "pergunta": "O prazo não cabe tudo. O que você propõe?",
+   "alternativas": [
+    {
+     "texto": "Uma fatia que resolve o problema principal",
+     "correta": true,
+     "explicacao": "Entrega valor e registra o que fica para depois."
+    },
+    {
+     "texto": "Tudo, com menos qualidade",
+     "correta": false,
+     "explicacao": "Espalha o problema."
+    },
+    {
+     "texto": "Adiar até caber tudo",
+     "correta": false,
+     "explicacao": "Perde o aprendizado."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 3: como defender uma prioridade na reunião?",
+   "alternativas": [
+    {
+     "texto": "Mostrar a evidência, o impacto e o esforço",
+     "correta": true,
+     "explicacao": "A conversa sai do gosto."
+    },
+    {
+     "texto": "Dizer que o concorrente já tem",
+     "correta": false,
+     "explicacao": "Não prova que serve aqui."
+    },
+    {
+     "texto": "Mostrar quantas telas foram feitas",
+     "correta": false,
+     "explicacao": "Esforço passado não é motivo."
+    }
+   ]
+  }
+ ],
+ "14": [
+  {
+   "pergunta": "O cliente pede preço na primeira frase. O que fazer antes?",
+   "alternativas": [
+    {
+     "texto": "Entender o problema e o que ele custa",
+     "correta": true,
+     "explicacao": "Sem diagnóstico, o preço vira comparação."
+    },
+    {
+     "texto": "Mandar a tabela completa",
+     "correta": false,
+     "explicacao": "A conversa fica só no valor."
+    },
+    {
+     "texto": "Oferecer desconto",
+     "correta": false,
+     "explicacao": "Reduz sem saber o trabalho."
+    }
+   ]
+  },
+  {
+   "pergunta": "Para calcular o custo-hora, que horas usar?",
+   "alternativas": [
+    {
+     "texto": "As faturáveis",
+     "correta": true,
+     "explicacao": "Vender, estudar e administrar não são cobrados."
+    },
+    {
+     "texto": "Todas as trabalhadas",
+     "correta": false,
+     "explicacao": "O preço fica baixo demais."
+    },
+    {
+     "texto": "As horas de um mês cheio",
+     "correta": false,
+     "explicacao": "Ignora o tempo sem projeto."
+    }
+   ]
+  },
+  {
+   "pergunta": "No meio do projeto pedem uma tela extra. O que ajuda?",
+   "alternativas": [
+    {
+     "texto": "Escopo com limites e pedido de mudança",
+     "correta": true,
+     "explicacao": "A conversa passa a ser sobre prazo e valor."
+    },
+    {
+     "texto": "Fazer para agradar",
+     "correta": false,
+     "explicacao": "Consome a margem."
+    },
+    {
+     "texto": "Recusar sem explicar",
+     "correta": false,
+     "explicacao": "Desgasta a relação."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 8: o que entregar numa auditoria curta?",
+   "alternativas": [
+    {
+     "texto": "Achados com gravidade e correção",
+     "correta": true,
+     "explicacao": "O cliente sabe o que fazer primeiro."
+    },
+    {
+     "texto": "Uma lista de opiniões de gosto",
+     "correta": false,
+     "explicacao": "Não sustenta decisão."
+    },
+    {
+     "texto": "Um redesenho completo",
+     "correta": false,
+     "explicacao": "Passa do escopo."
+    }
+   ]
+  }
+ ],
+ "15": [
+  {
+   "pergunta": "O que um caso de portfólio precisa mostrar além das telas?",
+   "alternativas": [
+    {
+     "texto": "As decisões e por que foram tomadas",
+     "correta": true,
+     "explicacao": "É o que avalia quem contrata."
+    },
+    {
+     "texto": "Mais mockups em perspectiva",
+     "correta": false,
+     "explicacao": "Mostra acabamento, não raciocínio."
+    },
+    {
+     "texto": "A lista de programas usados",
+     "correta": false,
+     "explicacao": "Não mostra como você decide."
+    }
+   ]
+  },
+  {
+   "pergunta": "No whiteboard, qual é o primeiro passo?",
+   "alternativas": [
+    {
+     "texto": "Perguntar quem usa e qual é o problema",
+     "correta": true,
+     "explicacao": "Desenhar antes de entender é o erro mais comum."
+    },
+    {
+     "texto": "Desenhar a tela inicial",
+     "correta": false,
+     "explicacao": "Fixa uma solução cedo."
+    },
+    {
+     "texto": "Mostrar um projeto parecido",
+     "correta": false,
+     "explicacao": "Não responde ao desafio."
+    }
+   ]
+  },
+  {
+   "pergunta": "Seu projeto usou pesquisa simulada. Como apresentar?",
+   "alternativas": [
+    {
+     "texto": "Rotular claramente como simulada",
+     "correta": true,
+     "explicacao": "Honestidade protege sua credibilidade."
+    },
+    {
+     "texto": "Apresentar como real",
+     "correta": false,
+     "explicacao": "É enganar quem avalia."
+    },
+    {
+     "texto": "Omitir o assunto",
+     "correta": false,
+     "explicacao": "A pergunta vai aparecer."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 13: como falar de resultado sem ter números?",
+   "alternativas": [
+    {
+     "texto": "Dizer o que você mediria e como",
+     "correta": true,
+     "explicacao": "Mostra pensamento de produto sem inventar."
+    },
+    {
+     "texto": "Estimar um percentual bonito",
+     "correta": false,
+     "explicacao": "É dado inventado."
+    },
+    {
+     "texto": "Dizer que o cliente gostou",
+     "correta": false,
+     "explicacao": "Não mede o efeito."
+    }
+   ]
+  }
+ ],
+ "16": [
+  {
+   "pergunta": "Qual título abre melhor um estudo de caso?",
+   "alternativas": [
+    {
+     "texto": "A mudança que o projeto buscou",
+     "correta": true,
+     "explicacao": "Quem lê entende o valor de cara."
+    },
+    {
+     "texto": "O nome do aplicativo",
+     "correta": false,
+     "explicacao": "Não diz o que mudou."
+    },
+    {
+     "texto": "“Meu processo de design”",
+     "correta": false,
+     "explicacao": "É genérico."
+    }
+   ]
+  },
+  {
+   "pergunta": "Num slide de apresentação, o que deve se destacar?",
+   "alternativas": [
+    {
+     "texto": "Uma mensagem, com a imagem que a prova",
+     "correta": true,
+     "explicacao": "A plateia consegue ouvir você."
+    },
+    {
+     "texto": "Todo o texto do estudo",
+     "correta": false,
+     "explicacao": "As pessoas leem em vez de ouvir."
+    },
+    {
+     "texto": "Várias telas pequenas",
+     "correta": false,
+     "explicacao": "Nada fica legível."
+    }
+   ]
+  },
+  {
+   "pergunta": "Perguntam o que você faria diferente. O que responder?",
+   "alternativas": [
+    {
+     "texto": "Uma escolha específica e o que aprendi",
+     "correta": true,
+     "explicacao": "Mostra autocrítica concreta."
+    },
+    {
+     "texto": "Que faria tudo igual",
+     "correta": false,
+     "explicacao": "Parece falta de reflexão."
+    },
+    {
+     "texto": "Que o cliente atrapalhou",
+     "correta": false,
+     "explicacao": "Transfere a responsabilidade."
+    }
+   ]
+  },
+  {
+   "pergunta": "Assunto do Módulo 1: o que une o estudo de caso ao começo do curso?",
+   "alternativas": [
+    {
+     "texto": "Comparar o que você supunha com o que descobriu",
+     "correta": true,
+     "explicacao": "Mostra o aprendizado do processo."
+    },
+    {
+     "texto": "Repetir o briefing inteiro",
+     "correta": false,
+     "explicacao": "Ocupa espaço sem mostrar mudança."
+    },
+    {
+     "texto": "Listar todos os métodos estudados",
+     "correta": false,
+     "explicacao": "Lista não é evidência de uso."
+    }
+   ]
+  }
+ ]
+}

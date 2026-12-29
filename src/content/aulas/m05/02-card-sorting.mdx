@@ -1,0 +1,138 @@
+---
+{
+  "modulo": 5,
+  "ordem": 2,
+  "titulo": "Card sorting",
+  "objetivo": "Descobrir como as pessoas agrupam conteúdo",
+  "situacao": {
+    "pergunta": "Você criou as seções do Prumo. Como saber se outras pessoas agrupariam do mesmo jeito?",
+    "resposta": "No mercado, com card sorting: pessoas agrupam cartões com os conteúdos, e você compara os grupos delas com os seus. Nesta aula você aprende a ler o resultado, com dados-modelo."
+  },
+  "conceitos": [
+    "card-sorting",
+    "card-sorting-aberto-fechado",
+    "matriz-de-similaridade"
+  ],
+  "resumo": [
+    "Card sorting mostra como as pessoas agrupam e nomeiam conteúdo.",
+    "Aberto descobre; fechado valida; híbrido ajusta.",
+    "O resultado é pista, não menu pronto: depois vem o tree testing."
+  ],
+  "revisao": "Quando usar card sorting aberto e quando usar fechado?",
+  "quiz": [
+    {
+      "pergunta": "Você quer descobrir como as pessoas nomeiam os grupos. Qual formato?",
+      "alternativas": [
+        {
+          "texto": "Fechado",
+          "correta": false,
+          "explicacao": "Os grupos já vêm prontos; não revela os nomes delas."
+        },
+        {
+          "texto": "Aberto",
+          "correta": true,
+          "explicacao": "Elas criam e nomeiam os grupos."
+        },
+        {
+          "texto": "Híbrido",
+          "correta": false,
+          "explicacao": "Útil para ajustar, mas parte de grupos prontos."
+        }
+      ]
+    },
+    {
+      "pergunta": "Na matriz, “Orçamento + Contrato” aparece com 87%. O que isso indica?",
+      "alternativas": [
+        {
+          "texto": "A maioria espera ver os dois juntos",
+          "correta": true,
+          "explicacao": "A matriz mede quantos agruparam o par."
+        },
+        {
+          "texto": "87% acharam os dois cartões importantes",
+          "correta": false,
+          "explicacao": "A matriz mede agrupamento, não importância."
+        },
+        {
+          "texto": "O menu deve ter 87% de itens financeiros",
+          "correta": false,
+          "explicacao": "Leitura errada da porcentagem."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual o papel do card sorting no processo?",
+      "alternativas": [
+        {
+          "texto": "Validar se as pessoas acham itens num menu pronto",
+          "correta": false,
+          "explicacao": "Isso é tree testing."
+        },
+        {
+          "texto": "Medir a satisfação com o visual",
+          "correta": false,
+          "explicacao": "Card sorting não envolve visual."
+        },
+        {
+          "texto": "Gerar hipóteses de estrutura a partir do modelo mental",
+          "correta": true,
+          "explicacao": "Ele alimenta o desenho; o teste vem depois."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "NN/g, Card Sorting: Uncover Users' Mental Models",
+      "url": "https://www.nngroup.com/articles/card-sorting-definition/"
+    },
+    {
+      "titulo": "Tullis e Wood, How Many Users Are Enough for a Card-Sorting Study? (UPA, 2004)"
+    },
+    {
+      "titulo": "Donna Spencer, Card Sorting: Designing Usable Categories (Rosenfeld Media, 2009)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+No <Termo id="card-sorting">card sorting</Termo>, cada cartão é um conteúdo ou uma função. As pessoas agrupam os cartões do jeito que faz sentido para elas. O formato muda conforme o que você quer saber (<Termo id="card-sorting-aberto-fechado">aberto ou fechado</Termo>):
+
+<Quadro titulo={"Três formatos"} colunas={[{"titulo": "Aberto", "notas": ["As pessoas criam e nomeiam os grupos", "Use para descobrir"]}, {"titulo": "Fechado", "notas": ["Os grupos já existem", "Use para validar"]}, {"titulo": "Híbrido", "notas": ["Grupos prontos, mas dá para criar novos", "Use para ajustar"]}]} />
+
+<Diagrama tipo={"fluxo"} titulo={"Como funciona"} passos={[{"titulo": "Cartões", "texto": "Entre 30 e 60 é o mais comum"}, {"titulo": "Agrupar", "texto": "Cada pessoa sozinha, em ferramenta online ou papel"}, {"titulo": "Analisar", "texto": "Matriz e nomes dos grupos"}, {"titulo": "Desenhar", "texto": "Estrutura como hipótese"}]} />
+
+O resultado costuma virar uma <Termo id="matriz-de-similaridade">matriz de similaridade</Termo>. Veja um exemplo:
+
+<Nota tipo="atencao" titulo="Dados-modelo">Números fictícios, criados para o exercício. Servem para treinar a leitura, não como evidência sobre o Prumo.</Nota>
+
+| Par de cartões | Juntos no mesmo grupo |
+|---|---|
+| Orçamento + Contrato | 87% |
+| Proposta + Revisões | 80% |
+| Assistentes + Proposta | 47% |
+| Proposta + Cobrança | 20% |
+
+Pares altos andam juntos. Pares no meio, como “Assistentes + Proposta”, mostram divisão: parte das pessoas pensa em “ferramenta”, parte em “etapa do projeto”. Os nomes que elas deram aos grupos ajudam a desempatar.
+
+Sinta o que é decidir um grupo:
+
+<Classificar id="cartoes" titulo="em que seção de uma livraria você poria este cartão?" grupos={["Livros", "Agenda", "Minha conta"]} itens={[{"t": "Oficina infantil de sábado", "g": 1, "p": "No exemplo, 84% puseram em Agenda. Quase consenso."}, {"t": "Meus livros reservados", "g": 2, "p": "Aqui dividiu: 52% em Minha conta e 41% em Livros. Os dois jeitos fazem sentido, e um atalho atende ao segundo."}, {"t": "Lançamentos do mês", "g": 0, "p": "71% em Livros. Os outros leram “lançamento” como evento: o rótulo é ambíguo."}, {"t": "Ingressos comprados", "g": 2, "p": "58% em Minha conta e 39% em Agenda. Outro cartão dividido."}]} fim="Percentuais fictícios. No card sorting não há resposta certa: o “certo” aqui é só o grupo mais comum, e os cartões divididos são os que mais ensinam." />
+
+## Por que importa na prática
+
+- **Em empresa:** é método comum em vagas de UX e product design; saber analisar o resultado vale tanto quanto saber aplicar.
+
+## Exemplo real
+
+**Tullis e Wood (2004).** Os pesquisadores compararam resultados de card sorting com amostras de vários tamanhos. Com cerca de 15 participantes, os agrupamentos já ficavam muito parecidos com os de amostras bem maiores. Daí vem a recomendação de uns 15 participantes para card sorting aberto, citada pela NN/g.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Tratar o card sorting como votação e copiar o grupo mais popular direto para o menu."} certo={"Usar grupos e nomes como pistas do modelo mental, decidir a estrutura e depois validar com tree testing."} porque={"Card sorting gera hipóteses de estrutura; não entrega o menu pronto."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"5.2"} tempo={"10 min"} tarefa={"Leia a matriz-modelo acima. “Assistentes” vira seção própria ou fica dentro de Projetos? Justifique com os números."} dica={"Olhe o par do meio (47%). O que ele diz sobre como as pessoas pensam?"} gabarito={"Uma leitura possível: com 47%, o grupo está dividido. Uma solução que atende os dois jeitos de pensar: assistentes dentro das etapas de Projetos (onde 80% juntaram Proposta e Revisões) e um atalho “Assistentes” na navegação. Continua sendo hipótese; o passo seguinte seria um tree testing."} />

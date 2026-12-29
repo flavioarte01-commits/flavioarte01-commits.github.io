@@ -1,0 +1,152 @@
+---
+modulo: 1
+ordem: 1
+titulo: "UX, UI e Product Design"
+objetivo: "Separar as três disciplinas e saber o que cada uma entrega e quem faz o quê num time de produto"
+situacao:
+  pergunta: "Um cliente do seu estúdio chega dizendo: “Quero um app bonito para meus clientes agendarem horário.” Antes de abrir o Figma, qual é a primeira pergunta que você faria?"
+  resposta: "Algo como: “Como seus clientes agendam hoje, e o que dá errado?”. O cliente pediu uma solução (um app) e um atributo visual (bonito), mas o que ele quer é um resultado: agendamentos sem atrito. Um designer de produto entende primeiro o problema, para quem ele existe e como medir o sucesso. A interface vem depois. Se você pensou em perguntar sobre o público, o processo atual ou a meta do negócio, já está pensando como UX."
+conceitos: [ux, ui, product-design, usabilidade, product-trio]
+resumo:
+  - "UI é a camada visível; UX é a experiência inteira, dentro e fora da tela; Product Design responde pelo resultado: problema resolvido e meta do negócio atingida."
+  - "Seu domínio visual é uma vantagem, mas o diferencial no mercado está em pesquisa, decisões justificadas e validação."
+  - "Antes de desenhar, pergunte: qual problema, de quem, e como saberemos que deu certo?"
+revisao: "Pense em um projeto recente seu: quais decisões foram de UI, quais foram de UX e quais foram de produto?"
+quiz:
+  - pergunta: "Um app de banco tem telas muito bem desenhadas, mas, quando uma transferência falha, ele mostra só “Erro 504” e volta para o início. Onde está o problema principal?"
+    alternativas:
+      - texto: "Na UI, porque a tela de erro está feia."
+        explicacao: "Deixar a mensagem mais bonita não resolve: a pessoa continua sem saber o que houve, se o dinheiro saiu e o que fazer."
+      - texto: "Na UX, porque a experiência de recuperar o erro falhou."
+        correta: true
+        explicacao: "A UX inclui o que acontece quando algo dá errado. Explicar o que houve, garantir que o dinheiro não sumiu e oferecer um próximo passo são decisões de experiência, mesmo que a causa seja técnica."
+      - texto: "Em nenhum lugar de design: é um problema técnico do servidor."
+        explicacao: "A falha do servidor é técnica, mas a forma como o produto lida com ela é design. Falhas acontecem; experiências ruins diante delas são escolhas."
+      - texto: "No branding, porque abala a confiança na marca."
+        explicacao: "Abala mesmo, mas como consequência. A causa está na experiência de uso, e é nela que se corrige."
+  - pergunta: "Qual frase descreve melhor o trabalho de um Product Designer numa empresa?"
+    alternativas:
+      - texto: "Transformar os wireframes do time de UX em telas finais bonitas, consistentes e prontas para o desenvolvimento, sem mudar o que foi pedido."
+        explicacao: "Isso descreve uma parte do trabalho de UI. O Product Designer participa desde o entendimento do problema."
+      - texto: "Garantir que o produto resolva um problema real das pessoas e ajude a meta do negócio, do entendimento à validação."
+        correta: true
+        explicacao: "O Product Designer responde pelo resultado. Para isso, pesquisa, define, desenha, testa e acompanha métricas junto com PM e engenharia."
+      - texto: "Decidir sozinho o que entra no produto, com base no próprio gosto."
+        explicacao: "Decisões de produto são tomadas em conjunto (product trio) e com evidência, não por preferência pessoal."
+      - texto: "Criar a identidade visual da empresa e aplicá-la nas telas."
+        explicacao: "Isso é trabalho de branding. O Product Designer usa a marca, mas o foco é o uso do produto."
+  - pergunta: "Pela norma ISO 9241-11, usabilidade é medida por quais critérios?"
+    alternativas:
+      - texto: "Beleza, velocidade e consistência."
+        explicacao: "Beleza influencia a percepção, mas não faz parte da definição. Velocidade e consistência ajudam, mas não são os critérios da norma."
+      - texto: "Eficácia, eficiência e satisfação, para usuários e objetivos específicos num contexto."
+        correta: true
+        explicacao: "Eficácia: a pessoa consegue? Eficiência: com quanto esforço? Satisfação: como se sente? E sempre para quem, fazendo o quê, em que contexto."
+      - texto: "Número de cliques, tempo na página, taxa de rejeição e telas visitadas por sessão."
+        explicacao: "São métricas que às vezes ajudam a investigar usabilidade, mas não a definem. Mais tempo na página pode significar interesse ou confusão."
+  - pergunta: "Quem forma o “product trio” que lidera as decisões de um produto?"
+    alternativas:
+      - texto: "Designer, redator e diretor de arte."
+        explicacao: "Essa formação lembra uma dupla de criação de agência. Em produto digital, o trio junta negócio, experiência e tecnologia."
+      - texto: "Gerente de produto, designer e engenheiro líder."
+        correta: true
+        explicacao: "Cada um cobre um risco: valor e negócio (PM), experiência (design) e viabilidade técnica (engenharia). Decidindo juntos desde o início, evitam retrabalho."
+      - texto: "CEO, gerente de produto e designer."
+        explicacao: "O CEO define a estratégia, mas não participa das decisões do dia a dia. Sem engenharia no trio, a viabilidade fica para o fim."
+fontes:
+  - titulo: "Nielsen Norman Group: The Definition of User Experience (UX)"
+    url: "https://www.nngroup.com/articles/definition-user-experience/"
+  - titulo: "Nielsen Norman Group: Usability 101"
+    url: "https://www.nngroup.com/articles/usability-101-introduction-to-usability/"
+  - titulo: "Teresa Torres, Continuous Discovery Habits (2021)"
+---
+
+## Conceito central
+
+Use o que você já sabe de branding como ponte:
+
+<Arvore titulo={"Uma cabe dentro da outra"} raiz={"Product Design: o produto resolve o problema e ajuda o negócio?"} ramos={[{"titulo": "UX: a experiência inteira", "folhas": ["Pesquisa", "Fluxos", "Testes", "UI: telas, componentes, texto e cor"]}, {"titulo": "Negócio: o que sustenta o produto", "folhas": ["Metas e métricas", "Prioridades", "Viabilidade"]}]} niveis={[]} />
+
+- **<Termo id="ui">UI</Termo>** é como a identidade visual: a parte que se vê e se toca. Telas, componentes, tipografia, cor, texto, movimento.
+- **<Termo id="ux">UX</Termo>** é como a experiência da marca: tudo o que a pessoa vive, do primeiro contato ao suporte. Inclui a tela, mas também o tempo de entrega, o e-mail de confirmação e o que acontece quando algo dá errado.
+- **<Termo id="product-design">Product Design</Termo>** é ser responsável pelo produto dar certo, como um diretor de criação que responde pelo resultado da campanha, e não só pelas peças.
+
+| Disciplina | Pergunta que responde | Entregas típicas |
+|---|---|---|
+| UX | Isso resolve o problema de quem usa, de ponta a ponta? | Pesquisa, jornadas, fluxos, testes |
+| UI | Está claro, consistente e agradável de usar? | Telas, componentes, design system |
+| Product Design | Resolve o problema certo e move a meta do negócio? | Tudo acima, mais escopo, métricas e decisões com o time |
+
+No centro de tudo está a <Termo id="usabilidade">usabilidade</Termo>: quanto as pessoas conseguem atingir seus objetivos com eficácia, eficiência e satisfação. Uma tela linda que ninguém consegue usar falha em UX, por melhor que seja a UI.
+
+### Quem faz o quê no mercado
+
+- **UX Researcher:** planeja e conduz pesquisas (entrevistas, testes) e transforma achados em decisões.
+- **UX/UI Designer:** desenha fluxos e telas. É o título mais comum em vagas no Brasil.
+- **Product Designer:** cuida do problema ao resultado. Em empresas pequenas, faz tudo; em grandes, se apoia em especialistas.
+- **UX Writer / Content Designer:** cuida das palavras da interface.
+- **Design System Designer e DesignOps:** mantêm os componentes e a operação do time de design.
+
+Fora do design, as decisões acontecem no <Termo id="product-trio">product trio</Termo>: gerente de produto (PM), designer e engenheiro líder.
+
+<Nota tipo="debate" titulo="Os títulos variam muito">
+  <p>Não existe padrão: uma vaga de “UX/UI Designer” pode pedir um Product Designer completo, e outra de “Product Designer” pode ser só de telas. Há quem defenda que UX e UI nunca deveriam estar no mesmo cargo, e quem ache a divisão artificial. Leia sempre as responsabilidades da vaga, não o título.</p>
+</Nota>
+
+Teste em um produto que não é o Prumo, um app de padaria:
+
+<Classificar id="disciplinas" titulo="de quem é esta decisão?" grupos={["UI", "UX", "Produto"]} itens={[{"t": "O botão “Pedir” passa de cinza para laranja.", "g": 0, "p": "É aparência: destaque e contraste do botão."}, {"t": "A pessoa recebe um aviso quando o pão sai do forno.", "g": 1, "p": "É a experiência além da tela: o que acontece entre o pedido e a retirada."}, {"t": "O app começa só com retirada na loja, sem entrega.", "g": 2, "p": "Decide o que entra e o que fica fora, por causa de custo e risco."}, {"t": "Quem erra o endereço consegue corrigir sem recomeçar.", "g": 1, "p": "É o caminho da tarefa quando algo dá errado."}, {"t": "Assinatura semanal no lugar de venda avulsa.", "g": 2, "p": "Muda o modelo de negócio, e as telas vêm depois."}]} fim="Na prática, uma decisão toca nas três áreas. O que muda é quem puxa a conversa." />
+
+## Por que importa na prática
+
+**Numa empresa:** entrevistas de Product Designer avaliam como você pensa: que problema resolveu, como decidiu, como validou. Portfólio só com telas bonitas é eliminado cedo.
+
+**Sua vantagem:** você já domina a parte que muitos designers de produto não dominam. O curso vai rápido no visual e aprofunda o resto.
+
+## Exemplo real
+
+**Uber.** A UI tem um mapa, um carro que se move e um botão grande para chamar. Mas a decisão que mais mudou a experiência não foi visual: a corrida é **cobrada automaticamente no cartão**. O momento mais chato de um táxi (pagar, esperar o troco, pedir recibo) simplesmente sumiu.
+
+Repare na diferença:
+
+- **Decisão de UI:** mostrar o carro se aproximando no mapa.
+- **Decisão de UX:** acabar com o momento de pagar, o que envolve pagamento, operação e confiança, muito além da tela.
+- **Decisão de produto:** tudo isso precisa fazer sentido para o negócio (taxas, fraude, motoristas).
+
+<Diagrama
+  tipo="fluxo"
+  titulo="Táxi x Uber: onde a experiência mudou"
+  passos={[
+    { titulo: "Chamar", texto: "Do aceno na rua para um toque no app" },
+    { titulo: "Esperar", texto: "Ver o carro chegando reduz a ansiedade" },
+    { titulo: "Viajar", texto: "Rota visível no mapa" },
+    { titulo: "Pagar", texto: "Etapa eliminada: cobrança automática" },
+  ]}
+/>
+
+## Erro comum
+
+O erro mais comum de quem vem do design gráfico é achar que UX é uma **etapa** (o wireframe cinza) e UI é a etapa seguinte (a parte bonita).
+
+<CertoErrado
+  titulo="Como você descreve seu processo"
+  errado="Primeiro faço o UX, que são os wireframes. Depois faço o UI, o visual."
+  certo="Entendo o problema e as pessoas, testo o fluxo e uso o visual como parte da solução, validando com quem usa."
+  porque="UX é a qualidade da experiência inteira. Wireframe é só uma das ferramentas, e o visual também afeta a experiência."
+/>
+
+Um segundo erro, perigoso no seu caso: decidir pelo próprio gosto (“eu usaria assim”). Como designer freelancer, você seria um usuário do Prumo, e isso ajuda. Mas você é um só. Freelancers e clientes podem trabalhar de um jeito muito diferente do seu.
+
+## Aplicação no Prumo
+
+O **Prumo** é o produto fictício que acompanha o curso: um app para freelancers criativos organizarem clientes, propostas e cobranças, com ajuda de IA. Imagine que ele está no começo e que a equipe já tem ideias: tema escuro, lista de clientes, gerador de propostas com IA, lembretes de cobrança. Cada uma é uma decisão de algum tipo, e quase todas ainda são **suposições**.
+
+<FacaAgora
+  id="1.1"
+  tempo="5 min"
+  tarefa="Escreva 3 decisões que você imagina para o Prumo e marque cada uma como UI, UX ou Produto. Depois marque qual delas é só gosto seu, sem nenhuma evidência."
+  dica="Exemplo: “O tema é escuro” (UI). “O freelancer gera a proposta sozinho, sem reunião com o cliente” (UX). “O MVP começa só com o gerador de propostas” (Produto)."
+  gabarito="Quase tudo nesta fase é suposição, e tudo bem. O ponto é saber quais decisões são de UI (aparência), quais de UX (como a pessoa vive a tarefa) e quais de produto (o que entra e por quê). Se as três ficaram em UI, o seu olhar ainda está só na tela."
+/>
+
+Guarde essa lista. Na aula 1.3 você transforma essas suposições em hipóteses testáveis.

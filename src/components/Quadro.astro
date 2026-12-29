@@ -1,0 +1,21 @@
+---
+/** Quadro de post-its em colunas. <Quadro titulo colunas={[{titulo,notas:[...]}]} /> */
+interface Props { titulo?: string; colunas: { titulo: string; notas: string[] }[] }
+const { titulo, colunas } = Astro.props;
+---
+<figure class="quadro">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+  <div class="colunas">
+    {colunas.map((c) => <div class="col"><p class="nome">{c.titulo}</p><ul>{c.notas.map((n) => <li>{n}</li>)}</ul></div>)}
+  </div>
+</figure>
+<style>
+  .quadro { margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  figcaption { margin-bottom: var(--espaco-3); }
+  .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: var(--espaco-3); }
+  .nome { font-weight: 700; font-size: var(--texto-sm); margin-bottom: var(--espaco-2); }
+  ul { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: var(--espaco-2); }
+  li { margin: 0 !important; padding: var(--espaco-3); border-radius: 4px; background: #fde68a; color: #27210a; font-size: var(--texto-xs); line-height: 1.45; box-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
+  .col:nth-child(3n + 2) li { background: #bfdbfe; }
+  .col:nth-child(3n) li { background: #bbf7d0; }
+</style>

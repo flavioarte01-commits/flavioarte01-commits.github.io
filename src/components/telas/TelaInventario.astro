@@ -1,0 +1,45 @@
+---
+/** Inventário de interface: solto, agrupado e unificado (12.1). */
+interface Props { estado: 'solto' | 'agrupado' | 'unificado'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const botoes = [['Enviar', '#c2410c', 4, 700], ['ENVIAR', '#9a3412', 99, 600], ['Enviar proposta', '#b45309', 0, 500], ['Enviar', '#a8380a', 10, 700]] as const;
+const cores = ['#c2410c', '#9a3412', '#b45309', '#a8380a'];
+const erros = ['Campo inválido', '⚠ Erro!', '* obrigatório'];
+const descricao = {
+  solto: '4 botões “Enviar”, 4 laranjas e 3 mensagens de erro misturados, recortados de telas diferentes.',
+  agrupado: 'as mesmas peças separadas em três grupos: 4 botões, 4 laranjas e 3 mensagens de erro, todos diferentes entre si.',
+  unificado: 'uma peça por grupo: um botão, um laranja e uma mensagem de erro.',
+}[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+const um = estado === 'unificado';
+const Bs = um ? botoes.slice(0, 1) : botoes;
+const Cs = um ? cores.slice(0, 1) : cores;
+const Es = um ? ['⚠ Falta o e-mail'] : erros;
+const ordem = [0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7];
+---
+<div class="tela" data-prumo="claro" role="img" aria-label={`Inventário de interface: ${descricao}`}>
+  <div class={`inv ${estado}`}>
+    {[['Botões', Bs.map(([t, c, r, p], i) => ({ tipo: 'b', t, s: `background:${c};border-radius:${r}px;font-weight:${p};order:${ordem.indexOf(i)}` }))], ['Laranjas', Cs.map((c, i) => ({ tipo: 'c', t: '', s: `background:${c};order:${ordem.indexOf(i + 4)}` }))], ['Erros', Es.map((t, i) => ({ tipo: `e e${um ? 1 : i}`, t, s: `order:${ordem.indexOf(i + 8)}` }))]].map(([nome, pecas], g) => (
+      <div class="grupo">
+        <strong class="nome">{marcas && (estado !== 'solto' || g === 0) && <b class="marca">{g + 1}</b>}{nome as string}{!um && `: ${(pecas as any[]).length}`}</strong>
+        <div class="pecas">{(pecas as { tipo: string; t: string; s: string }[]).map((p) => <span class={p.tipo} style={p.s}>{p.t}</span>)}</div>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .inv { display: grid; gap: var(--espaco-4); padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-fundo); color: var(--cor-texto-principal); font-size: 0.875rem; }
+  .grupo { display: grid; gap: var(--espaco-2); }
+  .grupo + .grupo { padding-top: var(--espaco-3); border-top: 1px solid var(--cor-borda); }
+  .pecas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+  .solto { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--espaco-4); }
+  .solto .grupo, .solto .pecas { display: contents; }
+  .solto .nome { display: none; }
+  .solto .pecas > :nth-child(odd) { transform: rotate(-4deg); }
+  .solto .pecas > :nth-child(even) { transform: rotate(3deg); }
+  .b { padding: 8px 14px; color: #fff; }
+  .c { width: 40px; height: 40px; border-radius: 8px; }
+  .e0 { color: #b91c1c; font-size: 0.75rem; }
+  .e1 { padding: 6px 10px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-weight: 700; }
+  .e2 { color: #9a3412; font-style: italic; }
+</style>

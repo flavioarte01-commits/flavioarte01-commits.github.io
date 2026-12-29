@@ -1,0 +1,23 @@
+[
+  {
+    "versao": "1.5",
+    "data": "2026-12-29",
+    "titulo": "Estudar ficou mais fácil, e o curso vira app",
+    "mudancas": [
+      "O curso pode ser instalado como app no celular ou computador e funciona sem internet (vale na versão publicada).",
+      "Página de erro em português e boas-vindas no primeiro acesso, sem acusar atraso antes de você começar.",
+      "Caderno com tudo o que você escreveu nos exercícios, para copiar ou salvar em PDF.",
+      "Botão “Nesta aula” no celular e busca em todo o curso.",
+      "Revisão com situações ao fim de cada módulo, tela de módulo concluído e resumo para imprimir.",
+      "Cada desafio ganhou um exemplo desenhado e um pedido pronto para o Claude revisar.",
+      "Todos os 266 termos do glossário ganharam um exemplo.",
+      "Em Ajustes: seu nome e ritmo de 3, 5 ou 6 aulas por semana."
+    ]
+  },
+  { "versao": "1.4", "data": "2026-12-29", "titulo": "Visual em todos os módulos", "mudancas": ["Telas desenhadas ou experimentos em todas as aulas dos 16 módulos", "Novos formatos: caça ao problema, classificar com resposta na hora e escolher a próxima fala", "Página de versões e número da versão no menu"] },
+  { "versao": "1.3", "data": "2026-12-29", "titulo": "Módulos 7 e 12 com telas", "mudancas": ["Seis experimentos: auto layout, componente, modo, protótipo, marca e modal", "Telas de fidelidade, inventário, matriz de estados e design QA"] },
+  { "versao": "1.2", "data": "2026-12-29", "titulo": "Primeiras telas do Prumo", "mudancas": ["Aula-piloto 6.4, com os estados da interface", "Aulas 6.3, 6.7, 9.2, 10.4 e 10.5 no mesmo formato"] },
+  { "versao": "1.1", "data": "2026-12-29", "titulo": "Revisão completa", "mudancas": ["Quizzes reequilibrados e embaralhados", "27 flashcards reescritos e fatos corrigidos", "Layout sem rolagem lateral no celular"] },
+  { "versao": "1.0", "data": "2026-12-29", "titulo": "Curso completo", "mudancas": ["16 módulos, 96 aulas e 16 desafios"] },
+  { "versao": "0.1", "data": "2026-12-14", "titulo": "Primeira versão", "mudancas": ["Estrutura do site e Módulo 1"] }
+]

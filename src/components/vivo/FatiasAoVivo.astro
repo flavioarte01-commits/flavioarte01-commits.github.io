@@ -1,0 +1,33 @@
+---
+/** Caber no prazo sem perder o essencial (13.3). */
+import Experimento from '../Experimento.astro';
+const itens: [string, number, boolean][] = [['Enviar a peça por link', 3, true], ['Cliente aprova ou pede ajuste', 4, true], ['Comentar em cima da imagem', 6, false], ['Comparar versões lado a lado', 5, false], ['Lembrete automático', 2, false], ['Aplicativo próprio para o cliente', 15, false]];
+---
+<Experimento titulo="monte uma entrega de 10 dias" id="fatias">
+  <p class="obj">Problema: o cliente demora a aprovar porque a peça se perde na conversa.</p>
+  <div class="lista">{itens.map(([t, d, e]) => <label><input type="checkbox" data-d={d} data-e={e ? '1' : ''} checked />{t}<b>{d} dias</b></label>)}</div>
+  <div class="trilho"><i data-uso></i></div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  montar('fatias', (c, q) => {
+    const cx = [...c.querySelectorAll<HTMLInputElement>('[data-d]')];
+    const pintar = () => {
+      const on = cx.filter((x) => x.checked); const dias = on.reduce((s, x) => s + Number(x.dataset.d), 0);
+      const resolve = cx.filter((x) => x.dataset.e).every((x) => x.checked);
+      const u = q('[data-uso]'); u.style.width = `${Math.min(100, dias * 10)}%`; u.dataset.passou = String(dias > 10);
+      q('[data-nota]').textContent = dias > 10 ? `${dias} dias: não cabe. Tire o que não resolve o problema principal.` : resolve ? `${dias} de 10 dias, e o problema principal está resolvido. O resto vira registro: o que ficou para depois e por quê.` : `${dias} de 10 dias. Cabe, mas não resolve: sem enviar e aprovar, não há entrega.`;
+    };
+    c.addEventListener('change', pintar); pintar();
+  });
+</script>
+<style>
+  .obj { font-size: var(--texto-sm); font-weight: 600; }
+  label { display: flex; align-items: center; gap: var(--espaco-3); min-height: 44px; font-size: var(--texto-sm); }
+  label b { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  input { flex: none; width: 22px; height: 22px; accent-color: var(--destaque); }
+  .trilho { height: 14px; border-radius: 99px; background: var(--superficie-3); overflow: hidden; }
+  .trilho i { display: block; height: 100%; background: var(--sucesso); }
+  .trilho i[data-passou='true'] { background: var(--erro); }
+</style>

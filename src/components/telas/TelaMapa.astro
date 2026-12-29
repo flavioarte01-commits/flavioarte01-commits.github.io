@@ -1,0 +1,28 @@
+---
+/** Mapa de telas de um protótipo de teste (7.7). */
+interface Props { estado: 'tudo' | 'caminho' | 'becos'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+const caminho = ['Início', 'Cobranças', 'Detalhe da cobrança', 'Revisar lembrete', 'Lembrete enviado'];
+const resto = ['Clientes', 'Projetos', 'Ajustes'];
+const descricao = { tudo: 'oito telas, todas em alta fidelidade.', caminho: `cinco telas no caminho, em ordem: ${caminho.join(', ')}. As outras três estão apagadas.`, becos: `as cinco do caminho e três telas paradas com o aviso “Fora deste teste”: ${resto.join(', ')}.` }[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+---
+<div class="tela" role="img" aria-label={`Mapa de telas: ${descricao}`}>
+  <div class:list={['mapa', estado]}>
+    {caminho.map((n, i) => <div class="t dentro"><span class="mini"><i></i><i></i><i></i></span><strong>{marcas && i === 0 && estado !== 'becos' && <b class="marca">1</b>}{n}</strong>{estado !== 'tudo' && <small>passo {i + 1}</small>}</div>)}
+    {resto.map((n, i) => <div class="t fora"><span class="mini">{estado === 'becos' ? <em>Fora deste teste</em> : <><i></i><i></i><i></i></>}</span><strong>{marcas && i === 0 && estado === 'becos' && <b class="marca">1</b>}{n}</strong>{estado === 'becos' && <small>tela parada</small>}</div>)}
+  </div>
+</div>
+<style>
+  .mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--espaco-3); padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-fundo); color: var(--cor-texto-principal); font-size: 0.8125rem; line-height: 1.35; }
+  .t { display: grid; align-content: start; gap: 4px; }
+  .mini { display: grid; align-content: center; gap: 6px; height: 74px; padding: 10px; border: 2px solid var(--cor-acao-principal); border-radius: 8px; background: var(--cor-superficie); }
+  .mini i { height: 7px; animation: none; background: var(--cor-acao-principal); }
+  .mini i:nth-child(2) { width: 80%; background: var(--cor-barra); }
+  .mini i:nth-child(3) { width: 60%; background: var(--cor-barra); }
+  .mini em { font-style: normal; text-align: center; font-size: 0.75rem; color: var(--cor-texto-secundario); }
+  small { color: var(--cor-texto-secundario); font-size: 0.75rem; }
+  .caminho .fora .mini, .becos .fora .mini { border: 1px dashed var(--cor-barra); background: transparent; }
+  .caminho .fora i { background: var(--cor-esqueleto); }
+  .caminho .fora strong { color: var(--cor-texto-secundario); font-weight: 500; }
+</style>

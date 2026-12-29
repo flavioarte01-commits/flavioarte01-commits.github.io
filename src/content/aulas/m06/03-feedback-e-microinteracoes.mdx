@@ -1,0 +1,135 @@
+---
+{
+  "modulo": 6,
+  "ordem": 3,
+  "titulo": "Feedback e microinterações",
+  "objetivo": "Responder a cada ação no tempo certo",
+  "situacao": {
+    "pergunta": "Você clica em “Gerar proposta” e nada muda na tela por 4 segundos. O que a pessoa faz?",
+    "resposta": "Clica de novo, ou acha que travou. Toda ação precisa de resposta visível: o botão muda de estado na hora e, se demora, aparece o progresso."
+  },
+  "conceitos": [
+    "feedback",
+    "microinteracao",
+    "tempos-de-resposta"
+  ],
+  "resumo": [
+    "Toda ação pede uma resposta visível.",
+    "0,1 s parece instantâneo; 1 s mantém o raciocínio; 10 s é o limite da atenção.",
+    "Microinteração informa; enfeite vem depois."
+  ],
+  "revisao": "O que a tela mostra em 0,1 s, 1 s e 10 s depois de “Gerar”?",
+  "quiz": [
+    {
+      "pergunta": "Uma ação leva 6 s. O que mostrar?",
+      "alternativas": [
+        {
+          "texto": "Indicador de progresso",
+          "correta": true,
+          "explicacao": "Entre 1 e 10 s, a pessoa precisa saber que está andando."
+        },
+        {
+          "texto": "Nada; 6 s é rápido",
+          "correta": false,
+          "explicacao": "Sem resposta, parece travado."
+        },
+        {
+          "texto": "Um pop-up pedindo paciência",
+          "correta": false,
+          "explicacao": "Interrompe sem informar o andamento."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quais são as partes de uma microinteração, segundo Dan Saffer?",
+      "alternativas": [
+        {
+          "texto": "Abertura, desenvolvimento, clímax e encerramento",
+          "correta": false,
+          "explicacao": "É estrutura de narrativa."
+        },
+        {
+          "texto": "Pesquisa, ideia e teste",
+          "correta": false,
+          "explicacao": "Isso é processo."
+        },
+        {
+          "texto": "Gatilho, regras, feedback, loops e modos",
+          "correta": true,
+          "explicacao": "O modelo do livro Microinteractions."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é uma interface otimista?",
+      "alternativas": [
+        {
+          "texto": "Esconde as mensagens de erro para não assustar quem está usando o produto",
+          "correta": false,
+          "explicacao": "Erro continua sendo mostrado quando acontece."
+        },
+        {
+          "texto": "Mostra o resultado na hora e confirma com o servidor por trás",
+          "correta": true,
+          "explicacao": "Parece mais rápida; precisa tratar a falha."
+        },
+        {
+          "texto": "Só mostra notícias boas",
+          "correta": false,
+          "explicacao": "Não tem a ver com conteúdo."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, Response Times: The 3 Important Limits (NN/g, 1993)",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+    },
+    {
+      "titulo": "Dan Saffer, Microinteractions (O'Reilly, 2013)"
+    },
+    {
+      "titulo": "Mike Krieger, Secrets to Lightning-Fast Mobile Design (palestra, 2011)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Comece sentindo o problema. Os dois botões demoram o mesmo tempo:
+
+<CliqueESinta segundos={4} />
+
+<Termo id="feedback">Feedback</Termo> é a resposta visível a cada ação. Quando ela é pequena e tem uma tarefa só, vira uma <Termo id="microinteracao">microinteração</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Anatomia de uma microinteração (Saffer)"} passos={[{"titulo": "Gatilho", "texto": "Clique em “Gerar”"}, {"titulo": "Regras", "texto": "O que pode acontecer"}, {"titulo": "Feedback", "texto": "Botão vira “Gerando…”"}, {"titulo": "Loops e modos", "texto": "O que muda com o tempo"}]} />
+
+O tipo de resposta depende do tempo (<Termo id="tempos-de-resposta">limites de tempo de resposta</Termo>). Avance pelo relógio:
+
+<EstadosDaTela titulo="O botão “Gerar proposta” ao longo do tempo (dados fictícios)" tela="geracao" estados={[
+  { estado: "antes", nome: "Antes", quando: "A pessoa ainda não clicou.", notas: ["O botão diz o que vai acontecer, com verbo."] },
+  { estado: "instante", nome: "0,1 s", quando: "Até aqui, a resposta parece instantânea. Basta mudar o estado do botão.", notas: ["O botão vira “Gerando…” e desativa: confirma o clique e evita o segundo."] },
+  { estado: "progresso", nome: "1 a 10 s", quando: "Depois de 1 s, a pessoa percebe a espera e o raciocínio pode se perder. Mostre progresso.", notas: ["Etapas com nome dizem o que está sendo feito, não só que algo gira."] },
+  { estado: "demora", nome: "Mais de 10 s", quando: "10 s é o limite da atenção: ela vai fazer outra coisa. Deixe que vá.", notas: ["Avisa que ainda está trabalhando e que ela pode sair.", "Cancelar devolve o controle."] },
+  { estado: "fim", nome: "Pronto", quando: "O fim também precisa de resposta.", notas: ["Diz que terminou, com ícone e texto.", "Aponta o próximo passo."] }
+]} />
+
+<LeiUX id="doherty" />
+
+## Por que importa na prática
+
+- **Em empresa:** microinteração bem resolvida aparece no portfólio, desde que resolva um problema e não seja só enfeite.
+
+## Exemplo real
+
+**Instagram (2011).** Mike Krieger, cofundador, contou que o app começava a enviar a foto enquanto a pessoa ainda escrevia a legenda, e que a curtida aparecia na hora, antes da confirmação do servidor. Mostrar o resultado na hora e confirmar por trás se chama **interface otimista**; se o servidor falhar, a tela precisa desfazer e avisar. O app parecia instantâneo porque a espera ficava escondida em momentos em que a pessoa estava ocupada.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Animação de 1,5 s em todo botão, para o produto parecer “premium”."} certo={"Resposta imediata e curta nas ações frequentes; animação maior só onde explica uma mudança."} porque={"Feedback serve para informar, não para enfeitar."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.3"} tempo={"10 min"} tarefa={"Descreva a microinteração do botão “Organizar feedback” do organizador de feedback: gatilho, regra, o que aparece em 0,1 s, até 10 s e depois, e como termina."} dica={"Use o quadro de tempos. Resposta de IA costuma passar de 1 s."} gabarito={"Gatilho: clique em “Organizar feedback”. Regra: só ativa com os comentários colados e a rodada escolhida. 0,1 s: o botão muda para “Organizando…” e fica desativado (evita clique duplo). Até 10 s: os itens aparecem um a um ou uma barra de progresso. Depois de 10 s: “Ainda trabalhando” e botão cancelar. Fim: foco no primeiro item e aviso discreto “8 alterações encontradas”."} />

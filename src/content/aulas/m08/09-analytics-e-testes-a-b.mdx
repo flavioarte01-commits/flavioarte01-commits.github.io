@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 8,
+  "ordem": 9,
+  "titulo": "Analytics e testes A/B",
+  "objetivo": "Ler funis e testar com hipótese",
+  "situacao": {
+    "pergunta": "No painel do Prumo, 1.000 pessoas começaram uma proposta no mês, e só 280 enviaram. Onde está o problema?",
+    "resposta": "Ainda não dá para saber: o número final esconde onde as pessoas saem. Quebre o caminho em etapas (um funil) e veja a maior queda. Depois, formule uma hipótese e teste uma mudança por vez."
+  },
+  "conceitos": [
+    "funil",
+    "taxa-de-conversao",
+    "teste-a-b",
+    "significancia-estatistica"
+  ],
+  "resumo": [
+    "Funil mostra onde as pessoas saem, não por quê.",
+    "Teste A/B compara duas versões, mudando uma coisa por vez.",
+    "Sem amostra suficiente, a diferença pode ser acaso."
+  ],
+  "revisao": "Que etapa do funil de propostas do Prumo você testaria primeiro?",
+  "quiz": [
+    {
+      "pergunta": "O funil mostra uma queda de 50% entre “revisou” e “enviou”. Isso diz:",
+      "alternativas": [
+        {
+          "texto": "Onde as pessoas saem, mas não por quê",
+          "correta": true,
+          "explicacao": "O porquê pede observação ou avaliação."
+        },
+        {
+          "texto": "Exatamente o que mudar",
+          "correta": false,
+          "explicacao": "O número não traz a causa."
+        },
+        {
+          "texto": "Que o produto está pronto",
+          "correta": false,
+          "explicacao": "Mostra o contrário."
+        }
+      ]
+    },
+    {
+      "pergunta": "Num teste A/B bem feito, você:",
+      "alternativas": [
+        {
+          "texto": "Muda tudo de uma vez para ganhar tempo",
+          "correta": false,
+          "explicacao": "Não dá para saber o que funcionou."
+        },
+        {
+          "texto": "Para assim que a versão B passar na frente",
+          "correta": false,
+          "explicacao": "Parar cedo aumenta a chance de falso positivo."
+        },
+        {
+          "texto": "Muda uma coisa entre as versões, com hipótese antes",
+          "correta": true,
+          "explicacao": "Assim sabe o que causou a diferença."
+        }
+      ]
+    },
+    {
+      "pergunta": "A versão B converteu 3% contra 2,8% da A, com 200 visitas cada. A conclusão mais segura é:",
+      "alternativas": [
+        {
+          "texto": "B é melhor e deve ser lançada para todos, porque converteu mais que a A",
+          "correta": false,
+          "explicacao": "Falta significância estatística."
+        },
+        {
+          "texto": "Ainda não dá para afirmar diferença: a amostra é pequena",
+          "correta": true,
+          "explicacao": "Diferenças pequenas com pouca gente podem ser acaso."
+        },
+        {
+          "texto": "A é melhor",
+          "correta": false,
+          "explicacao": "Os dados também não mostram isso."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Dan Siroker, How Obama Raised $60 Million by Running a Simple Experiment (Optimizely, 2010)"
+    },
+    {
+      "titulo": "Ron Kohavi, Diane Tang e Ya Xu, Trustworthy Online Controlled Experiments (2020)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Analytics mostra o que as pessoas fazem em escala. O formato mais útil para design é o <Termo id="funil">funil</Termo>:
+
+<Nota tipo="atencao" titulo="Dados-modelo">Material fictício, criado para o exercício. Serve para treinar a leitura, não como evidência sobre o Prumo.</Nota>
+
+<Diagrama tipo={"fluxo"} titulo={"Funil da proposta (dados-modelo)"} passos={[{"titulo": "Começou", "texto": "1.000"}, {"titulo": "Gerou com IA", "texto": "700"}, {"titulo": "Revisou", "texto": "560"}, {"titulo": "Enviou", "texto": "280"}]} />
+
+A <Termo id="taxa-de-conversao">taxa de conversão</Termo> de cada etapa revela a maior queda: de “revisou” para “enviou”, metade sai. O funil diz onde; o porquê vem da avaliação ou da observação.
+
+Para testar uma solução em produção, use o <Termo id="teste-a-b">teste A/B</Termo>:
+
+<Formula titulo={"Hipótese de teste A/B"} pecas={[{"rotulo": "Mudança", "texto": "“Enviar” fixo no rodapé da revisão"}, {"rotulo": "Métrica", "texto": "envios ÷ revisões"}, {"rotulo": "Resultado esperado", "texto": "de 50% para 60%"}, {"rotulo": "Guarda", "texto": "propostas canceladas não sobem"}]} />
+
+E espere a <Termo id="significancia-estatistica">significância estatística</Termo>: com pouca gente, a diferença pode ser acaso.
+
+Por que esperar? Rode você mesmo:
+
+<AcasoAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** ler um funil evita discutir “o produto não converte” no escuro.
+- **Em empresa:** times de produto decidem muita coisa com A/B; o designer que escreve a hipótese entra na decisão.
+
+## Exemplo real
+
+**Campanha de Obama (2008).** Dan Siroker, que cuidava de análise na campanha, testou 24 combinações na página de cadastro: 4 textos de botão e 6 imagens ou vídeos. A combinação vencedora, com foto da família e o botão “Learn More”, aumentou a taxa de cadastro em cerca de 40%. Segundo Siroker, isso representou cerca de US$ 60 milhões a mais em doações. Repare em duas coisas. O teste mediu o que funcionou, mas não explicou por quê. E testar combinações (o **teste multivariado**) só funciona com muito tráfego, porque cada combinação precisa de gente suficiente; com pouco tráfego, mude uma coisa por vez.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Mudar título, botão e imagem ao mesmo tempo e comemorar a alta."} certo={"Mudar uma coisa por vez, com hipótese, métrica e tamanho de amostra definidos antes."} porque={"Com várias mudanças juntas, você não sabe qual funcionou, nem se alguma atrapalhou."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.9"} tempo={"10 min"} tarefa={"Com o funil-modelo acima, escreva uma hipótese de teste A/B para a maior queda: o que muda, a métrica principal, o resultado esperado e uma métrica de guarda."} dica={"A maior queda é entre “revisou” e “enviou”. Pense no que pode travar o envio."} gabarito={"Hipótese: “Se o botão ‘Enviar’ ficar fixo no rodapé da revisão, com o e-mail do cliente já preenchido, mais pessoas vão enviar.” Métrica: envios ÷ revisões. Esperado: de 50% para 60%. Guarda: a taxa de propostas canceladas ou editadas depois do envio não pode subir. Antes de testar, vale checar o porquê com uma avaliação heurística da tela de revisão."} />

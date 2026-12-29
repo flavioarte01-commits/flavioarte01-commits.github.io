@@ -1,0 +1,36 @@
+---
+/** Determinístico x probabilístico (4.1). */
+import Experimento from '../Experimento.astro';
+---
+<Experimento titulo="peça a mesma coisa várias vezes" id="variacao">
+  <blockquote>Cliente: “Preciso do logo e do cardápio para a loja nova. Ela abre em fevereiro.”</blockquote>
+  <button type="button" class="botao botao--primario" data-ir>Pedir de novo</button>
+  <div class="exp__lados">
+    <div class="saida"><p class="exp__nome">Calculadora</p><p>2 peças × R$ 2.400 = <strong>R$ 4.800</strong></p></div>
+    <div class="saida"><p class="exp__nome">Resumo por IA <span data-n></span></p><p data-ia></p></div>
+  </div>
+  <button type="button" class="botao" data-ver>Conferir com o original</button>
+  <p class="exp__nota" role="status" data-nota>A conta é igual sempre. E o resumo?</p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  const s: [string, string][] = [
+    ['A cliente quer logo e cardápio para a loja que abre em fevereiro.', 'Fiel ao original.'],
+    ['Pedido: identidade da nova loja (logo e cardápio), com abertura em fevereiro.', 'Fiel. “Identidade” é um pouco mais amplo do que ela pediu, vale notar.'],
+    ['A cliente precisa de logo e cardápio até 15 de fevereiro.', 'Inventou o dia 15. A cliente só disse “em fevereiro”. O texto soa tão seguro quanto os outros.'],
+    ['Loja nova em fevereiro: criar logo e cardápio.', 'Fiel, e mais curto.'],
+    ['A cliente quer logo, cardápio e fachada para a loja nova.', 'Inventou a fachada. Num orçamento, isso viraria trabalho não pago.'],
+  ];
+  montar('variacao', (_c, q) => {
+    let i = 0;
+    const pintar = () => { q('[data-ia]').textContent = s[i][0]; q('[data-n]').textContent = `(${i + 1} de ${s.length})`; };
+    q('[data-ir]').addEventListener('click', () => { i = (i + 1) % s.length; pintar(); q('[data-nota]').textContent = 'Dá para confiar neste? Leia antes de conferir.'; });
+    q('[data-ver]').addEventListener('click', () => (q('[data-nota]').textContent = s[i][1]));
+    pintar();
+  });
+</script>
+<style>
+  blockquote { margin: 0; padding-left: var(--espaco-3); border-left: 3px solid var(--borda-forte); font-size: var(--texto-sm); }
+  .saida { min-height: 120px; padding: var(--espaco-3); border-radius: var(--raio-2); background: var(--superficie-2); font-size: var(--texto-sm); }
+  button { justify-self: start; }
+</style>

@@ -1,0 +1,35 @@
+---
+/** Fluxo de usuário em três níveis de cuidado (5.5). */
+interface Props { estado: 'feliz' | 'decisoes' | 'excecoes'; marcas?: boolean }
+const { estado, marcas = false } = Astro.props;
+type No = { t: string; tipo?: 'decisao'; lado?: string; erro?: string };
+const nos: No[] = [
+  { t: 'Abrir o projeto' }, { t: 'Dar contexto' },
+  { t: 'Os dados bastam?', tipo: 'decisao', lado: 'Não: perguntar o que falta' },
+  { t: 'Assistente gera o rascunho', erro: 'Fora do ar: salvar o texto e abrir o modelo manual' },
+  { t: 'Aprova o rascunho?', tipo: 'decisao', lado: 'Não: pedir outra versão' },
+  { t: 'Proposta salva' },
+];
+const visiveis = estado === 'feliz' ? nos.filter((n) => n.tipo !== 'decisao') : nos;
+const descricao = { feliz: 'quatro passos em sequência, sem desvios.', decisoes: 'os quatro passos e duas perguntas: os dados bastam? aprova o rascunho? Cada “não” tem um desvio.', excecoes: 'o fluxo com as duas perguntas e uma exceção: se o assistente estiver fora do ar, salvar o texto e abrir o modelo manual.' }[estado];
+if (!descricao) throw new Error(`Estado desconhecido: ${estado}`);
+let n = 0;
+---
+<div class="tela" role="img" aria-label={`Fluxo: ${descricao}`}>
+  <div class="fluxo">
+    {visiveis.map((v) => {
+      const lado = v.lado ?? (estado === 'excecoes' ? v.erro : undefined);
+      const marca = marcas && ((estado === 'decisoes' && v.lado) || (estado === 'excecoes' && v.erro)) ? ++n : 0;
+      return <div class="passo"><span class:list={['no', { decisao: v.tipo }]}>{v.tipo && <span aria-hidden="true">◆ </span>}{v.t}</span>{lado && <span class:list={['lado', { erro: v.erro }]}>{marca > 0 && <b class="marca">{marca}</b>}→ {lado}</span>}</div>;
+    })}
+  </div>
+</div>
+<style>
+  .fluxo { display: grid; gap: 22px; padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-fundo); color: var(--cor-texto-principal); font-size: 0.8125rem; line-height: 1.4; }
+  .passo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--espaco-3); }
+  .passo + .passo::before { content: '↓'; position: absolute; top: -21px; left: 25%; color: var(--cor-texto-secundario); }
+  .no { padding: 9px 10px; border: 1px solid var(--cor-barra); border-radius: 6px; background: var(--cor-superficie); text-align: center; }
+  .decisao { border: 2px solid var(--cor-acao-principal); border-radius: 99px; font-weight: 600; }
+  .lado { color: var(--cor-texto-secundario); }
+  .lado.erro { color: var(--cor-perigo); font-weight: 600; }
+</style>

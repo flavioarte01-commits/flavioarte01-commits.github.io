@@ -1,0 +1,497 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Quiz from '../../components/Quiz.astro';
+import Termo from '../../components/Termo.astro';
+import CertoErrado from '../../components/CertoErrado.astro';
+import Diagrama from '../../components/Diagrama.astro';
+import Nota from '../../components/Nota.astro';
+import FacaAgora from '../../components/FacaAgora.astro';
+import Quadrantes from '../../components/Quadrantes.astro';
+import Quadro from '../../components/Quadro.astro';
+import Jornada from '../../components/Jornada.astro';
+import Conversa from '../../components/Conversa.astro';
+import Formula from '../../components/Formula.astro';
+import Arvore from '../../components/Arvore.astro';
+import LeiUX from '../../components/LeiUX.astro';
+import TelaPrumo from '../../components/TelaPrumo.astro';
+import EstadosDaTela from '../../components/EstadosDaTela.astro';
+import ParDeTelas from '../../components/ParDeTelas.astro';
+import DuasEsperas from '../../components/DuasEsperas.astro';
+import CliqueESinta from '../../components/CliqueESinta.astro';
+import ValidacaoAoVivo from '../../components/ValidacaoAoVivo.astro';
+import AutoLayoutAoVivo from '../../components/vivo/AutoLayoutAoVivo.astro';
+import ComponenteAoVivo from '../../components/vivo/ComponenteAoVivo.astro';
+import ModoAoVivo from '../../components/vivo/ModoAoVivo.astro';
+import PrototipoAoVivo from '../../components/vivo/PrototipoAoVivo.astro';
+import MarcaAoVivo from '../../components/vivo/MarcaAoVivo.astro';
+import ModalAoVivo from '../../components/vivo/ModalAoVivo.astro';
+import IndiceAula from '../../components/IndiceAula.astro';
+import ZoomAoVivo from '../../components/vivo/ZoomAoVivo.astro';
+import RiceAoVivo from '../../components/vivo/RiceAoVivo.astro';
+import VariacaoAoVivo from '../../components/vivo/VariacaoAoVivo.astro';
+import ArvoreAoVivo from '../../components/vivo/ArvoreAoVivo.astro';
+import FittsAoVivo from '../../components/vivo/FittsAoVivo.astro';
+import MemoriaAoVivo from '../../components/vivo/MemoriaAoVivo.astro';
+import EspacoAoVivo from '../../components/vivo/EspacoAoVivo.astro';
+import TipoAoVivo from '../../components/vivo/TipoAoVivo.astro';
+import GraficoAoVivo from '../../components/vivo/GraficoAoVivo.astro';
+import TabelaAoVivo from '../../components/vivo/TabelaAoVivo.astro';
+import SituacaoAoVivo from '../../components/vivo/SituacaoAoVivo.astro';
+import ContrasteAoVivo from '../../components/vivo/ContrasteAoVivo.astro';
+import LeitorAoVivo from '../../components/vivo/LeitorAoVivo.astro';
+import FatiasAoVivo from '../../components/vivo/FatiasAoVivo.astro';
+import PrecoAoVivo from '../../components/vivo/PrecoAoVivo.astro';
+import SusAoVivo from '../../components/vivo/SusAoVivo.astro';
+import AcasoAoVivo from '../../components/vivo/AcasoAoVivo.astro';
+import CincoSegundos from '../../components/vivo/CincoSegundos.astro';
+import Classificar from '../../components/Classificar.astro';
+import EscolhaAFala from '../../components/EscolhaAFala.astro';
+import CacaAoErro from '../../components/CacaAoErro.astro';
+import { carregar, minutosDeLeitura, paraCliente } from '../../lib/dados';
+import { modulos } from '../../lib/cronograma';
+
+export async function getStaticPaths() {
+  const aulas = await getCollection('aulas');
+  return aulas.map((aula) => ({ params: { slug: aula.id }, props: { aula } }));
+}
+
+const { aula } = Astro.props as { aula: CollectionEntry<'aulas'> };
+const dados = await carregar();
+const { Content, headings } = await render(aula);
+const id = `${aula.data.modulo}.${aula.data.ordem}`;
+const modulo = modulos.find((m) => m.numero === aula.data.modulo)!;
+const i = dados.aulas.findIndex((a) => a.id === id);
+const anterior = dados.aulas[i - 1];
+const proxima = dados.aulas[i + 1];
+const fimDoModulo = proxima?.modulo !== aula.data.modulo;
+const conceitos = aula.data.conceitos.map((c) => ({ id: c.id, ...dados.conceitos[c.id] }));
+const indice = [
+  ...headings.filter((h) => h.depth === 2),
+  { slug: 'resumo', text: 'O que levar desta aula' },
+  { slug: 'quiz-titulo', text: 'Quiz' },
+];
+---
+
+<Base titulo={`${id} ${aula.data.titulo}`} descricao={aula.data.objetivo} dados={paraCliente(dados)}>
+  <div class="progresso-leitura" aria-hidden="true"><span></span></div>
+
+  <div class="aula" data-aula={id} data-conceitos={JSON.stringify(conceitos.map((c) => c.id))}>
+    <article>
+      <nav class="trilha-nav" aria-label="Você está em">
+        <a href="/trilha/">Trilha</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/modulo/${modulo.numero}/`}>Módulo {modulo.numero} · {modulo.nome}</a>
+      </nav>
+
+      <header class="cabeca">
+        <p class="rotulo">Aula {id}</p>
+        <h1>{aula.data.titulo}</h1>
+        <p class="cabeca__objetivo"><Icone nome="alvo" tamanho={18} /> {aula.data.objetivo}</p>
+        <p class="cabeca__meta">
+          <span class="selo"><Icone nome="relogio" tamanho={14} /> ~{minutosDeLeitura(aula)} min</span>
+          <span class="selo">{aula.data.quiz.length} perguntas</span>
+          <span class="selo selo--sucesso" data-status hidden><Icone nome="check" tamanho={14} /> Concluída</span>
+        </p>
+      </header>
+
+      <section class="situacao" aria-labelledby="situacao-t">
+        <p class="rotulo" id="situacao-t">Antes de começar · pense 1 minuto</p>
+        <p class="situacao__pergunta">{aula.data.situacao.pergunta}</p>
+        <details>
+          <summary>Já pensei. Mostrar como um designer experiente veria</summary>
+          <p>{aula.data.situacao.resposta}</p>
+        </details>
+      </section>
+
+      <div class="prosa">
+        <Content components={{ Termo, CertoErrado, Diagrama, Nota, FacaAgora, Quadrantes, Quadro, Jornada, Conversa, Formula, Arvore, LeiUX, TelaPrumo, EstadosDaTela, ParDeTelas, DuasEsperas, CliqueESinta, ValidacaoAoVivo, AutoLayoutAoVivo, ComponenteAoVivo, ModoAoVivo, PrototipoAoVivo, MarcaAoVivo, ModalAoVivo, ZoomAoVivo, RiceAoVivo, VariacaoAoVivo, ArvoreAoVivo, FittsAoVivo, MemoriaAoVivo, EspacoAoVivo, TipoAoVivo, GraficoAoVivo, TabelaAoVivo, SituacaoAoVivo, ContrasteAoVivo, LeitorAoVivo, FatiasAoVivo, PrecoAoVivo, SusAoVivo, AcasoAoVivo, CincoSegundos, Classificar, EscolhaAFala, CacaAoErro }} />
+      </div>
+
+      <section class="resumo prosa" aria-labelledby="resumo">
+        <h2 id="resumo">O que levar desta aula</h2>
+        <ol>
+          {aula.data.resumo.map((r) => <li>{r}</li>)}
+        </ol>
+        <p class="rotulo">Conceitos que entram nos seus flashcards</p>
+        <ul class="resumo__conceitos">
+          {
+            conceitos.map((c) => (
+              <li>
+                <a href={`/glossario/#${c.id}`} class="selo selo--destaque">
+                  {c.titulo}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <Quiz id={id} perguntas={aula.data.quiz} />
+
+      <section class="concluir" aria-live="polite">
+        <div data-pendente>
+          <p><strong>Terminou o quiz e o Faça agora?</strong></p>
+          <p class="suave">Ao concluir, {conceitos.length} conceitos entram na sua revisão, a partir de amanhã.</p>
+          <button class="botao botao--primario" type="button" data-concluir><Icone nome="check" tamanho={18} /> Marcar como concluída</button>
+        </div>
+        <div data-feito hidden>
+          <p><strong>Aula concluída.</strong> <span class="suave" data-feito-msg></span></p>
+          <div class="concluir__acoes">
+            {
+              proxima?.url && !fimDoModulo ? (
+                <a class="botao botao--primario" href={proxima.url}>
+                  Próxima: {proxima.id} {proxima.titulo} <Icone nome="seta" tamanho={18} />
+                </a>
+              ) : (
+                <a class="botao botao--primario" href={`/desafio/${modulo.numero}/`}>
+                  Ir para o desafio do módulo <Icone nome="seta" tamanho={18} />
+                </a>
+              )
+            }
+            {
+              proxima?.url && fimDoModulo && (
+                <a class="botao botao--fantasma botao--pequeno" href={proxima.url}>
+                  Pular para {proxima.id} {proxima.titulo}
+                </a>
+              )
+            }
+            {fimDoModulo && <a class="botao botao--fantasma botao--pequeno" href={`/modulo/${modulo.numero}/`}>Ver o que você aprendeu</a>}
+            <button class="botao botao--fantasma botao--pequeno" type="button" data-reabrir>Desmarcar</button>
+          </div>
+        </div>
+      </section>
+
+      {
+        aula.data.fontes.length > 0 && (
+          <section class="fontes">
+            <p class="rotulo">Fontes e leituras</p>
+            <ul>
+              {aula.data.fontes.map((f) =>
+                f.url ? (
+                  <li>
+                    <a href={f.url} target="_blank" rel="noopener noreferrer">
+                      {f.titulo}
+                    </a>
+                  </li>
+                ) : (
+                  <li>{f.titulo}</li>
+                ),
+              )}
+            </ul>
+          </section>
+        )
+      }
+
+      <nav class="vizinhas" aria-label="Aulas vizinhas">
+        {
+          anterior?.url ? (
+            <a href={anterior.url} class="vizinha">
+              <span class="rotulo">
+                <Icone nome="voltar" tamanho={14} /> Anterior
+              </span>
+              <span>
+                {anterior.id} {anterior.titulo}
+              </span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          (proxima || fimDoModulo) &&
+            (proxima?.url && !fimDoModulo ? (
+              <a href={proxima.url} class="vizinha vizinha--prox">
+                <span class="rotulo">
+                  Próxima <Icone nome="seta" tamanho={14} />
+                </span>
+                <span>
+                  {proxima.id} {proxima.titulo}
+                </span>
+              </a>
+            ) : (
+              <a href={`/desafio/${modulo.numero}/`} class="vizinha vizinha--prox">
+                <span class="rotulo">
+                  Fim do módulo <Icone nome="seta" tamanho={14} />
+                </span>
+                <span>Desafio prático do Módulo {modulo.numero}</span>
+              </a>
+            ))
+        }
+      </nav>
+    </article>
+
+    <aside class="indice" aria-label="Nesta aula">
+      <p class="rotulo">Nesta aula</p>
+      <ol>
+        {
+          indice.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+  </div>
+  <IndiceAula />
+</Base>
+
+<script>
+  import { concluirAula, ler, reabrirAula } from '../../lib/estado';
+  import { avisar, plural } from '../../lib/cliente';
+  import { curta } from '../../lib/datas';
+
+  const raiz = document.querySelector<HTMLElement>('[data-aula]')!;
+  const id = raiz.dataset.aula!;
+  const conceitos: string[] = JSON.parse(raiz.dataset.conceitos!);
+  const pendente = document.querySelector<HTMLElement>('[data-pendente]')!;
+  const feito = document.querySelector<HTMLElement>('[data-feito]')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+
+  const pintar = () => {
+    const data = ler().concluidas[id];
+    pendente.hidden = Boolean(data);
+    feito.hidden = !data;
+    status.hidden = !data;
+    if (data) document.querySelector('[data-feito-msg]')!.textContent = `Concluída em ${curta(data)}.`;
+  };
+  pintar();
+
+  document.querySelector('[data-concluir]')!.addEventListener('click', () => {
+    const novos = concluirAula(id, conceitos);
+    pintar();
+    avisar(novos ? `Boa! ${plural(novos, 'conceito entrou', 'conceitos entraram')} na revisão de amanhã.` : 'Aula concluída.');
+    feito.querySelector<HTMLElement>('a')?.focus();
+  });
+  document.querySelector('[data-reabrir]')!.addEventListener('click', () => {
+    reabrirAula(id);
+    pintar();
+  });
+
+  // Barra de progresso de leitura e item ativo do índice
+  const barra = document.querySelector<HTMLElement>('.progresso-leitura span')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')];
+  const alvos = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  const rolar = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    barra.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    let ativo = 0;
+    alvos.forEach((t, i) => {
+      if (t.getBoundingClientRect().top < innerHeight * 0.3) ativo = i;
+    });
+    links.forEach((l, i) => (i === ativo ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', rolar, { passive: true });
+  rolar();
+</script>
+
+<style>
+  .progresso-leitura {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 40;
+  }
+  .progresso-leitura span {
+    display: block;
+    height: 100%;
+    background: var(--destaque);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .aula {
+    display: grid;
+    grid-template-columns: minmax(0, var(--largura-leitura)) 220px;
+    gap: var(--espaco-8);
+    justify-content: center;
+  }
+  @media (max-width: 1200px) {
+    .aula {
+      grid-template-columns: minmax(0, var(--largura-leitura));
+    }
+    .indice {
+      display: none;
+    }
+  }
+
+  .trilha-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    font-size: var(--texto-xs);
+    color: var(--texto-suave);
+  }
+  .trilha-nav a {
+    color: var(--texto-suave);
+  }
+
+  .cabeca {
+    margin-top: var(--espaco-5);
+  }
+  .cabeca h1 {
+    margin-top: var(--espaco-2);
+  }
+  .cabeca__objetivo {
+    display: flex;
+    gap: var(--espaco-2);
+    align-items: flex-start;
+    margin-top: var(--espaco-4);
+    font-size: var(--texto-lg);
+    color: var(--texto-2);
+    line-height: 1.45;
+  }
+  .cabeca__objetivo :global(svg) {
+    margin-top: 4px;
+    color: var(--destaque);
+  }
+  .cabeca__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-4);
+  }
+
+  .situacao {
+    margin-top: var(--espaco-6);
+    padding: var(--espaco-5);
+    border-radius: var(--raio-3);
+    background: var(--superficie-2);
+    border-left: 4px solid var(--destaque);
+  }
+  .situacao__pergunta {
+    margin-top: var(--espaco-2);
+    font-size: var(--texto-lg);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  details {
+    margin-top: var(--espaco-4);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--destaque);
+    font-weight: 600;
+    font-size: var(--texto-sm);
+  }
+  details[open] summary {
+    margin-bottom: var(--espaco-3);
+  }
+  details p {
+    color: var(--texto-2);
+  }
+
+  .resumo ol {
+    padding-left: 1.3em;
+  }
+  .resumo ol li {
+    font-weight: 500;
+  }
+  .resumo .rotulo {
+    margin-top: var(--espaco-5);
+  }
+  .resumo__conceitos {
+    list-style: none;
+    padding: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .resumo__conceitos li {
+    margin: 0 !important;
+  }
+  .resumo__conceitos a {
+    text-decoration: none;
+  }
+
+  .concluir {
+    margin-top: var(--espaco-7);
+    padding: var(--espaco-5);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+  }
+  .concluir p + p {
+    margin-top: var(--espaco-1);
+  }
+  .concluir .botao {
+    margin-top: var(--espaco-4);
+  }
+  .concluir__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    align-items: center;
+  }
+
+  .fontes {
+    margin-top: var(--espaco-6);
+    font-size: var(--texto-sm);
+  }
+  .fontes ul {
+    margin: var(--espaco-2) 0 0;
+    padding-left: 1.2em;
+  }
+
+  .vizinhas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-7);
+  }
+  .vizinha {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: var(--espaco-4);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-2);
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--texto-sm);
+  }
+  .vizinha:hover {
+    border-color: var(--destaque);
+  }
+  .vizinha .rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+  }
+  .vizinha--prox {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .indice {
+    position: sticky;
+    top: var(--espaco-7);
+    align-self: start;
+    font-size: var(--texto-xs);
+  }
+  .indice ol {
+    list-style: none;
+    margin: var(--espaco-3) 0 0;
+    padding: 0;
+    border-left: 1px solid var(--borda);
+  }
+  .indice a {
+    display: block;
+    padding: var(--espaco-1) var(--espaco-3);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--texto-suave);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .indice a:hover {
+    color: var(--texto);
+  }
+  .indice a[aria-current] {
+    color: var(--texto);
+    border-left-color: var(--destaque);
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+{
+  "modulo": 4,
+  "ordem": 1,
+  "titulo": "Projetar para incerteza",
+  "objetivo": "O que muda quando a resposta varia",
+  "situacao": {
+    "pergunta": "Você pede ao assistente de propostas 3 textos de abertura para uma proposta. Pede de novo e vêm 3 diferentes. Isso é defeito?",
+    "resposta": "Não. É a natureza da IA generativa: a resposta varia. O design não tenta esconder isso; usa a seu favor (gerar de novo, comparar) e protege onde a variação é perigosa (um preço ou prazo que muda a cada versão, por exemplo)."
+  },
+  "conceitos": [
+    "resposta-probabilistica",
+    "alucinacao",
+    "modelo-mental"
+  ],
+  "resumo": [
+    "A mesma entrada pode gerar saídas diferentes, e algumas erradas.",
+    "Desenhe para o pior resultado plausível, não só para o exemplo bonito.",
+    "Mostre o que a IA faz bem e mal desde o primeiro uso."
+  ],
+  "revisao": "Qual é o pior resultado plausível de cada assistente do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "O que muda ao desenhar para IA generativa?",
+      "alternativas": [
+        {
+          "texto": "Nada: é só mais uma funcionalidade",
+          "correta": false,
+          "explicacao": "Software comum dá a mesma saída para a mesma entrada; a IA não."
+        },
+        {
+          "texto": "Basta caprichar no visual da resposta e avisar no rodapé que ela veio de uma IA",
+          "correta": false,
+          "explicacao": "Visual bonito aumenta a confiança, inclusive no erro, e quase ninguém lê o rodapé."
+        },
+        {
+          "texto": "A saída varia e pode errar com confiança, então o fluxo precisa prever revisão e erro",
+          "correta": true,
+          "explicacao": "É a diferença central."
+        }
+      ]
+    },
+    {
+      "pergunta": "O assistente de propostas sugere um “preço médio de mercado” para o projeto. Qual é o melhor tratamento de design?",
+      "alternativas": [
+        {
+          "texto": "Esconder o preço até a equipe ter certeza absoluta de que o cálculo está certo",
+          "correta": false,
+          "explicacao": "Nunca haverá certeza total."
+        },
+        {
+          "texto": "Marcar o valor como estimativa, mostrar a base usada e pedir que a pessoa confirme",
+          "correta": true,
+          "explicacao": "Mostra o limite e dá o próximo passo."
+        },
+        {
+          "texto": "Remover o assistente",
+          "correta": false,
+          "explicacao": "Exagero: o rascunho poupa tempo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que mostrar exemplos de uso bom e ruim no início?",
+      "alternativas": [
+        {
+          "texto": "Para alinhar o modelo mental da pessoa com a real capacidade",
+          "correta": true,
+          "explicacao": "Evita expectativa de mágica e desistência precoce."
+        },
+        {
+          "texto": "Para a tela inicial não parecer vazia demais no primeiro acesso",
+          "correta": false,
+          "explicacao": "Preencher espaço não é o motivo; orientar é."
+        },
+        {
+          "texto": "Para diminuir o custo de cada geração",
+          "correta": false,
+          "explicacao": "Pode até reduzir tentativas, mas não é esse o motivo."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google PAIR, People + AI Guidebook",
+      "url": "https://pair.withgoogle.com/guidebook/"
+    },
+    {
+      "titulo": "Amershi et al., Guidelines for Human-AI Interaction (CHI 2019, Microsoft)",
+      "url": "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
+    },
+    {
+      "titulo": "Google Photos, 2015: rotulagem ofensiva e a resposta da empresa (ampla cobertura na imprensa)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Software tradicional é **determinístico**: o mesmo clique dá o mesmo resultado. IA generativa dá uma <Termo id="resposta-probabilistica">resposta probabilística</Termo>: varia e às vezes erra, inclusive com <Termo id="alucinacao">alucinação</Termo>.
+
+<Quadrantes titulo={"Onde a variação ajuda e onde dói"} eixoY={"Custo de errar"} eixoX={"Valor de variar"} itens={[{"titulo": "Cuidado máximo", "texto": "Dados, preços, prazos, fatos"}, {"titulo": "Revisão obrigatória", "texto": "Texto que vai ao cliente", "destaque": true}, {"titulo": "Automático", "texto": "Ordenar, resumir para você"}, {"titulo": "Deixe variar", "texto": "Nomes, ideias, rascunhos", "destaque": true}]} />
+
+Três perguntas para todo recurso de IA:
+
+1. O que acontece quando acerta?
+2. Qual é o **pior erro plausível**?
+3. Como a pessoa percebe e corrige esse erro?
+
+E cuide do <Termo id="modelo-mental">modelo mental</Termo>: diga o que o sistema faz bem e o que não faz.
+
+Sinta a diferença:
+
+<VariacaoAoVivo />
+
+## Por que importa na prática
+
+- **Em empresa:** vagas de Product Designer já pedem experiência com produtos de IA.
+
+## Exemplo real
+
+**Google Photos, 2015.** O app de fotos classificou pessoas negras com um rótulo ofensivo de animal. A empresa pediu desculpas e, como solução imediata, retirou o rótulo do sistema. O erro raro, mas grave, não tinha sido previsto no desenho.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Desenhar só a tela do resultado ideal."} certo={"Desenhar o resultado ideal, o medíocre e o errado, e o que a pessoa faz em cada um."} porque={"Em IA, o erro faz parte do fluxo normal."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.1"} tempo={"10 min"} tarefa={"Para os 3 assistentes de IA do Prumo, escreva o pior erro plausível e onde ele cai no quadrante."} dica={"Pense no que chega ao cliente final."} gabarito={"Assistente de propostas: preço ou prazo inventado (cuidado máximo). Organizador de feedback: pedido do cliente omitido ou inventado (revisão obrigatória). Assistente de cobrança: valor ou data errados num lembrete ao cliente (cuidado máximo)."} />

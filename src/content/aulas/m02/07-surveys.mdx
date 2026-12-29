@@ -1,0 +1,133 @@
+---
+{
+  "modulo": 2,
+  "ordem": 7,
+  "titulo": "Surveys",
+  "objetivo": "Criar questionários que não induzem resposta",
+  "situacao": {
+    "pergunta": "Você quer saber quantos freelancers perdem informações de cliente. Que pergunta colocaria no formulário?",
+    "resposta": "Algo sobre um fato com período definido: “Nos últimos 30 dias, quantas vezes você precisou pedir de novo uma informação que o cliente já tinha dado?”, com opções 0, 1, 2 a 3, 4 ou mais. “Você costuma perder informações?” deixa cada um definir “costuma”."
+  },
+  "conceitos": [
+    "survey",
+    "pergunta-dupla",
+    "escala-likert"
+  ],
+  "resumo": [
+    "Survey mede o que você já entende; não descobre o que desconhece.",
+    "Uma ideia por pergunta, opções equilibradas e período definido.",
+    "Teste com 3 pessoas antes de enviar e diga quem respondeu."
+  ],
+  "revisao": "Qual achado das entrevistas merece ser medido por survey?",
+  "quiz": [
+    {
+      "pergunta": "“O atendimento foi rápido e gentil?” tem qual problema?",
+      "alternativas": [
+        {
+          "texto": "É pergunta dupla",
+          "correta": true,
+          "explicacao": "Junta rapidez e gentileza."
+        },
+        {
+          "texto": "É aberta demais",
+          "correta": false,
+          "explicacao": "É fechada."
+        },
+        {
+          "texto": "Nenhum",
+          "correta": false,
+          "explicacao": "Não dá para saber a que a pessoa respondeu."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual escala é equilibrada?",
+      "alternativas": [
+        {
+          "texto": "Regular, bom, muito bom, ótimo, excelente, perfeito, acima do esperado",
+          "correta": false,
+          "explicacao": "Não há como discordar."
+        },
+        {
+          "texto": "Sim, com certeza",
+          "correta": false,
+          "explicacao": "Empurra para o positivo."
+        },
+        {
+          "texto": "Discordo totalmente, discordo, neutro, concordo, concordo totalmente",
+          "correta": true,
+          "explicacao": "Mesmo número de opções dos dois lados."
+        }
+      ]
+    },
+    {
+      "pergunta": "Você divulgou o survey só nos seus stories. O que dizer do resultado?",
+      "alternativas": [
+        {
+          "texto": "Representa os freelancers do Brasil",
+          "correta": false,
+          "explicacao": "A amostra é de quem te segue e quis responder."
+        },
+        {
+          "texto": "Vale como indício sobre esse grupo, com essa limitação",
+          "correta": true,
+          "explicacao": "Declarar a amostra é parte do resultado."
+        },
+        {
+          "texto": "Basta ter 100 respostas para representar todos",
+          "correta": false,
+          "explicacao": "Volume não corrige uma amostra enviesada."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Sean Ellis, pergunta de product-market fit, como aplicada por Rahul Vohra na Superhuman (First Round Review)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="survey">survey</Termo> vem **depois** das entrevistas: elas revelam as opções que ele vai contar.
+
+<Quadrantes titulo={"Raio-X de uma pergunta de survey"} itens={[{"titulo": "Uma ideia só", "texto": "Nada de “rápido e fácil”"}, {"titulo": "Período definido", "texto": "“Nos últimos 30 dias”"}, {"titulo": "Opções completas", "texto": "Inclua “outro”"}, {"titulo": "Sem empurrão", "texto": "Não sugira a resposta"}]} />
+
+Regras:
+
+1. Uma ideia por pergunta: nada de <Termo id="pergunta-dupla">pergunta dupla</Termo>.
+2. Fato com período (“nos últimos 30 dias”) em vez de “geralmente”.
+3. Opções que cobrem tudo, com “outro” e “não se aplica”.
+4. <Termo id="escala-likert">Escala</Termo> equilibrada.
+5. Curto: até 5 minutos.
+6. No máximo uma ou duas abertas.
+
+<Diagrama tipo="fluxo" titulo="Antes de enviar" passos={[{ titulo: "Objetivo", texto: "Que decisão muda?" }, { titulo: "Rascunho", texto: "Corte o “seria legal saber”" }, { titulo: "Piloto", texto: "Ache o que está ambíguo antes de divulgar" }, { titulo: "Envio", texto: "Registre onde divulgou" }]} />
+
+A mesma pergunta, antes e depois:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "survey-ruim", "rotulo": "Como chegou"}]} pergunta="Que problemas você acha nesta pergunta?" abrir="Já pensei. Mostrar">
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "survey-boa", "rotulo": "Corrigida"}]} />
+
+**“Ama”** empurra para o elogio. **“Rápido e claro”** são duas ideias. **A escala** só tem opções boas. A versão corrigida pergunta o que aconteceu, com período e com a opção “Ainda não respondeu”.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** número impressiona, e por isso um survey mal feito engana mais que uma entrevista.
+
+## Exemplo real
+
+**Superhuman.** O app de e-mail perguntou aos usuários como se sentiriam se não pudessem mais usá-lo, com a pergunta de Sean Ellis, e acompanhou o percentual de “muito decepcionado”. Segmentar as respostas mostrou para quem o produto era essencial e o que faltava aos outros.
+
+## Erro comum
+
+<CertoErrado titulo="Uma pergunta" errado="Você gostaria de ter um app fácil e bonito para organizar seus clientes?" certo="Onde você registrou o último pedido de um cliente? (WhatsApp, e-mail, planilha, sistema, não registrei, outro)" porque="Ninguém diz não para algo fácil e bonito. A segunda mede um comportamento." />
+
+## Aplicação no Prumo
+
+<FacaAgora id="2.7" tempo="10 min" tarefa="Corrija: “Você costuma perder informações e isso atrasa seus projetos?” Escreva as perguntas com as opções de resposta." dica="São duas ideias em uma." gabarito="“Nos últimos 30 dias, quantas vezes você pediu de novo uma informação já recebida?” (0, 1, 2 a 3, 4 ou mais) e “Algum projeto atrasou por isso?” (sim, não, não sei)." />

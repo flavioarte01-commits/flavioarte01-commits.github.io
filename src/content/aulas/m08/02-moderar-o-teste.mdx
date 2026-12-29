@@ -1,0 +1,130 @@
+---
+{
+  "modulo": 8,
+  "ordem": 2,
+  "titulo": "Moderar o teste",
+  "objetivo": "Observar sem ajudar",
+  "situacao": {
+    "pergunta": "No meio do teste, a pessoa pergunta: “É nesse botão que eu clico?”. O que você responde?",
+    "resposta": "Não responda sim nem não. Devolva a pergunta: “O que você acha?” ou “O que você espera que aconteça?”. Se você ajuda, a tarefa deixa de medir a interface e passa a medir a sua ajuda."
+  },
+  "conceitos": [
+    "pensar-em-voz-alta",
+    "tecnica-do-bumerangue"
+  ],
+  "resumo": [
+    "Peça que a pessoa pense em voz alta enquanto faz a tarefa.",
+    "Não ajude nem explique: devolva a pergunta.",
+    "Anote o que ela faz, não só o que ela diz."
+  ],
+  "revisao": "O que você responde quando o participante pergunta se está no caminho certo?",
+  "quiz": [
+    {
+      "pergunta": "Qual é a melhor resposta para “É aqui que eu clico?”",
+      "alternativas": [
+        {
+          "texto": "“Isso, pode clicar.”",
+          "correta": false,
+          "explicacao": "Você ajudou: a tarefa não mede mais a interface."
+        },
+        {
+          "texto": "“O que você espera que aconteça se clicar aí?”",
+          "correta": true,
+          "explicacao": "Devolve a pergunta e revela a expectativa da pessoa."
+        },
+        {
+          "texto": "“Quase! É no outro botão, aquele que fica no canto de cima.”",
+          "correta": false,
+          "explicacao": "Também é ajuda, e ainda ensina o caminho."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve o pensar em voz alta?",
+      "alternativas": [
+        {
+          "texto": "Para ouvir o raciocínio da pessoa enquanto ela usa",
+          "correta": true,
+          "explicacao": "Mostra onde a expectativa e a tela se desencontram."
+        },
+        {
+          "texto": "Para a pessoa avaliar o design e sugerir melhorias para a tela",
+          "correta": false,
+          "explicacao": "Ela não é crítica de design; o foco é o uso."
+        },
+        {
+          "texto": "Para o teste ficar mais rápido",
+          "correta": false,
+          "explicacao": "Costuma deixá-lo um pouco mais lento."
+        }
+      ]
+    },
+    {
+      "pergunta": "A pessoa diz “achei fácil”, mas errou duas vezes. Em que você confia mais?",
+      "alternativas": [
+        {
+          "texto": "Na frase “achei fácil”",
+          "correta": false,
+          "explicacao": "Opinião depois da tarefa costuma ser generosa."
+        },
+        {
+          "texto": "Em nenhum dos dois",
+          "correta": false,
+          "explicacao": "O comportamento observado é o dado mais forte."
+        },
+        {
+          "texto": "No comportamento: os dois erros",
+          "correta": true,
+          "explicacao": "Muita gente avalia bem o que fez com dificuldade."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, Thinking Aloud: The #1 Usability Tool (NN/g, 2012)",
+      "url": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/"
+    },
+    {
+      "titulo": "Kara Pernice, Talking with Participants During a Usability Test (NN/g, 2014)",
+      "url": "https://www.nngroup.com/articles/talking-to-users/"
+    },
+    {
+      "titulo": "Steve Krug, Rocket Surgery Made Easy (2010)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Moderar é conduzir o teste sem interferir. A ferramenta principal é o <Termo id="pensar-em-voz-alta">pensar em voz alta</Termo>: a pessoa narra o que procura, o que espera e o que estranha.
+
+O momento difícil é quando ela pede ajuda. Três respostas neutras, descritas pela NN/g:
+
+<Quadro titulo={"Como responder sem ajudar"} colunas={[{"titulo": "Eco", "notas": ["Repete a última palavra", "“Estranho?”"]}, {"titulo": "Bumerangue", "notas": ["Devolve a pergunta", "“O que você acha?”"]}, {"titulo": "Columbo", "notas": ["Finge não saber e espera", "“Hum… então…”"]}]} />
+
+A <Termo id="tecnica-do-bumerangue">técnica do bumerangue</Termo> é a mais usada. Veja a diferença numa sessão-modelo:
+
+<Conversa titulo={"Sessão de teste (exemplo fictício)"} falas={[{"quem": "pessoa", "texto": "É nesse botão que eu gero a proposta?"}, {"quem": "voce", "texto": "O que você espera que ele faça?", "nota": "Bumerangue"}, {"quem": "pessoa", "texto": "Que crie o texto. Mas “Rascunho” me confundiu.", "nota": "Revela o problema"}, {"quem": "voce", "texto": "Confundiu como?", "nota": "Eco"}, {"quem": "pessoa", "texto": "Achei que ia salvar, não gerar.", "nota": "Achado: rótulo ambíguo"}]} />
+
+Assuma a moderação:
+
+<EscolhaAFala id="moderar" titulo="a pessoa travou" situacao="Sessão-modelo (fictícia). A tarefa é cancelar uma reserva." fala="“Não estou achando… é nesse menu aqui em cima?”" opcoes={[{"t": "“Isso, no menu, em Minhas reservas.”", "r": "“Ah, achei. Fácil!”", "n": "Você entregou a resposta, e o problema desapareceu do relatório.", "boa": false}, {"t": "“O que você esperaria encontrar aí?”", "r": "“Algo como ‘meus ingressos’. Mas só vejo ‘Conta’.”", "n": "Bumerangue. Agora você sabe a palavra que ela procura.", "boa": true}, {"t": "“Calma, quase todo mundo se perde aí.”", "r": "“Que bom que não sou só eu…”", "n": "Gentil, mas influencia: agora ela sabe que a tela é difícil.", "boa": false}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** a mesma disciplina melhora qualquer reunião de feedback: você aprende mais perguntando do que explicando.
+- **Em empresa:** uma sessão bem moderada produz achados que o time aceita, porque ninguém foi conduzido à resposta.
+
+## Exemplo real
+
+**Pensar em voz alta.** O método vem da psicologia cognitiva: Ericsson e Simon estudaram a verbalização simultânea nos anos 1980. Em 2012, Jakob Nielsen o chamou de “a ferramenta de usabilidade número 1”, por ser barato, flexível e fácil de aprender, e lembrou o cuidado principal: o moderador não pode conduzir a pessoa.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Explicar a tela quando a pessoa trava, para o teste andar."} certo={"Devolver a pergunta e anotar onde e por que ela travou."} porque={"A trava é o achado. Ajudar apaga exatamente o que você queria ver."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.2"} tempo={"10 min"} tarefa={"Leia a sessão-modelo abaixo e aponte 3 erros do moderador. Moderador: “Ótimo, agora clique em Gerar.” Pessoa: “Onde fica o prazo?” Moderador: “No canto direito, é fácil.” Pessoa: “Achei.” Moderador: “Gostou da tela, né?”"} dica={"Procure ajuda, julgamento e pergunta indutora."} gabarito={"1) “Clique em Gerar”: entregou o caminho; a tarefa deveria ser um cenário. 2) “No canto direito, é fácil”: ajudou e ainda julgou a dificuldade; o certo seria “Onde você procuraria?”. 3) “Gostou da tela, né?”: pergunta indutora; o certo seria “Como foi fazer isso?”."} />

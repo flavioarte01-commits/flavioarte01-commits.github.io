@@ -1,0 +1,134 @@
+---
+{
+  "modulo": 5,
+  "ordem": 3,
+  "titulo": "Tree testing",
+  "objetivo": "Testar se encontram o que procuram",
+  "situacao": {
+    "pergunta": "O menu do Prumo está desenhado. Como saber se alguém encontra o contrato de um cliente sem ver o layout?",
+    "resposta": "Com tree testing: a pessoa recebe tarefas e navega por uma lista só de textos do menu. Se ela se perde sem cor e sem ícone, o problema está na estrutura ou nos rótulos."
+  },
+  "conceitos": [
+    "tree-testing",
+    "taxa-de-sucesso",
+    "primeiro-clique"
+  ],
+  "resumo": [
+    "Tree testing valida a estrutura sem a interface.",
+    "Meça sucesso, diretividade e primeiro clique.",
+    "Escreva tarefas como situações, sem usar os rótulos do menu."
+  ],
+  "revisao": "Por que a tarefa não pode usar a palavra que está no menu?",
+  "quiz": [
+    {
+      "pergunta": "O que o tree testing mede?",
+      "alternativas": [
+        {
+          "texto": "Se as pessoas acham itens só pela estrutura e pelos rótulos",
+          "correta": true,
+          "explicacao": "Sem layout, sobra a arquitetura."
+        },
+        {
+          "texto": "Se gostam do visual do menu",
+          "correta": false,
+          "explicacao": "Não há visual no tree testing."
+        },
+        {
+          "texto": "Como as pessoas agrupariam os conteúdos se pudessem escolher",
+          "correta": false,
+          "explicacao": "Isso é card sorting."
+        }
+      ]
+    },
+    {
+      "pergunta": "Uma tarefa teve 80% de sucesso, mas só 35% direto. O que isso sugere?",
+      "alternativas": [
+        {
+          "texto": "A estrutura está ótima",
+          "correta": false,
+          "explicacao": "Muito caminho indireto não é ótimo."
+        },
+        {
+          "texto": "A tarefa estava fácil demais",
+          "correta": false,
+          "explicacao": "Tarefa fácil daria sucesso direto alto."
+        },
+        {
+          "texto": "As pessoas acham, mas depois de voltar e tentar outros caminhos; algum rótulo confunde",
+          "correta": true,
+          "explicacao": "Sucesso indireto alto é sinal de atrito."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual tarefa está bem escrita?",
+      "alternativas": [
+        {
+          "texto": "“Abra o menu, clique em Financeiro e depois em Cobranças para ver os pagamentos.”",
+          "correta": false,
+          "explicacao": "Entrega o caminho."
+        },
+        {
+          "texto": "“Você quer ver quanto um cliente já pagou este ano. Onde procura?”",
+          "correta": true,
+          "explicacao": "Descreve a situação sem entregar a palavra."
+        },
+        {
+          "texto": "“Encontre Cobranças.”",
+          "correta": false,
+          "explicacao": "Usa o rótulo do menu."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "NN/g, Tree Testing: Fast, Iterative Evaluation of Menu Labels and Categories",
+      "url": "https://www.nngroup.com/articles/tree-testing/"
+    },
+    {
+      "titulo": "Bailey e Wolfson, FirstClick Usability Testing"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="tree-testing">Tree testing</Termo> é o inverso do card sorting: a estrutura já existe e você verifica se ela funciona. A pessoa vê só os textos do menu, nível por nível:
+
+<Arvore titulo={"Árvore testada (só texto)"} raiz={"Prumo"} niveis={["Início", "Seções", "Itens"]} ramos={[{"titulo": "Clientes", "folhas": ["Lista", "Ficha do cliente", "Histórico"]}, {"titulo": "Projetos", "folhas": ["Proposta", "Revisões", "Arquivos"]}, {"titulo": "Financeiro", "folhas": ["Contratos", "Cobranças", "Recibos"]}]} />
+
+Cada tarefa é uma situação, sem a palavra do menu:
+
+<Formula titulo={"Como escrever uma tarefa"} pecas={[{"rotulo": "Situação", "texto": "Você fechou um trabalho com um cliente"}, {"rotulo": "Objetivo", "texto": "e quer rever o acordo assinado."}, {"rotulo": "Pergunta", "texto": "Onde você procura?"}]} />
+
+Três números contam a história: <Termo id="taxa-de-sucesso">sucesso e diretividade</Termo> e o <Termo id="primeiro-clique">primeiro clique</Termo>.
+
+<Nota tipo="atencao" titulo="Dados-modelo">Números fictícios, criados para o exercício. Servem para treinar a leitura, não como evidência sobre o Prumo.</Nota>
+
+| Tarefa | Sucesso | Direto | 1º clique |
+|---|---|---|---|
+| Rever o acordo assinado | 90% | 85% | 88% |
+| Organizar o feedback | 55% | 30% | 40% |
+| Ver quanto o cliente pagou | 70% | 50% | 60% |
+
+Antes de ler os números, passe pelo teste:
+
+<ArvoreAoVivo />
+
+## Por que importa na prática
+
+- **Em empresa:** separa problema de estrutura de problema de layout e tira a discussão do campo do gosto.
+
+## Exemplo real
+
+**Bailey e Wolfson.** Analisando testes de usabilidade, Bob Bailey e Cari Wolfson viram que quem acertava o primeiro clique concluía a tarefa em cerca de 87% das vezes; quem errava, em cerca de 46%. O primeiro passo pesa muito no resultado. (As fontes divergem sobre a data do estudo: 2006 ou 2009.)
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Escrever a tarefa com a palavra do menu: “Encontre Contratos”."} certo={"Escrever a situação: “Você precisa rever o acordo assinado com um cliente. Onde procura?”"} porque={"Com a palavra pronta, a pessoa só faz caça-palavras, e o teste não mede nada."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"5.3"} tempo={"10 min"} tarefa={"Leia a tabela-modelo acima. Qual tarefa tem o pior resultado, e o que você mudaria na árvore?"} dica={"Sucesso baixo com primeiro clique baixo indica que o problema começa no primeiro nível."} gabarito={"“Organizar o feedback” é a pior (55% de sucesso, 40% de primeiro clique). As pessoas não esperam isso dentro de Projetos, ou não reconhecem o rótulo “Revisões”. Mudanças possíveis: renomear para “Feedback do cliente” e criar um atalho em Assistentes (organizador de feedback). Depois, testar de novo com a mesma tarefa."} />

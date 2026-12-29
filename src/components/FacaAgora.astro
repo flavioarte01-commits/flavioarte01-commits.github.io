@@ -1,0 +1,118 @@
+---
+/**
+ * Exercício curto aplicado ao Prumo. A resposta fica salva no navegador
+ * e é exportada para o Obsidian junto com o progresso.
+ * Uso no MDX: <FacaAgora id="1.1" tempo="5 min" tarefa="..." dica="..." />
+ */
+import Entrega from './Entrega.astro';
+import Icone from './Icone.astro';
+
+interface Props {
+  id: string;
+  tarefa: string;
+  tempo?: string;
+  dica?: string;
+  /** Resposta comentada, fechada até o aluno tentar. O que vier dentro da tag (telas, por exemplo) aparece junto. */
+  gabarito?: string;
+}
+const { id, tarefa, tempo = '5 min', dica, gabarito } = Astro.props;
+// Exercícios feitos fora do site ganham “fiz” e link, além do campo de texto
+const foraDoSite = /figma|papel|desenhe|wireframe/i.test(tarefa);
+const campo = `faca-${id.replace(/\W/g, '-')}`;
+---
+
+<section class="faca" data-faca={id} aria-labelledby={`${campo}-t`}>
+  <header class="faca__topo">
+    <p class="faca__titulo" id={`${campo}-t`}><Icone nome="ferramenta" tamanho={18} /> Faça agora</p>
+    <span class="selo"><Icone nome="relogio" tamanho={14} /> {tempo}</span>
+  </header>
+  <label for={campo} class="faca__tarefa">{tarefa}</label>
+  {dica && <p class="faca__dica suave">{dica}</p>}
+  <textarea id={campo} class="campo" placeholder="Escreva aqui. Fica salvo automaticamente."></textarea>
+  <p class="faca__salvo suave" aria-live="polite"></p>
+  {foraDoSite && <Entrega id={id} />}
+  {
+    gabarito && (
+      <details class="faca__gabarito">
+        <summary>Já tentei. Ver uma resposta comentada</summary>
+        <p>{gabarito}</p>
+        <slot />
+      </details>
+    )
+  }
+</section>
+
+<script>
+  import { atualizar, ler, marcarDia } from '../lib/estado';
+
+  document.querySelectorAll<HTMLElement>('[data-faca]').forEach((caixa) => {
+    const id = caixa.dataset.faca!;
+    const area = caixa.querySelector('textarea')!;
+    const status = caixa.querySelector<HTMLElement>('.faca__salvo')!;
+    area.value = ler().notas[id] ?? '';
+    let timer: number;
+    area.addEventListener('input', () => {
+      clearTimeout(timer);
+      status.textContent = '';
+      timer = window.setTimeout(() => {
+        atualizar((e) => {
+          e.notas[id] = area.value;
+          if (area.value.trim()) marcarDia(e);
+        });
+        status.textContent = 'Salvo';
+      }, 600);
+    });
+  });
+</script>
+
+<style>
+  .faca {
+    margin: var(--espaco-6) 0;
+    padding: var(--espaco-5);
+    border-radius: var(--raio-3);
+    border: 1px solid color-mix(in srgb, var(--destaque) 40%, transparent);
+    background: linear-gradient(180deg, var(--destaque-fundo), transparent 70%), var(--superficie);
+  }
+  .faca__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-3);
+  }
+  .faca__titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    color: var(--destaque);
+    font-weight: 700;
+  }
+  .faca__tarefa {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--espaco-2);
+  }
+  .faca__dica {
+    font-size: var(--texto-sm);
+    margin-bottom: var(--espaco-3);
+  }
+  .faca textarea {
+    margin-top: var(--espaco-2);
+  }
+  .faca__gabarito summary {
+    cursor: pointer;
+    color: var(--destaque);
+    font-weight: 600;
+    font-size: var(--texto-sm);
+  }
+  .faca__gabarito p {
+    margin-top: var(--espaco-2);
+    font-size: var(--texto-sm);
+    color: var(--texto-2);
+  }
+  .faca__salvo {
+    min-height: 1.4em;
+    margin-top: var(--espaco-1);
+    font-size: var(--texto-xs);
+  }
+</style>

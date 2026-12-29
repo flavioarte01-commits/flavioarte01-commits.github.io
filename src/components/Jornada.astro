@@ -1,0 +1,39 @@
+---
+/** Curva de emoção. <Jornada titulo passos={[{etapa,fala,emocao}]} /> com emocao de 1 (péssimo) a 5 (ótimo). */
+interface Props { titulo?: string; passos: { etapa: string; fala?: string; emocao: number }[] }
+const { titulo, passos } = Astro.props;
+const rotulos = ['', 'péssimo', 'ruim', 'neutro', 'bom', 'ótimo'];
+const n = passos.length;
+const pontos = passos.map((p, i) => [((i + 0.5) * 100) / n, 100 - ((p.emocao - 1) / 4) * 100]);
+const pior = Math.min(...passos.map((p) => p.emocao));
+---
+<figure class="jornada">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+  <div class="rolagem" tabindex="0" role="group" aria-label={titulo ?? 'Jornada'}>
+    <div class="area">
+      <div class="grafico" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points={pontos.map((p) => p.join(',')).join(' ')} /></svg>
+        {pontos.map(([x, y], i) => <span class:list={['ponto', { pior: passos[i].emocao === pior }]} style={`left:${x}%;top:${y}%`} />)}
+      </div>
+      <ol style={`grid-template-columns:repeat(${n},minmax(0,1fr))`}>
+        {passos.map((p) => <li class:list={{ pior: p.emocao === pior }}><strong>{p.etapa}</strong>{p.fala && <span>“{p.fala}”</span>}<em>{rotulos[p.emocao]}</em></li>)}
+      </ol>
+    </div>
+  </div>
+</figure>
+<style>
+  .jornada { margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  figcaption { margin-bottom: var(--espaco-3); }
+  .rolagem { overflow-x: auto; max-width: 100%; contain: inline-size; }
+  .area { min-width: 520px; }
+  .grafico { position: relative; height: 110px; margin: 8px 0; }
+  svg { width: 100%; height: 100%; overflow: visible; }
+  polyline { fill: none; stroke: var(--destaque); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .ponto { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--destaque); transform: translate(-50%, -50%); }
+  .ponto.pior { background: var(--erro); width: 16px; height: 16px; }
+  ol { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: var(--espaco-2); text-align: center; }
+  li { margin: 0 !important; display: flex; flex-direction: column; gap: 2px; font-size: var(--texto-xs); }
+  li span { color: var(--texto-2); }
+  li em { color: var(--texto-suave); font-style: normal; }
+  li.pior em { color: var(--erro); font-weight: 700; }
+</style>

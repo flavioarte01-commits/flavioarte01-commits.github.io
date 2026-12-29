@@ -1,0 +1,152 @@
+---
+{
+  "modulo": 13,
+  "ordem": 1,
+  "titulo": "Funil, ativação e retenção",
+  "objetivo": "Medir valor percebido e retorno",
+  "situacao": {
+    "pergunta": "O Prumo (fictício) teve 2.000 cadastros num mês, e o time comemora. Mas só 150 pessoas enviaram uma proposta, e 40 voltaram na semana seguinte. Que número merece mais atenção?",
+    "resposta": "Os de ativação e retenção. Cadastro não é valor: a pessoa só sente o valor do Prumo quando envia a primeira proposta (ativação) e volta a usar (retenção). Com 2.000 cadastros e 40 de volta, o problema não é atrair; é entregar valor."
+  },
+  "conceitos": [
+    "aarrr",
+    "funil",
+    "ativacao",
+    "retencao",
+    "analise-de-coorte"
+  ],
+  "resumo": [
+    "O AARRR mostra em que etapa o produto perde gente.",
+    "Ativação é o primeiro valor real; defina por uma ação concreta.",
+    "Retenção é o teste final: sem ela, a aquisição vaza."
+  ],
+  "revisao": "Qual é a ação de ativação do Prumo, e em quanto tempo ela deveria acontecer?",
+  "quiz": [
+    {
+      "pergunta": "Na sigla AARRR, o que vem depois da Aquisição?",
+      "alternativas": [
+        {
+          "texto": "Receita",
+          "correta": false,
+          "explicacao": "Receita é a última etapa."
+        },
+        {
+          "texto": "Retenção",
+          "correta": false,
+          "explicacao": "Retenção vem depois da ativação."
+        },
+        {
+          "texto": "Ativação",
+          "correta": true,
+          "explicacao": "A pessoa chegou; agora precisa sentir o valor."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é a melhor definição de ativação no Prumo?",
+      "alternativas": [
+        {
+          "texto": "Fazer o cadastro",
+          "correta": false,
+          "explicacao": "Cadastro ainda não entrega valor."
+        },
+        {
+          "texto": "Enviar a primeira proposta",
+          "correta": true,
+          "explicacao": "É a ação que entrega o valor principal do produto."
+        },
+        {
+          "texto": "Abrir o app",
+          "correta": false,
+          "explicacao": "Abrir não prova valor nenhum."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve uma análise de coorte?",
+      "alternativas": [
+        {
+          "texto": "Comparar a retenção de grupos que começaram em períodos diferentes",
+          "correta": true,
+          "explicacao": "Mostra se as mudanças no produto melhoraram a retenção."
+        },
+        {
+          "texto": "Contar o total de cadastros acumulados desde o lançamento do produto",
+          "correta": false,
+          "explicacao": "Isso é um total, não uma coorte."
+        },
+        {
+          "texto": "Medir a velocidade do site",
+          "correta": false,
+          "explicacao": "Não tem relação."
+        }
+      ]
+    },
+    {
+      "pergunta": "Uma curva de retenção que cai e depois fica estável costuma indicar:",
+      "alternativas": [
+        {
+          "texto": "Que o produto está quebrado",
+          "correta": false,
+          "explicacao": "Queda inicial é normal; o que importa é estabilizar."
+        },
+        {
+          "texto": "Que a aquisição está ótima e o marketing deve investir mais em anúncios",
+          "correta": false,
+          "explicacao": "A curva não fala de aquisição."
+        },
+        {
+          "texto": "Que um grupo encontrou valor contínuo no produto",
+          "correta": true,
+          "explicacao": "É lida como sinal de que o produto serve bem a alguém."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Dave McClure, Startup Metrics for Pirates: AARRR! (2007)"
+    },
+    {
+      "titulo": "Andrew Chen, The Cold Start Problem (2021)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Produto bom é aquele a que as pessoas voltam. Para ver onde elas se perdem, use o <Termo id="aarrr">AARRR</Termo>, um <Termo id="funil">funil</Termo> de cinco etapas:
+
+<Diagrama tipo={"fluxo"} titulo={"AARRR no Prumo"} passos={[{"titulo": "Aquisição", "texto": "chega ao site e se cadastra"}, {"titulo": "Ativação", "texto": "envia a 1ª proposta"}, {"titulo": "Retenção", "texto": "volta na semana seguinte"}, {"titulo": "Indicação", "texto": "convida outro freelancer"}, {"titulo": "Receita", "texto": "assina o plano pago"}]} />
+
+A <Termo id="ativacao">ativação</Termo> é o primeiro momento de valor. Defina por uma ação concreta e por um prazo: “enviou a primeira proposta em até 7 dias”. A <Termo id="retencao">retenção</Termo> mostra se o valor continua.
+
+Para ver a retenção, use a <Termo id="analise-de-coorte">análise de coorte</Termo>: agrupe as pessoas pela semana em que começaram e acompanhe quantas seguem ativas.
+
+<Quadro titulo={"Coortes (dados fictícios): % ativos por semana"} colunas={[{"titulo": "Começou em jan.", "notas": ["Sem. 1: 100%", "Sem. 4: 18%", "Sem. 8: 9%"]}, {"titulo": "Começou em fev.", "notas": ["Sem. 1: 100%", "Sem. 4: 25%", "Sem. 8: 15%"]}, {"titulo": "Começou em mar.", "notas": ["Sem. 1: 100%", "Sem. 4: 31%", "Sem. 8: 22%"]}]} />
+
+Leia cada coluna de cima para baixo: toda curva de retenção cai no começo. O bom sinal é ela **estabilizar** num patamar acima de zero, porque isso indica um grupo que encontrou valor e ficou. Se continua caindo até zero, ninguém ficou.
+
+<Nota tipo="atencao" titulo="Dados fictícios">Os números desta aula são ilustrativos. Servem para treinar a leitura, não como referência de mercado.</Nota>
+
+As mesmas coortes em gráfico:
+
+<EstadosDaTela titulo="Curvas de retenção" tela="desenho" estados={[{"estado": "coortes", "nome": "Três coortes", "quando": "Os dados da tabela acima. Cada grupo novo retém mais.", "notas": ["Janeiro termina em 9%.", "Fevereiro, em 15%.", "Março, em 22%. Algo melhorou no produto."]}, {"estado": "formas", "nome": "Duas formas", "quando": "Curvas ilustrativas: começam quase iguais.", "notas": ["Estabilizou: um grupo encontrou valor e ficou.", "Foi a zero: todos saíram, mesmo com muito cadastro."]}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** clientes de produto digital falam em ativação e retenção; quem entende o funil conversa com o dono do negócio, não só com o time de marketing.
+- **Em empresa:** quase todo projeto de design de produto é cobrado por uma etapa do funil; saber qual é muda o que você desenha.
+
+## Exemplo real
+
+**“7 amigos em 10 dias”.** Ex-integrantes do time de crescimento do Facebook contaram em palestras que pessoas que adicionavam 7 amigos nos primeiros 10 dias tendiam a continuar usando o produto. O time passou a desenhar o início da experiência para levar a isso. Atenção: é uma correlação usada como meta, não prova de causa, e a história costuma ser contada de forma simplificada.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Medir o sucesso do produto pelo número de cadastros."} certo={"Medir ativação e retenção por coorte."} porque={"Cadastro é promessa; ativação e retenção mostram se o produto cumpriu."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"13.1"} tempo={"10 min"} tarefa={"Desenhe o funil AARRR do Prumo com dados fictícios: para cada etapa, a ação que a define e a taxa de passagem. Aponte a etapa com maior perda e uma mudança de design para ela."} dica={"Use os números da situação (2.000 cadastros, 150 enviaram proposta, 40 voltaram) e invente os demais, rotulados como fictícios."} gabarito={"Exemplo: Aquisição 2.000 cadastros → Ativação 150 (7,5%) → Retenção 40 (27% dos ativados) → Indicação 8 → Receita 12. A maior perda está na ativação. Mudança: depois do cadastro, levar direto ao assistente de propostas com um pedido-exemplo pronto, para a primeira proposta sair em 5 minutos."} />

@@ -1,0 +1,128 @@
+---
+{
+  "modulo": 10,
+  "ordem": 2,
+  "titulo": "Grids e espaçamento",
+  "objetivo": "Breakpoints, escala e densidade",
+  "situacao": {
+    "pergunta": "Cada tela do Prumo usa espaçamentos diferentes: 7, 13, 22 px. Ninguém percebe uma a uma, mas o produto parece “torto”. Como resolver?",
+    "resposta": "Com um sistema de espaçamento: uma escala fixa, como múltiplos de 8 (com 4 para ajustes finos), e um grid de colunas por tamanho de tela. A consistência vem de escolher poucos valores e usá-los sempre."
+  },
+  "conceitos": [
+    "grid-de-8",
+    "grid-de-colunas",
+    "breakpoint",
+    "densidade"
+  ],
+  "resumo": [
+    "Use uma escala de espaçamento fixa, como múltiplos de 8.",
+    "O grid de colunas muda nos breakpoints.",
+    "Espaço agrupa: perto é relacionado, longe é separado."
+  ],
+  "revisao": "Que escala de espaçamento o Prumo vai usar, e onde ela muda no celular?",
+  "quiz": [
+    {
+      "pergunta": "Por que usar uma escala fixa de espaçamento?",
+      "alternativas": [
+        {
+          "texto": "Porque o Figma só aceita múltiplos de 8",
+          "correta": false,
+          "explicacao": "Aceita qualquer valor."
+        },
+        {
+          "texto": "Para ter consistência e decidir mais rápido",
+          "correta": true,
+          "explicacao": "Poucos valores possíveis acabam com o “quanto aqui?”."
+        },
+        {
+          "texto": "Para deixar tudo mais espaçado e elegante, como numa revista",
+          "correta": false,
+          "explicacao": "A escala serve para qualquer densidade."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é um breakpoint?",
+      "alternativas": [
+        {
+          "texto": "A largura em que o layout muda de arranjo",
+          "correta": true,
+          "explicacao": "Por exemplo, de 4 para 8 colunas."
+        },
+        {
+          "texto": "Um erro de layout que aparece em telas pequenas",
+          "correta": false,
+          "explicacao": "Não é erro."
+        },
+        {
+          "texto": "O espaço entre colunas",
+          "correta": false,
+          "explicacao": "Isso é a medianiz (gutter)."
+        }
+      ]
+    },
+    {
+      "pergunta": "Pelo princípio da proximidade, elementos próximos são vistos como:",
+      "alternativas": [
+        {
+          "texto": "Mais importantes",
+          "correta": false,
+          "explicacao": "Importância vem de hierarquia."
+        },
+        {
+          "texto": "Clicáveis",
+          "correta": false,
+          "explicacao": "Proximidade não indica clique."
+        },
+        {
+          "texto": "Relacionados",
+          "correta": true,
+          "explicacao": "Espaço é a forma mais barata de agrupar."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google, Material Design 3",
+      "url": "https://m3.material.io/"
+    },
+    {
+      "titulo": "Bryn Jackson, The 8-Point Grid (Spec.fm, 2016)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um sistema de espaçamento tem duas partes. A primeira é a escala:
+
+<Diagrama tipo={"fluxo"} titulo={"Escala de espaçamento (base 8)"} passos={[{"titulo": "4", "texto": "ajuste fino"}, {"titulo": "8", "texto": "dentro de um componente"}, {"titulo": "16", "texto": "entre elementos"}, {"titulo": "24", "texto": "entre grupos"}, {"titulo": "32+", "texto": "entre seções"}]} />
+
+O <Termo id="grid-de-8">grid de 8</Termo> usa múltiplos de 8 para espaços e tamanhos, com 4 para ajustes finos. A segunda parte é o <Termo id="grid-de-colunas">grid de colunas</Termo>, que muda em cada <Termo id="breakpoint">breakpoint</Termo>:
+
+<Quadro titulo={"Colunas por tamanho de tela (convenção comum)"} colunas={[{"titulo": "Compacta (celular)", "notas": ["4 colunas"]}, {"titulo": "Média (tablet)", "notas": ["8 colunas"]}, {"titulo": "Expandida (desktop)", "notas": ["12 colunas"]}]} />
+
+E escolha a <Termo id="densidade">densidade</Termo> pelo uso: quem consulta dados o dia todo aguenta telas mais densas; quem faz algo raro precisa de mais respiro.
+
+Mude só o espaço:
+
+<EspacoAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** a escala acaba com o “quanto de espaço aqui?” e acelera cada tela.
+- **Em empresa:** a escala vira token (aula 7.5); design e código passam a falar “espaço 16”, não “uns 15 px”.
+
+## Exemplo real
+
+**Material Design.** O sistema do Google usa uma grade de 8 dp para alinhar componentes, com 4 dp para elementos pequenos como ícones e texto. O arranjo da tela muda conforme a largura disponível. Muitos sistemas de design seguem o mesmo princípio, com variações de valores.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Ajustar cada espaço no olho, tela por tela."} certo={"Usar só os valores da escala e criar um novo apenas com motivo registrado."} porque={"Espaços “quase iguais” parecem erro, mesmo que ninguém saiba dizer por quê."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"10.2"} tempo={"10 min"} tarefa={"Defina a escala de espaçamento do Prumo e aplique em um card de proposta: diga o espaço interno do card, entre título e valor, entre cards e entre seções da tela."} dica={"Use a escala 4, 8, 16, 24, 32 e o princípio da proximidade."} gabarito={"Exemplo: padding interno do card 16; entre nome do cliente e valor 8 (relacionados); entre o bloco de texto e os botões 16; entre cards 16 (ou 12 em lista densa, se 12 estiver na escala); entre seções da tela 32. No celular, mantenha os valores e reduza só as margens laterais para 16."} />

@@ -1,0 +1,483 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { carregar, paraCliente } from '../lib/dados';
+import '../styles/trilha.css';
+
+const dados = await carregar();
+---
+
+<Base titulo="Painel" dados={paraCliente(dados)}>
+  <div class="painel">
+    <header class="ola">
+      <p class="rotulo" id="hoje-data">&nbsp;</p>
+      <h1 id="saudacao">Olá</h1>
+      <p class="suave" id="contexto">&nbsp;</p>
+    </header>
+
+    <section class="boas cartao" id="boas" aria-labelledby="boas-t" hidden>
+      <h2 id="boas-t">Bem-vindo. É assim que se estuda aqui</h2>
+      <ol>
+        <li><strong>Faça uma aula.</strong> Leia, mexa nos experimentos, escreva o “Faça agora” e responda o quiz.</li>
+        <li><strong>Marque como concluída.</strong> Os conceitos viram flashcards.</li>
+        <li><strong>Revise um pouco por dia</strong> em Revisão. Suas respostas ficam no Caderno.</li>
+      </ol>
+      <form id="boas-form">
+        <label>Como quer ser chamado? (opcional)<input class="campo" id="boas-nome" maxlength="30" autocomplete="given-name" /></label>
+        <button class="botao botao--primario" type="submit">Entendi, vamos começar</button>
+      </form>
+    </section>
+    <section class="hoje cartao" aria-labelledby="hoje-titulo">
+      <div class="hoje__principal">
+        <p class="rotulo" id="hoje-tipo">Hoje</p>
+        <h2 id="hoje-titulo">Carregando…</h2>
+        <p id="hoje-texto" class="suave"></p>
+        <div class="hoje__acoes">
+          <a class="botao botao--primario" id="hoje-cta" href="/trilha/">Abrir</a>
+          <a class="botao botao--fantasma botao--pequeno" id="hoje-alt" href="/trilha/" hidden></a>
+        </div>
+      </div>
+      <a class="hoje__revisao" href="/revisao/" id="hoje-revisao">
+        <Icone nome="cartas" tamanho={22} />
+        <span><strong id="rev-n">0</strong> <span id="rev-txt">flashcards para hoje</span></span>
+        <Icone nome="seta" tamanho={18} />
+      </a>
+    </section>
+
+    <section class="numeros" aria-label="Seu progresso">
+      <div class="numero">
+        <p class="rotulo">Progresso</p>
+        <p class="numero__valor"><span id="n-aulas">0</span><span class="suave"> / {dados.aulas.length} aulas</span></p>
+        <div class="barra"><span id="barra-geral"></span></div>
+      </div>
+      <div class="numero">
+        <p class="rotulo">Sequência</p>
+        <p class="numero__valor"><Icone nome="fogo" tamanho={22} /> <span id="n-seq">0</span><span class="suave" id="n-seq-txt"> dias</span></p>
+        <p class="numero__nota suave">Sexta é folga e não quebra a sequência</p>
+      </div>
+      <div class="numero">
+        <p class="rotulo">Conceitos na memória</p>
+        <p class="numero__valor"><span id="n-cards">0</span></p>
+        <p class="numero__nota suave" id="n-cards-txt">Conclua aulas para ganhar flashcards</p>
+      </div>
+      <div class="numero">
+        <p class="rotulo">Acertos no quiz</p>
+        <p class="numero__valor"><span id="n-quiz">–</span></p>
+        <p class="numero__nota suave">Na primeira tentativa</p>
+      </div>
+    </section>
+
+    <section class="semana" aria-labelledby="semana-titulo">
+      <div class="secao-topo">
+        <h2 id="semana-titulo">Esta semana</h2>
+        <p class="suave" id="semana-datas"></p>
+      </div>
+      <div class="aviso" id="atraso" hidden>
+        <p><Icone nome="alerta" tamanho={18} /> <span id="atraso-txt"></span></p>
+        <button class="botao botao--pequeno" type="button" id="replanejar">Replanejar datas</button>
+      </div>
+      <ul class="lista-aulas cartao" id="semana-lista"></ul>
+    </section>
+
+    <section aria-labelledby="trilha-titulo">
+      <div class="secao-topo">
+        <h2 id="trilha-titulo">Trilha</h2>
+        <a href="/trilha/">Ver todas as aulas</a>
+      </div>
+      <ol class="modulos">
+        {
+          dados.modulos.map((m) => {
+            const publicadas = dados.aulas.filter((a) => a.modulo === m.numero && a.publicada).length;
+            return (
+              <li>
+                <a href={`/modulo/${m.numero}/`} class:list={['modulo', { 'modulo--breve': !publicadas }]}>
+                  <span class="modulo__num">{String(m.numero).padStart(2, '0')}</span>
+                  <span class="modulo__nome">{m.nome}</span>
+                  <span class="modulo__meta suave" data-modulo-txt>
+                    {m.aulas.length} aulas
+                  </span>
+                  <span class="barra">
+                    <span data-modulo-prog={m.numero} />
+                  </span>
+                  {!publicadas && <span class="modulo__breve">em breve</span>}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { lerDados, pintarStatus, plural, situacao } from '../lib/cliente';
+  import { ler, pendentes, salvar, sequenciaDeDias } from '../lib/estado';
+  import { curta, dataISO, deISO, longa, somarDias } from '../lib/datas';
+  import { inicioDaSemana } from '../lib/cronograma';
+
+  const d = lerDados();
+  const $ = (id: string) => document.getElementById(id)!;
+
+  function pintar() {
+    const e = ler();
+    const hoje = dataISO();
+    const s = situacao(d, e, hoje);
+    const dia = deISO(hoje).getDay();
+    const hora = new Date().getHours();
+
+    $('saudacao').textContent = `${hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite'}${e.nome ? `, ${e.nome}` : ''}`;
+    $('boas').hidden = Boolean(e.boasVindas || Object.keys(e.concluidas).length);
+    $('hoje-data').textContent = longa(hoje);
+
+    const feitas = Object.keys(e.concluidas).filter((id) => d.aulas.some((a) => a.id === id)).length;
+    const modAtual = s.prox ? d.modulos.find((m) => m.numero === s.prox!.modulo)! : d.modulos.at(-1)!;
+    $('contexto').textContent =
+      s.atual < 1
+        ? `O curso começa em ${curta(s.inicio)}. Você pode adiantar quando quiser.`
+        : `Semana ${Math.min(s.atual, s.semanas.length)} de ${s.semanas.length} · Módulo ${modAtual.numero}: ${modAtual.nome}`;
+
+    // ——— Tarefa do dia ———
+    const ultimaFeita = [...d.aulas].reverse().find((a) => e.concluidas[a.id]);
+    const moduloPratica = ultimaFeita?.modulo ?? 1;
+    const semanaPratica = s.atual >= 1 && s.semana?.tipo === 'pratica';
+    const ehDiaDeAula = ({ 5: [6, 0, 1, 2, 3], 6: [6, 0, 1, 2, 3, 4] }[e.ritmo ?? 3] ?? [6, 1, 3]).includes(dia);
+    const ehSexta = dia === 5;
+    const tipo = $('hoje-tipo');
+    const titulo = $('hoje-titulo');
+    const texto = $('hoje-texto');
+    const cta = $('hoje-cta') as HTMLAnchorElement;
+    const alt = $('hoje-alt') as HTMLAnchorElement;
+    alt.hidden = true;
+
+    const mostrarAula = (rotulo: string) => {
+      const p = s.prox!;
+      tipo.textContent = rotulo;
+      if (p.publicada) {
+        titulo.textContent = `Aula ${p.id}: ${p.titulo}`;
+        texto.textContent = `${p.objetivo}. Cerca de ${p.minutos} min, com o Faça agora e o quiz.`;
+        cta.textContent = e.notas[p.id] ? 'Continuar aula' : 'Começar aula';
+        cta.href = p.url!;
+      } else {
+        titulo.textContent = `A aula ${p.id} ainda não foi escrita`;
+        texto.textContent = `Peça ao Claude para construir o Módulo ${p.modulo}. Enquanto isso, revise os flashcards ou avance no desafio.`;
+        cta.textContent = 'Abrir desafio do módulo';
+        cta.href = `/desafio/${moduloPratica}/`;
+      }
+    };
+
+    if (!s.prox) {
+      tipo.textContent = 'Curso concluído';
+      titulo.textContent = 'Você terminou todas as aulas';
+      texto.textContent = 'Agora é revisar e publicar o estudo de caso do Prumo.';
+      cta.textContent = 'Ver desafio final';
+      cta.href = `/desafio/${d.modulos.length}/`;
+    } else if (s.atual < 1) {
+      mostrarAula('Antes do início · opcional');
+    } else if (ehSexta) {
+      if (s.atraso) mostrarAula('Sexta · dia de recuperar');
+      else {
+        tipo.textContent = 'Sexta · folga';
+        titulo.textContent = 'Descanse. Você está em dia.';
+        texto.textContent = 'Se quiser, faça só os flashcards. Descansar também consolida a memória.';
+        cta.textContent = 'Ver trilha';
+        cta.href = '/trilha/';
+      }
+    } else if (!ultimaFeita || (ehDiaDeAula && !semanaPratica)) {
+      // Sem nenhuma aula feita, o desafio ainda não faz sentido: comece pela aula 1.1
+      mostrarAula('Hoje · aula');
+    } else {
+      tipo.textContent = semanaPratica ? 'Semana de prática' : 'Hoje · prática no projeto (~20 min)';
+      const m = d.modulos.find((x) => x.numero === (semanaPratica ? s.semana.modulo : moduloPratica))!;
+      titulo.textContent = `Desafio do Módulo ${m.numero}: ${m.nome}`;
+      texto.textContent = `${m.desafio}. Avance um item do checklist hoje.`;
+      cta.textContent = 'Abrir desafio';
+      cta.href = `/desafio/${m.numero}/`;
+      if (s.prox.url) {
+        alt.hidden = false;
+        alt.textContent = `Prefere aula? ${s.prox.id} ${s.prox.titulo}`;
+        alt.href = s.prox.url;
+      }
+    }
+
+    // ——— Revisão ———
+    const rev = pendentes(e, hoje).length;
+    const temCards = Object.keys(e.cards).length > 0;
+    $('rev-n').textContent = String(rev);
+    $('rev-n').hidden = !rev;
+    $('rev-txt').textContent = rev
+      ? `${rev === 1 ? 'flashcard' : 'flashcards'} para hoje · ~${Math.max(1, Math.round(rev * 0.4))} min`
+      : temCards
+        ? 'Revisão em dia. Nada para hoje.'
+        : 'Seus flashcards aparecem aqui quando você concluir a primeira aula.';
+    $('hoje-revisao').classList.toggle('hoje__revisao--ok', !rev);
+
+    // ——— Números ———
+    $('n-aulas').textContent = String(feitas);
+    $('barra-geral').style.setProperty('--v', `${(feitas / d.aulas.length) * 100}%`);
+    const seq = sequenciaDeDias(e.dias, hoje);
+    $('n-seq').textContent = String(seq);
+    $('n-seq-txt').textContent = seq === 1 ? ' dia' : ' dias';
+    const cards = Object.values(e.cards);
+    const maduros = cards.filter((c) => c.intervalo >= 21).length;
+    $('n-cards').textContent = String(cards.length);
+    $('n-cards-txt').textContent = cards.length ? `${maduros} já firmes (revisão a cada 3+ semanas)` : 'Conclua aulas para ganhar flashcards';
+    const q = Object.values(e.quiz);
+    const total = q.reduce((t, x) => t + x.total, 0);
+    $('n-quiz').textContent = total ? `${Math.round((q.reduce((t, x) => t + (x.primeira ?? x.acertos), 0) / total) * 100)}%` : '–';
+
+    // ——— Semana ———
+    const sem = s.atual < 1 ? s.semanas[0] : s.semana;
+    const ini = inicioDaSemana(s.inicio, sem.numero);
+    $('semana-titulo').textContent = s.atual < 1 ? 'Primeira semana' : 'Esta semana';
+    $('semana-datas').textContent = `Semana ${sem.numero} · ${curta(ini)} a ${curta(somarDias(ini, 6))}`;
+    const lista = $('semana-lista');
+    lista.replaceChildren();
+    const itens =
+      sem.tipo === 'pratica'
+        ? [{ id: '★', titulo: sem.titulo, sub: 'Termine o desafio do módulo', url: `/desafio/${sem.modulo}/`, aula: null as string | null }]
+        : [
+            ...sem.aulas.map((id) => {
+              const a = d.aulas.find((x) => x.id === id)!;
+              return { id, titulo: a.titulo, sub: a.publicada ? `~${a.minutos} min` : 'em breve', url: a.url, aula: id };
+            }),
+            { id: '⚒', titulo: `Prática: desafio do Módulo ${sem.modulo}`, sub: (e.ritmo ?? 3) === 3 ? 'Domingo, terça e quinta · ~20 min' : '~20 min nos dias livres', url: `/desafio/${sem.modulo}/`, aula: null },
+          ];
+    for (const it of itens) {
+      const li = document.createElement('li');
+      const a = document.createElement(it.url ? 'a' : 'div');
+      a.className = 'item-aula' + (it.url ? '' : ' item-aula--bloqueada');
+      if (it.url) (a as HTMLAnchorElement).href = it.url;
+      if (it.aula) a.dataset.aulaId = it.aula;
+      a.innerHTML = `<span class="item-aula__marca" aria-hidden="true"><span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="item-aula__titulo"></span><span class="item-aula__lado"></span>`;
+      a.querySelector('.item-aula__marca span')!.textContent = it.id;
+      a.querySelector('.item-aula__titulo')!.textContent = it.aula ? `${it.id} ${it.titulo}` : it.titulo;
+      const sr = document.createElement('span');
+      sr.className = 'visualmente-oculto';
+      sr.dataset.estadoSr = '';
+      a.querySelector('.item-aula__titulo')!.append(sr);
+      a.querySelector('.item-aula__lado')!.textContent = it.sub;
+      li.append(a);
+      lista.append(li);
+    }
+
+    const aviso = $('atraso');
+    aviso.hidden = !s.atraso;
+    if (s.atraso) {
+      $('atraso-txt').textContent = `Você está ${plural(s.atraso, 'semana', 'semanas')} atrás do cronograma. Tudo bem: replanejar empurra as datas para a próxima aula cair nesta semana.`;
+    }
+
+    pintarStatus(d, e);
+  }
+
+  $('replanejar').addEventListener('click', () => {
+    const e = ler();
+    const s = situacao(d, e);
+    if (s.novoInicio) {
+      e.inicio = s.novoInicio;
+      salvar(e);
+    }
+  });
+
+  $('boas-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const e = ler();
+    e.boasVindas = true;
+    e.nome = ($('boas-nome') as HTMLInputElement).value.trim() || e.nome;
+    salvar(e);
+  });
+  pintar();
+  window.addEventListener('estado-mudou', pintar);
+</script>
+
+<style>
+  .boas { padding: var(--espaco-5); }
+  .boas[hidden] { display: none; }
+  .boas ol { display: grid; gap: var(--espaco-2); margin: var(--espaco-3) 0 var(--espaco-4); padding-left: 1.2em; }
+  .boas form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--espaco-3); }
+  .boas label { display: grid; gap: 4px; flex: 1 1 200px; font-size: var(--texto-sm); }
+  .painel {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    gap: var(--espaco-7);
+  }
+  .ola h1 {
+    margin: var(--espaco-1) 0 var(--espaco-2);
+  }
+  .ola .rotulo::first-letter {
+    text-transform: uppercase;
+  }
+
+  .hoje {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: var(--espaco-5);
+    padding: var(--espaco-6);
+    background: radial-gradient(120% 140% at 0% 0%, var(--destaque-fundo), transparent 55%), var(--superficie);
+  }
+  .hoje__principal h2 {
+    margin: var(--espaco-2) 0;
+    font-size: var(--texto-xl);
+  }
+  .hoje__principal #hoje-texto {
+    max-width: 60ch;
+  }
+  .hoje__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-5);
+  }
+  .hoje__revisao {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-4);
+    border-radius: var(--raio-2);
+    border: 1px solid var(--borda);
+    background: var(--superficie-2);
+    color: var(--texto);
+    text-decoration: none;
+    font-size: var(--texto-sm);
+  }
+  .hoje__revisao > span {
+    flex: 1;
+  }
+  .hoje__revisao strong {
+    display: block;
+    font-size: var(--texto-2xl);
+    line-height: 1.1;
+  }
+  .hoje__revisao:hover {
+    border-color: var(--destaque);
+  }
+  .hoje__revisao--ok {
+    color: var(--texto-suave);
+  }
+  @media (max-width: 760px) {
+    .hoje {
+      grid-template-columns: 1fr;
+      padding: var(--espaco-5);
+    }
+  }
+
+  .numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espaco-3);
+  }
+  .numero {
+    padding: var(--espaco-4) var(--espaco-5);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-2);
+    background: var(--superficie);
+  }
+  .numero__valor {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    margin: var(--espaco-1) 0 var(--espaco-2);
+    font-size: var(--texto-xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .numero__valor .suave {
+    font-size: var(--texto-sm);
+    font-weight: 500;
+  }
+  .numero__valor :global(svg) {
+    color: var(--alerta);
+  }
+  .numero__nota {
+    font-size: var(--texto-xs);
+  }
+
+  .secao-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-4);
+    font-size: var(--texto-sm);
+  }
+  .secao-topo h2 {
+    font-size: var(--texto-lg);
+  }
+  .semana .cartao {
+    padding: var(--espaco-2);
+  }
+
+  .aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-3);
+    padding: var(--espaco-3) var(--espaco-4);
+    border-radius: var(--raio-2);
+    background: var(--alerta-fundo);
+    font-size: var(--texto-sm);
+  }
+  .aviso p {
+    display: flex;
+    gap: var(--espaco-2);
+    align-items: flex-start;
+    flex: 1 1 320px;
+  }
+  .aviso :global(svg) {
+    color: var(--alerta);
+    margin-top: 3px;
+  }
+
+  .modulos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--espaco-3);
+  }
+  .modulo {
+    position: relative;
+    display: grid;
+    gap: var(--espaco-1);
+    height: 100%;
+    padding: var(--espaco-4);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-2);
+    background: var(--superficie);
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .modulo:hover {
+    border-color: var(--destaque);
+  }
+  .modulo__num {
+    font: 700 var(--texto-xs) / 1 var(--fonte-mono);
+    color: var(--destaque);
+  }
+  .modulo__nome {
+    font-weight: 600;
+    font-size: var(--texto-sm);
+    line-height: 1.35;
+  }
+  .modulo__meta {
+    font-size: var(--texto-xs);
+    margin-bottom: var(--espaco-2);
+  }
+  .modulo--breve .modulo__nome,
+  .modulo--breve .modulo__num {
+    color: var(--texto-suave);
+  }
+  .modulo__breve {
+    position: absolute;
+    top: var(--espaco-3);
+    right: var(--espaco-3);
+    font-size: 11px;
+    color: var(--texto-suave);
+  }
+</style>

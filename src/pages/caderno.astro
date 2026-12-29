@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { carregar } from '../lib/dados';
+import { getCollection } from 'astro:content';
+
+const dados = await carregar();
+const desafios = await getCollection('desafios');
+const tarefaDe = (corpo: string) => [...corpo.matchAll(/<FacaAgora\s+id=\{?"([^"]+)"\}?[\s\S]*?tarefa=\{?"((?:[^"\\]|\\.)*)"/g)];
+const grupos = dados.modulos.map((m) => ({
+  m,
+  itens: m.aulas.flatMap((id) => {
+    const a = dados.entradas.aulas.find((x) => `${x.data.modulo}.${x.data.ordem}` === id);
+    const info = dados.aulas.find((x) => x.id === id)!;
+    return tarefaDe(a?.body ?? '').map((t) => ({ id: t[1], titulo: `${id} ${info.titulo}`, tarefa: t[2].replace(/\\"/g, '"'), url: info.url! }));
+  }),
+  desafio: desafios.find((d) => d.data.modulo === m.numero),
+}));
+---
+
+<Base titulo="Caderno">
+  <div class="pagina">
+    <header>
+      <h1>Meu caderno</h1>
+      <p class="suave">Tudo o que você escreveu no “Faça agora” e os links dos seus trabalhos. É o rascunho do seu portfólio.</p>
+      <div class="acoes" id="acoes" hidden>
+        <button class="botao" type="button" id="copiar">Copiar tudo</button>
+        <button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button>
+      </div>
+    </header>
+    <p class="cartao vazio" id="vazio">Seu caderno está em branco. Escreva no “Faça agora” de uma aula e a resposta aparece aqui. <a href="/trilha/">Ir para a trilha</a></p>
+    {grupos.map((g) => (
+      <section data-grupo hidden>
+        <h2>Módulo {g.m.numero} · {g.m.nome}</h2>
+        {g.itens.map((i) => (
+          <article class="cartao" data-nota={i.id} hidden>
+            <h3><a href={i.url}>{i.titulo}</a></h3>
+            <p class="suave tarefa">{i.tarefa}</p>
+            <p class="resposta" data-texto></p>
+            <p data-link hidden><a target="_blank" rel="noopener noreferrer">Abrir meu arquivo</a></p>
+          </article>
+        ))}
+        {g.desafio && (
+          <article class="cartao" data-nota={`d${g.m.numero}`} hidden>
+            <h3><a href={`/desafio/${g.m.numero}/`}>Desafio: {g.desafio.data.titulo}</a></h3>
+            <p data-link hidden><a target="_blank" rel="noopener noreferrer">Abrir meu arquivo</a></p>
+          </article>
+        )}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  import { ler } from '../lib/estado';
+  import { avisar } from '../lib/cliente';
+  const pintar = () => {
+    const e = ler();
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('[data-nota]').forEach((x) => {
+      const id = x.dataset.nota!;
+      const nota = e.notas[id]?.trim() ?? '';
+      const ent = e.entregas[id];
+      const link = ent?.link && /^https?:\/\//i.test(ent.link) ? ent.link : '';
+      x.hidden = !nota && !link && !ent?.feito;
+      if (!x.hidden) total++;
+      const t = x.querySelector('[data-texto]');
+      if (t) t.textContent = nota || (ent?.feito ? 'Feito fora do site.' : '');
+      const p = x.querySelector<HTMLElement>('[data-link]')!;
+      p.hidden = !link;
+      if (link) p.querySelector('a')!.href = link;
+    });
+    document.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => (g.hidden = !g.querySelector('[data-nota]:not([hidden])')));
+    document.getElementById('vazio')!.hidden = total > 0;
+    document.getElementById('acoes')!.hidden = total === 0;
+  };
+  document.getElementById('imprimir')!.addEventListener('click', () => window.print());
+  document.getElementById('copiar')!.addEventListener('click', async () => {
+    const texto = [...document.querySelectorAll<HTMLElement>('[data-nota]:not([hidden])')]
+      .map((x) => [x.querySelector('h3')!.textContent, x.querySelector('.tarefa')?.textContent, x.querySelector('[data-texto]')?.textContent, x.querySelector<HTMLAnchorElement>('[data-link]:not([hidden]) a')?.href].filter(Boolean).join('\n'))
+      .join('\n\n');
+    try {
+      await navigator.clipboard.writeText(texto);
+      avisar('Caderno copiado.');
+    } catch {
+      avisar('Não consegui copiar. Use Imprimir ou salvar em PDF.');
+    }
+  });
+  pintar();
+  window.addEventListener('estado-mudou', pintar);
+</script>
+
+<style>
+  .pagina { max-width: 760px; margin: 0 auto; display: grid; gap: var(--espaco-5); }
+  .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); }
+  section { display: grid; gap: var(--espaco-3); }
+  section[hidden], article[hidden], .vazio[hidden], .acoes[hidden] { display: none; }
+  article { padding: var(--espaco-4); }
+  h3 { font-size: var(--texto-lg); }
+  .tarefa { font-size: var(--texto-sm); }
+  .resposta { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

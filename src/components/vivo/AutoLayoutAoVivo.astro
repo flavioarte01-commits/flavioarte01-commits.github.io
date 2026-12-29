@@ -1,0 +1,65 @@
+---
+/** Auto layout x grupo, com largura, tamanho do texto e nome longo (7.3). */
+import '../../styles/prumo.css';
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+---
+<Experimento titulo="mude o conteúdo e a largura" id="autolayout">
+  <Opcoes nome="al-nome" legenda="Texto do aviso" opcoes={[{ valor: 'curto', texto: 'Curto' }, { valor: 'longo', texto: 'Longo' }]} />
+  <Opcoes nome="al-modo" legenda="Largura do bloco de texto" opcoes={['Fill', 'Hug', 'Fixed']} />
+  <label class="faixa">Largura do aviso: <output>420</output> px<input type="range" min="200" max="560" step="10" value="420" /></label>
+  {(['auto', 'grupo'] as const).map((tipo) => (
+    <div>
+      <p class="exp__nome">{tipo === 'auto' ? 'Com auto layout' : 'Com grupo, posicionado à mão'}</p>
+      <div class="tela palco"><div class:list={['aviso-v', tipo]} data-aviso>
+        <span class="selo-v" aria-hidden="true">!</span><span class="txt" data-txt></span><span class="tela__botao">Ver</span>
+      </div></div>
+    </div>
+  ))}
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp=autolayout]').forEach((c) => {
+    const valor = (n: string) => c.querySelector<HTMLInputElement>(`[name=${n}]:checked`)!.value;
+    const faixa = c.querySelector<HTMLInputElement>('[type=range]')!;
+    const nota: Record<string, string> = {
+      Fill: 'Fill: o texto ocupa o que sobra e quebra a linha quando precisa. O botão nunca sai do lugar.',
+      Hug: 'Hug: o texto fica do tamanho do conteúdo. Com texto longo, ele empurra o botão para fora do aviso.',
+      Fixed: 'Fixed: o texto fica travado em 120 px. Sobra espaço vazio quando o aviso é largo.',
+    };
+    const pintar = () => {
+      const longo = valor('al-nome') === 'longo';
+      const modo = valor('al-modo');
+      c.querySelector('output')!.textContent = faixa.value;
+      c.querySelectorAll<HTMLElement>('[data-txt]').forEach((t) => (t.textContent = longo ? 'A cobrança da Associação dos Produtores de Café do Vale Verde venceu há 3 dias' : 'Cobrança vencida'));
+      c.querySelectorAll<HTMLElement>('[data-aviso]').forEach((a) => { a.style.width = `${faixa.value}px`; a.dataset.modo = modo; });
+      c.querySelector('[data-nota]')!.textContent = nota[modo] + (longo ? ' No grupo, o texto passa por cima do botão: a posição não acompanha o conteúdo.' : '');
+    };
+    c.addEventListener('input', pintar);
+    // No celular, o limite do controle acompanha o espaço que existe.
+    const palco = c.querySelector<HTMLElement>('.palco')!;
+    new ResizeObserver(() => {
+      const cabe = Math.floor((palco.clientWidth - 24) / 10) * 10;
+      if (cabe < 200) return;
+      faixa.max = String(Math.min(560, cabe));
+      pintar();
+    }).observe(palco);
+    pintar();
+  });
+</script>
+<style>
+  .faixa { display: grid; gap: var(--espaco-2); font-size: var(--texto-sm); font-weight: 600; }
+  .faixa output { display: inline; font-variant-numeric: tabular-nums; }
+  .faixa input { display: block; width: 100%; margin: 0; min-height: 32px; accent-color: var(--destaque); }
+  .faixa { display: block; }
+  .palco { padding: var(--espaco-3); border-radius: 8px; background: var(--cor-fundo); overflow: hidden; }
+  .aviso-v { position: relative; display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 12px; border: 1px dashed var(--cor-acao-principal); border-radius: 8px; background: var(--cor-superficie); color: var(--cor-texto-principal); font-size: 0.875rem; line-height: 1.4; }
+  .selo-v { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--cor-perigo); color: var(--cor-texto-na-acao); font-weight: 700; }
+  .auto .tela__botao { flex: none; }
+  .auto[data-modo='Fill'] .txt { flex: 1; min-width: 0; }
+  .auto[data-modo='Hug'] .txt { flex: none; white-space: nowrap; }
+  .auto[data-modo='Fixed'] .txt { flex: none; width: 120px; }
+  .grupo { height: 58px; }
+  .grupo .txt { position: absolute; left: 56px; white-space: nowrap; }
+  .grupo .tela__botao { position: absolute; left: 176px; opacity: 0.94; }
+</style>

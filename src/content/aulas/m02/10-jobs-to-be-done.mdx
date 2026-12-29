@@ -1,0 +1,136 @@
+---
+{
+  "modulo": 2,
+  "ordem": 10,
+  "titulo": "Jobs To Be Done",
+  "objetivo": "Descrever o progresso que a pessoa quer fazer",
+  "situacao": {
+    "pergunta": "Um freelancer assina uma ferramenta de propostas. Para que ele a “contratou”?",
+    "resposta": "Provavelmente não para “fazer PDF”. Pode ser para parecer profissional, cobrar sem constrangimento ou não perder o cliente pela demora. Cada um leva a um produto diferente, e os concorrentes mudam junto."
+  },
+  "conceitos": [
+    "jtbd",
+    "job-story",
+    "quatro-forcas"
+  ],
+  "resumo": [
+    "As pessoas contratam produtos para fazer um progresso numa situação.",
+    "Job story: quando, quero, para.",
+    "Para alguém trocar, o incômodo e a atração precisam vencer o hábito e a ansiedade."
+  ],
+  "revisao": "Qual é o job principal que o Prumo quer ser contratado para fazer?",
+  "quiz": [
+    {
+      "pergunta": "Qual é uma job story bem escrita?",
+      "alternativas": [
+        {
+          "texto": "Quando o cliente manda um pedido vago por áudio, quero saber o que falta perguntar, para começar sem retrabalho.",
+          "correta": true,
+          "explicacao": "Situação, motivação e resultado, sem solução."
+        },
+        {
+          "texto": "Como freelancer, quero um botão de gerar proposta com um clique, com modelos salvos, para não precisar escrever tudo do zero toda vez.",
+          "correta": false,
+          "explicacao": "Já traz a solução."
+        },
+        {
+          "texto": "Freelancers querem produtividade.",
+          "correta": false,
+          "explicacao": "Genérico e sem situação."
+        }
+      ]
+    },
+    {
+      "pergunta": "No JTBD, o concorrente de um milk-shake comprado no trajeto de manhã pode ser:",
+      "alternativas": [
+        {
+          "texto": "Só outros milk-shakes vendidos pela mesma rede ou pela lanchonete ao lado",
+          "correta": false,
+          "explicacao": "Isso olha a categoria, não o trabalho."
+        },
+        {
+          "texto": "Nenhum",
+          "correta": false,
+          "explicacao": "Sempre há outra forma de resolver."
+        },
+        {
+          "texto": "Uma banana ou um pão comido no carro",
+          "correta": true,
+          "explicacao": "Disputam o mesmo job: ocupar o trajeto e segurar a fome."
+        }
+      ]
+    },
+    {
+      "pergunta": "A pessoa adora o produto novo mas não troca porque “dá trabalho migrar”. Que forças pesam?",
+      "alternativas": [
+        {
+          "texto": "Incômodo e atração",
+          "correta": false,
+          "explicacao": "Essas empurram a troca."
+        },
+        {
+          "texto": "Ansiedade e hábito",
+          "correta": true,
+          "explicacao": "São as forças que seguram a troca."
+        },
+        {
+          "texto": "Ansiedade e atração",
+          "correta": false,
+          "explicacao": "A atração empurra a troca; quem segura é a ansiedade, junto com o hábito."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Christensen, Hall, Dillon e Duncan, Competing Against Luck (2016)"
+    },
+    {
+      "titulo": "Bob Moesta, Demand-Side Sales 101 (2020)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="jtbd">Jobs To Be Done</Termo> troca a pergunta “quem é o usuário?” por “**que progresso** ele quer fazer, **em que situação**?”.
+
+<Formula titulo={"Job story em 3 peças"} pecas={[{"rotulo": "Quando", "texto": "o cliente manda um pedido vago por áudio"}, {"rotulo": "Quero", "texto": "saber o que ainda falta perguntar"}, {"rotulo": "Para", "texto": "começar sem retrabalho"}]} />
+
+Um job tem três camadas: **funcional** (fechar o escopo), **emocional** (não se sentir inseguro) e **social** (parecer profissional).
+
+Escreva como <Termo id="job-story">job story</Termo>:
+
+> **Quando** [situação], **quero** [motivação], **para** [resultado].
+
+E pense nas <Termo id="quatro-forcas">quatro forças</Termo>:
+
+| Empurram a troca | Seguram a troca |
+|---|---|
+| Incômodo com o jeito atual | Hábito |
+| Atração pelo novo | Ansiedade com o novo |
+
+<Diagrama tipo="fluxo" titulo="Linha do tempo de uma troca" passos={[{ titulo: "Primeiro incômodo" }, { titulo: "Procura passiva" }, { titulo: "Um gatilho" }, { titulo: "Comparação" }, { titulo: "Primeiro uso" }]} />
+
+As quatro forças, na troca do caderno por um app:
+
+<Classificar id="forcas" titulo="empurra ou segura a troca?" grupos={["Empurra", "Segura"]} itens={[{"t": "Perdi um pedido que estava no caderno.", "g": 0, "p": "Incômodo com o jeito atual."}, {"t": "Já sei onde está tudo no meu caderno.", "g": 1, "p": "Hábito. É a força mais subestimada."}, {"t": "Ouvi dizer que dá para achar um pedido em segundos.", "g": 0, "p": "Atração pelo novo."}, {"t": "E se eu passar tudo para lá e o app sumir?", "g": 1, "p": "Ansiedade com o novo. O design pode responder: exportar, começar aos poucos."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** dá um critério de prioridade que não depende de perfil demográfico.
+
+## Exemplo real
+
+**O milk-shake.** Clayton Christensen conta o caso de uma rede de fast-food que tentava vender mais milk-shake. Observar mostrou que muitos eram comprados de manhã por quem ia dirigir: o “trabalho” era tornar o trajeto menos chato e segurar a fome. Os concorrentes eram banana e rosquinha.
+
+## Erro comum
+
+<CertoErrado titulo="Formular o job" errado="O job é usar um gerador de propostas com IA." certo="Quando um cliente antigo volta, quero lembrar o que foi combinado, para responder com segurança." porque="O job existe sem o seu produto. Se cita a sua tecnologia, é funcionalidade." />
+
+## Aplicação no Prumo
+
+As [entrevistas-modelo](/desafio/2/#entrevistas-modelo) são fictícias e servem de material de treino.
+
+<FacaAgora id="2.10" tempo="10 min" tarefa="Escreva 1 job story a partir das entrevistas-modelo, sem citar ferramenta." dica="Quando, quero, para." gabarito="Quando o cliente pede algo vago por mensagem, quero saber o que falta perguntar, para começar sem refazer." />

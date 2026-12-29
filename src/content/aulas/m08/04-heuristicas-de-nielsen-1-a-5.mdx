@@ -1,0 +1,125 @@
+---
+{
+  "modulo": 8,
+  "ordem": 4,
+  "titulo": "Heurísticas de Nielsen 1 a 5",
+  "objetivo": "Identificar violações",
+  "situacao": {
+    "pergunta": "Você gera uma proposta no Prumo e clica em “Enviar”. A tela não muda, e não aparece nada. Saiu ou não saiu?",
+    "resposta": "Ninguém sabe, e esse é o problema. A primeira heurística de Nielsen, visibilidade do status do sistema, diz que o sistema deve sempre informar o que está acontecendo, com feedback no tempo certo."
+  },
+  "conceitos": [
+    "heuristicas-de-nielsen",
+    "visibilidade-do-status",
+    "prevencao-de-erros"
+  ],
+  "resumo": [
+    "As heurísticas são princípios amplos, não regras exatas.",
+    "De 1 a 5: status, mundo real, controle, consistência e prevenção.",
+    "Prevenir o erro vale mais que uma boa mensagem de erro."
+  ],
+  "revisao": "Qual das heurísticas 1 a 5 o fluxo de envio de proposta do Prumo mais arrisca violar?",
+  "quiz": [
+    {
+      "pergunta": "O botão “Enviar” não dá nenhum retorno. Qual heurística é violada?",
+      "alternativas": [
+        {
+          "texto": "Estética e design minimalista",
+          "correta": false,
+          "explicacao": "O problema não é excesso visual."
+        },
+        {
+          "texto": "Flexibilidade e eficiência de uso do sistema",
+          "correta": false,
+          "explicacao": "Trata de atalhos para quem tem experiência, não de retorno."
+        },
+        {
+          "texto": "Visibilidade do status do sistema",
+          "correta": true,
+          "explicacao": "A pessoa não sabe se a ação aconteceu."
+        }
+      ]
+    },
+    {
+      "pergunta": "O Prumo usa “Payload” no lugar de “Dados da proposta”. Qual heurística?",
+      "alternativas": [
+        {
+          "texto": "Consistência e padrões",
+          "correta": false,
+          "explicacao": "Seria se o termo mudasse entre telas."
+        },
+        {
+          "texto": "Correspondência entre o sistema e o mundo real",
+          "correta": true,
+          "explicacao": "Use a linguagem de quem usa, não a do sistema."
+        },
+        {
+          "texto": "Prevenção de erros",
+          "correta": false,
+          "explicacao": "Não há erro sendo evitado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Pedir confirmação antes de apagar um cliente com 12 propostas é exemplo de:",
+      "alternativas": [
+        {
+          "texto": "Prevenção de erros",
+          "correta": true,
+          "explicacao": "Evita um deslize caro antes que ele aconteça."
+        },
+        {
+          "texto": "Controle e liberdade do usuário",
+          "correta": false,
+          "explicacao": "Esta seria o desfazer depois."
+        },
+        {
+          "texto": "Visibilidade do status",
+          "correta": false,
+          "explicacao": "Não é sobre informar o estado."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (NN/g, 1994, atualizado em 2020)",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+    },
+    {
+      "titulo": "Jakob Nielsen, Enhancing the Explanatory Power of Usability Heuristics (CHI 1994)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+As <Termo id="heuristicas-de-nielsen">10 heurísticas de Nielsen</Termo> são princípios gerais de usabilidade. Nesta aula, as cinco primeiras:
+
+<Quadro titulo={"Heurísticas 1 a 5"} colunas={[{"titulo": "1. Status visível", "notas": ["Diga o que está acontecendo", "Ex.: “Proposta enviada”"]}, {"titulo": "2. Mundo real", "notas": ["Fale a língua de quem usa", "Ex.: “Cliente”, não “Entidade”"]}, {"titulo": "3. Controle e liberdade", "notas": ["Saída clara e desfazer", "Ex.: “Desfazer envio”"]}, {"titulo": "4. Consistência", "notas": ["Mesma palavra, mesma ação", "Ex.: “Salvar” sempre igual"]}, {"titulo": "5. Prevenção de erros", "notas": ["Evite o erro antes", "Ex.: confirmar exclusão"]}]} />
+
+A 1 é a <Termo id="visibilidade-do-status">visibilidade do status</Termo>: toda ação precisa de resposta (você viu isso na aula 6.3). A 5 é a <Termo id="prevencao-de-erros">prevenção de erros</Termo>: melhor que explicar um erro é não deixá-lo acontecer.
+
+<Diagrama tipo={"fluxo"} titulo={"Da pior à melhor defesa contra erro"} passos={[{"titulo": "Sem defesa", "texto": "Erro acontece calado"}, {"titulo": "Mensagem", "texto": "Explica depois"}, {"titulo": "Desfazer", "texto": "Volta atrás"}, {"titulo": "Prevenção", "texto": "Nem acontece"}]} />
+
+Agora ache as cinco numa tela:
+
+<CacaAoErro cena="caca-h15" pergunta="Há um problema para cada heurística, de 1 a 5." />
+
+## Por que importa na prática
+
+- **No dia a dia:** dão nome ao que você sente como “estranho” numa tela, e nome é o que convence o resto do time.
+- **Em empresa:** são o vocabulário comum de revisões de design e de avaliações rápidas antes de um teste.
+
+## Exemplo real
+
+**Gmail: desfazer e anexo esquecido.** O “Desfazer envio” do Gmail, que começou como experimento do Gmail Labs e virou padrão em 2015, é a heurística 3 em ação: dá alguns segundos para voltar atrás. E o aviso que aparece quando você escreve “segue anexo” sem anexar nada é a heurística 5: o erro é evitado antes de sair.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Resolver todo erro com uma mensagem vermelha depois que ele acontece."} certo={"Primeiro tentar evitar o erro; depois permitir desfazer; só então explicar."} porque={"A mensagem é o último recurso, não o primeiro."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"8.4"} tempo={"10 min"} tarefa={"Leia a tela-modelo e aponte uma violação de cada heurística de 1 a 5: no Prumo, o botão “Enviar” não dá retorno; a lista chama propostas de “Docs”; não há como cancelar um envio; o botão de salvar diz “Salvar” numa tela e “Gravar” em outra; e apagar um cliente é um clique, sem confirmação."} dica={"Uma frase por heurística: o problema e a correção."} gabarito={"1) Status: “Enviar” sem retorno → mostrar “Enviando…” e depois “Proposta enviada”. 2) Mundo real: “Docs” → “Propostas”. 3) Controle: sem cancelar → “Desfazer envio” por alguns segundos. 4) Consistência: “Salvar” e “Gravar” → usar uma palavra só. 5) Prevenção: apagar em um clique → confirmar, mostrando o que será apagado."} />

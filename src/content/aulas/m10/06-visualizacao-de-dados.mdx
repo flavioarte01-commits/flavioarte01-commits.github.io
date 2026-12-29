@@ -1,0 +1,131 @@
+---
+{
+  "modulo": 10,
+  "ordem": 6,
+  "titulo": "Visualização de dados",
+  "objetivo": "Escolher o gráfico certo",
+  "situacao": {
+    "pergunta": "Para mostrar quanto cada cliente pagou no ano, o painel do Prumo usa uma pizza 3D com 11 fatias. Dá para saber quem pagou mais?",
+    "resposta": "Muito mal. Comparar ângulos e áreas é difícil, e o 3D distorce ainda mais. Para comparar valores, barras ordenadas, começando do zero, funcionam muito melhor."
+  },
+  "conceitos": [
+    "precisao-perceptiva",
+    "razao-dados-tinta",
+    "linha-de-base-zero"
+  ],
+  "resumo": [
+    "Escolha o gráfico pela pergunta.",
+    "Posição numa escala comum é lida com mais precisão que ângulo e área.",
+    "Tire o que não é dado: 3D, sombras, grades pesadas."
+  ],
+  "revisao": "Que gráfico responde “quem foram meus maiores clientes no ano?”",
+  "quiz": [
+    {
+      "pergunta": "Para comparar o faturamento de 11 clientes, o melhor é:",
+      "alternativas": [
+        {
+          "texto": "Barras horizontais ordenadas",
+          "correta": true,
+          "explicacao": "Barras na mesma base são fáceis de comparar, e os nomes ficam legíveis."
+        },
+        {
+          "texto": "Pizza 3D",
+          "correta": false,
+          "explicacao": "Ângulo e área são difíceis de comparar."
+        },
+        {
+          "texto": "Gráfico de linha com 11 pontos",
+          "correta": false,
+          "explicacao": "Linha mostra evolução no tempo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que barras devem começar do zero?",
+      "alternativas": [
+        {
+          "texto": "Porque fica mais elegante e alinhado ao eixo do gráfico",
+          "correta": false,
+          "explicacao": "É questão de leitura correta, não de estética."
+        },
+        {
+          "texto": "Para caber na tela",
+          "correta": false,
+          "explicacao": "Não tem relação."
+        },
+        {
+          "texto": "Porque o comprimento é o que a pessoa compara",
+          "correta": true,
+          "explicacao": "Cortar o eixo exagera as diferenças."
+        }
+      ]
+    },
+    {
+      "pergunta": "Razão dados-tinta, de Tufte, recomenda:",
+      "alternativas": [
+        {
+          "texto": "Usar mais cores para destacar cada parte do gráfico e chamar atenção",
+          "correta": false,
+          "explicacao": "Cor demais vira ruído."
+        },
+        {
+          "texto": "Gastar a tinta com dados e tirar o que não informa",
+          "correta": true,
+          "explicacao": "Menos enfeite, mais leitura."
+        },
+        {
+          "texto": "Sempre usar 3D",
+          "correta": false,
+          "explicacao": "O 3D distorce."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "William Cleveland e Robert McGill, Graphical Perception (Journal of the American Statistical Association, 1984)"
+    },
+    {
+      "titulo": "Edward Tufte, The Visual Display of Quantitative Information (1983)"
+    },
+    {
+      "titulo": "Stephen Few, Information Dashboard Design (2006)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Escolha o gráfico pela pergunta, não pelo visual:
+
+<Quadro titulo={"Pergunta → gráfico"} colunas={[{"titulo": "Comparar itens", "notas": ["Barras", "Ordene do maior ao menor"]}, {"titulo": "Evolução no tempo", "notas": ["Linha", "Tempo no eixo horizontal"]}, {"titulo": "Parte do todo", "notas": ["Barra empilhada ou pizza", "Pizza só com poucas fatias"]}, {"titulo": "Distribuição", "notas": ["Histograma", "Quantos em cada faixa"]}]} />
+
+A razão está na <Termo id="precisao-perceptiva">precisão perceptiva</Termo>: lemos algumas codificações melhor que outras. Barras que partem da mesma base ganham porque comparamos a posição das pontas.
+
+<Diagrama tipo={"fluxo"} titulo={"Do mais preciso ao menos preciso (Cleveland e McGill)"} passos={[{"titulo": "Posição", "texto": "pontos e barras alinhadas na mesma base"}, {"titulo": "Comprimento e ângulo", "texto": "barras empilhadas, fatias de pizza"}, {"titulo": "Área", "texto": "bolhas"}, {"titulo": "Volume", "texto": "3D"}, {"titulo": "Cor", "texto": "intensidade"}]} />
+
+Duas regras práticas: barras com <Termo id="linha-de-base-zero">linha de base no zero</Termo>, e alta <Termo id="razao-dados-tinta">razão dados-tinta</Termo>: tire 3D, sombra e grade pesada.
+
+<Nota tipo="atencao" titulo="Cor não pode carregar sozinha">Cerca de 1 em cada 12 homens tem alguma deficiência na visão de cores. Diferencie séries também por posição, rótulo direto ou padrão, como na aula 10.4.</Nota>
+
+Os mesmos números, três desenhos:
+
+<GraficoAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** gráfico certo é argumento: o cliente entende em segundos o que a tabela não mostra.
+- **Em empresa:** painéis de produto vivem de gráficos; quem sabe escolher a forma evita decisões tomadas por leitura errada.
+
+## Exemplo real
+
+**Cleveland e McGill (1984).** Os estatísticos William Cleveland e Robert McGill testaram como as pessoas leem diferentes codificações visuais e montaram uma ordem: posição numa escala comum vem primeiro; comprimento e ângulo, depois; área, volume e intensidade de cor, por último. Nos experimentos deles, comparar barras alinhadas foi mais preciso que comparar fatias de pizza.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Escolher o gráfico mais vistoso para impressionar."} certo={"Escolher o gráfico pela pergunta e tirar tudo o que não é dado."} porque={"Gráfico vistoso que se lê errado é pior que uma tabela."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"10.6"} tempo={"10 min"} tarefa={"Escolha o gráfico para 3 perguntas do Prumo e justifique: (1) quanto recebi por mês no ano; (2) quais clientes mais pagaram; (3) quanto do faturamento veio de identidade visual, site e social."} dica={"Tempo pede linha ou barras verticais; comparar pede barras ordenadas; parte do todo com poucas partes pode ser barra empilhada."} gabarito={"(1) Linha ou barras verticais por mês: mostra a evolução. (2) Barras horizontais ordenadas, começando do zero, com o valor escrito na ponta. (3) Uma barra 100% empilhada ou uma pizza de 3 fatias, com percentuais escritos; com 3 partes, as duas funcionam."} />

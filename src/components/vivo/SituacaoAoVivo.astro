@@ -1,0 +1,36 @@
+---
+/** Simulação simples de situações de uso (11.1). */
+import '../../styles/prumo.css';
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+---
+<Experimento titulo="use a mesma tela em outra situação" id="situacao">
+  <Opcoes nome="st" legenda="Situação" opcoes={[{ valor: 'normal', texto: 'Normal' }, { valor: 'sol', texto: 'Sol na tela' }, { valor: 'emb', texto: 'Visão embaçada' }, { valor: 'cor', texto: 'Sem cor' }]} />
+  <div class="exp__lados" data-palco>
+    <div><p class="exp__nome">Versão A</p><div class="tela" data-prumo="claro"><div class="cx a"><strong>Café Nativo</strong><span class="s">Entrega em 12/01</span><span class="pt" role="img" aria-label="bolinha vermelha"></span><span class="lk">ver</span></div></div></div>
+    <div><p class="exp__nome">Versão B</p><div class="tela" data-prumo="claro"><div class="cx b"><strong>Café Nativo</strong><span class="s">Entrega em 12/01</span><span class="et">● Atrasada</span><span class="tela__botao">Ver projeto</span></div></div></div>
+  </div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  const n: Record<string, string> = {
+    normal: 'Nas condições ideais, as duas funcionam. Troque a situação.',
+    sol: 'O cinza-claro da A some. A B tem contraste de sobra e continua legível.',
+    emb: 'Letra pequena e clara vira mancha. Tamanho e contraste ajudam a B.',
+    cor: 'Sem cor, a bolinha da A não diz nada. A B escreve “Atrasada”.',
+  };
+  montar('situacao', (c, q, valor) => { const pintar = () => { q('[data-palco]').dataset.st = valor('st'); q('[data-nota]').textContent = `${n[valor('st')]} (Simulação simples: não reproduz a experiência de quem tem uma deficiência.)`; }; c.addEventListener('change', pintar); pintar(); });
+</script>
+<style>
+  .cx { display: grid; justify-items: start; align-content: start; gap: 8px; min-height: 170px; padding: 18px; border: 1px solid #dcdad6; border-radius: 10px; background: #fff; color: #121212; }
+  .a { font-size: 0.75rem; }
+  .a .s, .a .lk { color: #b3b0ab; }
+  .pt { width: 12px; height: 12px; border-radius: 50%; background: #dc2626; }
+  .b { font-size: 1rem; }
+  .b .s { color: #57534e; }
+  .et { color: #b91c1c; font-weight: 600; }
+  [data-st='sol'] .cx { filter: contrast(0.42) brightness(1.55); }
+  [data-st='emb'] .cx { filter: blur(1.7px); }
+  [data-st='cor'] .cx { filter: grayscale(1); }
+</style>

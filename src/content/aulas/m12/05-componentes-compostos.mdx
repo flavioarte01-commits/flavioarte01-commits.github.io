@@ -1,0 +1,127 @@
+---
+{
+  "modulo": 12,
+  "ordem": 5,
+  "titulo": "Componentes compostos",
+  "objetivo": "Card, tabela, modal e navegação",
+  "situacao": {
+    "pergunta": "No Prumo, o modal de “Enviar proposta” abre, mas o Tab continua andando na tela de trás, o Esc não fecha e, ao fechar, o foco vai para o topo da página. Isso é problema de design ou de código?",
+    "resposta": "Dos dois. É comportamento de componente composto, e precisa estar especificado no design system: ao abrir, o foco entra no modal e fica nele; Esc fecha; ao fechar, o foco volta ao botão que abriu. Se o design não especifica, cada modal se comporta de um jeito."
+  },
+  "conceitos": [
+    "componente-composto",
+    "foco-no-modal"
+  ],
+  "resumo": [
+    "Componentes compostos combinam bases e têm comportamento.",
+    "Card, tabela, modal e navegação: defina estrutura, variações e estados.",
+    "Modal: foco entra, fica contido, Esc fecha e o foco volta."
+  ],
+  "revisao": "Que comportamentos o modal e a tabela do Prumo precisam ter documentados?",
+  "quiz": [
+    {
+      "pergunta": "O que deve acontecer com o foco ao fechar um modal?",
+      "alternativas": [
+        {
+          "texto": "Ir para o topo da página, como num carregamento novo",
+          "correta": false,
+          "explicacao": "Faz a pessoa perder o lugar."
+        },
+        {
+          "texto": "Voltar para o elemento que abriu o modal",
+          "correta": true,
+          "explicacao": "Assim a pessoa continua de onde estava."
+        },
+        {
+          "texto": "Sumir",
+          "correta": false,
+          "explicacao": "Foco perdido trava quem usa teclado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando usar um modal?",
+      "alternativas": [
+        {
+          "texto": "Para uma decisão curta que exige atenção antes de seguir",
+          "correta": true,
+          "explicacao": "Ex.: confirmar o envio de uma proposta."
+        },
+        {
+          "texto": "Para formulários longos com várias etapas",
+          "correta": false,
+          "explicacao": "Fica apertado; melhor uma página."
+        },
+        {
+          "texto": "Para avisos que não exigem ação",
+          "correta": false,
+          "explicacao": "Um aviso discreto na página é melhor."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual destes é um componente composto?",
+      "alternativas": [
+        {
+          "texto": "Ícone",
+          "correta": false,
+          "explicacao": "É um átomo."
+        },
+        {
+          "texto": "Cor primária",
+          "correta": false,
+          "explicacao": "É um token."
+        },
+        {
+          "texto": "Card de proposta com título, valor, status e ações",
+          "correta": true,
+          "explicacao": "Combina vários componentes base."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "W3C WAI, ARIA Authoring Practices Guide, Dialog (Modal) Pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+    },
+    {
+      "titulo": "Nielsen Norman Group, Modal & Nonmodal Dialogs: When (& When Not) to Use Them",
+      "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="componente-composto">componente composto</Termo> combina componentes base e tem comportamento próprio. Os quatro mais comuns em produto:
+
+<Quadro titulo={"Componentes compostos do Prumo"} colunas={[{"titulo": "Card", "notas": ["título, dado, status, ações", "variações: lista e grade"]}, {"titulo": "Tabela", "notas": ["ordenar, filtrar, selecionar", "estados: vazio, carregando, sem resultado"]}, {"titulo": "Modal", "notas": ["título, conteúdo, ações", "foco contido; Esc fecha"]}, {"titulo": "Navegação", "notas": ["menu lateral ou barra inferior", "item ativo visível"]}]} />
+
+O modal tem a regra mais importante de comportamento, o <Termo id="foco-no-modal">foco no modal</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Ciclo de foco do modal"} passos={[{"titulo": "Abrir", "texto": "foco vai para o modal"}, {"titulo": "Usar", "texto": "Tab circula só dentro dele"}, {"titulo": "Fechar", "texto": "Esc, Cancelar ou ação"}, {"titulo": "Voltar", "texto": "foco retorna ao botão que abriu"}]} />
+
+<ModalAoVivo />
+
+<CertoErrado titulo={"Quando usar modal"} errado={"Formulário de 12 campos num modal"} certo={"Modal só para confirmar algo curto; formulário longo numa página"} porque={"O modal interrompe; quanto mais longo, mais a pessoa se perde e mais difícil voltar."} />
+
+<Nota tipo="dica" titulo="Documente o comportamento">Para cada composto, escreva em três linhas o que acontece ao abrir, ao interagir e ao fechar. É isso que o dev não consegue ver no layout.</Nota>
+
+## Por que importa na prática
+
+- **No dia a dia:** compostos bem resolvidos são o que mais economiza tempo em projetos de produto, porque se repetem em toda tela.
+- **Em empresa:** muitos bugs de acessibilidade nascem em compostos (modal, menu, abas); especificá-los no sistema corrige o problema uma vez para todos.
+
+## Exemplo real
+
+**ARIA Authoring Practices Guide.** O W3C publica padrões de comportamento para componentes como diálogo modal, abas, menu e acordeão. Para o modal, o guia descreve que o foco entra no diálogo, que o Tab circula dentro dele, que o Esc fecha e que, ao fechar, o foco volta ao elemento que o abriu. Muitos design systems seguem esse guia.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Desenhar o modal só como uma caixa por cima da tela."} certo={"Especificar abertura, foco, fechamento e o que acontece em tela pequena."} porque={"Sem comportamento, cada modal do produto funciona de um jeito, e o teclado trava."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.5"} tempo={"10 min"} tarefa={"Especifique o card de proposta e o modal “Enviar proposta” do Prumo: estrutura, variações, estados e comportamento em 3 linhas cada."} dica={"Card: o que mostra, o que é clicável, estados. Modal: abrir, usar, fechar e celular."} gabarito={"Card: título do cliente, valor, status com texto, data; o card inteiro abre a proposta e o menu “mais” tem ações; estados padrão, hover, foco, selecionado. Modal: ao abrir, foco no título “Enviar proposta para Ana?”; Tab circula entre Cancelar e Enviar; Esc e Cancelar fecham e o foco volta ao botão Enviar; no celular, vira uma folha que sobe de baixo."} />

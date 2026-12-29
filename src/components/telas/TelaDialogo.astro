@@ -1,0 +1,30 @@
+---
+/** Mensagens e confirmações (aula 9.2). */
+import MolduraPrumo from '../MolduraPrumo.astro';
+interface Props { estado: string }
+const { estado } = Astro.props;
+type D = { titulo: string; texto?: string; botoes: [string, ('perigo' | 'neutro' | 'principal')][] };
+const dialogos: Record<string, D> = {
+  'confirma-vago': { titulo: 'Tem certeza?', texto: 'Esta ação não pode ser desfeita.', botoes: [['Não', 'neutro'], ['Sim', 'principal']] },
+  'confirma-claro': { titulo: 'Excluir a proposta da Padaria Aurora?', texto: 'O link enviado ao cliente para de funcionar. Não dá para desfazer.', botoes: [['Manter proposta', 'neutro'], ['Excluir proposta', 'perigo']] },
+  ops: { titulo: 'Ops! Algo deu errado :(', botoes: [['OK', 'principal']] },
+  salvar: { titulo: 'A proposta não foi salva', texto: 'A conexão caiu. Seu texto continua aqui; tente de novo.', botoes: [['Tentar de novo', 'principal']] },
+  upload: { titulo: 'O arquivo é grande demais', texto: 'Ele tem 32 MB e o limite é 20 MB. Comprima o PDF ou envie um link.', botoes: [['Colar um link', 'neutro'], ['Escolher outro', 'principal']] },
+  sessao: { titulo: 'Sua sessão expirou', texto: 'Entre de novo para continuar. A proposta foi salva.', botoes: [['Entrar de novo', 'principal']] },
+  'excluir-cliente': { titulo: 'Excluir Ana Lima?', texto: 'As 3 propostas dela também serão apagadas.', botoes: [['Manter cliente', 'neutro'], ['Excluir cliente', 'perigo']] },
+};
+const d = dialogos[estado];
+if (!d) throw new Error(`Estado desconhecido: ${estado}`);
+---
+<MolduraPrumo solta titulo="de aviso" descricao={`“${d.titulo}${d.texto ? ` ${d.texto}` : ''}” ${d.botoes.length > 1 ? 'Botões' : 'Botão'}: ${d.botoes.map(([t]) => `“${t}”`).join(' e ')}.`}>
+  <div class="caixa-d">
+    <strong>{d.titulo}</strong>
+    {d.texto && <span class="tela__suave">{d.texto}</span>}
+    <div class="botoes">{d.botoes.map(([t, tom]) => <span class:list={['tela__botao', `tela__botao--${tom}`]}>{t}</span>)}</div>
+  </div>
+</MolduraPrumo>
+<style>
+  .caixa-d { display: grid; gap: var(--espaco-2); padding: var(--espaco-4); border: 1px solid var(--cor-borda); border-radius: 10px; background: var(--cor-superficie); box-shadow: 0 8px 20px rgb(0 0 0 / 0.18); }
+  .caixa-d strong { font-size: 0.9375rem; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-2); }
+</style>

@@ -1,0 +1,145 @@
+---
+modulo: 1
+ordem: 3
+titulo: "Lean UX"
+objetivo: "Transformar certezas em hipóteses testáveis e escolher qual testar primeiro"
+situacao:
+  pergunta: "Você está convencido de que freelancers vão adorar um assistente que escreve propostas sozinho. Como descobrir, em uma semana e sem programar nada, se essa convicção se sustenta?"
+  resposta: "Transforme a convicção numa aposta com critério de erro e faça o menor teste possível. Por exemplo: pegue 5 pedidos de clientes (seus ou inventados como modelo), gere a proposta de cada um com o Claude e compare com uma proposta feita à mão. Se a gerada servisse com poucos ajustes em 4 dos 5 casos, há sinal. Se não, você aprendeu isso em uma semana, e não depois de três meses programando."
+conceitos: [lean-ux, hipotese, outcome-output, construir-medir-aprender, suposicao-arriscada]
+resumo:
+  - "No Lean UX, ideias são hipóteses: apostas com público, benefício, sinal mensurável e critério para saber que você errou."
+  - "Meça outcomes (mudança de comportamento), não outputs (telas entregues)."
+  - "Teste primeiro a suposição mais importante e com menos evidência, com o menor experimento que ensine algo."
+revisao: "Qual é a suposição mais arriscada do Prumo hoje, e qual seria o teste mais barato para ela?"
+quiz:
+  - pergunta: "Qual destas é uma hipótese testável no formato do Lean UX?"
+    alternativas:
+      - texto: "Os usuários vão gostar do gerador de propostas."
+        explicacao: "Não diz quem, nem qual benefício, nem como medir. É impossível de refutar, então não ensina nada."
+      - texto: "Acreditamos que freelancers vão começar projetos com menos idas e vindas se receberem um rascunho de proposta estruturado. Saberemos que acertamos se 4 de 5 enviarem a proposta sem reescrevê-la."
+        correta: true
+        explicacao: "Tem público, benefício, sinal observável e critério de sucesso definido antes do teste. Se der errado, você fica sabendo."
+      - texto: "O gerador de propostas vai ter IA, modo escuro e exportação em PDF."
+        explicacao: "Isso é uma lista de funcionalidades (outputs), não uma aposta sobre comportamento ou resultado."
+  - pergunta: "Qual destes é um outcome, e não um output?"
+    alternativas:
+      - texto: "Lançar a tela de cadastro de clientes até o fim do trimestre, com modo escuro."
+        explicacao: "É uma entrega (output). Ela pode ou não mudar algo."
+      - texto: "Clientes aprovarem a proposta na primeira versão com mais frequência."
+        correta: true
+        explicacao: "É uma mudança de comportamento que gera valor. Várias entregas diferentes poderiam produzir esse resultado."
+      - texto: "Entregar 40 telas em alta fidelidade."
+        explicacao: "Quantidade de entrega não diz nada sobre valor. Às vezes o melhor resultado vem com menos telas."
+  - pergunta: "Num mapa de suposições, qual você testa primeiro?"
+    alternativas:
+      - texto: "A de alta importância e pouca evidência."
+        correta: true
+        explicacao: "Se ela estiver errada, derruba o produto, e você ainda não tem como saber. É onde o teste rende mais aprendizado."
+      - texto: "A de alta importância e muita evidência."
+        explicacao: "Ela já está razoavelmente comprovada. Testar de novo rende pouco."
+      - texto: "A mais fácil de testar, independentemente da importância."
+        explicacao: "Testar o fácil dá sensação de progresso, mas pode deixar o risco real intocado."
+      - texto: "A de baixa importância e pouca evidência."
+        explicacao: "Mesmo que esteja errada, o impacto é pequeno. Pode esperar."
+  - pergunta: "Qual é o objetivo principal do ciclo construir-medir-aprender?"
+    alternativas:
+      - texto: "Construir o produto completo antes de medir qualquer coisa."
+        explicacao: "É o oposto: construa só o necessário para medir e aprender."
+      - texto: "Encurtar o tempo de cada volta, para aprender rápido e barato."
+        correta: true
+        explicacao: "Eric Ries insiste nisso: o que importa é a velocidade de aprendizado. Voltas curtas significam menos dinheiro e tempo gastos numa direção errada."
+      - texto: "Gerar relatórios de métricas para a diretoria."
+        explicacao: "Medir serve para decidir o próximo passo, não para produzir relatórios."
+fontes:
+  - titulo: "Jeff Gothelf e Josh Seiden, Lean UX (3ª ed., 2021)"
+  - titulo: "Eric Ries, A Startup Enxuta (The Lean Startup, 2011)"
+  - titulo: "David J. Bland e Alex Osterwalder, Testing Business Ideas (2019)"
+---
+
+## Conceito central
+
+<Termo id="lean-ux">Lean UX</Termo> é a abordagem de Jeff Gothelf e Josh Seiden (2013) para trabalhar em ciclos curtos com o time. A mudança de mentalidade é uma só: **toda ideia é uma aposta até ser testada.**
+
+<Formula titulo={"Uma hipótese em 4 peças"} pecas={[{"rotulo": "Resultado", "texto": "menos idas e vindas no começo do projeto"}, {"rotulo": "Usuário", "texto": "freelancers de design"}, {"rotulo": "Funcionalidade", "texto": "um rascunho de proposta em 10 minutos"}, {"rotulo": "Sinal", "texto": "4 de 5 usam sem reescrever"}]} />
+
+Três ideias sustentam a abordagem:
+
+**1. Escreva apostas, não certezas.** Uma <Termo id="hipotese">hipótese</Termo> no formato do Lean UX:
+
+> Acreditamos que **[resultado]** será alcançado se **[usuário]** obtiver **[benefício]** com **[funcionalidade]**.
+> Saberemos que acertamos quando virmos **[sinal mensurável]**.
+
+A última linha é a mais importante: ela define antes do teste o que conta como erro.
+
+**2. Meça resultado, não entrega.** É a diferença entre <Termo id="outcome-output">outcome e output</Termo>. “Lançamos o gerador de propostas” é output. “Freelancers enviam propostas em metade do tempo” é outcome.
+
+**3. Dê voltas curtas.** O ciclo <Termo id="construir-medir-aprender">construir-medir-aprender</Termo>, do Lean Startup de Eric Ries, que inspirou o Lean UX:
+
+<Diagrama
+  tipo="ciclo"
+  titulo="Construir-medir-aprender"
+  passos={[
+    { titulo: "Ideias", texto: "Hipótese escrita, com critério de erro" },
+    { titulo: "Construir", texto: "O mínimo para testar: conversa, protótipo, teste manual" },
+    { titulo: "Medir", texto: "Observar o que as pessoas fazem, não só o que dizem" },
+    { titulo: "Aprender", texto: "Seguir, ajustar ou mudar de rumo" },
+  ]}
+/>
+
+### Qual hipótese testar primeiro?
+
+Use um **mapa de suposições** (técnica de David J. Bland): uma matriz com **importância** num eixo e **evidência** no outro.
+
+| | Pouca evidência | Muita evidência |
+|---|---|---|
+| **Muito importante** | **Teste primeiro** | Monitore |
+| **Pouco importante** | Teste depois | Ignore por ora |
+
+O quadrante de cima à esquerda guarda a <Termo id="suposicao-arriscada">suposição mais arriscada</Termo>: se estiver errada, derruba o produto, e você ainda não tem como saber.
+
+Uma hipótese precisa poder dar errado. Estas podem?
+
+<Classificar id="hipotese" titulo="hipótese ou desejo?" grupos={["Dá para testar", "É só desejo"]} itens={[{"t": "Os clientes vão amar o novo app da padaria.", "g": 1, "p": "Nenhum resultado provaria o contrário. O que é “amar”?"}, {"t": "Se avisarmos que o pão saiu, 3 em cada 10 vão buscar em até 1 hora.", "g": 0, "p": "Tem ação, número e prazo. Dá para errar."}, {"t": "O app vai deixar a padaria mais moderna.", "g": 1, "p": "Não há comportamento para observar."}, {"t": "Quem montar a cesta uma vez vai repetir em 7 dias, em metade dos casos.", "g": 0, "p": "Diz quem, o quê, quanto e quando."}]} />
+
+## Por que importa na prática
+
+- **Seu tempo é curto.** Não dá para gastar meses construindo a coisa errada. Hipóteses mantêm o foco no que ensina mais.
+- **Times de produto falam assim.** Em empresa, você vai ouvir “qual é a hipótese?” e “qual métrica isso move?” toda semana.
+- **Clientes entendem risco.** Vender “uma semana para testar a ideia antes de investir no app” é uma proposta difícil de recusar.
+
+## Exemplo real
+
+**Dropbox, 2007-2008.** Sincronizar arquivos entre computadores era tecnicamente difícil, e construir tudo sem saber se havia demanda seria caro. Drew Houston gravou um vídeo de três minutos mostrando como o produto funcionaria, com piadas para o público de tecnologia que ele queria atrair. Segundo Eric Ries, a lista de espera da versão beta passou de cerca de 5 mil para 75 mil pessoas praticamente da noite para o dia.
+
+- **Hipótese:** pessoas querem sincronização de arquivos sem esforço.
+- **Construir:** um vídeo, não o produto completo.
+- **Medir:** inscrições na lista de espera.
+- **Aprender:** havia demanda, e valia investir na parte difícil.
+
+## Erro comum
+
+Escrever hipóteses que não podem dar errado. Se nenhum resultado possível prova que você estava errado, não é hipótese, é desejo.
+
+<CertoErrado
+  titulo="A mesma ideia, duas formas"
+  errado="Os usuários vão achar o gerador de propostas útil."
+  certo="Acreditamos que freelancers vão começar projetos com menos idas e vindas se receberem um rascunho de proposta em até 10 minutos. Saberemos que acertamos se 4 de 5 enviarem a proposta sem reescrever a maior parte."
+  porque="A segunda forma diz quem, qual benefício, o que observar e qual número separa acerto de erro, e ela foi escrita antes do teste."
+/>
+
+Outro erro frequente: medir só o que as pessoas **dizem** (“eu usaria!”). Elogio é barato. Prefira sinais de comportamento: usaram, voltaram, pagaram, indicaram.
+
+## Aplicação no Prumo
+
+Hoje o Prumo é feito só de suposições, e isso é normal no começo. O trabalho agora é escolher a que mais importa.
+
+<FacaAgora
+  id="1.3"
+  tempo="10 min"
+  tarefa="Pegue as decisões da aula 1.1 e o item ★ da aula 1.2. Escreva 3 hipóteses no formato do Lean UX (uma sobre a lista de clientes, uma sobre o gerador de propostas e uma sobre os lembretes de cobrança), cada uma com o sinal mensurável. Depois diga qual fica no quadrante “muito importante, pouca evidência”."
+  dica="Se travar no sinal mensurável, pergunte: o que eu veria as pessoas FAZENDO se eu estivesse certo?"
+  gabarito="Exemplo para os lembretes: “Acreditamos que freelancers vão receber em dia com mais frequência se o Prumo rascunhar o lembrete de cobrança no dia do vencimento. Saberemos que acertamos se, em 3 meses, os atrasos acima de 15 dias caírem pela metade.” A mais arriscada costuma ser a do gerador de propostas, porque o resto depende dele."
+/>
+
+Essas hipóteses entram direto no desafio do módulo.

@@ -1,0 +1,144 @@
+---
+{
+  "modulo": 6,
+  "ordem": 7,
+  "titulo": "Formulários",
+  "objetivo": "Reduzir atrito no preenchimento",
+  "situacao": {
+    "pergunta": "O cadastro de cliente do Prumo tem 22 campos numa tela só. Como melhorar sem perder dados?",
+    "resposta": "Pergunte só o que é preciso agora, agrupe o resto em seções e deixe o opcional para depois. Cada campo a mais é atrito; cada campo bem rotulado é menos erro."
+  },
+  "conceitos": [
+    "rotulo-de-campo",
+    "validacao-inline"
+  ],
+  "resumo": [
+    "Peça só o necessário agora; o resto, depois.",
+    "Rótulo visível acima do campo; placeholder não é rótulo.",
+    "Valide ao sair do campo e diga como corrigir."
+  ],
+  "revisao": "Quais campos do cadastro de cliente podem esperar?",
+  "quiz": [
+    {
+      "pergunta": "Onde fica o rótulo de um campo?",
+      "alternativas": [
+        {
+          "texto": "Só no placeholder",
+          "correta": false,
+          "explicacao": "Some quando a pessoa digita."
+        },
+        {
+          "texto": "Num ícone de ajuda",
+          "correta": false,
+          "explicacao": "Esconde a pergunta."
+        },
+        {
+          "texto": "Visível, acima do campo",
+          "correta": true,
+          "explicacao": "Lido junto com o campo, sem sumir."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando validar um campo de e-mail?",
+      "alternativas": [
+        {
+          "texto": "A cada letra digitada",
+          "correta": false,
+          "explicacao": "Acusa erro antes de ela terminar."
+        },
+        {
+          "texto": "Quando a pessoa sai do campo",
+          "correta": true,
+          "explicacao": "Ela já terminou de digitar."
+        },
+        {
+          "texto": "Só ao enviar o formulário inteiro",
+          "correta": false,
+          "explicacao": "Ela descobre tarde e precisa voltar."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual mensagem de erro ajuda mais?",
+      "alternativas": [
+        {
+          "texto": "“Use um e-mail no formato nome@empresa.com”",
+          "correta": true,
+          "explicacao": "Diz como corrigir."
+        },
+        {
+          "texto": "“Campo inválido”",
+          "correta": false,
+          "explicacao": "Não diz o quê nem como."
+        },
+        {
+          "texto": "“Há um erro no formulário. Revise e envie de novo.”",
+          "correta": false,
+          "explicacao": "Nem diz onde."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Luke Wroblewski, Web Form Design (Rosenfeld Media, 2008)"
+    },
+    {
+      "titulo": "Luke Wroblewski, Inline Validation in Web Forms (A List Apart, 2009)",
+      "url": "https://alistapart.com/article/inline-validation-in-web-forms/"
+    },
+    {
+      "titulo": "NN/g, Placeholders in Form Fields Are Harmful",
+      "url": "https://www.nngroup.com/articles/form-design-placeholders/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Formulário bom pede pouco e explica bem. Cada campo tem quatro partes:
+
+<EstadosDaTela titulo="Anatomia de um campo" tela="formulario" estados={[
+  { estado: "anatomia", nome: "As quatro partes", quando: "Um campo do cadastro, com um erro já apontado.", notas: ["Rótulo: sempre visível, acima do campo.", "Ajuda: formato ou motivo, antes do erro.", "Campo: largura parecida com o tamanho da resposta.", "Erro: junto do campo, dizendo como corrigir."] }
+]} />
+
+Regras que mais pesam:
+
+- <Termo id="rotulo-de-campo">Rótulo</Termo> acima do campo, numa coluna só.
+- Placeholder não substitui rótulo: ele some quando a pessoa digita.
+- <Termo id="validacao-inline">Validação inline</Termo>: confira ao sair do campo, não a cada letra.
+- Agrupe em seções (<Termo id="chunking">blocos</Termo>) e marque o que é opcional.
+
+<ValidacaoAoVivo />
+
+Validar cedo demais dá bronca em quem ainda está escrevendo. Validar ao sair do campo pega o erro com a resposta fresca na cabeça.
+
+<Diagrama tipo={"fluxo"} titulo={"Cortar campos"} passos={[{"titulo": "Listar", "texto": "Todos os campos de hoje"}, {"titulo": "Perguntar", "texto": "Preciso disso para começar?"}, {"titulo": "Separar", "texto": "Agora, opcional, depois"}, {"titulo": "Agrupar", "texto": "Seções com nome"}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** formulário é onde mais se perde conversão, e onde uma melhoria aparece rápido nos números.
+
+## Exemplo real
+
+**Validação inline (2009).** Luke Wroblewski e a consultoria Etre compararam versões de um formulário. Com a validação logo após cada campo, houve 22% mais preenchimentos com sucesso, 22% menos erros e preenchimento 42% mais rápido que na versão que só validava ao enviar.
+
+## Erro comum
+
+Usar o placeholder como rótulo, para o formulário ficar mais limpo. Depois de preenchido, ele fica assim:
+
+<ParDeTelas telas={[{ tela: "formulario", estado: "sem-rotulo", rotulo: "Formulário “limpo”, já preenchido" }]} pergunta="O que é o 12? E o 2?">
+
+<ParDeTelas telas={[{ tela: "formulario", estado: "com-rotulo", rotulo: "Com rótulo acima do campo" }]} />
+
+**O placeholder some quando a pessoa digita,** e com ele a pergunta. Para revisar, ela teria de apagar o que escreveu. Use o placeholder só para exemplo, se for preciso.
+
+</ParDeTelas>
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.7"} tempo={"10 min"} tarefa={"Reduza o cadastro de cliente a no máximo 6 campos obrigatórios. Liste o que fica, o que vira opcional e o que pode ser pedido depois."} dica={"Pergunte: preciso disso para começar o primeiro projeto?"} gabarito={"Obrigatórios: nome da marca, nome do contato, e-mail, setor, como chegou (indicação, site, redes). Opcionais: telefone, site ou redes. Depois, na proposta ou no contrato: CNPJ, endereço e dados de cobrança. Seções: “Contato” e “Negócio”. Veja uma solução possível:"}>
+<ParDeTelas telas={[{ tela: "formulario", estado: "cliente", rotulo: "5 obrigatórios, 2 opcionais" }]} />
+</FacaAgora>

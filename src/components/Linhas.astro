@@ -1,0 +1,14 @@
+---
+/** Desenha as linhas de uma cena. Com `vivo`, cada parte vira um botão (caça ao problema). */
+import type { Linha } from '../data/cenas';
+interface Props { linhas: Linha[]; vivo?: boolean; marcas?: boolean }
+const { linhas, vivo = false, marcas = false } = Astro.props;
+---
+{linhas.map((l) => Array.isArray(l) ? (
+  <div class="ln">
+    {l.map((p) => p.e === 'espaco' ? <span class="p-espaco" /> : vivo
+      ? <button type="button" class={`p p-${p.e ?? 'texto'}`} data-parte data-x={p.x}>{p.t}</button>
+      : <span class={`p p-${p.e ?? 'texto'}`} style={p.w ? `width:${p.w}%` : undefined}>{marcas && p.m && <b class="marca">{p.m}</b>}{p.t}</span>)}
+  </div>
+) : 'cartao' in l ? <div class="tela__cartao pilha"><Astro.self linhas={l.cartao} vivo={vivo} marcas={marcas} /></div>
+  : <div class={`cols ${l.fixas ? 'cols--fixas' : ''}`} style={`--n:${l.colunas.length}`}>{l.colunas.map((c) => <div class="pilha"><Astro.self linhas={c} vivo={vivo} marcas={marcas} /></div>)}</div>)}

@@ -1,0 +1,35 @@
+---
+/** Janela do Prumo em volta das telas desenhadas. Lida como uma imagem só, com `descricao`. */
+import '../styles/prumo.css';
+interface Props {
+  titulo: string;
+  descricao: string;
+  secao?: string;
+  /** Sem menu nem altura mínima: para recortes, como um diálogo. */
+  solta?: boolean;
+  marca?: number;
+  girando?: boolean;
+  tema?: 'claro' | 'escuro';
+}
+const { titulo, descricao, secao, solta = false, marca, girando = false, tema } = Astro.props;
+---
+
+<div class="tela" role="img" aria-label={`Tela ${titulo} do Prumo: ${descricao}`} data-prumo={tema}>
+  <div class:list={['tela__app', { 'tela__app--solta': solta }]}>
+    {!solta && (
+      <div class="tela__menu">
+        <span class="tela__marca">Prumo</span>
+        {['Início', 'Clientes', 'Projetos', 'Financeiro'].map((s) => <span class:list={['tela__item', { atual: s === secao }]}>{s}</span>)}
+      </div>
+    )}
+    <div class:list={['tela__corpo', { 'tela__corpo--girando': girando }]}>
+      {!solta && (
+        <div class="tela__topo">
+          <span class="tela__titulo">{marca && <b class="marca">{marca}</b>}{titulo}</span>
+          <slot name="acao" />
+        </div>
+      )}
+      <slot />
+    </div>
+  </div>
+</div>

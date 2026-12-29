@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Página não encontrada">
+  <div class="pagina">
+    <h1>Essa página não existe</h1>
+    <p class="suave">O endereço pode ter mudado ou ter sido digitado errado. Seu progresso está salvo.</p>
+    <p><a class="botao botao--primario" href="/">Ir para o Painel</a> <a class="botao" href="/buscar/">Buscar no curso</a></p>
+  </div>
+</Base>
+<style>
+  .pagina { max-width: 640px; margin: 0 auto; display: grid; gap: var(--espaco-4); }
+</style>

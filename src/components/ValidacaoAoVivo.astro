@@ -1,0 +1,59 @@
+---
+/** O mesmo campo validado a cada letra e ao sair (aula 6.7). Nada é salvo nem enviado. */
+---
+<div class="valida" data-valida>
+  <p class="rotulo">Experimente: digite ana@padaria.com nos dois campos</p>
+  <div class="lados">
+    {([['letra', 'Valida a cada letra'], ['sair', 'Valida ao sair do campo']] as const).map(([modo, nome]) => (
+      <div data-modo={modo}>
+        <label for={`valida-${modo}`}>E-mail <span>· {nome.toLowerCase()}</span></label>
+        <input id={`valida-${modo}`} class="campo" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby={`valida-${modo}-m`} />
+        <p class="msg" id={`valida-${modo}-m`} aria-live="polite"></p>
+      </div>
+    ))}
+  </div>
+  <p class="nota">É só um teste: nada do que você digita é salvo ou enviado.</p>
+</div>
+<script>
+  const ok = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  document.querySelectorAll<HTMLElement>('[data-valida] [data-modo]').forEach((lado) => {
+    const campo = lado.querySelector('input')!;
+    const msg = lado.querySelector<HTMLElement>('.msg')!;
+    const aCadaLetra = lado.dataset.modo === 'letra';
+    let broncas = 0;
+    const dizer = (estado: 'erro' | 'ok' | '', texto: string) => {
+      msg.textContent = texto;
+      msg.dataset.estado = estado;
+      campo.toggleAttribute('aria-invalid', estado === 'erro');
+      if (estado === 'erro') campo.setAttribute('aria-invalid', 'true');
+    };
+    const conferir = () => {
+      if (!campo.value.trim()) return dizer('', '');
+      if (ok(campo.value)) {
+        dizer('ok', aCadaLetra && broncas ? `✓ Certo. Mas o campo acusou erro ${broncas} ${broncas === 1 ? 'vez' : 'vezes'} enquanto você digitava.` : '✓ E-mail completo.');
+      } else {
+        if (aCadaLetra) broncas += 1;
+        dizer('erro', aCadaLetra ? '⚠ E-mail inválido' : '⚠ Falta uma parte. Use o formato nome@empresa.com.');
+      }
+    };
+    campo.addEventListener('input', () => {
+      if (!campo.value) broncas = 0;
+      // No modo “ao sair”, só volta a conferir a cada letra depois que um erro já apareceu
+      if (aCadaLetra || msg.dataset.estado === 'erro') conferir();
+      else dizer('', '');
+    });
+    if (!aCadaLetra) campo.addEventListener('blur', conferir);
+  });
+</script>
+<style>
+  .valida { margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  .lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--espaco-4); margin: var(--espaco-3) 0; }
+  label { display: block; margin-bottom: var(--espaco-2); font-size: var(--texto-sm); font-weight: 600; }
+  label span { font-weight: 400; color: var(--texto-suave); }
+  input { width: 100%; min-height: 44px; }
+  input[aria-invalid] { border-color: var(--erro); }
+  .msg { min-height: 3.2em; margin-top: var(--espaco-2); font-size: var(--texto-sm); }
+  .msg[data-estado='erro'] { color: var(--erro); }
+  .msg[data-estado='ok'] { color: var(--sucesso); }
+  .nota { font-size: var(--texto-xs); color: var(--texto-suave); }
+</style>

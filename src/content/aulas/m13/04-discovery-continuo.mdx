@@ -1,0 +1,129 @@
+---
+{
+  "modulo": 13,
+  "ordem": 4,
+  "titulo": "Discovery contínuo",
+  "objetivo": "Manter contato regular com usuários",
+  "situacao": {
+    "pergunta": "O time do Prumo (fictício) fez uma grande pesquisa há um ano e, desde então, decide tudo com base nela. As pessoas mudaram, o mercado mudou, e o time não sabe. Qual é o hábito que falta?",
+    "resposta": "O discovery contínuo: contato frequente e pequeno com clientes, feito pelo próprio time, ligado a um resultado que se quer alcançar. Em vez de uma pesquisa grande por ano, aprendizado toda semana."
+  },
+  "conceitos": [
+    "discovery-continuo",
+    "opportunity-solution-tree",
+    "suposicao-arriscada"
+  ],
+  "resumo": [
+    "Discovery contínuo: contato frequente, pequeno e feito pelo time que constrói.",
+    "A árvore de oportunidades liga o resultado às soluções.",
+    "Teste as suposições mais arriscadas antes de construir."
+  ],
+  "revisao": "Que suposição do Prumo você testaria primeiro, e como (com material simulado)?",
+  "quiz": [
+    {
+      "pergunta": "O que caracteriza o discovery contínuo, segundo Teresa Torres?",
+      "alternativas": [
+        {
+          "texto": "Uma pesquisa grande por ano, com relatório completo apresentado a toda a empresa e à diretoria",
+          "correta": false,
+          "explicacao": "É o oposto do contínuo."
+        },
+        {
+          "texto": "Pesquisa feita só por uma agência externa",
+          "correta": false,
+          "explicacao": "Torres insiste que o time que constrói participe."
+        },
+        {
+          "texto": "Contato frequente com clientes, feito pelo time que constrói, ligado a um resultado",
+          "correta": true,
+          "explicacao": "É a definição do livro."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve a árvore de oportunidades e soluções?",
+      "alternativas": [
+        {
+          "texto": "Listar bugs",
+          "correta": false,
+          "explicacao": "Não é essa a função."
+        },
+        {
+          "texto": "Ligar o resultado desejado às oportunidades e às soluções",
+          "correta": true,
+          "explicacao": "Mostra por que cada solução existe."
+        },
+        {
+          "texto": "Organizar o cronograma de entregas de cada time do produto",
+          "correta": false,
+          "explicacao": "Não é um cronograma."
+        }
+      ]
+    },
+    {
+      "pergunta": "Antes de construir uma solução, o que testar primeiro?",
+      "alternativas": [
+        {
+          "texto": "A suposição mais arriscada da qual ela depende",
+          "correta": true,
+          "explicacao": "Se ela cair, a solução cai junto."
+        },
+        {
+          "texto": "O texto e a cor do botão principal",
+          "correta": false,
+          "explicacao": "Detalhe de tela raramente é o maior risco."
+        },
+        {
+          "texto": "A suposição mais fácil de verificar com os dados que já existem",
+          "correta": false,
+          "explicacao": "Fácil não quer dizer importante."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Teresa Torres, Continuous Discovery Habits (2021)"
+    },
+    {
+      "titulo": "Product Talk (Teresa Torres)",
+      "url": "https://www.producttalk.org/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Pesquisa grande e rara envelhece rápido. O <Termo id="discovery-continuo">discovery contínuo</Termo>, de Teresa Torres, propõe outro ritmo:
+
+<Quadro titulo={"Pesquisa por projeto x discovery contínuo"} colunas={[{"titulo": "Por projeto", "notas": ["grande e rara", "feita por especialistas", "vira relatório"]}, {"titulo": "Contínuo", "notas": ["pequeno e frequente", "feito pelo trio", "vira decisão da semana"]}]} />
+
+O ciclo semanal:
+
+<Diagrama tipo={"ciclo"} titulo={"Semana de discovery"} passos={[{"titulo": "Resultado", "texto": "o que queremos mudar"}, {"titulo": "Aprender", "texto": "uma conversa ou um teste pequeno"}, {"titulo": "Atualizar a árvore", "texto": "oportunidades novas"}, {"titulo": "Testar suposições", "texto": "a mais arriscada primeiro"}]} />
+
+A <Termo id="opportunity-solution-tree">árvore de oportunidades e soluções</Termo> (aula 3.3) é o mapa que acompanha esse ciclo. E cada solução depende de suposições; teste primeiro a <Termo id="suposicao-arriscada">mais arriscada</Termo>.
+
+<Nota tipo="atencao" titulo="No curso, sem pessoas reais">Em empresa, o discovery contínuo envolve conversas com clientes. Aqui, você pratica a parte que depende só de você: montar a árvore, achar suposições e desenhar testes com material simulado, sempre rotulado como fictício. Dado simulado nunca vira evidência.</Nota>
+
+Antes de testar, separe o que você sabe:
+
+<Classificar id="evidencia" titulo="o que é isto?" grupos={["Evidência", "Suposição", "Dado simulado"]} itens={[{"t": "“Clientes preferem aprovar pelo celular.” Ninguém verificou.", "g": 1, "p": "Pode ser verdade. Enquanto ninguém olhou, é aposta."}, {"t": "Em 40 aprovações do mês, 29 foram feitas pelo celular.", "g": 0, "p": "É comportamento registrado, com número e período."}, {"t": "O Claude respondeu como se fosse cinco clientes.", "g": 2, "p": "Serve para ensaiar perguntas, nunca para concluir."}, {"t": "O concorrente tem esse recurso, então funciona.", "g": 1, "p": "Só prova que ele existe."}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** oferecer discovery contínuo como serviço recorrente para um cliente é uma forma de ter receita mensal (aula 14.4).
+- **Em empresa:** vagas de Product Designer pedem cada vez mais discovery; entrevistas costumam perguntar como você mantém contato com usuários.
+
+## Exemplo real
+
+**Continuous Discovery Habits (2021).** Teresa Torres define discovery contínuo como contato semanal, no mínimo, com clientes, feito pelo time que constrói o produto, em pequenas atividades de pesquisa ligadas a um resultado desejado. O livro também popularizou a árvore de oportunidades e soluções como ferramenta para organizar esse aprendizado.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Tratar a pesquisa do ano passado como verdade permanente."} certo={"Manter um ritmo pequeno e frequente de aprendizado e atualizar a árvore."} porque={"Pessoas e mercado mudam; a pesquisa antiga vira suposição sem que ninguém perceba."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"13.4"} tempo={"10 min"} tarefa={"Atualize a árvore de oportunidades do Prumo para o resultado “mais propostas aprovadas”: 3 oportunidades, 2 soluções para cada uma e a suposição mais arriscada de uma delas, com um teste que você faria sozinho."} dica={"O teste pode ser um protótipo avaliado por você com heurísticas, um teste de 5 segundos simulado com o Claude ou uma análise de concorrentes."} gabarito={"Exemplo: oportunidades: proposta confusa para o cliente; demora para enviar; preço sem justificativa. Soluções para “preço sem justificativa”: detalhar entregas por etapa; mostrar opções de pacote. Suposição arriscada: clientes aprovam mais quando veem opções. Teste solo: analisar 5 modelos públicos de proposta e ver como apresentam preço, rotulando a conclusão como hipótese, não evidência."} />

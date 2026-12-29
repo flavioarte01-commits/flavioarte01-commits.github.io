@@ -1,0 +1,137 @@
+---
+{
+  "modulo": 13,
+  "ordem": 5,
+  "titulo": "Apresentar e defender decisões",
+  "objetivo": "Conectar problema, evidência e escolha",
+  "situacao": {
+    "pergunta": "Você apresenta o novo painel do Prumo para os sócios (fictícios) e começa pelo processo: pesquisa, personas, fluxos… Aos 8 minutos, um sócio interrompe: “Tá, mas o que você está propondo?”. O que mudar?",
+    "resposta": "A ordem. Comece pela conclusão: o que você propõe e por quê, em uma frase. Depois, a evidência que sustenta, as alternativas descartadas e o risco. O processo entra só se alguém pedir. Quem decide precisa da recomendação primeiro."
+  },
+  "conceitos": [
+    "racional-de-design",
+    "principio-da-piramide",
+    "registro-de-decisao"
+  ],
+  "resumo": [
+    "Comece pela recomendação, depois a evidência.",
+    "Toda decisão liga problema, evidência e escolha.",
+    "Mostre as alternativas descartadas e registre o que foi decidido."
+  ],
+  "revisao": "Como você abriria a apresentação do painel do Prumo em uma frase?",
+  "quiz": [
+    {
+      "pergunta": "Segundo o princípio da pirâmide, por onde começar?",
+      "alternativas": [
+        {
+          "texto": "Pelo histórico do projeto",
+          "correta": false,
+          "explicacao": "O histórico pode vir depois, se pedirem."
+        },
+        {
+          "texto": "Pela conclusão ou recomendação",
+          "correta": true,
+          "explicacao": "Quem decide entende logo o que está em jogo."
+        },
+        {
+          "texto": "Pelos dados brutos",
+          "correta": false,
+          "explicacao": "Dados sem conclusão cansam e confundem."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um bom racional de design liga:",
+      "alternativas": [
+        {
+          "texto": "Problema, evidência e escolha",
+          "correta": true,
+          "explicacao": "É o que torna a decisão defensável."
+        },
+        {
+          "texto": "Cor, fonte e grid",
+          "correta": false,
+          "explicacao": "São detalhes da execução."
+        },
+        {
+          "texto": "Prazo, orçamento e equipe",
+          "correta": false,
+          "explicacao": "Importam, mas não explicam a decisão."
+        }
+      ]
+    },
+    {
+      "pergunta": "Alguém diz “não gostei do azul”. Qual é a melhor resposta?",
+      "alternativas": [
+        {
+          "texto": "Trocar a cor na hora",
+          "correta": false,
+          "explicacao": "Decisão sem critério volta a ser discutida."
+        },
+        {
+          "texto": "Explicar que a escolha é técnica e que a equipe de design já decidiu",
+          "correta": false,
+          "explicacao": "Fecha a conversa e perde a confiança."
+        },
+        {
+          "texto": "Perguntar que problema ele vê e voltar ao objetivo da tela",
+          "correta": true,
+          "explicacao": "Transforma gosto em critério."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Barbara Minto, The Pyramid Principle (1987)"
+    },
+    {
+      "titulo": "Tom Greever, Articulating Design Decisions (O'Reilly, 2015)"
+    },
+    {
+      "titulo": "Mike Monteiro, Design Is a Job (A Book Apart, 2012)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Quem decide tem pouco tempo. O <Termo id="principio-da-piramide">princípio da pirâmide</Termo>, de Barbara Minto, manda começar pelo topo:
+
+<Diagrama tipo={"fluxo"} titulo={"Apresentação em pirâmide"} passos={[{"titulo": "Recomendação", "texto": "o que você propõe"}, {"titulo": "Por quê", "texto": "2 ou 3 razões"}, {"titulo": "Evidência", "texto": "o que sustenta cada razão"}, {"titulo": "Riscos e próximos passos", "texto": "o que pode dar errado"}]} />
+
+Para cada decisão, tenha o <Termo id="racional-de-design">racional</Termo> pronto:
+
+<Formula titulo={"Racional de uma decisão"} pecas={[{"rotulo": "Problema", "texto": "o que estava errado"}, {"rotulo": "Evidência", "texto": "o que mostrou isso"}, {"rotulo": "Escolha", "texto": "o que foi feito"}, {"rotulo": "Alternativas", "texto": "o que foi descartado e por quê"}]} />
+
+E quando vier uma opinião de gosto:
+
+<Conversa titulo={"Transformar gosto em critério (exemplo)"} falas={[{"quem": "pessoa", "texto": "Não gostei desse laranja no botão."}, {"quem": "voce", "texto": "O que te incomoda nele?", "nota": "Entender antes de responder"}, {"quem": "pessoa", "texto": "Parece um alerta.", "nota": "Problema real por trás do gosto"}, {"quem": "voce", "texto": "Faz sentido. O objetivo é destacar a ação principal sem parecer erro. Posso testar um tom mais escuro e checar o contraste.", "nota": "Volta ao objetivo e propõe teste"}]} />
+
+Depois da reunião, anote no <Termo id="registro-de-decisao">registro de decisões</Termo>: o que foi decidido, por quê, quem decidiu e quando.
+
+Duas aberturas para a mesma proposta:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "slide-cronologico", "rotulo": "Abertura A"}, {"tela": "cena", "estado": "slide-piramide", "rotulo": "Abertura B"}]} pergunta="Se a reunião acabar em 2 minutos, o que a diretoria leva de cada uma?" abrir="Já pensei. Ver">
+
+**Da A, que você trabalhou muito. Da B, uma decisão para tomar.** O processo continua disponível: vira evidência quando alguém perguntar.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** clientes aprovam mais rápido quando ouvem a recomendação primeiro e o porquê em seguida.
+- **Em empresa:** a capacidade de defender decisões é o que mais diferencia sênior de pleno nas avaliações de desempenho.
+
+## Exemplo real
+
+**O memorando de seis páginas da Amazon.** Em 2004, Jeff Bezos proibiu apresentações de slides nas reuniões do time executivo e passou a exigir memorandos narrativos, lidos em silêncio no começo da reunião. O argumento era que a narrativa obriga a pensar com clareza e a ligar as ideias, o que listas de tópicos permitem evitar.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Apresentar o processo em ordem cronológica e deixar a proposta para o final."} certo={"Abrir com a recomendação e usar o processo só como evidência."} porque={"Quem decide quer saber o que está decidindo; o caminho interessa depois."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"13.5"} tempo={"10 min"} tarefa={"Escreva a abertura (até 4 frases) da apresentação do painel do Prumo no formato pirâmide e prepare a resposta para a objeção “por que não mostrar todos os números na tela inicial?”."} dica={"Recomendação, 2 razões, evidência de cada uma. Na objeção, volte ao objetivo da tela."} gabarito={"Exemplo: “Proponho que o painel responda a uma pergunta: o que resolver hoje. Primeiro, porque a avaliação heurística mostrou que a tela antiga tinha 11 números sem prioridade. Segundo, porque as tarefas mais frequentes são enviar proposta e cobrar. Risco: quem quer análise detalhada vai a Financeiro.” Objeção: “Todos os números estão em Financeiro; na tela inicial, cada número precisa levar a uma ação de hoje.”"} />

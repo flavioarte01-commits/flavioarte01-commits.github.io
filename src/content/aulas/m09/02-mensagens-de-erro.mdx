@@ -1,0 +1,136 @@
+---
+{
+  "modulo": 9,
+  "ordem": 2,
+  "titulo": "Mensagens de erro",
+  "objetivo": "Dizer o que houve e como resolver",
+  "situacao": {
+    "pergunta": "O Prumo mostra: “Erro: dados inválidos”. A pessoa preencheu 9 campos. Qual está errado?",
+    "resposta": "Ela não sabe, e vai procurar campo por campo. Uma boa mensagem de erro aparece junto do problema, diz o que houve em linguagem simples e mostra como resolver, sem culpar ninguém."
+  },
+  "conceitos": [
+    "mensagem-de-erro",
+    "texto-de-confirmacao"
+  ],
+  "resumo": [
+    "Mostre o erro perto de onde ele está.",
+    "Diga o que houve e como resolver, sem culpar.",
+    "Em confirmações, repita a ação no botão."
+  ],
+  "revisao": "Qual mensagem de erro do Prumo mais precisa ser reescrita?",
+  "quiz": [
+    {
+      "pergunta": "Onde a mensagem de erro de um campo deve aparecer?",
+      "alternativas": [
+        {
+          "texto": "Num pop-up no centro da tela",
+          "correta": false,
+          "explicacao": "Some quando fecha e esconde o campo."
+        },
+        {
+          "texto": "Junto do campo com problema",
+          "correta": true,
+          "explicacao": "A pessoa vê o erro onde precisa corrigir."
+        },
+        {
+          "texto": "Só no topo da página",
+          "correta": false,
+          "explicacao": "Obriga a procurar o campo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual mensagem é mais construtiva?",
+      "alternativas": [
+        {
+          "texto": "“O CNPJ precisa ter 14 números. Faltam 2.”",
+          "correta": true,
+          "explicacao": "Diz o que houve e o que fazer."
+        },
+        {
+          "texto": "“CNPJ inválido.”",
+          "correta": false,
+          "explicacao": "Não diz o que está errado."
+        },
+        {
+          "texto": "“Você digitou o CNPJ errado.”",
+          "correta": false,
+          "explicacao": "Culpa a pessoa e não ajuda."
+        }
+      ]
+    },
+    {
+      "pergunta": "Numa confirmação de exclusão, o melhor botão é:",
+      "alternativas": [
+        {
+          "texto": "“Sim”",
+          "correta": false,
+          "explicacao": "Obriga a reler a pergunta."
+        },
+        {
+          "texto": "“OK”",
+          "correta": false,
+          "explicacao": "Não diz o que acontece."
+        },
+        {
+          "texto": "“Excluir proposta”",
+          "correta": true,
+          "explicacao": "Repete a ação; ninguém clica no escuro."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Nielsen Norman Group, Error-Message Guidelines",
+      "url": "https://www.nngroup.com/articles/error-message-guidelines/"
+    },
+    {
+      "titulo": "Torrey Podmajersky, Strategic Writing for UX (O'Reilly, 2019)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Uma <Termo id="mensagem-de-erro">mensagem de erro</Termo> tem três trabalhos: ser vista, ser entendida e ajudar a sair.
+
+<EstadosDaTela titulo="O mesmo erro, melhorando em três passos (dados fictícios)" tela="formulario" estados={[
+  { estado: "erro-generico", nome: "1. Genérica", quando: "Há um erro neste formulário. Tente achar qual é.", notas: ["Diz que algo está errado, mas não onde nem o quê."] },
+  { estado: "erro-perto", nome: "2. Visível", quando: "A mensagem foi para perto do problema.", notas: ["O campo está marcado com borda e ícone, não só com cor.", "Dá para achar. Falta saber o que há de errado."] },
+  { estado: "erro-util", nome: "3. Clara e útil", quando: "Agora ela diz como resolver.", notas: ["Um resumo no topo ajuda em formulário longo.", "O que foi digitado continua lá.", "Linguagem simples, sem código nem culpa, com o que falta."] }
+]} />
+
+As partes da mensagem:
+
+<Formula titulo={"Mensagem de erro em 3 partes"} pecas={[{"rotulo": "O que houve", "texto": "“O e-mail está incompleto.”"}, {"rotulo": "Como resolver", "texto": "“Use o formato nome@estudio.com.”"}, {"rotulo": "Tom", "texto": "neutro, sem “você errou”"}]} />
+
+E no <Termo id="texto-de-confirmacao">texto de confirmação</Termo>, o botão repete a ação. Leia só os botões, sem ler a pergunta:
+
+<ParDeTelas telas={[{ tela: "dialogo", estado: "confirma-vago", rotulo: "“Sim” para quê?" }, { tela: "dialogo", estado: "confirma-claro", rotulo: "O botão já responde" }]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** erros bem escritos reduzem o pedido de ajuda e a desistência no meio do fluxo.
+- **Em empresa:** mensagens de erro costumam ficar a cargo do desenvolvimento; propor os textos no handoff evita o “Erro 500” na tela.
+
+## Exemplo real
+
+**A tela azul do Windows.** No Windows 8 (2012), a Microsoft trocou o texto técnico da “tela azul da morte” por um rosto triste “:(” e uma frase curta. Em 2016, o Windows 10 passou a incluir um QR code para a página de ajuda. Ficou mais humano, mas o caso mostra um limite: um tom simpático não substitui dizer o que houve e o que fazer.
+
+## Erro comum
+
+<ParDeTelas telas={[{ tela: "dialogo", estado: "ops", rotulo: "Você acabou de escrever uma proposta. Aparece isto:" }]} pergunta="Que perguntas ficam sem resposta?">
+
+<ParDeTelas telas={[{ tela: "dialogo", estado: "salvar", rotulo: "Corrigida" }]} />
+
+**O que houve? Perdi o texto? O que faço agora?** Simpatia sem informação deixa a pessoa tão perdida quanto antes. A versão corrigida responde às três.
+
+</ParDeTelas>
+
+## Aplicação no Prumo
+
+<FacaAgora id={"9.2"} tempo={"10 min"} tarefa={"Reescreva 3 erros e 1 confirmação do Prumo: (1) “Dados inválidos” num formulário de 9 campos; (2) “Erro de upload”; (3) “Falha 401”; (4) a confirmação “Tem certeza? [Sim] [Não]” para excluir um cliente."} dica={"Para cada erro: onde aparece, o que houve e como resolver."} gabarito={"(1) Mensagem em cada campo com problema, e um resumo no topo: “2 campos precisam de ajuste”. (2) “O arquivo tem 32 MB e o limite é 20 MB. Comprima o PDF ou envie um link.” (3) “Sua sessão expirou. Entre de novo; a proposta foi salva.” (4) “Excluir Ana Lima? As 3 propostas dela também serão apagadas. [Manter cliente] [Excluir cliente]”. Três delas, na tela:"}>
+<ParDeTelas telas={[{ tela: "dialogo", estado: "upload", rotulo: "(2) Upload" }, { tela: "dialogo", estado: "sessao", rotulo: "(3) Sessão" }, { tela: "dialogo", estado: "excluir-cliente", rotulo: "(4) Confirmação" }]} />
+</FacaAgora>

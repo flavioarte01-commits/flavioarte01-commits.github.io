@@ -1,0 +1,136 @@
+---
+{
+  "modulo": 9,
+  "ordem": 1,
+  "titulo": "Microcopy e botões",
+  "objetivo": "Nomear ações sem ambiguidade",
+  "situacao": {
+    "pergunta": "A tela de revisão do Prumo tem dois botões: “OK” e “Cancelar”. A pessoa quer enviar a proposta. Em qual clica?",
+    "resposta": "Não dá para saber: “OK” não diz o que vai acontecer. Um botão bom nomeia a ação com verbo e objeto, como “Enviar proposta”. Quem lê só o botão já sabe o resultado."
+  },
+  "conceitos": [
+    "microcopy",
+    "rotulo-de-acao",
+    "linguagem-simples"
+  ],
+  "resumo": [
+    "Botão nomeia a ação: verbo + objeto.",
+    "Use as palavras de quem usa, não as do sistema.",
+    "Comece pelo que importa: a pessoa escaneia, não lê."
+  ],
+  "revisao": "Quais botões do protótipo do Prumo ainda dizem “OK”, “Confirmar” ou “Prosseguir”?",
+  "quiz": [
+    {
+      "pergunta": "Qual é o melhor rótulo para o botão final da revisão?",
+      "alternativas": [
+        {
+          "texto": "“OK”",
+          "correta": false,
+          "explicacao": "Não diz o que acontece."
+        },
+        {
+          "texto": "“Prosseguir”",
+          "correta": false,
+          "explicacao": "Prosseguir para onde?"
+        },
+        {
+          "texto": "“Enviar proposta”",
+          "correta": true,
+          "explicacao": "Verbo + objeto: diz exatamente o que acontece."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é microcopy?",
+      "alternativas": [
+        {
+          "texto": "O texto do site institucional, escrito para apresentar a marca e os serviços",
+          "correta": false,
+          "explicacao": "Isso é conteúdo de marketing."
+        },
+        {
+          "texto": "Os textos curtos da interface: botões, rótulos, dicas e mensagens",
+          "correta": true,
+          "explicacao": "São pequenos, mas guiam cada ação."
+        },
+        {
+          "texto": "A fonte em tamanho pequeno",
+          "correta": false,
+          "explicacao": "Não tem relação com tamanho de letra."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual versão segue a linguagem simples?",
+      "alternativas": [
+        {
+          "texto": "“Seu pagamento foi recebido.”",
+          "correta": true,
+          "explicacao": "Direta e na língua de quem usa."
+        },
+        {
+          "texto": "“A transação foi processada com êxito pelo sistema.”",
+          "correta": false,
+          "explicacao": "Longa e na língua do sistema."
+        },
+        {
+          "texto": "“Status: OK (200).”",
+          "correta": false,
+          "explicacao": "Código não é para quem usa."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Torrey Podmajersky, Strategic Writing for UX (O'Reilly, 2019)"
+    },
+    {
+      "titulo": "GOV.UK, Content design: planning, writing and managing content",
+      "url": "https://www.gov.uk/guidance/content-design"
+    },
+    {
+      "titulo": "Kinneret Yifrah, Microcopy: The Complete Guide (2017)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="microcopy">Microcopy</Termo> são os textos curtos da interface: botões, rótulos, dicas, mensagens. São poucas palavras, mas é por elas que a pessoa decide o que fazer.
+
+A regra mais útil é a do <Termo id="rotulo-de-acao">rótulo de ação</Termo>:
+
+<Formula titulo={"Botão que se explica sozinho"} pecas={[{"rotulo": "Verbo", "texto": "o que acontece"}, {"rotulo": "Objeto", "texto": "com o quê"}, {"rotulo": "Resultado", "texto": "“Enviar proposta”"}]} />
+
+<Quadro titulo={"Antes e depois"} colunas={[{"titulo": "Vago", "notas": ["OK", "Prosseguir", "Sim", "Submeter"]}, {"titulo": "Claro", "notas": ["Enviar proposta", "Revisar valores", "Excluir cliente", "Salvar rascunho"]}]} />
+
+E escreva em <Termo id="linguagem-simples">linguagem simples</Termo>: frases curtas, palavras comuns, o mais importante primeiro.
+
+Uma tela inteira muda só com palavras:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "micro-antes", "rotulo": "Antes"}]} pergunta="O que esta tela pede, e para quê?" abrir="Já pensei. Mostrar">
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "micro-depois", "rotulo": "Depois"}]} />
+
+**O título virou uma pergunta. O texto diz para que serve. O rótulo dá os formatos aceitos. O botão diz o que será salvo.** Nenhum elemento novo entrou no layout.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** trocar “OK” por um verbo é a melhoria mais barata que existe numa tela.
+- **Em empresa:** cada vez mais times têm UX writers; quem desenha com o texto certo desde o wireframe trabalha melhor com eles.
+
+## Exemplo real
+
+**GOV.UK.** O site do governo britânico juntou centenas de sites num só e adotou um guia de conteúdo baseado em linguagem simples. As páginas de serviço começam com um botão verde “Start now” e frases curtas, escritas para quem tem pressa. O guia é público e virou referência de escrita para interfaces.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Escrever os textos no fim, como enfeite do layout pronto."} certo={"Escrever os textos reais já no wireframe, porque eles definem as ações."} porque={"Texto decidido por último cabe no espaço que sobrou, não no que a pessoa precisa."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"9.1"} tempo={"10 min"} tarefa={"Reescreva 5 textos do Prumo: (1) botão “OK” na revisão; (2) botão “Submeter” no cadastro de cliente; (3) link “Clique aqui” para ver o contrato; (4) rótulo “Valor (R$) *obrigatório*”; (5) aviso “Operação realizada com sucesso”."} dica={"Verbo + objeto nos botões; diga o que aconteceu nos avisos."} gabarito={"(1) “Enviar proposta”. (2) “Salvar cliente”. (3) “Ver contrato” como texto do link. (4) “Valor total (R$)”, com o asterisco explicado uma vez no topo do formulário. (5) “Proposta enviada para Ana Lima”."} />

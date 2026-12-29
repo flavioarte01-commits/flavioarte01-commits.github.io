@@ -1,0 +1,128 @@
+---
+{
+  "modulo": 6,
+  "ordem": 1,
+  "titulo": "Modelos mentais",
+  "objetivo": "Alinhar o produto ao que o usuário espera",
+  "situacao": {
+    "pergunta": "No Prumo, arquivar um cliente arquiva também os projetos dele. Você sabe disso; quem usa, não. De quem é o erro?",
+    "resposta": "Do design. O sistema funciona de um jeito e a pessoa imagina outro. Quando o modelo mental dela não bate com o funcionamento, ela erra sem culpa. A saída é mostrar o efeito antes ou mudar o comportamento."
+  },
+  "conceitos": [
+    "modelo-mental",
+    "modelo-conceitual",
+    "golfos-de-execucao-e-avaliacao"
+  ],
+  "resumo": [
+    "A pessoa forma o modelo mental pela interface, não por você.",
+    "Golfo de execução: como faço? Golfo de avaliação: deu certo?",
+    "Erro repetido é pista de design, não culpa de quem usa."
+  ],
+  "revisao": "Que ação do Prumo pode surpreender quem usa?",
+  "quiz": [
+    {
+      "pergunta": "Na ideia de Norman, de onde vem o modelo mental de quem usa?",
+      "alternativas": [
+        {
+          "texto": "Do manual e dos textos de ajuda do produto",
+          "correta": false,
+          "explicacao": "Quase ninguém lê antes de usar."
+        },
+        {
+          "texto": "Da forma como o código foi organizado",
+          "correta": false,
+          "explicacao": "Ninguém vê o código."
+        },
+        {
+          "texto": "Da interface, que é a imagem do sistema",
+          "correta": true,
+          "explicacao": "A pessoa quase nunca fala com quem desenhou."
+        }
+      ]
+    },
+    {
+      "pergunta": "O golfo de avaliação é a distância até responder:",
+      "alternativas": [
+        {
+          "texto": "“Como faço isso?”",
+          "correta": false,
+          "explicacao": "Esse é o golfo de execução."
+        },
+        {
+          "texto": "“Deu certo? Em que estado o sistema está?”",
+          "correta": true,
+          "explicacao": "Fecha-se com feedback e estado visível."
+        },
+        {
+          "texto": "“Quanto isso custa?”",
+          "correta": false,
+          "explicacao": "Não tem relação com os golfos."
+        }
+      ]
+    },
+    {
+      "pergunta": "Muita gente erra a mesma ação. Qual a primeira hipótese?",
+      "alternativas": [
+        {
+          "texto": "O design não bate com o modelo mental delas",
+          "correta": true,
+          "explicacao": "Erro repetido é sintoma de design."
+        },
+        {
+          "texto": "Falta treinamento para quem começa a usar o produto",
+          "correta": false,
+          "explicacao": "Treinar é remendo; olhe o design primeiro."
+        },
+        {
+          "texto": "Ninguém leu o tutorial",
+          "correta": false,
+          "explicacao": "Quase ninguém lê, e o produto precisa funcionar assim."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Don Norman, The Design of Everyday Things, edição revista (2013)"
+    },
+    {
+      "titulo": "NN/g, Mental Models and User Experience Design",
+      "url": "https://www.nngroup.com/articles/mental-models/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Don Norman descreve três modelos. Você tem um <Termo id="modelo-conceitual">modelo conceitual</Termo> de como o produto funciona. Quem usa forma o próprio <Termo id="modelo-mental">modelo mental</Termo>. E a única ponte entre os dois é a interface:
+
+<Diagrama tipo={"fluxo"} titulo={"Como o modelo mental se forma"} passos={[{"titulo": "Seu modelo", "texto": "Como você pensou o sistema"}, {"titulo": "Imagem do sistema", "texto": "Telas, rótulos, respostas"}, {"titulo": "Modelo de quem usa", "texto": "O que a pessoa deduz"}]} />
+
+Quando a interface não comunica bem, abrem-se os <Termo id="golfos-de-execucao-e-avaliacao">dois golfos</Termo>:
+
+<Quadro titulo={"Os dois golfos"} colunas={[{"titulo": "Golfo de execução", "notas": ["“Como faço isso?”", "Feche com botões, rótulos e ícones claros"]}, {"titulo": "Golfo de avaliação", "notas": ["“Deu certo?”", "Feche com feedback e estado visível"]}]} />
+
+A mesma ação, com os golfos abertos e fechados:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "golfo-ruim", "rotulo": "Golfos abertos"}, {"tela": "cena", "estado": "golfo-bom", "rotulo": "Golfos fechados"}]} pergunta="Que pergunta a primeira tela deixa sem resposta antes do clique? E depois?" abrir="Já pensei. Ver">
+
+**Antes: “como concluo o projeto?”** O ícone não diz. **Depois: “deu certo?”** Nada muda na tela. A segunda versão nomeia a ação, mostra o efeito que ninguém esperaria (o link fechou) e permite voltar.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** muito “erro do usuário” em relatório é modelo mental desalinhado, e quem enxerga isso muda a conversa.
+
+## Exemplo real
+
+**Portas de Norman.** Don Norman ficou conhecido por apontar portas com puxador que pedem para puxar e só abrem empurrando. Quando o desenho contradiz o funcionamento, as pessoas erram e muitas vezes se culpam. “Norman door” virou apelido para qualquer design que precisa de uma placa explicando.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Pôr no manual: “Atenção: arquivar um cliente arquiva os projetos”."} certo={"Mostrar na hora o efeito (“3 projetos também serão arquivados”) e permitir desfazer."} porque={"As pessoas agem pelo que veem, não pelo manual."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"6.1"} tempo={"10 min"} tarefa={"Escolha 3 ações do Prumo (arquivar cliente, duplicar proposta, apagar um item da lista de alterações). Para cada uma, escreva o que a pessoa provavelmente espera e o que o sistema faz."} dica={"Onde a expectativa e o comportamento diferem, há um golfo para fechar."} gabarito={"Arquivar cliente. Expectativa: some da lista, mas fica guardado. Sistema: arquiva também os projetos. Ajuste: avisar o efeito antes e oferecer desfazer. Duplicar proposta: espera uma cópia editável com “(cópia)” no nome; se a cópia leva os valores e o prazo da original, mostre isso. Apagar item: espera tirar só aquele pedido, não a lista da rodada inteira."} />

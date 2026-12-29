@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import versoes from '../data/versoes.json';
+const data = (d: string) => d.split('-').reverse().join('/');
+---
+<Base titulo="Versões">
+  <div class="pagina">
+    <h1>Versões do curso</h1>
+    <p class="suave intro">O que mudou em cada versão. Seu progresso continua valendo de uma para a outra.</p>
+    <ol>
+      {versoes.map((v, i) => (
+        <li>
+          <h2>{v.versao} · {v.titulo}{i === 0 && <span class="atual">Atual</span>}</h2>
+          <p class="suave"><time datetime={v.data}>{data(v.data)}</time></p>
+          <ul>{v.mudancas.map((m) => <li>{m}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+    <p class="suave nota">Como ler o número: o segundo sobe quando entra conteúdo ou melhoria; o primeiro, quando o curso muda de estrutura.</p>
+  </div>
+</Base>
+<style>
+  .pagina { max-width: 720px; margin: 0 auto; }
+  .intro { margin-top: var(--espaco-2); }
+  ol { margin: var(--espaco-6) 0; padding: 0; list-style: none; }
+  ol > li { padding: var(--espaco-5) 0; border-top: 1px solid var(--borda); }
+  h2 { font-size: var(--texto-lg); }
+  ul { margin: var(--espaco-3) 0 0; padding-left: var(--espaco-5); }
+  .atual { margin-left: var(--espaco-3); padding: 2px 10px; border-radius: 99px; background: var(--destaque-fundo); font-size: var(--texto-xs); vertical-align: 2px; }
+  .suave { font-size: var(--texto-sm); }
+</style>

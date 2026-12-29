@@ -1,0 +1,35 @@
+---
+/** Zoom do How Might We (3.2). */
+import Experimento from '../Experimento.astro';
+import Regua from '../Regua.astro';
+---
+<Experimento titulo="ajuste o zoom da pergunta" id="zoom">
+  <Regua nome="zoom" texto="Nível de zoom" min={1} max={5} valor={1} sufixo=" de 5" />
+  <p class="hmw" data-hmw></p>
+  <p class="ideias" data-ideias></p>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  const n: [string, string[], string][] = [
+    ['Como poderíamos melhorar a vida de quem trabalha por conta própria?', ['curso de finanças', 'plano de saúde', 'coworking', 'tudo'], 'Largo demais: qualquer ideia serve, então nenhuma ajuda a escolher.'],
+    ['Como poderíamos ajudar freelancers a receber em dia?', ['multa', 'pagamento adiantado', 'lembrete', 'contrato'], 'Melhor: há um público e um resultado. Ainda cabem produtos muito diferentes.'],
+    ['Como poderíamos lembrar o cliente do vencimento sem criar climão?', ['mensagem pronta', 'aviso antes do dia', 'lembrete em nome do estúdio'], 'Na medida: diz o momento e a tensão, e ainda aceita várias soluções.'],
+    ['Como poderíamos escrever um lembrete por WhatsApp no dia do vencimento?', ['texto formal', 'texto leve'], 'Fechado: o canal e o dia já foram decididos. Sobrou só a redação.'],
+    ['Como poderíamos criar um botão laranja que envia o lembrete?', ['um botão laranja'], 'Fechado demais: isto é uma solução com ponto de interrogação.'],
+  ];
+  montar('zoom', (c, q) => {
+    const pintar = () => {
+      const [h, i, t] = n[Number(q<HTMLInputElement>('input').value) - 1];
+      q('[data-hmw]').textContent = h;
+      q('[data-ideias]').replaceChildren(...i.map((x) => Object.assign(document.createElement('span'), { textContent: x })));
+      q('[data-nota]').textContent = t;
+    };
+    c.addEventListener('input', pintar); pintar();
+  });
+</script>
+<style>
+  .hmw { min-height: 4.2em; font-size: var(--texto-lg); font-weight: 600; line-height: 1.4; }
+  .ideias { display: flex; flex-wrap: wrap; gap: var(--espaco-2); min-height: 76px; align-content: start; }
+  .ideias :global(span) { height: fit-content; padding: 4px 12px; border-radius: 99px; background: var(--superficie-3); font-size: var(--texto-sm); }
+</style>

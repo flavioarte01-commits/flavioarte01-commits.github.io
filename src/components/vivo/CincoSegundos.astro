@@ -1,0 +1,32 @@
+---
+/** O aluno passa por um teste de 5 segundos (8.3). */
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+import Cena from '../Cena.astro';
+---
+<Experimento titulo="passe por um teste de 5 segundos" id="cinco">
+  <Opcoes nome="c5" legenda="Página" opcoes={[{ valor: 'confusa', texto: 'Página A' }, { valor: 'clara', texto: 'Página B' }]} />
+  <button type="button" class="botao botao--primario" data-ir>Mostrar por 5 segundos</button>
+  <div class="palco"><div data-c="confusa" hidden><Cena estado="cinco-confusa" /></div><div data-c="clara" hidden><Cena estado="cinco-clara" /></div><p data-vazio>A página aparece aqui e some.</p></div>
+  <p class="exp__nota" role="status" data-nota></p>
+  <button type="button" class="botao" data-ver hidden>Já respondi. Mostrar a página</button>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  montar('cinco', (c, q, valor) => {
+    let relogio = 0;
+    const mostrar = (n: string | null) => { c.querySelectorAll<HTMLElement>('[data-c]').forEach((x) => (x.hidden = x.dataset.c !== n)); q('[data-vazio]').hidden = !!n; };
+    const zerar = () => { clearTimeout(relogio); mostrar(null); q('[data-ver]').hidden = true; q('[data-nota]').textContent = ''; };
+    q('[data-ir]').addEventListener('click', () => {
+      zerar(); mostrar(valor('c5'));
+      relogio = window.setTimeout(() => { mostrar(null); q('[data-nota]').textContent = 'Sem olhar de novo: o que a página oferece? Quanto custa? Qual era a ação principal?'; q('[data-ver]').hidden = false; }, 5000);
+    });
+    q('[data-ver]').addEventListener('click', () => { mostrar(valor('c5')); q('[data-ver]').hidden = true; q('[data-nota]').textContent = valor('c5') === 'clara' ? 'Pão fresco às 7h, a partir de R$ 29, “Montar minha cesta”. As três respostas estavam na tela.' : 'A página nunca disse o que vende. Se você não soube responder, o problema é dela.'; });
+    c.addEventListener('change', zerar);
+  });
+</script>
+<style>
+  .palco { display: grid; min-height: 270px; }
+  .palco > p { place-self: center; color: var(--texto-suave); font-size: var(--texto-sm); }
+  button { justify-self: start; }
+</style>

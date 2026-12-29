@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { carregar } from '../../../lib/dados';
+import { modulos } from '../../../lib/cronograma';
+
+export function getStaticPaths() {
+  return modulos.map((m) => ({ params: { n: String(m.numero) } }));
+}
+const n = Number(Astro.params.n);
+const dados = await carregar();
+const m = modulos.find((x) => x.numero === n)!;
+const aulas = dados.entradas.aulas.filter((a) => a.data.modulo === n).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<Base titulo={`Resumo do Módulo ${n}`}>
+  <div class="pagina">
+    <nav class="so-tela" aria-label="Você está em"><a href="/trilha/">Trilha</a> / <a href={`/modulo/${n}/`}>Módulo {n} · {m.nome}</a></nav>
+    <header>
+      <p class="rotulo">Resumo do Módulo {n}</p>
+      <h1>{m.nome}</h1>
+      <button class="botao botao--primario so-tela" type="button" id="imprimir">Imprimir ou salvar em PDF</button>
+    </header>
+    {aulas.map((a) => (
+      <section>
+        <h2>{n}.{a.data.ordem} {a.data.titulo}</h2>
+        <ul>{a.data.resumo.map((r) => <li>{r}</li>)}</ul>
+        <dl>
+          {a.data.conceitos.map((c) => {
+            const info = dados.conceitos[c.id];
+            return <div><dt>{info.titulo}</dt><dd>{info.resumo}</dd></div>;
+          })}
+        </dl>
+      </section>
+    ))}
+  </div>
+</Base>
+<script>
+  document.getElementById('imprimir')!.addEventListener('click', () => window.print());
+</script>
+<style>
+  .pagina { max-width: 760px; margin: 0 auto; display: grid; gap: var(--espaco-5); }
+  h2 { font-size: var(--texto-lg); margin-bottom: var(--espaco-2); }
+  dl { display: grid; gap: var(--espaco-2); margin: var(--espaco-3) 0 0; font-size: var(--texto-sm); }
+  dt { font-weight: 700; display: inline; }
+  dt::after { content: ': '; }
+  dd { display: inline; margin: 0; color: var(--texto-2); }
+</style>

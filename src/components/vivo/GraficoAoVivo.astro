@@ -1,0 +1,43 @@
+---
+/** Pizza x barras, e o truque da base cortada (10.6). */
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+const dados: [string, number, string][] = [['Revisões', 23, '#0072b2'], ['Criação', 22, '#e69f00'], ['Reuniões', 20, '#009e73'], ['Propostas', 18, '#cc79a7'], ['Cobrança', 17, '#8a8a8a']];
+let soma = 0;
+const fatias = dados.map(([, v, c]) => { const de = soma; soma += v; return `${c} ${de}% ${soma}%`; }).join(', ');
+---
+<Experimento titulo="qual etapa toma mais tempo?" id="grafico">
+  <Opcoes nome="gr" legenda="Gráfico (dados fictícios, % das horas)" opcoes={[{ valor: 'pizza', texto: 'Pizza' }, { valor: 'cortada', texto: 'Barras a partir de 15' }, { valor: 'zero', texto: 'Barras a partir de 0' }]} />
+  <div class="palco">
+    <div class="pizza" data-g="pizza"><div class="disco" role="img" aria-label="Pizza com cinco fatias parecidas" style={`background:conic-gradient(${fatias})`}></div><ul>{dados.map(([n, , c]) => <li><i style={`background:${c}`}></i>{n}</li>)}</ul></div>
+    <div class="barras" data-g="barras" hidden>{dados.map(([n, v]) => <div><span>{n}</span><span class="trilho"><i data-v={v}></i></span><b data-rot>{v}%</b></div>)}</div>
+  </div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  const n: Record<string, string> = {
+    pizza: 'Tente pôr as cinco em ordem. Comparar ângulos parecidos é difícil, e a legenda obriga o olho a ir e voltar.',
+    cortada: 'Agora a ordem aparece, mas a base em 15 engana: Revisões parece quatro vezes Cobrança. São 23% e 17%.',
+    zero: 'Mesma base, começando do zero: a ordem está clara e o tamanho da diferença é honesto.',
+  };
+  montar('grafico', (c, q, valor) => {
+    const pintar = () => {
+      const m = valor('gr'); const base = m === 'cortada' ? 15 : 0;
+      q('[data-g=pizza]').hidden = m !== 'pizza'; q('[data-g=barras]').hidden = m === 'pizza';
+      c.querySelectorAll<HTMLElement>('[data-v]').forEach((b) => (b.style.width = `${((Number(b.dataset.v) - base) / (24 - base)) * 100}%`));
+      q('[data-nota]').textContent = n[m];
+    };
+    c.addEventListener('change', pintar); pintar();
+  });
+</script>
+<style>
+  .palco { display: grid; align-items: center; min-height: 220px; }
+  .pizza:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-5); }
+  .disco { width: 180px; height: 180px; border-radius: 50%; }
+  ul { margin: 0; padding: 0 !important; list-style: none; font-size: var(--texto-sm); }
+  li i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; }
+  .barras:not([hidden]) { display: grid; gap: var(--espaco-3); }
+  .barras > div { display: grid; grid-template-columns: 78px minmax(0, 1fr) 40px; align-items: center; gap: var(--espaco-2); font-size: var(--texto-sm); }
+  .trilho i { display: block; height: 20px; border-radius: 0 4px 4px 0; background: var(--destaque); }
+</style>

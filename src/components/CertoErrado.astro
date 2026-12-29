@@ -1,0 +1,79 @@
+---
+/**
+ * Comparação lado a lado. Uso no MDX:
+ * <CertoErrado titulo="..." errado="..." certo="..." porque="..." />
+ */
+import Icone from './Icone.astro';
+
+interface Props {
+  titulo?: string;
+  errado: string;
+  certo: string;
+  porque?: string;
+}
+const { titulo, errado, certo, porque } = Astro.props;
+---
+
+<figure class="ce">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+  <div class="ce__colunas">
+    <div class="ce__lado ce__lado--errado">
+      <p class="ce__marca"><Icone nome="fechar" tamanho={16} /> Evite</p>
+      <p>{errado}</p>
+    </div>
+    <div class="ce__lado ce__lado--certo">
+      <p class="ce__marca"><Icone nome="check" tamanho={16} /> Prefira</p>
+      <p>{certo}</p>
+    </div>
+  </div>
+  {porque && <p class="ce__porque"><strong>Por quê:</strong> {porque}</p>}
+</figure>
+
+<style>
+  .ce {
+    margin: var(--espaco-6) 0;
+  }
+  .ce figcaption {
+    margin-bottom: var(--espaco-3);
+  }
+  .ce__colunas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--espaco-3);
+  }
+  .ce__lado {
+    padding: var(--espaco-4);
+    border-radius: var(--raio-2);
+    border: 1px solid;
+    font-size: var(--texto-sm);
+  }
+  .ce__lado--errado {
+    background: var(--erro-fundo);
+    border-color: color-mix(in srgb, var(--erro) 35%, transparent);
+  }
+  .ce__lado--certo {
+    background: var(--sucesso-fundo);
+    border-color: color-mix(in srgb, var(--sucesso) 35%, transparent);
+  }
+  .ce__marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    margin-bottom: var(--espaco-2);
+    font-size: var(--texto-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ce__lado--errado .ce__marca {
+    color: var(--erro);
+  }
+  .ce__lado--certo .ce__marca {
+    color: var(--sucesso);
+  }
+  .ce__porque {
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-sm);
+    color: var(--texto-2);
+  }
+</style>

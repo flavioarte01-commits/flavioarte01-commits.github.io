@@ -1,0 +1,34 @@
+---
+/** Custo-hora com horas faturáveis (14.4). */
+import Experimento from '../Experimento.astro';
+import Regua from '../Regua.astro';
+---
+<Experimento titulo="ache o seu piso por hora" id="preco">
+  <div class="exp__lados">
+    <div>
+      <Regua nome="cu" texto="Custos do mês" min={500} max={8000} passo={100} valor={2000} prefixo="R$ " />
+      <Regua nome="re" texto="Retirada" min={2000} max={20000} passo={500} valor={7000} prefixo="R$ " />
+      <Regua nome="rv" texto="Reserva" min={0} max={5000} passo={100} valor={1000} prefixo="R$ " />
+      <Regua nome="hf" texto="Horas faturáveis" min={30} max={160} passo={5} valor={80} sufixo=" h" />
+    </div>
+    <div class="res"><p class="exp__nome">Piso por hora</p><p class="g" data-certo></p><p class="exp__nome">Se dividir por 160 h trabalhadas</p><p class="m" data-errado></p></div>
+  </div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar, numero } from '../../lib/exp';
+  montar('preco', (c, q) => {
+    const v = (n: string) => Number(q<HTMLInputElement>(`[name=${n}]`).value);
+    const pintar = () => {
+      const t = v('cu') + v('re') + v('rv'); const h = v('hf'); const a = t / h, b = t / 160;
+      q('[data-certo]').textContent = `R$ ${numero(a, 2)}`; q('[data-errado]').textContent = `R$ ${numero(b, 2)}`;
+      q('[data-nota]').textContent = h === 160 ? 'Só dá igual se toda hora trabalhada virar projeto, sem vender, estudar nem responder e-mail.' : `Você precisa de R$ ${numero(t)} no mês. Cobrando o valor de baixo, as ${h} horas rendem R$ ${numero(b * h)}: faltam R$ ${numero(t - b * h)}.`;
+    };
+    c.addEventListener('input', pintar); pintar();
+  });
+</script>
+<style>
+  .res { align-self: center; padding: var(--espaco-4); border-radius: var(--raio-2); background: var(--superficie-2); }
+  .g { margin-bottom: var(--espaco-4); font-size: var(--texto-2xl); font-weight: 700; }
+  .m { font-size: var(--texto-lg); }
+</style>

@@ -1,0 +1,85 @@
+---
+/**
+ * A mesma tela em vários estados, trocados por botões de opção (setas do teclado funcionam).
+ * <EstadosDaTela titulo tela="propostas" estados={[{ estado, nome, quando, notas: ["o que o 1 explica", …] }]} />
+ */
+import Desenho from './Desenho.astro';
+import Opcoes from './Opcoes.astro';
+
+interface Props {
+  titulo: string;
+  tela?: string;
+  estados: { estado: string; nome: string; quando: string; notas: string[] }[];
+}
+const { titulo, tela = 'propostas', estados } = Astro.props;
+const grupo = `estados-${tela}`;
+---
+
+<figure class="estados" data-estados>
+  <figcaption class="rotulo">{titulo}</figcaption>
+  <div class="estados__opcoes" hidden={estados.length < 2}>
+    <Opcoes nome={grupo} legenda={titulo} mostrarLegenda={false} opcoes={estados.map((e, i) => ({ valor: String(i), texto: e.nome }))} />
+  </div>
+  {estados.map((e, i) => (
+    <div class="estados__painel" data-painel={i}>
+      <p class="estados__quando"><strong>{e.nome}.</strong> {e.quando}</p>
+      <Desenho tela={tela} estado={e.estado} marcas />
+      <ol>{e.notas.map((n, j) => <li><b aria-hidden="true">{j + 1}</b><span>{n}</span></li>)}</ol>
+    </div>
+  ))}
+</figure>
+
+<script>
+  // Sem JavaScript, os estados aparecem todos, um embaixo do outro.
+  document.querySelectorAll<HTMLElement>('[data-estados]').forEach((caixa) => {
+    const mostrar = () => {
+      const atual = caixa.querySelector<HTMLInputElement>('input:checked')?.value;
+      caixa.querySelectorAll<HTMLElement>('[data-painel]').forEach((p) => (p.hidden = p.dataset.painel !== atual));
+    };
+    caixa.addEventListener('change', mostrar);
+    mostrar();
+  });
+</script>
+
+<style>
+  .estados {
+    margin: var(--espaco-6) 0;
+    padding: var(--espaco-4);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+  }
+  .estados__opcoes { margin: var(--espaco-3) 0 var(--espaco-4); }
+  .estados__painel + .estados__painel { margin-top: var(--espaco-5); }
+  .estados__quando {
+    min-height: 3.2em;
+    margin-bottom: var(--espaco-3);
+    font-size: var(--texto-sm);
+    color: var(--texto-2);
+  }
+  ol {
+    display: grid;
+    gap: var(--espaco-2);
+    margin: var(--espaco-4) 0 0;
+    padding: 0 !important;
+    list-style: none;
+    font-size: var(--texto-sm);
+  }
+  li {
+    display: flex;
+    gap: var(--espaco-2);
+    margin: 0 !important;
+  }
+  li b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--destaque);
+    color: var(--destaque-texto);
+    font-size: 0.75rem;
+  }
+</style>

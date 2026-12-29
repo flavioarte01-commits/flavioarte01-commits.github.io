@@ -1,0 +1,22 @@
+---
+/** Uma cena de src/data/cenas.ts: tela do Prumo, documento, slide ou celular. */
+import '../styles/prumo.css';
+import '../styles/cena.css';
+import Linhas from './Linhas.astro';
+import { cenas } from '../data/cenas';
+interface Props { estado?: string; dados?: import('../data/cenas').Cena; marcas?: boolean; vivo?: boolean }
+const { estado = '', dados, marcas = false, vivo = false } = Astro.props;
+const cena = dados ?? cenas[estado];
+if (!cena) throw new Error(`Cena desconhecida: ${estado}`);
+const { formato = 'solta', titulo, menu, secao, linhas, descricao } = cena;
+const papel = formato === 'papel' || formato === 'slide';
+---
+<div class="tela" role={vivo ? 'group' : 'img'} aria-label={descricao} data-prumo={papel ? 'claro' : undefined}>
+  <div class:list={['tela__app', `f-${formato}`, { 'tela__app--solta': formato !== 'app' }]}>
+    {formato === 'app' && <div class="tela__menu"><span class="tela__marca">Prumo</span>{(menu ?? ['Início', 'Clientes', 'Projetos', 'Financeiro']).map((s) => <span class:list={['tela__item', { atual: s === secao }]}>{s}</span>)}</div>}
+    <div class="tela__corpo">
+      {titulo && <span class="tela__titulo">{titulo}</span>}
+      <Linhas linhas={linhas} vivo={vivo} marcas={marcas} />
+    </div>
+  </div>
+</div>

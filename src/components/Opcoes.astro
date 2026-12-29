@@ -1,0 +1,20 @@
+---
+/** Botões de opção em forma de pílula. As setas do teclado trocam a opção. */
+interface Props { nome: string; legenda: string; opcoes: (string | { valor: string; texto: string })[]; mostrarLegenda?: boolean }
+const { nome, legenda, opcoes, mostrarLegenda = true } = Astro.props;
+const lista = opcoes.map((o) => (typeof o === 'string' ? { valor: o, texto: o } : o));
+---
+<div class="opcoes" role="radiogroup" aria-label={legenda}>
+  {mostrarLegenda && <span class="legenda" aria-hidden="true">{legenda}</span>}
+  {lista.map((o, i) => <label><input type="radio" name={nome} value={o.valor} checked={i === 0} /><span>{o.texto}</span></label>)}
+</div>
+<style>
+  .opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
+  .legenda { flex: 1 1 100%; font-size: var(--texto-xs); font-weight: 600; color: var(--texto-2); }
+  label { position: relative; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: grid; place-items: center; min-height: 44px; padding: 0 var(--espaco-4); border: 1px solid var(--borda-forte); border-radius: 99px; font-size: var(--texto-sm); font-weight: 600; }
+  input:hover + span { background: var(--superficie-3); }
+  input:checked + span { border-color: var(--destaque); background: var(--destaque); color: var(--destaque-texto); }
+  input:focus-visible + span { outline: 2px solid var(--foco); outline-offset: 2px; }
+</style>

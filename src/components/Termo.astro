@@ -1,0 +1,97 @@
+---
+/**
+ * Termo do glossário dentro do texto. Mostra a definição ao passar o mouse ou focar com o teclado.
+ * Uso no MDX: <Termo id="affordance">affordance</Termo>
+ */
+import { getEntry } from 'astro:content';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const c = await getEntry('conceitos', id);
+if (!c) throw new Error(`<Termo id="${id}">: conceito não existe em src/content/conceitos/`);
+const dica = `dica-${id}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<span class="termo">
+  <a href={`/glossario/#${id}`} aria-describedby={dica}><slot /></a>
+  <span class="termo__dica" role="tooltip" id={dica}>
+    <strong>{c.data.titulo}</strong>{c.data.ingles && <em> ({c.data.ingles})</em>}
+    <span>{c.data.resumo}</span>
+  </span>
+</span>
+
+<script>
+  // Mantém a dica dentro da janela quando o termo está perto da borda
+  const ajustar = (ev: Event) => {
+    const dica = (ev.target as Element).closest?.('.termo')?.querySelector<HTMLElement>('.termo__dica');
+    if (!dica) return;
+    dica.style.removeProperty('--dx');
+    const r = dica.getBoundingClientRect();
+    const folga = 12;
+    const dx = r.left < folga ? folga - r.left : Math.min(0, document.documentElement.clientWidth - folga - r.right);
+    if (dx) dica.style.setProperty('--dx', `${dx}px`);
+  };
+  document.addEventListener('mouseover', ajustar);
+  document.addEventListener('focusin', ajustar);
+</script>
+
+<style>
+  .termo {
+    position: relative;
+  }
+  .termo > a {
+    color: inherit;
+    text-decoration: underline dotted var(--destaque);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .termo__dica {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    z-index: 30;
+    width: max-content;
+    max-width: min(320px, 80vw);
+    padding: var(--espaco-3) var(--espaco-4);
+    border: 1px solid var(--borda-forte);
+    border-radius: var(--raio-2);
+    background: var(--superficie-3);
+    box-shadow: var(--sombra);
+    color: var(--texto-2);
+    font-size: var(--texto-xs);
+    line-height: 1.5;
+    transform: translateX(calc(-50% + var(--dx, 0px)));
+    display: none; /* fora do layout: escondida, não pode criar rolagem lateral */
+    pointer-events: none;
+  }
+  .termo__dica strong {
+    color: var(--texto);
+  }
+  .termo__dica em {
+    color: var(--texto-suave);
+  }
+  .termo__dica span {
+    display: block;
+    margin-top: var(--espaco-1);
+  }
+  .termo:hover .termo__dica,
+  .termo:focus-within .termo__dica {
+    display: block;
+  }
+  /* Em tela estreita a dica vira uma faixa no rodapé, para não estourar a largura */
+  @media (max-width: 640px) {
+    .termo__dica,
+    .termo:hover .termo__dica,
+    .termo:focus-within .termo__dica {
+      position: fixed;
+      left: var(--espaco-4);
+      right: var(--espaco-4);
+      bottom: var(--espaco-4);
+      width: auto;
+      max-width: none;
+      transform: none;
+    }
+  }
+</style>

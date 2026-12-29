@@ -1,0 +1,134 @@
+---
+{
+  "modulo": 2,
+  "ordem": 11,
+  "titulo": "Jornada do usuário",
+  "objetivo": "Mapear etapas, dores e oportunidades",
+  "situacao": {
+    "pergunta": "Você quer melhorar o início de um projeto. Onde ele começa: quando o cliente abre o seu sistema?",
+    "resposta": "Muito antes: quando ele percebe que precisa de ajuda, pede indicação, manda um áudio, espera a resposta. A jornada é da pessoa, não do seu produto, e as melhores oportunidades costumam estar fora da tela."
+  },
+  "conceitos": [
+    "jornada-do-usuario",
+    "ponto-de-dor",
+    "service-blueprint"
+  ],
+  "resumo": [
+    "A jornada tem um ator, um objetivo e um cenário específicos.",
+    "Mapeie ações, pensamentos e emoções por etapa, com evidência.",
+    "Termine com oportunidades: sem elas, é só um desenho bonito."
+  ],
+  "revisao": "Qual etapa da jornada do seu público tem a dor mais frequente e cara?",
+  "quiz": [
+    {
+      "pergunta": "O que um mapa de jornada precisa ter primeiro?",
+      "alternativas": [
+        {
+          "texto": "Ator, cenário e objetivo definidos",
+          "correta": true,
+          "explicacao": "Sem isso, o mapa mistura pessoas e situações."
+        },
+        {
+          "texto": "As emoções da pessoa em cada etapa do caminho",
+          "correta": false,
+          "explicacao": "Entram depois, com base no que a pesquisa mostrou."
+        },
+        {
+          "texto": "As telas do seu produto, na ordem em que são usadas",
+          "correta": false,
+          "explicacao": "A jornada é maior que o produto."
+        }
+      ]
+    },
+    {
+      "pergunta": "Sem pesquisa, o mapa é:",
+      "alternativas": [
+        {
+          "texto": "Igualmente válido, se feito por um time experiente",
+          "correta": false,
+          "explicacao": "Retrata o que o time supõe."
+        },
+        {
+          "texto": "Proibido",
+          "correta": false,
+          "explicacao": "Pode ser um ponto de partida honesto."
+        },
+        {
+          "texto": "Uma hipótese que precisa ser marcada e testada",
+          "correta": true,
+          "explicacao": "Pode alinhar o time, desde que não passe por fato."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que o service blueprint acrescenta?",
+      "alternativas": [
+        {
+          "texto": "O preço que cada etapa custa para o cliente",
+          "correta": false,
+          "explicacao": "Custo pode até aparecer, mas não é o foco."
+        },
+        {
+          "texto": "Os bastidores que sustentam cada etapa",
+          "correta": true,
+          "explicacao": "Pessoas, processos e sistemas."
+        },
+        {
+          "texto": "As telas finais, com a identidade visual aplicada",
+          "correta": false,
+          "explicacao": "Não faz parte."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Nielsen Norman Group: Journey Mapping 101",
+      "url": "https://www.nngroup.com/articles/journey-mapping-101/"
+    },
+    {
+      "titulo": "Adaptive Path, Rail Europe Experience Map (2011)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+A <Termo id="jornada-do-usuario">jornada</Termo> mostra o caminho de uma pessoa até um objetivo.
+
+<Jornada titulo={"Jornada de P2 (fictícia)"} passos={[{"etapa": "Pedido", "fala": "Que projeto legal", "emocao": 4}, {"etapa": "Perguntas", "fala": "Entendi", "emocao": 3}, {"etapa": "Preço", "fala": "E se eu cobrar errado?", "emocao": 1}, {"etapa": "Ajustes", "fala": "Isso não estava combinado", "emocao": 2}, {"etapa": "Começo", "fala": "Agora vai", "emocao": 4}]} />
+
+| Linha do mapa | O que entra |
+|---|---|
+| Etapas | As fases, na voz do usuário |
+| Ações | O que faz |
+| Pensamentos | Dúvidas e perguntas |
+| Emoções | Altos e baixos |
+| Oportunidades | O que dá para melhorar |
+
+<Diagrama tipo="fluxo" titulo="Exemplo ilustrativo: começo de projeto" passos={[{ titulo: "Pedido", texto: "Áudio vago" }, { titulo: "Esclarecer", texto: "Idas e vindas" }, { titulo: "Propor", texto: "Dúvida no preço" }, { titulo: "Combinar", texto: "Acordo no chat" }, { titulo: "Começar", texto: "Falta informação" }]} />
+
+Cada <Termo id="ponto-de-dor">ponto de dor</Termo> vira uma oportunidade. Quando o problema está nos bastidores, use um <Termo id="service-blueprint">service blueprint</Termo>.
+
+Quando a dor está nos bastidores, a jornada não basta. O blueprint mostra as camadas:
+
+<EstadosDaTela titulo="Service blueprint (exemplo fictício)" tela="cena" estados={[{"estado": "blueprint", "nome": "Blueprint", "quando": "Leia cada coluna de cima para baixo.", "notas": ["O que a pessoa faz.", "O que ela enxerga do serviço.", "O que acontece por trás. A dor em vermelho não aparece para o cliente, mas atrasa tudo."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** alinha design, produto, suporte e engenharia sobre onde agir.
+
+## Exemplo real
+
+**Rail Europe, 2011.** A consultoria Adaptive Path mapeou a experiência de quem planejava viajar de trem pela Europa, do planejamento ao pós-viagem, em vários canais. O site era só uma parte, e o mapa mostrou onde priorizar.
+
+## Erro comum
+
+<CertoErrado titulo="O que é a jornada" errado="Login, painel, novo cliente, nova proposta, exportar." certo="Recebo o pedido, tento entender, proponho, combino, começo." porque="A primeira é um fluxo de telas do seu sistema. A segunda é a vida da pessoa, onde há problemas que você ainda não viu." />
+
+## Aplicação no Prumo
+
+As [entrevistas-modelo](/desafio/2/#entrevistas-modelo) são fictícias e servem de material de treino.
+
+<FacaAgora id="2.11" tempo="10 min" tarefa="Monte 5 etapas da jornada de P2, marque a emoção de cada uma e circule a pior." dica="Do primeiro contato ao início do trabalho." gabarito="Pedido (animado), perguntas (neutro), preço (inseguro: a pior), ajuste (tenso), começo (aliviado). Oportunidade: registrar o escopo antes de falar em valor." />

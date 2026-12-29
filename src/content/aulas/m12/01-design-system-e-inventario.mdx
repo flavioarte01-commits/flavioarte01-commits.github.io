@@ -1,0 +1,139 @@
+---
+{
+  "modulo": 12,
+  "ordem": 1,
+  "titulo": "Design system e inventário",
+  "objetivo": "Saber quando vale a pena e achar inconsistências",
+  "situacao": {
+    "pergunta": "O Prumo tem 4 tons de laranja, 6 tipos de botão e 3 jeitos de mostrar um erro. Você propõe um design system, e o fundador pergunta: “Para que, se só temos 20 telas?”. O que você responde?",
+    "resposta": "Que talvez ele ainda não precise de um sistema completo, mas já precisa de um inventário e de uma biblioteca básica. Design system grande vale quando há várias pessoas, vários produtos ou muitas telas. Com 20 telas, o primeiro passo é unificar o que existe: um botão, um campo, uma cor de erro."
+  },
+  "conceitos": [
+    "design-system",
+    "inventario-de-interface",
+    "atomic-design"
+  ],
+  "resumo": [
+    "Design system é mais que biblioteca: inclui regras, documentação e processo.",
+    "O inventário mostra as inconsistências e convence o time.",
+    "Comece pequeno e cresça com o produto."
+  ],
+  "revisao": "O que o inventário de interface do Prumo revelaria hoje?",
+  "quiz": [
+    {
+      "pergunta": "O que diferencia um design system de uma biblioteca de componentes?",
+      "alternativas": [
+        {
+          "texto": "Ele é maior: tem centenas de componentes, com todas as variações possíveis",
+          "correta": false,
+          "explicacao": "Tamanho não define."
+        },
+        {
+          "texto": "Ele só existe em código",
+          "correta": false,
+          "explicacao": "Existe em design e em código."
+        },
+        {
+          "texto": "Ele inclui também tokens, documentação e regras de uso e contribuição",
+          "correta": true,
+          "explicacao": "A biblioteca é uma parte do sistema."
+        }
+      ]
+    },
+    {
+      "pergunta": "Para que serve o inventário de interface?",
+      "alternativas": [
+        {
+          "texto": "Criar componentes novos",
+          "correta": false,
+          "explicacao": "Ele parte do que já existe."
+        },
+        {
+          "texto": "Revelar variações e duplicações que já existem",
+          "correta": true,
+          "explicacao": "É a prova visual de que o produto precisa de padrão."
+        },
+        {
+          "texto": "Substituir a pesquisa com usuários",
+          "correta": false,
+          "explicacao": "São coisas diferentes."
+        }
+      ]
+    },
+    {
+      "pergunta": "No Atomic Design, um campo de busca com rótulo, input e botão é:",
+      "alternativas": [
+        {
+          "texto": "Uma molécula",
+          "correta": true,
+          "explicacao": "Junta átomos (rótulo, input, botão) numa unidade simples."
+        },
+        {
+          "texto": "Um átomo",
+          "correta": false,
+          "explicacao": "Átomo é o elemento indivisível, como o botão sozinho."
+        },
+        {
+          "texto": "Uma página",
+          "correta": false,
+          "explicacao": "Página é a tela com conteúdo real."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Brad Frost, Atomic Design (2016)",
+      "url": "https://atomicdesign.bradfrost.com/"
+    },
+    {
+      "titulo": "Brad Frost, Interface Inventory (2013)",
+      "url": "https://bradfrost.com/blog/post/interface-inventory/"
+    },
+    {
+      "titulo": "Alla Kholmatova, Design Systems (Smashing Magazine, 2017)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="design-system">design system</Termo> tem camadas. A biblioteca do Figma é só uma delas:
+
+<Diagrama tipo={"fluxo"} titulo={"Camadas de um design system"} passos={[{"titulo": "Princípios", "texto": "o que o produto prioriza"}, {"titulo": "Tokens", "texto": "cor, espaço, tipo, raio"}, {"titulo": "Componentes", "texto": "botão, campo, card"}, {"titulo": "Padrões", "texto": "formulário, busca, estados vazios"}, {"titulo": "Documentação e processo", "texto": "como usar e como mudar"}]} />
+
+Para começar, faça um <Termo id="inventario-de-interface">inventário de interface</Termo>: capture todas as telas, recorte cada botão, campo, cor e título e agrupe por tipo. As variações saltam aos olhos:
+
+<EstadosDaTela titulo="Um inventário pequeno (exemplo fictício)" tela="inventario" estados={[
+  { estado: "solto", nome: "Recortes", quando: "Pedaços tirados de telas diferentes. Quantos botões “Enviar” existem?", notas: [] },
+  { estado: "agrupado", nome: "Por tipo", quando: "As mesmas peças, agrupadas.", notas: ["Quatro botões para a mesma ação.", "Quatro laranjas quase iguais, que ninguém escolheu.", "Três jeitos de avisar um erro."] },
+  { estado: "unificado", nome: "Unificado", quando: "Uma decisão por tipo. É daqui que nasce o sistema.", notas: ["Um botão, que vira componente.", "Um laranja, que vira token.", "Uma mensagem de erro, com ícone e solução."] }
+]} />
+
+Para organizar o que sobrar, o <Termo id="atomic-design">Atomic Design</Termo>, de Brad Frost, propõe níveis:
+
+<Diagrama tipo={"fluxo"} titulo={"Atomic Design (Brad Frost)"} passos={[{"titulo": "Átomos", "texto": "botão, rótulo, ícone"}, {"titulo": "Moléculas", "texto": "campo com rótulo e erro"}, {"titulo": "Organismos", "texto": "cabeçalho, card de proposta"}, {"titulo": "Templates", "texto": "estrutura da tela"}, {"titulo": "Páginas", "texto": "tela com conteúdo real"}]} />
+
+E nem todo produto precisa de um sistema completo:
+
+<Quadrantes titulo={"Quanto sistema você precisa?"} eixoY={"Pessoas desenhando"} eixoX={"Produtos e telas"} itens={[{"titulo": "Guia de estilo e biblioteca", "texto": "Poucas telas, time grande"}, {"titulo": "Design system completo", "texto": "Muitas telas, vários times", "destaque": true}, {"titulo": "Biblioteca básica", "texto": "Poucas telas, uma pessoa"}, {"titulo": "Biblioteca com tokens", "texto": "Muitas telas, time pequeno"}]} />
+
+<Nota tipo="debate" titulo="Atomic Design é regra?">Não. Muitos times acham a fronteira entre molécula e organismo confusa e usam outros nomes, como “componentes” e “padrões”. O valor do modelo é pensar em partes que se combinam.</Nota>
+
+## Por que importa na prática
+
+- **No dia a dia:** o inventário é um ótimo diagnóstico para vender a um cliente com produto bagunçado.
+- **Em empresa:** designers de design system são uma especialidade comum em empresas grandes, e todo Product Designer trabalha dentro de um.
+
+## Exemplo real
+
+**Airbnb, 2016.** Karri Saarinen, então designer do Airbnb, contou no artigo “Building a Visual Language” que o produto tinha crescido com componentes duplicados e inconsistentes. Um grupo pequeno auditou o que já existia, separou semanas só para isso e criou o Design Language System (DLS), com componentes que funcionavam como peças de um mesmo idioma.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Criar um design system completo, com 60 componentes, antes de ter um produto estável."} certo={"Começar pelo inventário e unificar os componentes que já se repetem."} porque={"Sistema sem uso é documentação morta; ele cresce junto com as telas."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.1"} tempo={"10 min"} tarefa={"Faça um inventário rápido das telas do Prumo que você desenhou: liste quantas variações existem de botões, campos, cores, títulos e mensagens de erro. Diga qual unificaria primeiro e por quê."} dica={"Abra todas as telas lado a lado no Figma e conte por tipo. Comece pelo que mais aparece."} gabarito={"Exemplo de resultado: 6 botões (3 primários com raios diferentes), 4 laranjas, 3 estilos de erro, 7 tamanhos de texto. Unificar primeiro os botões e a cor de erro: aparecem em todas as telas e a inconsistência confunde o que é ação principal e o que é problema."} />

@@ -1,0 +1,152 @@
+---
+{
+  "modulo": 2,
+  "ordem": 9,
+  "titulo": "Personas e mapa de empatia",
+  "objetivo": "Usar com evidência e conhecer as críticas",
+  "situacao": {
+    "pergunta": "Um cliente pede: “faça a persona: Marina, 29 anos, ama café e yoga”. Para que ela serve?",
+    "resposta": "Para quase nada. Café e yoga não mudam nenhuma decisão. Pergunte o que Marina tenta fazer, como faz hoje e onde trava, e de qual pesquisa isso veio."
+  },
+  "conceitos": [
+    "persona",
+    "proto-persona",
+    "mapa-de-empatia"
+  ],
+  "resumo": [
+    "Persona útil descreve objetivos e comportamentos vindos de pesquisa.",
+    "Sem pesquisa, chame de proto-persona e trate como hipótese.",
+    "O mapa de empatia organiza o que se observou; não inventa o que a pessoa sente."
+  ],
+  "revisao": "Que comportamento separa os seus entrevistados em grupos diferentes?",
+  "quiz": [
+    {
+      "pergunta": "O que justifica criar duas personas?",
+      "alternativas": [
+        {
+          "texto": "Objetivos ou comportamentos diferentes que pedem decisões diferentes",
+          "correta": true,
+          "explicacao": "Se o design não muda, é uma persona só."
+        },
+        {
+          "texto": "Idades, cidades e profissões diferentes entre os entrevistados da pesquisa",
+          "correta": false,
+          "explicacao": "Dados demográficos sozinhos podem não mudar o uso."
+        },
+        {
+          "texto": "Uma para cada entrevistado",
+          "correta": false,
+          "explicacao": "Persona é um padrão, não um indivíduo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Uma persona feita em reunião, sem pesquisa, deve ser:",
+      "alternativas": [
+        {
+          "texto": "Tratada como verdade do time",
+          "correta": false,
+          "explicacao": "Cristaliza suposições."
+        },
+        {
+          "texto": "Publicada com foto para dar realismo",
+          "correta": false,
+          "explicacao": "Realismo falso aumenta a confiança indevida."
+        },
+        {
+          "texto": "Marcada como proto-persona e testada",
+          "correta": true,
+          "explicacao": "Serve para expor o que se supõe."
+        }
+      ]
+    },
+    {
+      "pergunta": "No mapa de empatia, “diz” e “faz” divergem. Isso é:",
+      "alternativas": [
+        {
+          "texto": "Erro de anotação a corrigir",
+          "correta": false,
+          "explicacao": "Não apague a contradição."
+        },
+        {
+          "texto": "Uma pista valiosa para investigar",
+          "correta": true,
+          "explicacao": "A tensão costuma virar insight."
+        },
+        {
+          "texto": "Motivo para descartar o participante",
+          "correta": false,
+          "explicacao": "Todos nós divergimos entre fala e ação."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Alan Cooper, The Inmates Are Running the Asylum (1999)"
+    },
+    {
+      "titulo": "Nielsen Norman Group: Empathy Mapping",
+      "url": "https://www.nngroup.com/articles/empathy-mapping/"
+    },
+    {
+      "titulo": "Microsoft Inclusive Design",
+      "url": "https://inclusive.microsoft.design/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Uma <Termo id="persona">persona</Termo> representa um padrão de comportamento, não uma pessoa inventada. O mínimo útil:
+
+<Quadrantes titulo={"Mapa de empatia de P5 (fictício)"} itens={[{"titulo": "Diz", "texto": "“Sou bem organizada.”"}, {"titulo": "Pensa", "texto": "Nada registrado: anote a pergunta “por que parou de atualizar?”"}, {"titulo": "Faz", "texto": "Planilha parada há 5 semanas", "destaque": true}, {"titulo": "Sente", "texto": "Sem evidência: deixe como pergunta"}]} />
+
+- contexto de trabalho;
+- objetivo;
+- o que faz hoje (e com quê);
+- dificuldades;
+- evidência: de quais participantes veio.
+
+Sem pesquisa, é uma <Termo id="proto-persona">proto-persona</Termo>.
+
+O <Termo id="mapa-de-empatia">mapa de empatia</Termo> é um passo intermediário:
+
+| Diz | Pensa |
+|---|---|
+| Frases literais | Preocupações que a pessoa revelou |
+| **Faz** | **Sente** |
+| Ações observadas | Emoções ligadas a um momento |
+
+Preencha um por participante, só com o que há nas anotações.
+
+<Nota tipo="debate" titulo="Persona ainda serve?">
+  <p>Há times que as trocaram por Jobs To Be Done, porque fichas demográficas estimulam estereótipo. Outros as mantêm quando são baseadas em pesquisa e usadas para decidir. Teste prático: se ela não ajudou a dizer “não” a nenhuma ideia, está decorativa.</p>
+</Nota>
+
+Qual das duas ajuda a decidir uma tela?
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "persona-ruim", "rotulo": "Ficha A"}, {"tela": "cena", "estado": "persona-util", "rotulo": "Ficha B"}]} pergunta="Que decisão de design cada ficha permite tomar?" abrir="Já pensei. Ver a análise">
+
+**A Ficha A não permite nenhuma.** Gatos e viagens não mudam a tela. **A Ficha B já desenha metade:** funcionar no celular, com zoom, deixar clara a última versão e caber em dois minutos. E diz de onde veio.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** saber criticar personas pesa tanto quanto saber fazê-las.
+
+## Exemplo real
+
+**Microsoft, Inclusive Design.** O kit propõe um “espectro de personas”: a mesma limitação pode ser permanente (um braço), temporária (braço quebrado) ou situacional (segurando um bebê). Desenha-se para a situação de uso, não para uma biografia.
+
+## Erro comum
+
+<CertoErrado titulo="Persona" errado="Marina, 29, criativa, ama café. Quer mais produtividade." certo="Freelancer solo com 3 a 10 clientes: fecha tudo por mensagem e reconstrói o escopo de memória quando há disputa. (P1, P3, P4)" porque="A segunda indica o que construir e de onde veio. (Exemplo ilustrativo.)" />
+
+## Aplicação no Prumo
+
+As [entrevistas-modelo](/desafio/2/#entrevistas-modelo) são fictícias e servem de material de treino.
+
+<FacaAgora id="2.9" tempo="10 min" tarefa="Escolha um entrevistado-modelo e preencha: diz, faz, pensa, sente. Onde “diz” e “faz” se contradizem?" dica="Comece por P5." gabarito="P5 diz que é organizada, mas a planilha mostrada estava desatualizada havia semanas e o combinado real estava no chat." />

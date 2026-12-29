@@ -1,0 +1,53 @@
+---
+/**
+ * Caixa de destaque. tipo: "dica" | "atencao" | "debate" (opinião ou tema controverso no mercado).
+ * Uso no MDX: <Nota tipo="debate" titulo="...">texto</Nota>
+ */
+import Icone from './Icone.astro';
+
+interface Props {
+  tipo?: 'dica' | 'atencao' | 'debate';
+  titulo?: string;
+}
+const { tipo = 'dica', titulo } = Astro.props;
+const padrao = { dica: 'Dica', atencao: 'Atenção', debate: 'Debate em aberto' }[tipo];
+const icone = ({ dica: 'lampada', atencao: 'alerta', debate: 'balanca' } as const)[tipo];
+---
+
+<aside class={`nota nota--${tipo}`}>
+  <p class="nota__titulo"><Icone nome={icone} tamanho={18} /> {titulo ?? padrao}</p>
+  <div class="nota__corpo"><slot /></div>
+</aside>
+
+<style>
+  .nota {
+    --cor: var(--destaque);
+    --fundo-nota: var(--destaque-fundo);
+    margin: var(--espaco-6) 0;
+    padding: var(--espaco-4) var(--espaco-5);
+    border-radius: var(--raio-2);
+    border: 1px solid color-mix(in srgb, var(--cor) 30%, transparent);
+    background: var(--fundo-nota);
+    font-size: var(--texto-sm);
+  }
+  .nota--atencao {
+    --cor: var(--alerta);
+    --fundo-nota: var(--alerta-fundo);
+  }
+  .nota--debate {
+    --cor: var(--alerta);
+    --fundo-nota: transparent;
+    border-style: dashed;
+  }
+  .nota__titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-2);
+    color: var(--cor);
+    font-weight: 700;
+  }
+  .nota__corpo > :global(* + *) {
+    margin-top: var(--espaco-2);
+  }
+</style>

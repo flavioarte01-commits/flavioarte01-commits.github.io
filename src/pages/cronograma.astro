@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import { carregar, paraCliente } from '../lib/dados';
+import { montarSemanas } from '../lib/cronograma';
+
+const dados = await carregar();
+const minutos = dados.aulas.map((a) => a.minutos ?? 0);
+const mediaAula = Math.round(minutos.reduce((t, m) => t + m, 0) / minutos.length);
+const horasSemana = Math.round(((mediaAula * 3 + 20 * 3 + 5 * 7) / 60) * 2) / 2;
+const horas = String(horasSemana).replace('.', ',');
+const nomes = Object.fromEntries(dados.modulos.map((m) => [m.numero, m.nome]));
+---
+
+<Base titulo="Cronograma" dados={paraCliente(dados)}>
+  <div class="pagina">
+    <header>
+      <h1>Cronograma</h1>
+      <p class="suave intro" id="resumo">{dados.semanas.length} semanas, de sábado a sexta.</p>
+    </header>
+
+    <section class="rotina cartao" aria-labelledby="rotina-t">
+      <h2 id="rotina-t">Rotina da semana</h2>
+      <p class="suave" data-ritmo="3">Cerca de {horas} h por semana.</p>
+      <div data-ritmo="3">
+      <ul>
+        <li><strong>Sábado, segunda e quarta:</strong> uma aula (~{mediaAula} min, com o Faça agora e o quiz)</li>
+        <li><strong>Domingo, terça e quinta:</strong> prática no desafio do módulo (~20 min)</li>
+        <li><strong>Sexta:</strong> folga, ou dia de recuperar se estiver atrasado</li>
+        <li><strong>Todo dia:</strong> flashcards (~5 min)</li>
+      </ul>
+      </div>
+      {[5, 6].map((r) => (
+        <div data-ritmo={r} hidden>
+          <ul>
+            <li><strong>{r === 5 ? 'Sábado a quarta' : 'Sábado a quinta'}:</strong> uma aula por dia, e ~20 min de desafio quando sobrar</li>
+            <li><strong>{r === 5 ? 'Quinta' : 'Sexta'}:</strong> {r === 5 ? 'só o desafio do módulo; sexta é folga' : 'folga'}</li>
+            <li><strong>Todo dia:</strong> flashcards (~5 min)</li>
+          </ul>
+        </div>
+      ))}
+      <p class="suave">Mude o ritmo em <a href="/ajustes/">Ajustes</a>.</p>
+    </section>
+
+    {[3, 5, 6].map((r) => (
+    <div class="tabela-rolagem" data-ritmo={r} hidden={r !== 3} tabindex="0" aria-label="Tabela do cronograma">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Semana</th>
+            <th scope="col">Datas</th>
+            <th scope="col">Módulo</th>
+            <th scope="col">Conteúdo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            montarSemanas(r).map((s) => (
+              <tr data-semana={s.numero} class:list={{ pratica: s.tipo === 'pratica' }}>
+                <td class="num">{s.numero}</td>
+                <td class="datas" data-datas />
+                <td>
+                  {s.modulo} · {nomes[s.modulo]}
+                </td>
+                <td>
+                  {s.tipo === 'pratica' ? (
+                    <strong>{s.titulo}</strong>
+                  ) : (
+                    s.aulas.map((id) => {
+                      const a = dados.aulas.find((x) => x.id === id)!;
+                      return (
+                        <span class="aula" data-aula-id={id}>
+                          {a.url ? <a href={a.url}>{id} {a.titulo}</a> : `${id} ${a.titulo}`}
+                        </span>
+                      );
+                    })
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    ))}
+  </div>
+</Base>
+
+<script>
+  import { lerDados, pintarStatus, situacao } from '../lib/cliente';
+  import { ler } from '../lib/estado';
+  import { curta, somarDias } from '../lib/datas';
+  import { inicioDaSemana } from '../lib/cronograma';
+
+  const d = lerDados();
+  const pintar = () => {
+    const e = ler();
+    const s = situacao(d, e);
+    const r = e.ritmo ?? 3;
+    document.querySelectorAll<HTMLElement>('[data-ritmo]').forEach((x) => (x.hidden = Number(x.dataset.ritmo) !== r));
+    document.querySelectorAll<HTMLElement>(`[data-ritmo="${r}"] tr[data-semana]`).forEach((tr) => {
+      const n = Number(tr.dataset.semana);
+      const ini = inicioDaSemana(s.inicio, n);
+      tr.querySelector('[data-datas]')!.textContent = `${curta(ini)} a ${curta(somarDias(ini, 6))}`;
+      tr.classList.toggle('atual', n === s.atual);
+      if (n === s.atual) tr.setAttribute('aria-current', 'date');
+      else tr.removeAttribute('aria-current');
+    });
+    const fim = inicioDaSemana(s.inicio, s.semanas.length);
+    document.getElementById('resumo')!.textContent =
+      `${s.semanas.length} semanas, de ${curta(s.inicio)}/${s.inicio.slice(0, 4)} a ${curta(somarDias(fim, 6))}/${somarDias(fim, 6).slice(0, 4)}.` +
+      (e.inicio ? ' Datas replanejadas pelo seu ritmo.' : '');
+    pintarStatus(d, e);
+    document.querySelector(`[data-ritmo="${r}"] tr.atual`)?.scrollIntoView({ block: 'center' });
+  };
+  pintar();
+  window.addEventListener('estado-mudou', pintar);
+</script>
+
+<style>
+  .pagina {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .intro {
+    margin-top: var(--espaco-2);
+  }
+  .rotina {
+    margin: var(--espaco-6) 0;
+  }
+  .rotina h2 {
+    font-size: var(--texto-md);
+    margin-bottom: var(--espaco-3);
+  }
+  .rotina ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--espaco-1);
+    font-size: var(--texto-sm);
+  }
+  .tabela-rolagem {
+    position: relative;
+    contain: inline-size;
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-2);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-sm);
+  }
+  th,
+  td {
+    padding: var(--espaco-3);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--borda);
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: var(--superficie-2);
+    color: var(--texto-suave);
+    font-size: var(--texto-xs);
+    font-weight: 600;
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .datas {
+    white-space: nowrap;
+    color: var(--texto-suave);
+  }
+  .pratica td {
+    background: var(--alerta-fundo);
+  }
+  .atual td {
+    background: var(--destaque-fundo);
+  }
+  .atual .num::after {
+    content: ' ← agora';
+    color: var(--destaque);
+    font-weight: 600;
+  }
+  .aula {
+    display: block;
+  }
+  .aula + .aula {
+    margin-top: 2px;
+  }
+  .aula[data-estado='concluida'],
+  .aula[data-estado='concluida'] a {
+    color: var(--texto-suave);
+    text-decoration: line-through;
+  }
+  .aula[data-estado='concluida']::before {
+    content: '✓ ';
+    color: var(--sucesso);
+  }
+</style>

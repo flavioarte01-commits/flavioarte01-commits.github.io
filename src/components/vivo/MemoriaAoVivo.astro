@@ -1,0 +1,45 @@
+---
+/** Agrupar ajuda a lembrar (6.6). */
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+---
+<Experimento titulo="guarde 10 números em 4 segundos" id="memoria">
+  <Opcoes nome="me" legenda="Como o número aparece" opcoes={[{ valor: 'junto', texto: 'Tudo junto' }, { valor: 'blocos', texto: 'Em blocos' }]} />
+  <p class="num" data-num aria-live="off">··········</p>
+  <div class="linha"><button type="button" class="botao botao--primario" data-ir>Mostrar número</button>
+    <label>O que você lembra<input class="campo" type="text" inputmode="numeric" autocomplete="off" maxlength="14" disabled /></label>
+    <button type="button" class="botao" data-ok disabled>Conferir</button></div>
+  <p class="exp__nota" role="status" data-nota>Faça uma vez de cada jeito.</p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  montar('memoria', (c, q, valor) => {
+    const campo = q<HTMLInputElement>('.campo'); const ok = q<HTMLButtonElement>('[data-ok]'); const ir = q<HTMLButtonElement>('[data-ir]');
+    let num = '', relogio = 0;
+    const res: Record<string, number> = {};
+    const zerar = () => { clearTimeout(relogio); q('[data-num]').textContent = '··········'; campo.disabled = ok.disabled = true; ir.disabled = false; campo.value = ''; };
+    ir.addEventListener('click', () => {
+      zerar(); ir.disabled = true;
+      num = Array.from({ length: 10 }, () => Math.floor(Math.random() * 10)).join('');
+      q('[data-num]').textContent = valor('me') === 'junto' ? num : `${num.slice(0, 3)} ${num.slice(3, 6)} ${num.slice(6)}`;
+      relogio = window.setTimeout(() => { q('[data-num]').textContent = '··········'; campo.disabled = ok.disabled = false; ir.disabled = false; campo.focus(); }, 4000);
+    });
+    const conferir = () => {
+      if (ok.disabled) return;
+      const dito = campo.value.replace(/\D/g, '');
+      const certos = [...num].filter((d, i) => dito[i] === d).length;
+      res[valor('me')] = certos;
+      zerar();
+      q('[data-nota]').textContent = `Era ${num}. ${'junto' in res ? `Junto: ${res.junto} de 10. ` : ''}${'blocos' in res ? `Em blocos: ${res.blocos} de 10. ` : ''}${Object.keys(res).length < 2 ? 'Agora tente do outro jeito.' : 'Uma rodada varia; repita se quiser. Nos dois casos eram 10 números: mudou só o agrupamento.'}`;
+    };
+    ok.addEventListener('click', conferir);
+    campo.addEventListener('keydown', (e) => { if (e.key === 'Enter') conferir(); });
+    c.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).type === 'radio') zerar(); });
+  });
+</script>
+<style>
+  .num { font-size: var(--texto-2xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .linha { display: flex; flex-wrap: wrap; align-items: end; gap: var(--espaco-3); }
+  label { display: grid; gap: 4px; flex: 1 1 170px; font-size: var(--texto-xs); }
+  .campo { min-height: 44px; }
+</style>

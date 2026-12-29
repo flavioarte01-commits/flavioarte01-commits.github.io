@@ -1,0 +1,148 @@
+---
+{
+  "modulo": 15,
+  "ordem": 3,
+  "titulo": "Entrevistas e whiteboard",
+  "objetivo": "Responder e resolver ao vivo",
+  "situacao": {
+    "pergunta": "Numa entrevista, pedem: “Conte de uma vez em que você discordou de um cliente”. Você responde com uma opinião geral: “Eu sempre procuro ouvir”. O entrevistador parece insatisfeito. Por quê?",
+    "resposta": "Porque a pergunta é comportamental: pede um caso real e específico. A resposta precisa seguir o STAR: a situação, a tarefa, o que você fez e o resultado. Opinião genérica não mostra comportamento."
+  },
+  "conceitos": [
+    "pergunta-comportamental",
+    "metodo-star",
+    "desafio-de-whiteboard",
+    "critica-de-produto"
+  ],
+  "resumo": [
+    "Perguntas comportamentais pedem casos reais: responda com STAR.",
+    "No whiteboard, o raciocínio vale mais que o desenho final.",
+    "Na crítica de produto, comece por para quem e para que serve."
+  ],
+  "revisao": "Qual caso real seu responderia a “conte de um projeto que deu errado”?",
+  "quiz": [
+    {
+      "pergunta": "O que significa o A do método STAR?",
+      "alternativas": [
+        {
+          "texto": "Ação: o que você fez",
+          "correta": true,
+          "explicacao": "Na primeira pessoa, com detalhes."
+        },
+        {
+          "texto": "Aprendizado",
+          "correta": false,
+          "explicacao": "O aprendizado pode entrar no fim, mas o A é ação."
+        },
+        {
+          "texto": "Análise",
+          "correta": false,
+          "explicacao": "Não é essa a sigla."
+        }
+      ]
+    },
+    {
+      "pergunta": "Num desafio de whiteboard, o que fazer primeiro?",
+      "alternativas": [
+        {
+          "texto": "Desenhar a tela final, para mostrar domínio do Figma e de layout",
+          "correta": false,
+          "explicacao": "Pula o raciocínio, que é o que está sendo avaliado."
+        },
+        {
+          "texto": "Escolher as cores",
+          "correta": false,
+          "explicacao": "É o último detalhe."
+        },
+        {
+          "texto": "Fazer perguntas para entender usuário, objetivo e restrições",
+          "correta": true,
+          "explicacao": "Mostra que você não sai desenhando sem entender."
+        }
+      ]
+    },
+    {
+      "pergunta": "Numa crítica de produto, por onde começar?",
+      "alternativas": [
+        {
+          "texto": "Pelo que você não gosta no visual",
+          "correta": false,
+          "explicacao": "Gosto não é critério."
+        },
+        {
+          "texto": "Por para quem é o produto e que tarefa ele atende",
+          "correta": true,
+          "explicacao": "Sem isso, a crítica vira gosto pessoal."
+        },
+        {
+          "texto": "Pela tecnologia usada",
+          "correta": false,
+          "explicacao": "Raramente é o foco."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que a resposta “eu sempre procuro ouvir” é fraca?",
+      "alternativas": [
+        {
+          "texto": "Porque é genérica e não mostra um comportamento real",
+          "correta": true,
+          "explicacao": "O entrevistador quer evidência, não intenção."
+        },
+        {
+          "texto": "Porque fala de ouvir, e não de liderar",
+          "correta": false,
+          "explicacao": "Ouvir é uma boa resposta; falta o caso."
+        },
+        {
+          "texto": "Porque passa a impressão de falta de opinião própria",
+          "correta": false,
+          "explicacao": "Pode até passar, mas a falha principal é não contar um caso."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google re:Work, Guide: Use structured interviewing"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Entrevistas de design costumam ter quatro tipos de etapa:
+
+<Quadro titulo={"Etapas comuns da entrevista"} colunas={[{"titulo": "Comportamental", "notas": ["casos do passado", "método STAR"]}, {"titulo": "Portfólio", "notas": ["1 ou 2 casos ao vivo", "aula 15.4"]}, {"titulo": "Whiteboard", "notas": ["problema novo, ao vivo", "raciocínio"]}, {"titulo": "Crítica de produto", "notas": ["analisar um app", "critério, não gosto"]}]} />
+
+Para a <Termo id="pergunta-comportamental">pergunta comportamental</Termo>, use o <Termo id="metodo-star">método STAR</Termo>:
+
+<Formula titulo={"Resposta STAR"} pecas={[{"rotulo": "Situação", "texto": "o contexto em uma frase"}, {"rotulo": "Tarefa", "texto": "o que estava em jogo"}, {"rotulo": "Ação", "texto": "o que você fez (na primeira pessoa)"}, {"rotulo": "Resultado", "texto": "o que aconteceu e o que aprendeu"}]} />
+
+No <Termo id="desafio-de-whiteboard">desafio de whiteboard</Termo>, mostre o caminho:
+
+<Diagrama tipo={"fluxo"} titulo={"Whiteboard em 45 minutos"} passos={[{"titulo": "Perguntar", "texto": "usuário, objetivo, restrições (5 min)"}, {"titulo": "Focar", "texto": "um usuário e uma tarefa (5 min)"}, {"titulo": "Explorar", "texto": "2 ou 3 alternativas (10 min)"}, {"titulo": "Escolher e desenhar", "texto": "o fluxo principal (15 min)"}, {"titulo": "Fechar", "texto": "trade-offs e como mediria (10 min)"}]} />
+
+Na <Termo id="critica-de-produto">crítica de produto</Termo>: para quem é, qual tarefa atende, o que funciona, o que não funciona e o que você mudaria primeiro, e por quê.
+
+O primeiro minuto do whiteboard:
+
+<EscolhaAFala id="whiteboard" titulo="qual é a sua primeira frase?" situacao="Entrevista-modelo (fictícia), quadro em branco." fala="“Desenhe um app para as pessoas lerem mais.”" opcoes={[{"t": "“Certo. Vou começar pela tela inicial, com os livros.”", "r": "(silêncio, e uma anotação)", "n": "Desenhou antes de entender. O entrevistador avalia o raciocínio, e ele não apareceu.", "boa": false}, {"t": "“Quem são essas pessoas, e o que as impede de ler hoje?”", "r": "“Boa pergunta. Digamos que compram livros e não terminam.”", "n": "Agora há um usuário e um problema. O resto dos 45 minutos ficou mais fácil.", "boa": true}, {"t": "“Já fiz algo parecido, posso mostrar?”", "r": "“Hoje eu queria ver você pensando.”", "n": "Portfólio tem outra etapa. Aqui, o que conta é o caminho ao vivo.", "boa": false}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** clientes também fazem perguntas comportamentais (“já fez algo parecido?”); um caso em STAR convence mais que uma lista de serviços.
+- **Em empresa:** processos estruturados avaliam todos com as mesmas perguntas; preparar casos antes faz diferença.
+
+## Exemplo real
+
+**Entrevista estruturada no Google.** O guia re:Work, do Google, recomenda entrevistas estruturadas, com as mesmas perguntas para todos os candidatos e critérios de avaliação definidos antes, incluindo perguntas comportamentais (“conte de uma vez em que…”). O argumento é que elas predizem melhor o desempenho e reduzem vieses do entrevistador.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Responder pergunta comportamental com opinião geral (“eu sempre…”)."} certo={"Responder com um caso real em STAR, na primeira pessoa."} porque={"O entrevistador avalia o que você fez, não o que você acredita que faria."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"15.3"} tempo={"10 min"} tarefa={"Prepare 3 respostas STAR para perguntas comuns: “um conflito com cliente ou colega”, “um projeto que deu errado” e “uma decisão que você defendeu com dados”. Depois, peça ao Claude que faça o papel de entrevistador e avalie as respostas."} dica={"Use casos reais da sua carreira em direção de arte; o método é o mesmo. Na ação, use “eu”, não “nós”."} gabarito={"Confira cada resposta: a situação cabe em uma frase? A ação diz o que você fez, com detalhes? O resultado diz o que mudou, sem número inventado? Há um aprendizado no fim? Resposta boa dura de 1 a 2 minutos falada."} />

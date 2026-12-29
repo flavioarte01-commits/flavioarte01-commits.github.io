@@ -1,0 +1,37 @@
+---
+/** Troca de modo: os semânticos mudam de alvo e a tela acompanha (7.5). */
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+import TelaPrumo from '../TelaPrumo.astro';
+const tokens = [
+  ['cor-fundo', 'cinza-900', '#121212', 'cinza-50', '#fafafa'],
+  ['cor-superficie', 'cinza-800', '#1e1e1e', 'branco', '#ffffff'],
+  ['cor-texto-principal', 'cinza-50', '#fafafa', 'cinza-900', '#121212'],
+  ['cor-acao-principal', 'laranja-300', '#fdba74', 'laranja-600', '#c2410c'],
+];
+---
+<Experimento titulo="troque o modo do frame" id="modo">
+  <Opcoes nome="modo" legenda="Modo" opcoes={[{ valor: 'escuro', texto: 'Escuro' }, { valor: 'claro', texto: 'Claro' }]} />
+  <ul>
+    {tokens.map(([n, pe, he, pc, hc]) => <li><code>{n}</code><span class="alvo"><span data-so="escuro">→ <i style={`background:${he}`}></i>{pe}</span><span data-so="claro" hidden>→ <i style={`background:${hc}`}></i>{pc}</span></span></li>)}
+  </ul>
+  <TelaPrumo tela="propostas" estado="ideal" />
+  <p class="exp__nota">Os nomes à esquerda não mudam, e a tela só conhece esses nomes. O que troca é o valor para onde cada um aponta.</p>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp=modo]').forEach((c) => {
+    const pintar = () => {
+      const modo = c.querySelector<HTMLInputElement>('input:checked')!.value;
+      c.querySelector<HTMLElement>('.tela')!.dataset.prumo = modo;
+      c.querySelectorAll<HTMLElement>('[data-so]').forEach((e) => (e.hidden = e.dataset.so !== modo));
+    };
+    c.addEventListener('change', pintar);
+    pintar();
+  });
+</script>
+<style>
+  ul { display: grid; gap: var(--espaco-2); margin: 0; padding: 0 !important; list-style: none; font-size: var(--texto-sm); }
+  li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: var(--espaco-2); margin: 0 !important; }
+  code { justify-self: start; overflow-wrap: anywhere; }
+  i { display: inline-block; width: 16px; height: 16px; margin-right: 6px; border: 1px solid var(--texto-suave); border-radius: 4px; vertical-align: -3px; }
+</style>

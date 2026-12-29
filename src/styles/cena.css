@@ -1,0 +1,58 @@
+/* Partes das cenas (src/data/cenas.ts). Cores vêm dos tokens de prumo.css. */
+.ln { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.pilha { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px; }
+.cols--fixas { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
+.p { min-width: 0; overflow-wrap: anywhere; }
+.p-espaco { flex: 1; }
+.p-titulo { font-size: 1.0625rem; font-weight: 700; }
+.p-grande { font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.p-forte { font-weight: 700; }
+.p-suave { color: var(--cor-texto-secundario); }
+.p-mini { font-size: 0.6875rem; color: var(--cor-texto-secundario); }
+.p-botao, .p-neutro, .p-perigo { padding: 7px 12px; border: 1px solid transparent; border-radius: 6px; font-weight: 600; }
+.p-botao { background: var(--cor-acao-principal); color: var(--cor-texto-na-acao); }
+.p-neutro { border-color: var(--cor-barra); }
+.p-perigo { background: var(--cor-perigo); color: var(--cor-texto-na-acao); }
+.p-link { color: var(--cor-acao-principal); text-decoration: underline; }
+.p-campo { flex: 1 1 100%; padding: 8px 10px; border: 1px solid var(--cor-barra); border-radius: 6px; background: var(--cor-superficie); text-align: left; }
+.p-chip, .p-chipon { padding: 3px 10px; border: 1px solid var(--cor-barra); border-radius: 99px; font-size: 0.75rem; }
+.p-chipon { border-color: var(--cor-acao-principal); background: color-mix(in srgb, var(--cor-acao-principal) 14%, transparent); font-weight: 600; }
+.p-ok { color: var(--cor-sucesso); font-weight: 600; }
+.p-alerta { color: var(--cor-alerta); font-weight: 600; }
+.p-mal { color: var(--cor-perigo); font-weight: 600; }
+.p-eu, .p-ia { max-width: 92%; padding: 8px 12px; border-radius: 12px; }
+.p-eu { margin-left: auto; background: color-mix(in srgb, var(--cor-acao-principal) 18%, transparent); }
+.p-ia { border: 1px solid var(--cor-borda); background: var(--cor-superficie); }
+.p-imagem { display: grid; place-items: center; flex: 1 1 100%; min-height: 62px; border-radius: 6px; background: var(--cor-esqueleto); color: var(--cor-texto-principal); font-size: 0.75rem; }
+.p-bloco { padding: 6px 8px; border-radius: 4px; background: color-mix(in srgb, var(--cor-acao-principal) 24%, var(--cor-superficie)); font-size: 0.75rem; }
+.p-bloco2 { padding: 6px 8px; border-radius: 4px; background: var(--cor-esqueleto); font-size: 0.75rem; }
+.p-riscado { padding: 0 6px; border-radius: 3px; background: var(--cor-texto-principal); color: var(--cor-fundo); }
+.p-citado { border-left: 3px solid var(--cor-acao-principal); padding-left: 10px; }
+.p-mini.p, .p-apagado { font-size: 0.6875rem; }
+.f-papel .tela__corpo, .f-slide .tela__corpo { padding: var(--espaco-5); }
+.f-papel, .f-slide { background: #fff; }
+.f-slide { min-height: 190px; }
+.f-slide .tela__corpo { justify-content: center; }
+.f-celular { width: 100%; max-width: 250px; min-height: 380px; margin-inline: auto; border-width: 3px; border-radius: 22px; }
+.f-celular .p-fim { margin-top: auto; }
+/* Versão que o aluno clica */
+button.p { min-height: 32px; margin: 0; border: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.p-titulo { font-size: 1.0625rem; font-weight: 700; }
+button.p-forte { font-weight: 700; }
+button.p-suave { color: var(--cor-texto-secundario); }
+button.p-link { color: var(--cor-acao-principal); }
+button.p-campo { border-color: var(--cor-barra); background: var(--cor-superficie); }
+button.p-botao { background: var(--cor-acao-principal); color: var(--cor-texto-na-acao); font-weight: 600; }
+button.p-perigo { background: var(--cor-perigo); color: var(--cor-texto-na-acao); font-weight: 600; }
+button.p-neutro { border-color: var(--cor-barra); font-weight: 600; }
+button.p-ok { color: var(--cor-sucesso); font-weight: 600; }
+button.p-mal { color: var(--cor-perigo); font-weight: 600; }
+button.p-imagem { background: var(--cor-esqueleto); }
+button.p:hover { outline: 1px dashed var(--destaque); outline-offset: 2px; }
+button.p:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+button.p.achada { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.cols--fixas .p-bloco, .cols--fixas .p-bloco2 { flex: 1; }
+.cols--fixas .p-mal { flex: 1; padding: 6px 8px; border: 1px solid var(--cor-perigo); border-radius: 4px; font-size: 0.75rem; }
+.f-app { min-height: 230px; }
+.p-medida { flex: none; height: 12px; border-radius: 3px; background: var(--cor-acao-principal); }

@@ -1,0 +1,122 @@
+---
+{
+  "modulo": 7,
+  "ordem": 7,
+  "titulo": "Protótipo para teste",
+  "objetivo": "Preparar só o necessário para a tarefa",
+  "situacao": {
+    "pergunta": "No Módulo 8 você vai avaliar o fluxo de proposta. Precisa prototipar o produto inteiro?",
+    "resposta": "Não. Só o caminho das tarefas da avaliação, com conteúdo realista. O resto pode ficar parado, com um aviso. Protótipo de teste é recortado pela tarefa."
+  },
+  "conceitos": [
+    "prototipo-de-teste"
+  ],
+  "resumo": [
+    "Comece pelas tarefas; prototipe só os caminhos delas.",
+    "Conteúdo realista e estados dentro da tarefa.",
+    "Fora do escopo, um aviso, nunca um clique morto."
+  ],
+  "revisao": "Quais telas entram no protótipo de avaliação da proposta?",
+  "quiz": [
+    {
+      "pergunta": "O que entra num protótipo de teste?",
+      "alternativas": [
+        {
+          "texto": "Todas as telas do produto, para a pessoa explorar à vontade",
+          "correta": false,
+          "explicacao": "Gasta tempo fora da pergunta."
+        },
+        {
+          "texto": "Só a tela inicial",
+          "correta": false,
+          "explicacao": "Não dá para percorrer a tarefa."
+        },
+        {
+          "texto": "Os caminhos das tarefas, com conteúdo realista",
+          "correta": true,
+          "explicacao": "O resto não gera aprendizado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Clicam numa tela fora do escopo. O melhor é:",
+      "alternativas": [
+        {
+          "texto": "Não acontecer nada, para a pessoa perceber sozinha e voltar",
+          "correta": false,
+          "explicacao": "Parece defeito."
+        },
+        {
+          "texto": "Mostrar um aviso de que está fora deste teste",
+          "correta": true,
+          "explicacao": "Evita confusão."
+        },
+        {
+          "texto": "Prototipar a tela na hora",
+          "correta": false,
+          "explicacao": "Desvia do plano."
+        }
+      ]
+    },
+    {
+      "pergunta": "“Qualidade Cachinhos Dourados” significa:",
+      "alternativas": [
+        {
+          "texto": "Real o bastante para gerar reação verdadeira, sem excesso",
+          "correta": true,
+          "explicacao": "Nem pouco, nem demais."
+        },
+        {
+          "texto": "Fidelidade máxima em todas as telas, para ninguém notar que é um protótipo",
+          "correta": false,
+          "explicacao": "Excesso de trabalho."
+        },
+        {
+          "texto": "Baixa fidelidade sempre",
+          "correta": false,
+          "explicacao": "Pode não gerar reação real."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Jake Knapp, John Zeratsky e Braden Kowitz, Sprint (2016)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="prototipo-de-teste">protótipo de teste</Termo> começa pelas tarefas, não pelas telas:
+
+<Diagrama tipo={"fluxo"} titulo={"Do roteiro ao protótipo"} passos={[{"titulo": "Tarefas", "texto": "Escreva de 3 a 5"}, {"titulo": "Caminhos", "texto": "Marque as telas de cada uma"}, {"titulo": "Fidelidade", "texto": "Só o que a tarefa exige"}, {"titulo": "Becos", "texto": "Telas fora avisam"}, {"titulo": "Ensaio", "texto": "Percorra você mesmo"}]} />
+
+<Quadro titulo={"Antes de avaliar"} colunas={[{"titulo": "Conteúdo", "notas": ["Dados realistas", "Nada de Lorem ipsum"]}, {"titulo": "Navegação", "notas": ["Ponto de início definido", "Voltar funciona"]}, {"titulo": "Estados", "notas": ["Carregando e erro dentro da tarefa"]}, {"titulo": "Becos", "notas": ["Aviso “fora deste teste”"]}]} />
+
+Veja o recorte para uma tarefa: “A Padaria Aurora atrasou um pagamento. Mande um lembrete.”
+
+<EstadosDaTela titulo="O que entra no protótipo (exemplo fictício)" tela="mapa" estados={[
+  { estado: "tudo", nome: "Tudo", quando: "Oito telas em alta fidelidade. Parece completo.", notas: ["Três destas telas não fazem parte da tarefa. É trabalho que o teste não usa."] },
+  { estado: "caminho", nome: "Só o caminho", quando: "Cinco telas bastam para a tarefa.", notas: ["Do início ao fim, na ordem em que a pessoa passa."] },
+  { estado: "becos", nome: "Com becos avisados", quando: "Alguém pode clicar fora do caminho. Prepare isso.", notas: ["Uma tela parada, com aviso e volta. Ninguém acha que o produto quebrou."] }
+]} />
+
+A mesma <Termo id="fidelidade">fidelidade</Termo> não precisa valer para tudo: o caminho da tarefa pode estar em alta, o resto em tela parada.
+
+## Por que importa na prática
+
+- **Em empresa:** protótipo de teste tem prazo curto; saber cortar é o que permite testar toda semana.
+
+## Exemplo real
+
+**Qualidade Cachinhos Dourados (Sprint).** No Design Sprint, o protótipo é feito em um dia. Jake Knapp chama o nível certo de “qualidade Cachinhos Dourados”: real o suficiente para a pessoa reagir de verdade, sem ir além do que o teste precisa. Uma fachada, não um prédio.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Prototipar todas as telas e interações antes de avaliar."} certo={"Prototipar só os caminhos das tarefas, com conteúdo realista, e marcar o resto como fora do teste."} porque={"Tempo gasto fora da tarefa não gera aprendizado."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.7"} tempo={"10 min"} tarefa={"Escreva 3 tarefas para a avaliação do gerador de propostas e liste as telas e estados que cada uma exige. Marque o que pode ficar parado."} dica={"Escreva a tarefa como situação, como no tree testing (aula 5.3)."} gabarito={"1) “Um cliente novo mandou um e-mail pedindo identidade visual. Crie a proposta.” Telas: lista, nova proposta, carregando, revisão. 2) “O assistente errou o prazo. Corrija só essa parte.” Telas: revisão com edição por seção. 3) “Envie a proposta e veja onde ela foi parar.” Telas: confirmação e projeto. Parado, com aviso: Financeiro, Ajustes e Clientes."} />

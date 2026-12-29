@@ -1,0 +1,140 @@
+---
+modulo: 1
+ordem: 4
+titulo: "Produto digital e MVP"
+objetivo: "Entender discovery, delivery, os quatro riscos de produto e o que é (e não é) um MVP"
+situacao:
+  pergunta: "Seu plano de MVP do Prumo tem lista de clientes, gerador de propostas, três assistentes de IA, dashboard, cobrança automática e integração com bancos. Isso é um MVP?"
+  resposta: "Provavelmente não. É uma primeira versão com cinco apostas ao mesmo tempo. Se ninguém usar, você não vai saber qual aposta falhou. Um MVP testa a aposta mais arriscada com o menor esforço possível. Talvez seja só o gerador de propostas, feito à mão com o Claude, nos próximos projetos de alguns freelancers, durante duas semanas."
+conceitos: [discovery, delivery, riscos-de-produto, mvp, wizard-of-oz, concierge-mvp]
+resumo:
+  - "Discovery decide o que vale construir; delivery constrói com qualidade. Em times maduros, os dois andam em paralelo."
+  - "Todo produto enfrenta quatro riscos: valor, usabilidade, viabilidade técnica e viabilidade de negócio. Ataque primeiro o maior."
+  - "MVP é um experimento para aprender, não uma versão 1 pela metade. Wizard of Oz e concierge testam valor antes de qualquer código."
+revisao: "Qual dos quatro riscos é o maior no gerador de propostas do Prumo, e qual MVP o testaria em menos de uma semana?"
+quiz:
+  - pergunta: "Qual é a diferença entre discovery e delivery?"
+    alternativas:
+      - texto: "Discovery é a fase de design, feita antes; delivery é a fase de programação, que começa quando o design termina."
+        explicacao: "Os dois envolvem o time todo. Designers participam do delivery, e engenheiros, do discovery."
+      - texto: "Discovery descobre o que vale construir; delivery constrói e lança com qualidade o que foi validado."
+        correta: true
+        explicacao: "São perguntas diferentes: “devemos construir isso?” e “como construir bem?”. Em times maduros, correm em paralelo (dual-track)."
+      - texto: "Discovery acontece só uma vez, no início do projeto."
+        explicacao: "Em produto, o discovery é contínuo: sempre há novas perguntas sobre o que construir a seguir."
+  - pergunta: "“Os freelancers conseguem entender a tela de revisão da proposta sem ajuda?” Esta pergunta trata de qual risco?"
+    alternativas:
+      - texto: "Valor"
+        explicacao: "Valor seria “eles querem uma proposta gerada?”. Aqui a pergunta é se conseguem usar."
+      - texto: "Usabilidade"
+        correta: true
+        explicacao: "É sobre conseguir usar: entender, encontrar e concluir a tarefa. Testes de usabilidade (Módulo 8) atacam esse risco."
+      - texto: "Viabilidade técnica"
+        explicacao: "Seria “conseguimos fazer a IA gerar propostas boas de forma confiável?”."
+      - texto: "Viabilidade de negócio"
+        explicacao: "Seria “o custo de IA por proposta cabe no preço da assinatura?” ou “isso combina com o modelo de negócio?”."
+  - pergunta: "No sentido original de Eric Ries, o que é um MVP?"
+    alternativas:
+      - texto: "A primeira versão do produto, com menos funcionalidades e acabamento simples."
+        explicacao: "É o uso mais comum no mercado, mas perde a ideia central: aprender. Uma versão enxuta que não testa uma hipótese não é MVP nesse sentido."
+      - texto: "A menor coisa que permite aprender com usuários reais sobre uma hipótese."
+        correta: true
+        explicacao: "Pode ser um vídeo, uma página, um serviço feito à mão. O critério é o aprendizado validado, não a quantidade de código."
+      - texto: "Um protótipo bonito para mostrar a investidores."
+        explicacao: "Mostrar não é testar. Um MVP envolve uso ou compromisso real de pessoas reais."
+  - pergunta: "No começo da Zappos, quando alguém comprava um sapato, o fundador ia até a loja, comprava e enviava, mas o cliente achava que era uma loja online comum. Que tipo de MVP é esse?"
+    alternativas:
+      - texto: "Wizard of Oz"
+        correta: true
+        explicacao: "O cliente vê um sistema funcionando, mas por trás há uma pessoa fazendo o trabalho manualmente."
+      - texto: "Concierge"
+        explicacao: "No concierge, o cliente sabe que uma pessoa está prestando o serviço. Na Zappos, a operação manual ficava escondida."
+      - texto: "Fake door (porta falsa)"
+        explicacao: "A porta falsa só mede interesse (um botão que leva a “em breve”). Na Zappos, a compra e a entrega aconteciam de verdade."
+fontes:
+  - titulo: "Marty Cagan, Inspired (2ª ed., 2017)"
+  - titulo: "Eric Ries, A Startup Enxuta (The Lean Startup, 2011)"
+  - titulo: "Henrik Kniberg, Making sense of MVP (2016)"
+    url: "https://blog.crisp.se/2016/01/25/henrikkniberg/making-sense-of-mvp"
+---
+
+## Conceito central
+
+Um produto digital nunca fica pronto: ele evolui em ciclos. Dois tipos de trabalho convivem o tempo todo.
+
+<Quadro titulo={"Quatro riscos, quatro perguntas"} colunas={[{"titulo": "Valor", "notas": ["Vão querer isso?"]}, {"titulo": "Usabilidade", "notas": ["Conseguem usar?"]}, {"titulo": "Técnica", "notas": ["Dá para construir?"]}, {"titulo": "Negócio", "notas": ["Compensa para a empresa?"]}]} />
+
+- **<Termo id="discovery">Discovery</Termo>:** decidir **o que** vale a pena construir. Pesquisa, protótipos, testes rápidos.
+- **<Termo id="delivery">Delivery</Termo>:** construir **bem** o que foi validado. Design detalhado, código, qualidade, lançamento.
+
+Em times maduros, os dois correm em paralelo (o chamado *dual-track*, popularizado por Jeff Patton e Marty Cagan): enquanto uma parte do time entrega a funcionalidade validada, outra já investiga a próxima.
+
+### Os quatro riscos
+
+Marty Cagan resume o que pode dar errado em <Termo id="riscos-de-produto">quatro riscos</Termo>. O discovery existe para reduzi-los **antes** de gastar com delivery.
+
+| Risco | Pergunta | Quem puxa |
+|---|---|---|
+| Valor | As pessoas vão querer (usar, pagar)? | PM e design |
+| Usabilidade | Conseguem usar sem ajuda? | Design |
+| Viabilidade técnica | Conseguimos construir com o que temos? | Engenharia |
+| Viabilidade de negócio | Funciona para a empresa (custo, lei, marca)? | PM |
+
+### O que é um MVP
+
+<Termo id="mvp">MVP</Termo> (produto mínimo viável) é a **menor coisa que ensina algo** com usuários reais. Alguns formatos baratos:
+
+| Formato | Como funciona | Risco que testa |
+|---|---|---|
+| <Termo id="concierge-mvp">Concierge</Termo> | Você entrega o serviço à mão, e o cliente sabe | Valor |
+| <Termo id="wizard-of-oz">Wizard of Oz</Termo> | Parece automático, mas uma pessoa faz por trás | Valor e parte da usabilidade |
+| Porta falsa (*fake door*) | Um botão ou página para algo que ainda não existe, medindo cliques | Interesse (um sinal fraco de valor) |
+| Protótipo clicável | Telas no Figma testadas com tarefas | Usabilidade |
+
+<Nota tipo="atencao" titulo="Ética nos testes">
+  <p>Wizard of Oz e porta falsa envolvem algum grau de encenação. Não cobre por algo que não existe e explique o teste depois, quando fizer sentido. Confiança perdida custa mais do que qualquer aprendizado.</p>
+</Nota>
+
+Compare o que cada etapa ensina:
+
+<EstadosDaTela titulo="Dois jeitos de chegar ao carro" tela="desenho" estados={[{"estado": "mvp-pecas", "nome": "Em peças", "quando": "Só a última entrega resolve o problema de se locomover.", "notas": []}, {"estado": "mvp-usavel", "nome": "Sempre usável", "quando": "Cada entrega já leva alguém a algum lugar, e o uso ensina a próxima.", "notas": []}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** o designer participa do discovery com PM e engenharia. Quem só entra no delivery recebe problemas já decididos e vira executor de telas.
+- **No seu projeto:** com pouco tempo por semana, você não pode construir tudo para descobrir o que funciona.
+
+## Exemplo real
+
+**Zappos, 1999.** Nick Swinmurn queria saber se as pessoas comprariam sapatos pela internet sem experimentar, e esse era o maior risco, de valor. Em vez de montar estoque e logística, ele fotografou sapatos em lojas da cidade e publicou num site simples. Quando alguém comprava, ele ia à loja, comprava o par e enviava. O cliente via uma loja online normal: um Wizard of Oz.
+
+Quando o comportamento se confirmou, a empresa investiu na parte cara. A Amazon comprou a Zappos em 2009.
+
+## Erro comum
+
+Tratar o MVP como o produto final cortado em pedaços: primeiro a roda, depois o chassi, depois o motor, e nada utilizável até o fim.
+
+<CertoErrado
+  titulo="A metáfora de Henrik Kniberg"
+  errado="MVP como peças soltas: roda, depois chassi, depois carroceria. Só no fim alguém consegue se locomover, e só aí você descobre se era isso que a pessoa queria."
+  certo="MVP como versões completas e simples: skate, depois patinete, depois bicicleta. Cada versão resolve o problema de se locomover, e cada uso ensina o que melhorar."
+  porque="O MVP precisa ser usável para gerar aprendizado. Peças soltas não ensinam nada sobre valor."
+/>
+
+<Nota tipo="debate" titulo="MVP no dia a dia">
+  <p>No mercado, “MVP” muitas vezes quer dizer só “primeira versão enxuta”. Não brigue com o termo; pergunte: “o que esse MVP vai nos ensinar, e como vamos medir?”. A pergunta já melhora a conversa.</p>
+</Nota>
+
+## Aplicação no Prumo
+
+Dá para ensaiar um MVP concierge do Prumo **hoje**, sozinho e com pedidos fictícios. Você é o “agente”, e o Claude é a sua ferramenta por trás. O ensaio mostra se a proposta sai boa; se alguém pagaria por ela, só o uso real diria.
+
+<FacaAgora
+  id="1.4"
+  tempo="10 min"
+  tarefa="Para o gerador de propostas, escreva: (1) qual dos quatro riscos é o maior e por quê; (2) um MVP que você consiga ensaiar sozinho, com pedidos fictícios, em menos de uma semana e sem programar; (3) o sinal que diria “continue” e o que diria “pare”."
+  dica="Exemplo de formato: “Concierge ensaiado: escrevo 3 pedidos fictícios de clientes diferentes, colo cada um no Claude e avalio a proposta gerada. Continuo se em 2 deles eu não precisar reescrever a maior parte.”"
+  gabarito="O maior risco costuma ser o de valor: a proposta gerada é boa o bastante para ser enviada? Um ensaio possível é o concierge com 3 pedidos fictícios bem diferentes (um vago, um detalhado e um urgente). Continue se a proposta sair quase pronta em 2 dos 3; pare se você reescrever quase tudo. O que o ensaio não prova: que alguém pagaria."
+/>
+
+Com isso você fecha o Módulo 1. O desafio junta tudo em uma página, que será o ponto de partida do seu estudo de caso.

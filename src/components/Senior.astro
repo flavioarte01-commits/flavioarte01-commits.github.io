@@ -1,0 +1,50 @@
+---
+/** “Como um sênior resolveria”, fechado por padrão para você tentar antes. Uso no MDX: <Senior>…</Senior> */
+---
+
+<details class="senior">
+  <summary>
+    <span>Como um sênior resolveria</span>
+    <span class="suave">Abra só depois de tentar: comparar com a sua versão é onde está o aprendizado</span>
+  </summary>
+  <div class="senior__corpo prosa"><slot /></div>
+</details>
+
+<style>
+  .senior {
+    margin: var(--espaco-7) 0 0;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+  }
+  summary {
+    display: grid;
+    gap: var(--espaco-1);
+    padding: var(--espaco-5);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary > span:first-child {
+    font-weight: 700;
+    font-size: var(--texto-lg);
+  }
+  summary > span:first-child::before {
+    content: '▸ ';
+    color: var(--destaque);
+  }
+  .senior[open] summary > span:first-child::before {
+    content: '▾ ';
+  }
+  summary .suave {
+    font-size: var(--texto-sm);
+  }
+  .senior__corpo {
+    padding: 0 var(--espaco-5) var(--espaco-5);
+  }
+  .senior__corpo > :global(h3:first-child) {
+    margin-top: 0;
+  }
+</style>

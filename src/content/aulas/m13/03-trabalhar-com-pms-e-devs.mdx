@@ -1,0 +1,134 @@
+---
+{
+  "modulo": 13,
+  "ordem": 3,
+  "titulo": "Trabalhar com PMs e devs",
+  "objetivo": "Negociar escopo e viabilidade",
+  "situacao": {
+    "pergunta": "O PM do Prumo (fictício) diz que o novo fluxo de cobrança precisa sair em duas semanas. Seu desenho leva quatro, e o dev diz que a parte de parcelamento é complexa. O que você faz?",
+    "resposta": "Negocia o escopo, não a qualidade. Você pergunta qual é o problema mais importante, propõe uma primeira versão que cabe em duas semanas (cobrança única, sem parcelamento) e deixa claro o que fica para depois. O prazo é fixo; o que entra é a variável."
+  },
+  "conceitos": [
+    "product-trio",
+    "riscos-de-produto",
+    "trade-off",
+    "apetite"
+  ],
+  "resumo": [
+    "Designer, PM e dev decidem juntos: valor, usabilidade e viabilidade.",
+    "Quando o prazo aperta, negocie escopo, não qualidade.",
+    "Fixe o tempo (apetite) e ajuste o que cabe nele."
+  ],
+  "revisao": "Qual seria a versão de duas semanas do fluxo de cobrança do Prumo?",
+  "quiz": [
+    {
+      "pergunta": "Quando o prazo não cabe no escopo, o que negociar primeiro?",
+      "alternativas": [
+        {
+          "texto": "O escopo: o que entra agora e o que fica para depois",
+          "correta": true,
+          "explicacao": "Preserva a qualidade do que sai."
+        },
+        {
+          "texto": "A qualidade: entregar tudo e corrigir depois",
+          "correta": false,
+          "explicacao": "Gera retrabalho e perde confiança."
+        },
+        {
+          "texto": "O prazo, sempre",
+          "correta": false,
+          "explicacao": "Às vezes o prazo é fixo por motivo real."
+        }
+      ]
+    },
+    {
+      "pergunta": "Pelos riscos de produto de Cagan, a quem cabe principalmente a viabilidade técnica?",
+      "alternativas": [
+        {
+          "texto": "Ao designer",
+          "correta": false,
+          "explicacao": "O designer cuida principalmente da usabilidade."
+        },
+        {
+          "texto": "Ao cliente",
+          "correta": false,
+          "explicacao": "O cliente não avalia viabilidade técnica."
+        },
+        {
+          "texto": "Ao dev",
+          "correta": true,
+          "explicacao": "Ele sabe o que é possível construir no prazo."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é apetite no Shape Up?",
+      "alternativas": [
+        {
+          "texto": "A vontade do cliente de comprar",
+          "correta": false,
+          "explicacao": "Não é esse o sentido."
+        },
+        {
+          "texto": "O tempo que o time aceita investir no problema, definido antes",
+          "correta": true,
+          "explicacao": "O escopo se ajusta a ele."
+        },
+        {
+          "texto": "A estimativa do dev para construir tudo o que foi desenhado pelo time",
+          "correta": false,
+          "explicacao": "Estimativa parte do escopo; apetite parte do tempo."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Marty Cagan, Inspired, 2ª ed. (2017)"
+    },
+    {
+      "titulo": "Ryan Singer, Shape Up (Basecamp, 2019)",
+      "url": "https://basecamp.com/shapeup"
+    },
+    {
+      "titulo": "Amazon, Leadership Principles",
+      "url": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Em empresa, o design não decide sozinho. O <Termo id="product-trio">trio de produto</Termo> divide os <Termo id="riscos-de-produto">riscos</Termo>:
+
+<Quadro titulo={"Quem cuida de qual risco (Cagan)"} colunas={[{"titulo": "PM", "notas": ["valor: vão querer?", "viabilidade de negócio"]}, {"titulo": "Designer", "notas": ["usabilidade: vão conseguir usar?"]}, {"titulo": "Dev", "notas": ["viabilidade técnica: dá para construir?"]}]} />
+
+Quando os três não cabem no prazo, há um <Termo id="trade-off">trade-off</Termo>. A saída madura é negociar escopo:
+
+<Diagrama tipo={"fluxo"} titulo={"Negociar escopo em 4 passos"} passos={[{"titulo": "Problema", "texto": "qual é o mais importante?"}, {"titulo": "Fatias", "texto": "o que resolve o essencial?"}, {"titulo": "Proposta", "texto": "versão que cabe no prazo"}, {"titulo": "Registro", "texto": "o que fica para depois e por quê"}]} />
+
+O Shape Up, do Basecamp, inverte a pergunta. Em vez de “quanto tempo leva?”, define um <Termo id="apetite">apetite</Termo>: “quanto tempo isso vale?”.
+
+<CertoErrado titulo={"Discordar sem travar"} errado={"“Não dá. Ou faz do meu jeito ou não faz.”"} certo={"“Entendo o prazo. Proponho tirar o parcelamento e lançar a cobrança única. Risco: quem parcela fica sem. Concordam?”"} porque={"Mostra o problema, a alternativa e o risco; a decisão fica clara para todos."} />
+
+Negocie você:
+
+<FatiasAoVivo />
+
+## Por que importa na prática
+
+- **No dia a dia:** negociar escopo com clientes é a mesma habilidade, e protege seu prazo e sua margem (aula 14.3).
+- **Em empresa:** designers que só defendem o ideal perdem influência; os que propõem versões viáveis ganham.
+
+## Exemplo real
+
+**Shape Up e Amazon.** O Basecamp descreve no livro Shape Up (2019) ciclos de seis semanas com tempo fixo e escopo variável: se não cabe, o escopo diminui. E a Amazon tem entre seus princípios de liderança o “Have Backbone; Disagree and Commit”: discorde com respeito e argumentos, mas, decidido, comprometa-se por inteiro.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Aceitar o prazo e cortar a qualidade em silêncio."} certo={"Propor uma versão menor e bem feita, com o que fica para depois registrado."} porque={"O corte silencioso aparece depois como bug, e a culpa volta para o design."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"13.3"} tempo={"10 min"} tarefa={"Divida o fluxo de cobrança do Prumo em 3 fatias que podem ser lançadas separadas. Para cada uma, escreva o que entra, o que fica de fora e o risco de ficar de fora. Escolha a fatia de duas semanas."} dica={"Comece pelo caso mais comum: uma cobrança, um cliente, um vencimento."} gabarito={"Exemplo: Fatia 1 (2 semanas): cobrança única com vencimento e lembrete rascunhado pelo assistente; fora: parcelamento e recorrência; risco: quem parcela usa outro meio por enquanto. Fatia 2: parcelamento simples. Fatia 3: cobrança recorrente para contratos mensais. Registro: “parcelamento adiado em [data], decisão do trio, rever após a fatia 1”."} />

@@ -1,0 +1,124 @@
+---
+{
+  "modulo": 4,
+  "ordem": 6,
+  "titulo": "Erros, espera e fallback",
+  "objetivo": "Desenhar falha, latência e plano B",
+  "situacao": {
+    "pergunta": "O gerador de propostas demora 40 segundos e, às vezes, falha. O que a pessoa vê nesse tempo?",
+    "resposta": "Se vir só um ícone girando, vai achar que travou. Mostre progresso (ou a resposta surgindo), permita cancelar e, se falhar, diga o que fazer e guarde o que ela já digitou."
+  },
+  "conceitos": [
+    "fallback",
+    "streaming",
+    "degradacao-graciosa"
+  ],
+  "resumo": [
+    "Espera: mostre progresso ou a resposta chegando.",
+    "Erro: diga o que houve, preserve o trabalho e ofereça o próximo passo.",
+    "Tenha um plano B que não dependa da IA."
+  ],
+  "revisao": "Qual é o plano B de cada assistente quando a IA falha?",
+  "quiz": [
+    {
+      "pergunta": "O que reduz mais a sensação de espera?",
+      "alternativas": [
+        {
+          "texto": "A resposta aparecendo aos poucos",
+          "correta": true,
+          "explicacao": "É o streaming: mostra avanço e deixa interromper."
+        },
+        {
+          "texto": "Um ícone girando sem texto",
+          "correta": false,
+          "explicacao": "Não diz se está progredindo."
+        },
+        {
+          "texto": "Esconder a tela até terminar",
+          "correta": false,
+          "explicacao": "Parece travado."
+        }
+      ]
+    },
+    {
+      "pergunta": "A geração falhou. Qual mensagem é melhor?",
+      "alternativas": [
+        {
+          "texto": "“Erro 500”",
+          "correta": false,
+          "explicacao": "Não diz o que fazer."
+        },
+        {
+          "texto": "“A IA está indisponível”",
+          "correta": false,
+          "explicacao": "Não dá próximo passo."
+        },
+        {
+          "texto": "“Não consegui gerar agora. Seu texto está salvo. Tentar de novo ou escrever a proposta manualmente?”",
+          "correta": true,
+          "explicacao": "Explica, preserva e oferece saídas."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é degradação graciosa?",
+      "alternativas": [
+        {
+          "texto": "Pausar o produto até a IA voltar",
+          "correta": false,
+          "explicacao": "É o contrário."
+        },
+        {
+          "texto": "Quando a IA falha, o resto continua funcionando",
+          "correta": true,
+          "explicacao": "A pessoa ainda conclui a tarefa."
+        },
+        {
+          "texto": "Deixar a interface mais simples para sempre",
+          "correta": false,
+          "explicacao": "Não é isso."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google PAIR, People + AI Guidebook",
+      "url": "https://pair.withgoogle.com/guidebook/"
+    },
+    {
+      "titulo": "Moffatt v. Air Canada, 2024 BCCRT 149 (Civil Resolution Tribunal, Canadá)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Projete três momentos além do sucesso:
+
+<Jornada titulo={"Geração de proposta com falha (ilustrativo)"} passos={[{"etapa": "Pedido", "fala": "Vamos lá", "emocao": 4}, {"etapa": "Espera muda", "fala": "Travou?", "emocao": 2}, {"etapa": "Erro genérico", "fala": "Perdi tudo?", "emocao": 1}, {"etapa": "Plano B", "fala": "Ah, está salvo", "emocao": 3}, {"etapa": "Concluído", "fala": "Resolvido", "emocao": 4}]} />
+
+- **Espera:** <Termo id="streaming">streaming</Termo> ou etapas visíveis, com cancelar.
+- **Erro:** linguagem humana, trabalho preservado, próximo passo.
+- **<Termo id="fallback">Fallback</Termo>:** caminho manual ou outra tentativa, numa <Termo id="degradacao-graciosa">degradação graciosa</Termo>.
+
+Os três momentos no organizador de feedback:
+
+<EstadosDaTela titulo="Quando não sai como previsto (exemplo fictício)" tela="cena" estados={[{"estado": "fb-espera", "nome": "Espera", "quando": "A pessoa vê que algo avança.", "notas": ["Etapa concluída, com número real.", "Dá para sair."]}, {"estado": "fb-erro", "nome": "Erro", "quando": "Falhou, mas nada se perdeu.", "notas": ["O que houve, sem código.", "O trabalho está salvo.", "Duas saídas, uma delas sem IA."]}, {"estado": "fb-planob", "nome": "Plano B", "quando": "O caminho manual, com o que já existia.", "notas": ["Os comentários continuam lá: só a parte automática sumiu."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** estados de erro e espera são onde designers experientes se destacam.
+
+## Exemplo real
+
+**Air Canada, 2024.** O chatbot da companhia informou errado a um passageiro como pedir desconto por luto. A resposta trazia um link para a página da política, que dizia o contrário. Um tribunal canadense entendeu que o passageiro não tinha obrigação de conferir uma parte do site com a outra: a empresa responde pelo que o seu chatbot diz e teve de pagar a diferença. A lição: pôr um link não corrige uma resposta errada.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Ícone girando e, se falhar, “algo deu errado”."} certo={"Progresso visível, botão de cancelar, texto salvo e duas saídas: tentar de novo ou fazer manualmente."} porque={"O erro é parte da experiência."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.6"} tempo={"10 min"} tarefa={"Escreva a mensagem de erro do gerador de propostas e o plano B."} dica={"O que houve, o que foi salvo, o que fazer agora."} gabarito={"“Não consegui gerar a proposta agora. A mensagem do cliente está salva. Tentar de novo ou abrir o modelo de proposta para preencher?” Plano B: modelo manual com os mesmos campos."} />

@@ -1,0 +1,124 @@
+---
+{
+  "modulo": 4,
+  "ordem": 2,
+  "titulo": "Padrões de interface de agentes",
+  "objetivo": "Escolher entre chat, formulário e ação direta",
+  "situacao": {
+    "pergunta": "Todo produto com IA precisa ser um chat?",
+    "resposta": "Não. O chat é ótimo para pedidos abertos, mas obriga a pessoa a saber o que pedir. Muitas vezes um botão no lugar certo ou um formulário curto resolve melhor."
+  },
+  "conceitos": [
+    "interface-conversacional",
+    "copiloto",
+    "agente-de-ia"
+  ],
+  "resumo": [
+    "Chat para explorar; formulário para tarefas repetidas; ação direta dentro do fluxo.",
+    "Quanto mais o sistema age sozinho, mais supervisão precisa.",
+    "Escolha o padrão pela tarefa, não pela moda."
+  ],
+  "revisao": "Qual padrão de interface cada assistente do Prumo deveria usar?",
+  "quiz": [
+    {
+      "pergunta": "Gerar a proposta a partir da mensagem do cliente, sempre do mesmo jeito. Melhor padrão?",
+      "alternativas": [
+        {
+          "texto": "Chat aberto",
+          "correta": false,
+          "explicacao": "Obrigaria a pessoa a explicar tudo de novo a cada vez."
+        },
+        {
+          "texto": "Ação direta: colar a mensagem e clicar em “gerar proposta”",
+          "correta": true,
+          "explicacao": "Tarefa repetida e previsível pede um caminho curto."
+        },
+        {
+          "texto": "Agente autônomo que manda a proposta ao cliente",
+          "correta": false,
+          "explicacao": "Arriscado: a proposta vai ao cliente sem revisão."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que caracteriza um copiloto?",
+      "alternativas": [
+        {
+          "texto": "Sugestões dentro do lugar onde a pessoa já trabalha",
+          "correta": true,
+          "explicacao": "Ela aceita, edita ou ignora sem trocar de tela."
+        },
+        {
+          "texto": "Uma janela de chat separada, sempre disponível no canto da tela",
+          "correta": false,
+          "explicacao": "Isso é um assistente conversacional."
+        },
+        {
+          "texto": "Um sistema que age sem a pessoa",
+          "correta": false,
+          "explicacao": "Isso é um agente."
+        }
+      ]
+    },
+    {
+      "pergunta": "Um agente vai executar várias etapas sozinho. O que a interface precisa ter?",
+      "alternativas": [
+        {
+          "texto": "Só a caixa de pedido",
+          "correta": false,
+          "explicacao": "Falta visibilidade do que ele faz."
+        },
+        {
+          "texto": "Animação de carregamento com mensagens bem-humoradas",
+          "correta": false,
+          "explicacao": "Ajuda na espera, mas não dá controle."
+        },
+        {
+          "texto": "Plano visível, progresso e pontos de aprovação",
+          "correta": true,
+          "explicacao": "Quem delega precisa supervisionar."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google PAIR, People + AI Guidebook",
+      "url": "https://pair.withgoogle.com/guidebook/"
+    },
+    {
+      "titulo": "GitHub, documentação do Copilot: sugestões inline"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Quatro padrões, do mais controlado ao mais autônomo:
+
+<Quadro titulo={"Escolha pela tarefa"} colunas={[{"titulo": "Ação direta / formulário", "notas": ["Tarefa repetida", "Ex.: gerar proposta da mensagem"]}, {"titulo": "Copiloto", "notas": ["Sugere dentro do fluxo", "Ex.: completar o texto da proposta"]}, {"titulo": "Chat", "notas": ["Pedido aberto, exploração", "Ex.: discutir preço e escopo"]}, {"titulo": "Agente", "notas": ["Várias etapas sozinho", "Ex.: montar apresentação inteira"]}]} />
+
+- <Termo id="interface-conversacional">Interface conversacional</Termo>: flexível, mas a tela em branco intimida.
+- <Termo id="copiloto">Copiloto</Termo>: ajuda sem tirar a pessoa do lugar.
+- <Termo id="agente-de-ia">Agente</Termo>: delega; por isso precisa de supervisão.
+
+Uma necessidade, quatro formas de atender:
+
+<EstadosDaTela titulo="A mesma ajuda em quatro padrões (exemplo fictício)" tela="cena" estados={[{"estado": "ag-acao", "nome": "Ação direta", "quando": "Tarefa que se repete igual.", "notas": ["Um clique. Não é preciso saber pedir.", "O resultado aparece junto do original, fácil de conferir."]}, {"estado": "ag-copiloto", "nome": "Copiloto", "quando": "Você já está escrevendo.", "notas": ["A sugestão vem em cinza, no lugar onde o texto continuaria.", "Aceitar ou ignorar, sem sair do fluxo."]}, {"estado": "ag-chat", "nome": "Chat", "quando": "A dúvida ainda não tem forma.", "notas": ["Pergunta aberta: nenhum botão daria conta.", "A resposta pode devolver outra pergunta."]}, {"estado": "ag-agente", "nome": "Agente", "quando": "São várias etapas até o resultado.", "notas": ["As etapas ficam à vista.", "A ação que sai para o cliente espera você.", "Sempre há como parar."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** a escolha do padrão é uma das primeiras decisões de produto com IA.
+
+## Exemplo real
+
+**GitHub Copilot.** Em vez de um chat, a primeira versão mostrava a sugestão de código em cinza, no próprio editor, e a pessoa aceitava com Tab. A IA entrou no fluxo de trabalho, sem pedir que o programador mudasse de tela.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Colocar um chat em tudo porque é IA."} certo={"Usar chat só onde o pedido é aberto; no resto, botões e sugestões no próprio fluxo."} porque={"O padrão deve servir à tarefa."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.2"} tempo={"10 min"} tarefa={"Escolha o padrão para o assistente de propostas, o organizador de feedback e o assistente de cobrança e justifique em uma frase cada."} dica={"Pergunte: a tarefa é aberta ou repetida?"} gabarito={"Propostas: copiloto dentro do editor, com chat ao lado para dúvidas abertas de preço e escopo. Feedback: formulário curto (cole os comentários, escolha a rodada) que devolve uma lista. Cobrança: ação sugerida no dia do vencimento, com rascunho para você aprovar."} />

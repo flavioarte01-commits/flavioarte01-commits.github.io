@@ -1,0 +1,72 @@
+---
+/**
+ * Um cartão por vez: o aluno escolhe o grupo e vê o porquê na hora.
+ * <Classificar id titulo grupos={["UI", "UX"]} itens={[{ t: "texto", g: 0, p: "porquê" }]} />
+ */
+import Experimento from './Experimento.astro';
+interface Props { id: string; titulo: string; grupos: string[]; itens: { t: string; g: number; p: string }[]; fim?: string }
+const { id, titulo, grupos, itens, fim = '' } = Astro.props;
+itens.forEach((i) => { if (!grupos[i.g]) throw new Error(`Classificar ${id}: grupo inválido em “${i.t}”`); });
+---
+<Experimento titulo={titulo} id={`cl-${id}`}>
+  <div class="classificar" data-classificar data-fim={fim}>
+    {itens.map((it, i) => (
+      <div class="carta" data-carta data-certo={it.g} hidden={i > 0}>
+        <p class="conta">{i + 1} de {itens.length}</p>
+        <p class="frase" tabindex="-1">{it.t}</p>
+        <div class="grupos">{grupos.map((g, n) => <button type="button" class="botao" data-g={n}>{g}</button>)}</div>
+        <div role="status"><p class="porque" hidden><strong></strong> {it.p}</p></div>
+        <button type="button" class="botao botao--primario" data-seguir hidden>{i < itens.length - 1 ? 'Próximo' : 'Ver resultado'}</button>
+      </div>
+    ))}
+    <div class="carta" data-placar hidden><p class="frase" tabindex="-1"></p>{fim && <p class="fim">{fim}</p>}<button type="button" class="botao" data-refazer>Refazer</button></div>
+  </div>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-classificar]').forEach((c) => {
+    const cartas = [...c.querySelectorAll<HTMLElement>('[data-carta]')];
+    const placar = c.querySelector<HTMLElement>('[data-placar]')!;
+    let certas = 0;
+    const abrir = (n: number, focar = true) => {
+      [...cartas, placar].forEach((x, i) => (x.hidden = i !== n));
+      if (n === cartas.length) placar.querySelector('.frase')!.textContent = `${certas} de ${cartas.length} na primeira tentativa.`;
+      if (focar) [...cartas, placar][n].querySelector<HTMLElement>('.frase')!.focus();
+    };
+    const limpar = () => cartas.forEach((k) => {
+      k.querySelectorAll<HTMLButtonElement>('[data-g]').forEach((b) => { b.disabled = false; b.classList.remove('certa', 'errada'); });
+      k.querySelectorAll<HTMLElement>('.porque, [data-seguir]').forEach((e) => (e.hidden = true));
+    });
+    cartas.forEach((k, n) => {
+      const nomes = [...k.querySelectorAll<HTMLButtonElement>('[data-g]')];
+      nomes.forEach((b) => b.addEventListener('click', () => {
+        const ok = b.dataset.g === k.dataset.certo;
+        const certa = nomes[Number(k.dataset.certo)];
+        if (ok) certas++;
+        certa.classList.add('certa');
+        if (!ok) b.classList.add('errada');
+        nomes.forEach((x) => (x.disabled = true));
+        const p = k.querySelector<HTMLElement>('.porque')!;
+        p.querySelector('strong')!.textContent = ok ? 'Isso.' : `É ${certa.textContent}.`;
+        p.hidden = false;
+        const s = k.querySelector<HTMLButtonElement>('[data-seguir]')!;
+        s.hidden = false; s.focus();
+      }));
+      k.querySelector('[data-seguir]')!.addEventListener('click', () => abrir(n + 1));
+    });
+    placar.querySelector('[data-refazer]')!.addEventListener('click', () => { certas = 0; limpar(); abrir(0); });
+  });
+</script>
+<style>
+  .classificar { min-height: 230px; }
+  .carta:not([hidden]) { display: grid; justify-items: start; gap: var(--espaco-3); }
+  .conta { font-size: var(--texto-xs); color: var(--texto-suave); }
+  .frase { font-size: var(--texto-lg); font-weight: 600; line-height: 1.35; outline: none; }
+  .grupos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .grupos button { white-space: normal; text-align: left; }
+  .grupos button:disabled { opacity: 1; color: var(--texto-suave); }
+  .grupos .certa.certa { border-color: var(--sucesso); background: var(--sucesso-fundo); color: var(--texto); }
+  .grupos .certa::before { content: '✓ '; }
+  .grupos .errada.errada { border-color: var(--erro); background: var(--erro-fundo); color: var(--texto); }
+  .grupos .errada::before { content: '✕ '; }
+  .porque, .fim { font-size: var(--texto-sm); color: var(--texto-2); }
+</style>

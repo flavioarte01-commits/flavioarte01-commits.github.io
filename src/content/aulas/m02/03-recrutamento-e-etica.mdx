@@ -1,0 +1,136 @@
+---
+{
+  "modulo": 2,
+  "ordem": 3,
+  "titulo": "Recrutamento e ética",
+  "objetivo": "Achar as pessoas certas, com consentimento (LGPD)",
+  "situacao": {
+    "pergunta": "Três amigos designers toparam ser entrevistados hoje. Isso resolve?",
+    "resposta": "Ajuda a treinar o roteiro, mas não basta. Amigos querem te agradar e tendem a trabalhar como você. Use um como ensaio e recrute pessoas que viveram o problema há pouco, com perfis diferentes."
+  },
+  "conceitos": [
+    "recrutamento",
+    "screener",
+    "consentimento-lgpd"
+  ],
+  "resumo": [
+    "Recrute quem viveu o problema recentemente, não quem está mais perto.",
+    "O screener filtra o perfil sem entregar a resposta certa.",
+    "Peça consentimento claro, colete o mínimo e anonimize as anotações."
+  ],
+  "revisao": "O que um convite e um consentimento precisam dizer antes de uma entrevista?",
+  "quiz": [
+    {
+      "pergunta": "Qual é a melhor pergunta de screener?",
+      "alternativas": [
+        {
+          "texto": "“Quantos projetos de clientes você começou nos últimos 30 dias?”",
+          "correta": true,
+          "explicacao": "Filtra por comportamento recente sem revelar o que qualifica."
+        },
+        {
+          "texto": "“Você tem dificuldade com propostas, certo?”",
+          "correta": false,
+          "explicacao": "Entrega a resposta esperada."
+        },
+        {
+          "texto": "“Você gostaria de testar uma ferramenta incrível?”",
+          "correta": false,
+          "explicacao": "Atrai entusiastas e não filtra perfil."
+        }
+      ]
+    },
+    {
+      "pergunta": "Antes de gravar, o que você precisa fazer?",
+      "alternativas": [
+        {
+          "texto": "Gravar e pedir autorização no final, para não quebrar a naturalidade",
+          "correta": false,
+          "explicacao": "O consentimento precisa vir antes."
+        },
+        {
+          "texto": "Nada, se for uma conversa informal",
+          "correta": false,
+          "explicacao": "Informalidade não dispensa o cuidado com dados pessoais."
+        },
+        {
+          "texto": "Explicar uso, guarda e direito de parar, e receber um sim",
+          "correta": true,
+          "explicacao": "É o consentimento informado, coerente com a LGPD."
+        }
+      ]
+    },
+    {
+      "pergunta": "Como anotar os achados no seu vault?",
+      "alternativas": [
+        {
+          "texto": "Com nome completo e telefone, para lembrar quem disse",
+          "correta": false,
+          "explicacao": "Coleta dado desnecessário e o espalha."
+        },
+        {
+          "texto": "Com códigos como P1 e P2, guardando os contatos à parte",
+          "correta": true,
+          "explicacao": "Anonimizar reduz risco e não atrapalha a análise."
+        },
+        {
+          "texto": "Publicando as gravações para o time consultar",
+          "correta": false,
+          "explicacao": "Expõe o participante além do combinado."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Lei nº 13.709/2018 (LGPD)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    },
+    {
+      "titulo": "Steve Portigal, Interviewing Users"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="recrutamento">Recrutar</Termo> bem vale mais que perguntar bem: a pessoa errada dá respostas ótimas sobre a vida errada.
+
+<Conversa titulo={"O consentimento na prática"} falas={[{"quem": "voce", "texto": "Posso gravar só para anotar? Apago em 60 dias e não uso seu nome.", "nota": "Objetivo, guarda e anonimato"}, {"quem": "pessoa", "texto": "E se eu não quiser responder alguma coisa?"}, {"quem": "voce", "texto": "Pode pular, parar ou pedir para eu apagar.", "nota": "Direito de sair"}, {"quem": "pessoa", "texto": "Fechado.", "nota": "O sim vem antes da gravação"}]} />
+
+Critérios: **viveu o problema há pouco**, **é do público** e **é diferente dos outros** em algum ponto (tempo de mercado, tipo de cliente, ferramenta).
+
+Um <Termo id="screener">screener</Termo> de 3 ou 4 perguntas resolve a triagem.
+
+<Diagrama tipo="fluxo" titulo="Do convite à conversa" passos={[{ titulo: "Convite", texto: "Curto: tema, duração, sem venda" }, { titulo: "Screener", texto: "Confirma o perfil" }, { titulo: "Consentimento", texto: "Antes de gravar" }, { titulo: "Agradecimento", texto: "E contrapartida, se prometeu" }]} />
+
+### Ética em 4 frases
+
+Antes de começar, diga o <Termo id="consentimento-lgpd">essencial</Termo>:
+
+> “Quero entender como você trabalha. Vou gravar só para anotar depois, apago a gravação em 60 dias e uso trechos sem o seu nome. Você pode pular perguntas, parar ou pedir para eu apagar. Tudo bem?”
+
+<Nota tipo="atencao" titulo="Dados de participantes">
+  <p>As respostas do “Faça agora” vão para o Obsidian, que sincroniza na nuvem. Use códigos (P1, P2) e nunca escreva telefones ou nomes completos aqui. Para projetos de clientes com dados sensíveis, peça orientação jurídica.</p>
+</Nota>
+
+Um convite completo cabe em quatro mensagens:
+
+<EstadosDaTela titulo="Anatomia de um convite (exemplo fictício)" tela="cena" estados={[{"estado": "convite", "nome": "Convite", "quando": "Curto, sem venda e sem surpresa.", "notas": ["O tema, sem citar produto nem pedir opinião.", "O tempo e o que será pedido: um relato.", "Gravação, guarda e anonimato antes do sim.", "A saída fica clara."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** há processo formal de consentimento; chegar sabendo conta a seu favor.
+
+## Exemplo real
+
+**Facebook, 2014.** A publicação de um estudo que alterou o feed de centenas de milhares de pessoas para medir efeito emocional gerou forte reação, porque os participantes não sabiam. Estar nos termos de uso não foi visto como consentimento suficiente.
+
+## Erro comum
+
+<CertoErrado titulo="Convite" errado="Estou criando um app incrível para freelancers. Topa me dar sua opinião?" certo="Estou pesquisando como freelancers organizam o começo de um projeto. Topa 30 minutos contando como foi o seu último?" porque="O primeiro convite pede elogio. O segundo pede relato." />
+
+## Aplicação no Prumo
+
+<FacaAgora id="2.3" tempo="5 min" tarefa="Reescreva este convite sem vender nada: “Estou criando um app incrível para freelancers, me ajuda?”" dica="Diga o tema, a duração e o que será gravado." gabarito="Estou estudando como freelancers começam um projeto. São 30 minutos sobre o seu último trabalho. Gravo só para anotar e uso sem o seu nome. Topa?" />

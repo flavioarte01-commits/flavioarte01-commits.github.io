@@ -1,0 +1,51 @@
+---
+/** O aluno clica no que parece errado. Os achados (`x` na cena) viram uma lista explicada. */
+import Experimento from './Experimento.astro';
+import Cena from './Cena.astro';
+import { cenas, achados } from '../data/cenas';
+interface Props { cena: string; pergunta: string }
+const { cena, pergunta } = Astro.props;
+if (!cenas[cena]) throw new Error(`Cena desconhecida: ${cena}`);
+const total = achados(cenas[cena].linhas).length;
+---
+<Experimento titulo={`ache ${total} problemas`} id={`caca-${cena}`}>
+  <div data-caca data-total={total}>
+    <p class="exp__nome">{pergunta}</p>
+    <Cena estado={cena} vivo />
+    <p class="aviso" role="status" data-aviso>Clique ou toque no que você mudaria.</p>
+    <ol data-lista></ol>
+    <button type="button" class="botao" data-mostrar>Mostrar os que faltam</button>
+  </div>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-caca]').forEach((c) => {
+    const total = Number(c.dataset.total);
+    const lista = c.querySelector<HTMLElement>('[data-lista]')!;
+    const aviso = c.querySelector<HTMLElement>('[data-aviso]')!;
+    const mostrar = c.querySelector<HTMLButtonElement>('[data-mostrar]')!;
+    let achou = 0;
+    const marcar = (b: HTMLElement) => {
+      if (b.classList.contains('achada')) return false;
+      b.classList.add('achada');
+      achou++;
+      b.insertAdjacentHTML('afterbegin', `<b class="marca">${achou}</b>`);
+      const li = document.createElement('li');
+      li.textContent = b.dataset.x!;
+      lista.append(li);
+      if (achou === total) mostrar.hidden = true;
+      return true;
+    };
+    c.querySelectorAll<HTMLElement>('[data-parte]').forEach((b) => b.addEventListener('click', () => {
+      if (!b.dataset.x) aviso.textContent = `“${b.textContent}” está bem. Procure outro.`;
+      else if (marcar(b)) aviso.textContent = achou === total ? `Achou os ${total}.` : `${achou} de ${total}: ${b.dataset.x}`;
+    }));
+    mostrar.addEventListener('click', () => {
+      c.querySelectorAll<HTMLElement>('[data-parte][data-x]').forEach(marcar);
+      aviso.textContent = `Aí estão os ${total}. Leia o porquê de cada um.`;
+    });
+  });
+</script>
+<style>
+  .aviso { min-height: 3em; margin-top: var(--espaco-3); font-size: var(--texto-sm); color: var(--texto-2); }
+  ol { margin: 0 0 var(--espaco-3); padding-left: var(--espaco-5); font-size: var(--texto-sm); }
+</style>

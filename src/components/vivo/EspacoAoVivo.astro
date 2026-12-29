@@ -1,0 +1,32 @@
+---
+/** Espaço agrupa (10.2). */
+import '../../styles/prumo.css';
+import Experimento from '../Experimento.astro';
+import Opcoes from '../Opcoes.astro';
+const dados = [['Cliente', 'Café Nativo'], ['Entrega', '12 de janeiro'], ['Peças', '8 posts e 2 vídeos']];
+---
+<Experimento titulo="o mesmo conteúdo, três espaçamentos" id="espaco">
+  <Opcoes nome="esp" legenda="Espaçamento" opcoes={[{ valor: 'igual', texto: 'Tudo 16' }, { valor: 'olho', texto: 'No olho' }, { valor: 'escala', texto: '4 dentro, 24 entre' }]} />
+  <div class="tela" data-palco><div class="bloco">{dados.map(([r, v]) => <div class="par-e"><span class="r">{r}</span><span class="v">{v}</span></div>)}</div></div>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar } from '../../lib/exp';
+  const n: Record<string, string> = {
+    igual: 'Tudo a 16: “Entrega” pertence ao nome de cima ou à data de baixo? O olho precisa decidir.',
+    olho: 'Valores de 9, 13 e 18: quase iguais. Parece erro, mesmo sem saber dizer onde.',
+    escala: 'Rótulo e valor a 4, pares a 24: os grupos aparecem sem linha nem caixa.',
+  };
+  montar('espaco', (c, q, valor) => { const pintar = () => { q('[data-palco]').dataset.esp = valor('esp'); q('[data-nota]').textContent = n[valor('esp')]; }; c.addEventListener('change', pintar); pintar(); });
+</script>
+<style>
+  .bloco { display: grid; min-height: 236px; align-content: start; padding: 24px; border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-superficie); color: var(--cor-texto-principal); font-size: 0.9375rem; line-height: 1.4; }
+  .par-e { display: grid; }
+  .r { font-size: 0.8125rem; color: var(--cor-texto-secundario); }
+  [data-esp='igual'] .bloco, [data-esp='igual'] .par-e { gap: 16px; }
+  [data-esp='olho'] .bloco { gap: 18px; }
+  [data-esp='olho'] .par-e { gap: 13px; }
+  [data-esp='olho'] .par-e:nth-child(2) { gap: 9px; }
+  [data-esp='escala'] .bloco { gap: 24px; }
+  [data-esp='escala'] .par-e { gap: 4px; }
+</style>

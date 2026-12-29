@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { carregar, paraCliente } from '../lib/dados';
+
+const dados = await carregar();
+---
+
+<Base titulo="Revisão" dados={paraCliente(dados)}>
+  <div class="pagina">
+    <header class="cabeca">
+      <h1>Revisão</h1>
+      <p class="suave">
+        Tente lembrar a resposta antes de virar o cartão. Os cartões voltam em intervalos cada vez maiores conforme você acerta (repetição espaçada, algoritmo SM-2).
+      </p>
+    </header>
+
+    <div class="sessao" id="sessao" hidden>
+      <div class="sessao__topo">
+        <span class="suave" id="contagem"></span>
+        <div class="barra"><span id="barra"></span></div>
+      </div>
+
+      <article class="carta" aria-live="polite">
+        <p class="rotulo" id="carta-origem"></p>
+        <h2 id="carta-frente"></h2>
+        <div id="carta-verso" hidden>
+          <p class="carta__termo" id="carta-termo"></p>
+          <p id="carta-resposta"></p>
+          <a id="carta-link" href="/glossario/">Ver no glossário</a>
+        </div>
+      </article>
+
+      <div class="acoes" id="acao-virar">
+        <button class="botao botao--primario" type="button" id="virar">Mostrar resposta <kbd>Espaço</kbd></button>
+      </div>
+
+      <div class="acoes acoes--notas" id="acao-notas" hidden>
+        <p class="suave">Como foi lembrar?</p>
+        <div class="notas">
+          <button class="botao nota nota--errei" type="button" data-q="1"><span>Não lembrei</span><small data-prev="1"></small><kbd>1</kbd></button>
+          <button class="botao nota" type="button" data-q="3"><span>Difícil</span><small data-prev="3"></small><kbd>2</kbd></button>
+          <button class="botao nota" type="button" data-q="4"><span>Bom</span><small data-prev="4"></small><kbd>3</kbd></button>
+          <button class="botao nota" type="button" data-q="5"><span>Fácil</span><small data-prev="5"></small><kbd>4</kbd></button>
+        </div>
+        <p class="suave dica">“Não lembrei” e “Difícil” voltam no fim da fila de hoje.</p>
+      </div>
+    </div>
+
+    <section class="vazio cartao" id="vazio" hidden>
+      <Icone nome="cartas" tamanho={32} />
+      <h2 id="vazio-titulo"></h2>
+      <p class="suave" id="vazio-texto"></p>
+      <a class="botao botao--primario" id="vazio-cta" href="/"></a>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { lerDados, plural } from '../lib/cliente';
+  import { agendar, atualizar, ler, marcarDia, pendentes } from '../lib/estado';
+  import { curta, relativa } from '../lib/datas';
+
+  const d = lerDados();
+  const $ = (id: string) => document.getElementById(id)!;
+  const origem = (c: string) => d.aulas.find((a) => a.conceitos.includes(c));
+
+  let fila = pendentes(ler());
+  const total = fila.length;
+  const jaAvaliados = new Set<string>();
+  let atual: string | null = null;
+  let virada = false;
+
+  function vazio() {
+    $('sessao').hidden = true;
+    $('vazio').hidden = false;
+    const e = ler();
+    const cards = Object.values(e.cards);
+    const cta = $('vazio-cta') as HTMLAnchorElement;
+    if (!cards.length) {
+      $('vazio-titulo').textContent = 'Ainda não há flashcards';
+      $('vazio-texto').textContent = 'Os conceitos de cada aula entram aqui quando você marca a aula como concluída.';
+      cta.textContent = 'Ir para o painel';
+      cta.href = '/';
+      return;
+    }
+    const prox = cards.map((c) => c.proxima).sort()[0];
+    $('vazio-titulo').textContent = total ? `Pronto! ${plural(total, 'cartão revisado', 'cartões revisados')} hoje.` : 'Nada para revisar hoje';
+    $('vazio-texto').textContent = `Próxima revisão ${relativa(prox)} (${curta(prox)}). ${plural(cards.length, 'conceito', 'conceitos')} na sua memória.`;
+    cta.textContent = 'Voltar ao painel';
+    cta.href = '/';
+  }
+
+  function mostrar() {
+    if (!fila.length) return vazio();
+    atual = fila[0];
+    virada = false;
+    const c = d.conceitos[atual];
+    const a = origem(atual);
+    $('carta-origem').textContent = a ? `Aula ${a.id} · ${a.titulo}` : 'Conceito';
+    $('carta-frente').textContent = c?.pergunta ?? atual;
+    $('carta-termo').textContent = c ? `${c.titulo}${c.ingles ? ` (${c.ingles})` : ''}` : atual;
+    $('carta-resposta').textContent = c?.resumo ?? '';
+    ($('carta-link') as HTMLAnchorElement).href = `/glossario/#${atual}`;
+    $('carta-verso').hidden = true;
+    $('acao-virar').hidden = false;
+    $('acao-notas').hidden = true;
+    const feitos = total - new Set(fila).size;
+    $('contagem').textContent = `${feitos} de ${total} · ${plural(new Set(fila).size, 'restante', 'restantes')}`;
+    $('barra').style.setProperty('--v', `${(feitos / total) * 100}%`);
+    $('virar').focus();
+  }
+
+  function virar() {
+    if (!atual || virada) return;
+    virada = true;
+    $('carta-verso').hidden = false;
+    $('acao-virar').hidden = true;
+    $('acao-notas').hidden = false;
+    const card = ler().cards[atual];
+    document.querySelectorAll<HTMLElement>('[data-prev]').forEach((s) => {
+      const q = Number(s.dataset.prev);
+      s.textContent = jaAvaliados.has(atual!) ? (q < 4 ? 'de novo hoje' : 'ok') : relativa(agendar(card, q).proxima);
+    });
+    document.querySelector<HTMLElement>('[data-q="4"]')?.focus();
+  }
+
+  function avaliar(q: number) {
+    if (!atual || !virada) return;
+    const id = atual;
+    if (!jaAvaliados.has(id)) {
+      atualizar((e) => {
+        e.cards[id] = agendar(e.cards[id], q);
+        marcarDia(e);
+      });
+      jaAvaliados.add(id);
+    }
+    fila.shift();
+    if (q < 4) fila.push(id); // SM-2: repetir no mesmo dia até lembrar bem
+    mostrar();
+  }
+
+  $('virar').addEventListener('click', virar);
+  document.querySelectorAll<HTMLElement>('[data-q]').forEach((b) => b.addEventListener('click', () => avaliar(Number(b.dataset.q))));
+  document.addEventListener('keydown', (ev) => {
+    if (ev.target instanceof HTMLTextAreaElement || ev.target instanceof HTMLInputElement) return;
+    if ((ev.key === ' ' || ev.key === 'Enter') && !virada && atual) {
+      ev.preventDefault();
+      virar();
+    } else if (virada && ['1', '2', '3', '4'].includes(ev.key)) {
+      avaliar([1, 3, 4, 5][Number(ev.key) - 1]);
+    }
+  });
+
+  if (fila.length) {
+    $('sessao').hidden = false;
+    mostrar();
+  } else vazio();
+</script>
+
+<style>
+  .pagina {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .cabeca p {
+    margin-top: var(--espaco-2);
+  }
+  .sessao {
+    margin-top: var(--espaco-6);
+  }
+  .sessao__topo {
+    display: grid;
+    gap: var(--espaco-2);
+    font-size: var(--texto-xs);
+    margin-bottom: var(--espaco-4);
+  }
+  .carta {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-7) var(--espaco-6);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    text-align: center;
+  }
+  .carta h2 {
+    font-size: var(--texto-xl);
+    line-height: 1.3;
+  }
+  #carta-verso {
+    margin-top: var(--espaco-4);
+    padding-top: var(--espaco-4);
+    border-top: 1px dashed var(--borda-forte);
+    display: grid;
+    gap: var(--espaco-3);
+  }
+  .carta__termo {
+    font-weight: 700;
+    color: var(--destaque);
+  }
+  #carta-link {
+    font-size: var(--texto-sm);
+  }
+  .acoes {
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-5);
+  }
+  .acoes kbd {
+    margin-left: var(--espaco-2);
+    opacity: 0.8;
+  }
+  .botao--primario kbd {
+    color: inherit;
+    border-color: currentColor;
+  }
+  .notas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espaco-2);
+    width: 100%;
+  }
+  .nota {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 72px;
+    padding: var(--espaco-2);
+  }
+  .nota small {
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+  .nota kbd {
+    margin: 4px 0 0;
+    font-size: 10px;
+  }
+  .nota--errei span {
+    color: var(--erro);
+  }
+  @media (max-width: 520px) {
+    .notas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .dica {
+    font-size: var(--texto-xs);
+  }
+  .vazio {
+    margin-top: var(--espaco-6);
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-7);
+    text-align: center;
+  }
+  .vazio :global(svg) {
+    color: var(--destaque);
+  }
+  .vazio .botao {
+    margin-top: var(--espaco-3);
+  }
+</style>

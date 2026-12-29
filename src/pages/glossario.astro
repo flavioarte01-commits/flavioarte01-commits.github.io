@@ -1,0 +1,178 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import { carregar } from '../lib/dados';
+import exemplos from '../data/exemplos.json';
+
+const dados = await carregar();
+const lista = await Promise.all(
+  [...dados.entradas.conceitos]
+    .sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, 'pt-BR'))
+    .map(async (c) => ({
+      c,
+      Corpo: (await render(c)).Content,
+      temCorpo: Boolean(c.body?.trim()),
+      aulas: dados.aulas.filter((a) => a.conceitos.includes(c.id)),
+    })),
+);
+---
+
+<Base titulo="Glossário">
+  <div class="pagina">
+    <header>
+      <h1>Glossário</h1>
+      <p class="suave intro">{lista.length} conceitos, todos vindos das aulas. Cada definição existe só aqui e alimenta os flashcards e as notas do Obsidian.</p>
+      <label class="busca">
+        <Icone nome="glossario" tamanho={18} />
+        <span class="visualmente-oculto">Buscar no glossário</span>
+        <input class="campo" type="search" id="busca" placeholder="Buscar termo, em português ou inglês" autocomplete="off" />
+      </label>
+      <p class="suave contagem" id="contagem" aria-live="polite"></p>
+    </header>
+
+    <dl class="termos">
+      {
+        lista.map(({ c, Corpo, temCorpo, aulas }) => (
+          <div class="termo" id={c.id} data-busca={`${c.data.titulo} ${c.data.ingles ?? ''} ${c.data.resumo}`.toLowerCase()}>
+            <dt>
+              {c.data.titulo}
+              {c.data.ingles && c.data.ingles !== c.data.titulo && <span class="suave"> · {c.data.ingles}</span>}
+              {c.data.debate && <span class="selo selo--alerta">debate em aberto</span>}
+            </dt>
+            <dd>
+              <p>{c.data.resumo}</p>
+              <p class="exemplo"><strong>Exemplo:</strong> {(exemplos as Record<string, string>)[c.id]}</p>
+              {temCorpo && (
+                <div class="prosa termo__mais">
+                  <Corpo />
+                </div>
+              )}
+              {c.data.debate && (
+                <p class="termo__debate">
+                  <strong>Debate:</strong> {c.data.debate}
+                </p>
+              )}
+              {aulas.length > 0 && (
+                <p class="termo__aulas suave">
+                  Aparece em:{' '}
+                  {aulas.map((a, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={a.url!}>
+                        {a.id} {a.titulo}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="suave" id="nada" hidden>Nenhum termo encontrado. Tente outra palavra ou o nome em inglês.</p>
+  </div>
+</Base>
+
+<script>
+  const busca = document.getElementById('busca') as HTMLInputElement;
+  const termos = [...document.querySelectorAll<HTMLElement>('.termo')];
+  const contagem = document.getElementById('contagem')!;
+  const nada = document.getElementById('nada')!;
+  const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  termos.forEach((t) => (t.dataset.busca = norm(t.dataset.busca!)));
+  busca.addEventListener('input', () => {
+    const q = norm(busca.value.trim());
+    let n = 0;
+    termos.forEach((t) => {
+      const ok = !q || t.dataset.busca!.includes(q);
+      t.hidden = !ok;
+      if (ok) n++;
+    });
+    nada.hidden = n > 0;
+    contagem.textContent = q ? `${n} ${n === 1 ? 'resultado' : 'resultados'}` : '';
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === '/' && document.activeElement !== busca) {
+      ev.preventDefault();
+      busca.focus();
+    }
+  });
+</script>
+
+<style>
+  .pagina {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .intro {
+    margin-top: var(--espaco-2);
+  }
+  .busca {
+    position: relative;
+    display: block;
+    margin-top: var(--espaco-5);
+  }
+  .busca :global(svg) {
+    position: absolute;
+    left: var(--espaco-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--texto-suave);
+  }
+  .busca input {
+    padding-left: 40px;
+    font-size: var(--texto-md);
+  }
+  .contagem {
+    min-height: 1.5em;
+    margin-top: var(--espaco-2);
+    font-size: var(--texto-xs);
+  }
+  .termos {
+    margin: var(--espaco-4) 0 0;
+  }
+  .termo {
+    padding: var(--espaco-5) 0;
+    border-top: 1px solid var(--borda);
+    scroll-margin-top: var(--espaco-6);
+  }
+  .termo:target {
+    background: var(--destaque-fundo);
+    margin-inline: calc(-1 * var(--espaco-4));
+    padding-inline: var(--espaco-4);
+    border-radius: var(--raio-2);
+  }
+  dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espaco-2);
+    font-weight: 700;
+    font-size: var(--texto-lg);
+  }
+  dt .suave {
+    font-weight: 500;
+    font-size: var(--texto-sm);
+  }
+  dd {
+    margin: var(--espaco-2) 0 0;
+    color: var(--texto-2);
+  }
+  .termo__mais {
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-sm);
+  }
+  .termo__debate {
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-sm);
+    padding-left: var(--espaco-3);
+    border-left: 2px dashed var(--alerta);
+  }
+  .termo__aulas {
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-xs);
+  }
+  .exemplo { margin-top: var(--espaco-2); padding-left: var(--espaco-3); border-left: 2px solid var(--destaque); font-size: var(--texto-sm); color: var(--texto-2); }
+</style>

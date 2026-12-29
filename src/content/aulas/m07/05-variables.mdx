@@ -1,0 +1,122 @@
+---
+{
+  "modulo": 7,
+  "ordem": 5,
+  "titulo": "Variables",
+  "objetivo": "Controlar temas e valores",
+  "situacao": {
+    "pergunta": "O Prumo é escuro. Um cliente quer a versão clara. Refazer tudo?",
+    "resposta": "Não, se as cores forem variables com dois modos. Você troca o modo do frame e a tela inteira muda de tema."
+  },
+  "conceitos": [
+    "variable",
+    "design-token",
+    "modo-de-variable"
+  ],
+  "resumo": [
+    "Variables guardam valores usados em vários lugares.",
+    "Primitivas pelo valor; semânticas pelo uso.",
+    "Modos trocam o tema de uma vez."
+  ],
+  "revisao": "Quais variables semânticas o Prumo precisa para ter tema claro?",
+  "quiz": [
+    {
+      "pergunta": "Para que servem os modos de variables?",
+      "alternativas": [
+        {
+          "texto": "Animar a passagem de uma tela para outra no protótipo",
+          "correta": false,
+          "explicacao": "Isso é prototipagem."
+        },
+        {
+          "texto": "Trocar valores de uma vez, como tema claro e escuro",
+          "correta": true,
+          "explicacao": "Mesmo nome, outro valor."
+        },
+        {
+          "texto": "Criar variants",
+          "correta": false,
+          "explicacao": "Variants são de componentes."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual nome de variável é semântico?",
+      "alternativas": [
+        {
+          "texto": "cor-texto-secundario",
+          "correta": true,
+          "explicacao": "Diz o uso, não a cor."
+        },
+        {
+          "texto": "cinza-500",
+          "correta": false,
+          "explicacao": "É primitiva."
+        },
+        {
+          "texto": "#6B7280",
+          "correta": false,
+          "explicacao": "É só um valor."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quais tipos de variable o Figma tem?",
+      "alternativas": [
+        {
+          "texto": "Só cor",
+          "correta": false,
+          "explicacao": "Há também número, texto e boolean."
+        },
+        {
+          "texto": "Cor, sombra, gradiente e imagem",
+          "correta": false,
+          "explicacao": "Só a cor é um tipo de variable; os outros não."
+        },
+        {
+          "texto": "Cor, número, texto e boolean",
+          "correta": true,
+          "explicacao": "Os quatro tipos."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Figma, Help Center: Guide to variables"
+    },
+    {
+      "titulo": "W3C Design Tokens Community Group",
+      "url": "https://www.designtokens.org/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Uma <Termo id="variable">variable</Termo> guarda um valor (cor, número, texto ou boolean) usado em vários lugares. Organizadas em camadas, viram <Termo id="design-token">design tokens</Termo>:
+
+<Diagrama tipo={"fluxo"} titulo={"Três camadas"} passos={[{"titulo": "Primitiva", "texto": "laranja-600 = #C2410C"}, {"titulo": "Semântica", "texto": "cor-acao-principal = laranja-600"}, {"titulo": "Uso", "texto": "o botão aplica “cor-acao-principal”"}]} />
+
+Os <Termo id="modo-de-variable">modos</Termo> dão valores diferentes à mesma variável:
+
+<ModoAoVivo />
+
+As telas usam só as semânticas. Por isso, trocar o modo do frame muda o tema inteiro.
+
+## Por que importa na prática
+
+- **Em empresa:** variables conversam com os tokens do código, e design e desenvolvimento passam a falar os mesmos nomes.
+
+## Exemplo real
+
+**Modo escuro nos sistemas.** A Apple lançou o modo escuro no macOS Mojave (2018) e no iOS 13 (2019); o Android 10 (2019) também ganhou tema escuro. Desde então, muito produto precisa de dois temas, e cor solta vira retrabalho. O Figma lançou as variables com modos no Config 2023.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Nomear variáveis pela aparência (“laranja-claro”, “cinza-2”) e usar direto nas telas."} certo={"Ter primitivas (laranja-600) e semânticas pelo uso (cor-acao-principal, cor-fundo, cor-texto-secundario); as telas usam só as semânticas."} porque={"No tema claro, “cor-fundo” muda de valor; “cinza-2” perde o sentido."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"7.5"} tempo={"10 min"} tarefa={"No Figma, crie variables com 4 cores semânticas (cor-fundo, cor-superficie, cor-texto-principal, cor-acao-principal) em dois modos, escuro e claro. Aplique no card de cliente e troque o modo."} dica={"Crie antes uma coleção de primitivas; as semânticas apontam para elas."} gabarito={"Primitivas: cinza-50, cinza-800, cinza-900, branco, laranja-300, laranja-600. Semânticas (escuro / claro): cor-fundo = cinza-900 / cinza-50; cor-superficie = cinza-800 / branco; cor-texto-principal = cinza-50 / cinza-900; cor-acao-principal = laranja-300 / laranja-600. Confira o contraste do texto nos dois modos. Guarde o arquivo: no Módulo 12 você amplia esta mesma coleção."} />

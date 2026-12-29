@@ -1,0 +1,122 @@
+---
+{
+  "modulo": 2,
+  "ordem": 4,
+  "titulo": "Roteiro de entrevista",
+  "objetivo": "Perguntar sobre comportamento passado, não opinião",
+  "situacao": {
+    "pergunta": "Qual pergunta rende mais: “Você usaria um gerador de propostas com IA?” ou “Como você montou a proposta do seu último projeto?”",
+    "resposta": "A segunda. A primeira pede uma previsão e quase todo mundo diz sim por educação. A segunda pede um fato, com etapas, ferramentas e problemas que você não saberia perguntar."
+  },
+  "conceitos": [
+    "roteiro-de-entrevista",
+    "mom-test",
+    "pergunta-aberta"
+  ],
+  "resumo": [
+    "Pergunte sobre o último caso real, não sobre o futuro.",
+    "Perguntas abertas, curtas e uma de cada vez.",
+    "O roteiro é um guia: siga o que a pessoa trouxer de importante."
+  ],
+  "revisao": "Reescreva “você acha difícil cobrar o cliente?” no formato do Mom Test.",
+  "quiz": [
+    {
+      "pergunta": "Qual pergunta segue o Mom Test?",
+      "alternativas": [
+        {
+          "texto": "“Me conta a última vez que você perdeu uma informação de cliente.”",
+          "correta": true,
+          "explicacao": "Fato específico do passado, sem falar da sua ideia."
+        },
+        {
+          "texto": "“Você pagaria por um app de propostas para criativos?”",
+          "correta": false,
+          "explicacao": "Hipótese sobre o futuro."
+        },
+        {
+          "texto": "“Você não acha chato preencher planilha?”",
+          "correta": false,
+          "explicacao": "Indutora e sobre opinião."
+        }
+      ]
+    },
+    {
+      "pergunta": "Onde apresentar a sua ideia numa entrevista de descoberta?",
+      "alternativas": [
+        {
+          "texto": "No começo, para contextualizar",
+          "correta": false,
+          "explicacao": "Todas as respostas passam a girar em torno dela."
+        },
+        {
+          "texto": "A cada resposta, para mostrar como resolve",
+          "correta": false,
+          "explicacao": "Vira venda."
+        },
+        {
+          "texto": "De preferência não apresentar; se for, só no final",
+          "correta": true,
+          "explicacao": "Assim o relato não é contaminado."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é uma pergunta aberta?",
+      "alternativas": [
+        {
+          "texto": "“Você faz proposta por escrito?”",
+          "correta": false,
+          "explicacao": "Responde com sim ou não."
+        },
+        {
+          "texto": "“Como você decide que uma proposta está pronta?”",
+          "correta": true,
+          "explicacao": "Pede um relato."
+        },
+        {
+          "texto": "“Você prefere PDF ou link?”",
+          "correta": false,
+          "explicacao": "Limita a duas opções."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Rob Fitzpatrick, The Mom Test (2013)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="mom-test">Mom Test</Termo> parte de uma ideia: até a sua mãe mentiria para não te magoar. A culpa é da pergunta. Faça perguntas que nem ela conseguiria responder com elogio.
+
+<Quadro titulo={"Semáforo das perguntas"} colunas={[{"titulo": "Evite: futuro", "notas": ["Você usaria?", "Quanto pagaria?"]}, {"titulo": "Evite: indução", "notas": ["Não é chato cobrar?"]}, {"titulo": "Prefira: passado", "notas": ["Como foi a última vez?", "O que você fez depois?"]}]} />
+
+Um <Termo id="roteiro-de-entrevista">roteiro</Termo> vai do amplo ao específico:
+
+<Diagrama tipo="fluxo" titulo="Estrutura de 30 minutos" passos={[{ titulo: "Aquecimento (5')", texto: "“Me conta o que você faz.”" }, { titulo: "Último caso (15')", texto: "“Como chegou o último projeto? E depois?”" }, { titulo: "Dores e gambiarras (7')", texto: "“O que você faz quando falta informação?”" }, { titulo: "Fecho (3')", texto: "“O que eu não perguntei?”" }]} />
+
+Prefira <Termo id="pergunta-aberta">perguntas abertas</Termo>: “como”, “o que”, “me conta”.
+
+Classifique estas antes do exercício:
+
+<Classificar id="perguntas" titulo="esta pergunta traz fato ou elogio?" grupos={["Traz fato", "Traz opinião ou chute", "Já traz a resposta"]} itens={[{"t": "Você pagaria por entrega de pão?", "g": 1, "p": "Fala do futuro. A pessoa chuta, e chuta gentil."}, {"t": "Quando foi a última vez que faltou pão em casa? O que você fez?", "g": 0, "p": "Passado, específico e fácil de lembrar."}, {"t": "Não é ruim sair cedo para comprar pão?", "g": 2, "p": "“Não é ruim…” empurra para o sim."}, {"t": "Quanto você gastou com pão na semana passada?", "g": 0, "p": "Tem período e pode ser conferido."}, {"t": "O que você acha da ideia de um clube do pão?", "g": 1, "p": "Pede avaliação de uma ideia, não um relato."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** em desafios técnicos, pedem que você escreva perguntas. Perguntas sobre comportamento mostram maturidade.
+
+## Exemplo real
+
+**Walmart, por volta de 2009.** A rede ouviu que clientes queriam lojas menos entulhadas e reduziu sortimento e exposição. As vendas caíram e a empresa voltou atrás. O caso é muito citado como exemplo do que acontece quando se decide pela preferência declarada em vez do comportamento de compra.
+
+## Erro comum
+
+<CertoErrado titulo="Três reescritas" errado="Você teria interesse? Quanto isso te atrapalha? Qual funcionalidade você quer?" certo="O que você já tentou? Me conta a última vez que isso atrapalhou. O que você fez naquele momento?" porque="Fatos mostram o tamanho do problema. Se a pessoa nunca tentou resolver, talvez ele não doa tanto." />
+
+## Aplicação no Prumo
+
+<FacaAgora id="2.4" tempo="10 min" tarefa="Corrija as três: (1) Você usaria um gerador de propostas? (2) Não é chato cobrar informação do cliente? (3) Você faz proposta por escrito?" dica="Passado, neutro e aberto." gabarito="(1) Como você montou a proposta do último projeto? (2) Como foi a última vez que faltou uma informação? (3) Como você registra o que combinou com o cliente?" />

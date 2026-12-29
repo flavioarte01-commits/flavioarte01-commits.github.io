@@ -1,0 +1,130 @@
+---
+{
+  "modulo": 15,
+  "ordem": 2,
+  "titulo": "Estudo de caso",
+  "objetivo": "Contar processo, decisão e resultado",
+  "situacao": {
+    "pergunta": "Seu estudo de caso do Prumo tem 40 telas lindas, em sequência, e um parágrafo no final. Um recrutador abre, rola até o fim e fecha. O que faltou?",
+    "resposta": "A história. O recrutador não sabe qual era o problema, o que você decidiu, por quê e o que aprendeu. Um estudo de caso é uma narrativa de decisões: contexto, problema, seu papel, decisões com evidência, resultado e aprendizado. As telas ilustram a história; não são a história."
+  },
+  "conceitos": [
+    "estudo-de-caso",
+    "racional-de-design"
+  ],
+  "resumo": [
+    "Estudo de caso é narrativa de decisões, não galeria de telas.",
+    "Estrutura: contexto, problema, papel, decisões, resultado, aprendizado.",
+    "Seja honesto sobre o que é real, simulado ou hipótese."
+  ],
+  "revisao": "Quais são as 3 decisões mais importantes do Prumo para contar no caso?",
+  "quiz": [
+    {
+      "pergunta": "Qual é o centro de um estudo de caso de UX?",
+      "alternativas": [
+        {
+          "texto": "A quantidade de telas entregues no projeto",
+          "correta": false,
+          "explicacao": "Volume não mostra raciocínio."
+        },
+        {
+          "texto": "As decisões e o porquê de cada uma",
+          "correta": true,
+          "explicacao": "Mostram como você pensa."
+        },
+        {
+          "texto": "A paleta de cores",
+          "correta": false,
+          "explicacao": "É um detalhe da execução."
+        }
+      ]
+    },
+    {
+      "pergunta": "Num projeto conceitual com dados simulados, o que fazer com os “resultados”?",
+      "alternativas": [
+        {
+          "texto": "Dizer que são simulados e mostrar como mediria na vida real",
+          "correta": true,
+          "explicacao": "Honestidade dá credibilidade."
+        },
+        {
+          "texto": "Apresentar como resultados reais, já que o método foi seguido à risca",
+          "correta": false,
+          "explicacao": "É desonesto e costuma ser descoberto na entrevista."
+        },
+        {
+          "texto": "Inventar uma porcentagem de melhora",
+          "correta": false,
+          "explicacao": "Número inventado destrói a confiança."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que dizer qual foi o seu papel?",
+      "alternativas": [
+        {
+          "texto": "Por formalidade: é um campo padrão dos sites de portfólio",
+          "correta": false,
+          "explicacao": "É informação essencial."
+        },
+        {
+          "texto": "Para parecer modesto",
+          "correta": false,
+          "explicacao": "O objetivo é ser claro."
+        },
+        {
+          "texto": "Porque o recrutador precisa saber o que você fez",
+          "correta": true,
+          "explicacao": "Em projetos de equipe, “nós” esconde a sua parte."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Tom Greever, Articulating Design Decisions (O'Reilly, 2015)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="estudo-de-caso">estudo de caso</Termo> segue um arco:
+
+<Diagrama tipo={"fluxo"} titulo={"Estrutura do estudo de caso"} passos={[{"titulo": "Contexto", "texto": "produto, público e restrições"}, {"titulo": "Problema", "texto": "o que precisava mudar"}, {"titulo": "Seu papel", "texto": "o que você fez"}, {"titulo": "Decisões", "texto": "3 a 5, com evidência"}, {"titulo": "Resultado e aprendizado", "texto": "o que mudou e o que faria diferente"}]} />
+
+Cada decisão é contada com o <Termo id="racional-de-design">racional</Termo>:
+
+<Formula titulo={"Uma decisão no caso"} pecas={[{"rotulo": "Problema", "texto": "o painel tinha 11 números sem prioridade"}, {"rotulo": "Evidência", "texto": "avaliação heurística e tarefas mais frequentes"}, {"rotulo": "Escolha", "texto": "painel com a pergunta “o que resolver hoje”"}, {"rotulo": "Alternativa descartada", "texto": "painel personalizável, caro demais"}]} />
+
+E seja claro sobre a origem de cada informação:
+
+<Quadro titulo={"Rotule a origem"} colunas={[{"titulo": "Real", "notas": ["o que você de fato fez", "métodos, artefatos, telas"]}, {"titulo": "Simulado", "notas": ["material-modelo do curso", "sempre rotulado"]}, {"titulo": "Hipótese", "notas": ["o que você espera", "como mediria"]}]} />
+
+<Nota tipo="atencao" titulo="Sem números inventados">No Prumo, não existe “aumentou a conversão em 30%”. Escreva a métrica que você acompanharia, a meta e o plano de medição. Isso mostra maturidade de produto sem mentir.</Nota>
+
+A mesma história contada de dois jeitos:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "caso-telas", "rotulo": "Caso A"}, {"tela": "cena", "estado": "caso-decisao", "rotulo": "Caso B"}]} pergunta="O que você perguntaria ao autor do caso A?" abrir="Já pensei. Ver">
+
+**“Por que assim?”** O caso A não responde, e “adorou” não é resultado. O B mostra problema, evidência com rótulo de simulada, escolha e o que foi descartado.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **No dia a dia:** o mesmo formato serve para apresentar um projeto a um cliente novo, como prova de método.
+- **Em empresa:** quem conta decisões com clareza se sai melhor nas apresentações de portfólio, e depois nas revisões internas.
+
+## Exemplo real
+
+**Histórias de design no governo britânico.** Times de serviços digitais do governo do Reino Unido publicam “design histories”: registros datados de cada etapa de um serviço, com o que foi testado, o que mudou e por quê. Não são portfólios, mas mostram o que recrutadores querem ver num estudo de caso: decisões ligadas a evidências, inclusive o que deu errado.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Mostrar todas as telas em ordem, com um parágrafo no fim."} certo={"Contar 3 a 5 decisões, cada uma com problema, evidência e escolha, ilustradas pelas telas."} porque={"Quem lê quer entender o raciocínio; telas sem contexto parecem só execução."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"15.2"} tempo={"10 min"} tarefa={"Escreva o esqueleto do estudo de caso do Prumo: uma frase para contexto, problema e papel, e as 3 decisões principais no formato problema, evidência, escolha e alternativa. Rotule o que é real, simulado ou hipótese."} dica={"Use as entregas dos desafios. Escolha decisões que mostrem áreas diferentes: pesquisa, interação, sistema."} gabarito={"Exemplo: contexto, “Prumo, app conceitual para freelancers criativos organizarem propostas e cobranças”; papel, “projeto individual, do discovery ao handoff”. Decisões: 1) assistente de propostas como copiloto no editor, não chat isolado (evidência simulada: síntese do Módulo 2); 2) envio de cobrança sempre com aprovação humana (princípios de IA do Módulo 4); 3) tokens semânticos para os temas claro e escuro (Módulo 12)."} />

@@ -1,0 +1,132 @@
+---
+{
+  "modulo": 12,
+  "ordem": 3,
+  "titulo": "Tokens no Figma",
+  "objetivo": "Variables e modos",
+  "situacao": {
+    "pergunta": "Você criou as variables do Prumo no Figma, mas cada cor do tema escuro é uma variable separada (“texto-escuro”, “fundo-escuro”). Trocar de tema exige trocar uma a uma. O que fazer?",
+    "resposta": "Usar modos. A mesma variable semântica (cor-texto-principal) tem dois valores, um no modo Claro e outro no modo Escuro. Você troca o modo do frame e tudo muda de uma vez."
+  },
+  "conceitos": [
+    "variable",
+    "modo-de-variable",
+    "alias-de-variable"
+  ],
+  "resumo": [
+    "Separe as variables em coleções: primitivos e semânticos.",
+    "Semânticos apontam para primitivos (alias) e têm modos.",
+    "Troque o modo do frame para ver o tema inteiro mudar."
+  ],
+  "revisao": "Que coleções e modos o arquivo do Prumo vai ter?",
+  "quiz": [
+    {
+      "pergunta": "Para que servem os modos de uma coleção de variables?",
+      "alternativas": [
+        {
+          "texto": "Dar valores diferentes à mesma variable, como claro e escuro",
+          "correta": true,
+          "explicacao": "Troca o tema sem trocar a variable."
+        },
+        {
+          "texto": "Organizar as páginas do arquivo por etapa e por responsável",
+          "correta": false,
+          "explicacao": "Modos não são páginas."
+        },
+        {
+          "texto": "Criar componentes",
+          "correta": false,
+          "explicacao": "Componentes são outra coisa."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é um alias de variable?",
+      "alternativas": [
+        {
+          "texto": "Uma cópia da variable em outro modo",
+          "correta": false,
+          "explicacao": "Não há cópia: o alias aponta para a original."
+        },
+        {
+          "texto": "O nome curto de um componente",
+          "correta": false,
+          "explicacao": "Não tem relação."
+        },
+        {
+          "texto": "Uma variable que aponta para outra",
+          "correta": true,
+          "explicacao": "É como o semântico referencia o primitivo."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que a coleção de primitivos normalmente não tem modos?",
+      "alternativas": [
+        {
+          "texto": "Porque o Figma não deixa",
+          "correta": false,
+          "explicacao": "Deixa, mas não costuma ser necessário."
+        },
+        {
+          "texto": "Porque os valores brutos não mudam com o tema; quem muda é o semântico",
+          "correta": true,
+          "explicacao": "O azul-500 é o mesmo; o que muda é quem aponta para ele."
+        },
+        {
+          "texto": "Porque primitivos são números, e números não podem ter modos",
+          "correta": false,
+          "explicacao": "Podem ser cores também, e números aceitam modos."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Figma, Guide to variables in Figma"
+    },
+    {
+      "titulo": "Figma, Modes for variables"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+No Figma, tokens viram <Termo id="variable">variables</Termo>, organizadas em coleções. Uma estrutura simples:
+
+<Arvore titulo={"Variables do Prumo"} raiz={"Arquivo de tokens"} niveis={[]} ramos={[{"titulo": "Primitivos (sem modos)", "folhas": ["Cores: cinza-50…900, laranja-300…700", "Espaço: 4, 8, 16, 24, 32", "Raio: 4, 8, 16"]}, {"titulo": "Semânticos (modos Claro e Escuro)", "folhas": ["cor-fundo, cor-superficie", "cor-texto-principal, cor-texto-secundario", "cor-acao-principal, cor-perigo"]}]} />
+
+Cada semântico é um <Termo id="alias-de-variable">alias</Termo>: em vez de um valor, aponta para um primitivo. E cada um tem um valor por <Termo id="modo-de-variable">modo</Termo>:
+
+<Quadro titulo={"Uma variable, dois modos"} colunas={[{"titulo": "Variable", "notas": ["cor-texto-principal", "cor-fundo"]}, {"titulo": "Modo Claro", "notas": ["→ cinza-900", "→ cinza-50"]}, {"titulo": "Modo Escuro", "notas": ["→ cinza-50", "→ cinza-900"]}]} />
+
+<Diagrama tipo={"fluxo"} titulo={"Do token à tela"} passos={[{"titulo": "Crie os primitivos", "texto": "valores brutos"}, {"titulo": "Crie os semânticos", "texto": "alias para primitivos"}, {"titulo": "Ligue nos componentes", "texto": "preenchimento, borda, texto"}, {"titulo": "Troque o modo do frame", "texto": "o tema muda inteiro"}]} />
+
+<Nota tipo="dica" titulo="Escopo das variables">Defina onde cada variable pode ser usada (só preenchimento, só texto, só espaçamento). Assim, o seletor mostra só as opções certas e ninguém usa cor de borda num texto.</Nota>
+
+## Por que importa na prática
+
+- **No dia a dia:** um arquivo com modos mostra ao cliente o tema escuro ou uma variação de marca em segundos.
+- **Em empresa:** as variables do Figma podem ser exportadas para código, e o time de engenharia passa a usar os mesmos nomes.
+
+## Exemplo real
+
+**Figma Variables (2023).** O Figma lançou as variables na Config de 2023, com coleções, modos e alias. Antes, temas exigiam estilos duplicados e plugins para trocar de um para outro. Com os modos, um frame pode mudar de tema, idioma ou densidade só trocando o modo da coleção.
+
+## Erro comum
+
+Criar uma variable para cada tema (texto-claro, texto-escuro) ou deixar uma cor direta no meio das outras. No tema claro, ninguém percebe:
+
+<ParDeTelas telas={[{ tela: "peca", estado: "cor-claro", rotulo: "Modo Claro" }, { tela: "peca", estado: "cor-fixa", rotulo: "Modo Escuro" }]} pergunta="O que não acompanhou a troca de modo?">
+
+<ParDeTelas telas={[{ tela: "peca", estado: "cor-certa", rotulo: "Modo Escuro, tudo ligado" }]} />
+
+**O título e o botão.** O título ficou preto e quase sumiu; o botão ficou com o laranja do tema claro. Use uma variable semântica com um valor por modo, e trocar o modo vira também um teste: o que não muda está solto.
+
+</ParDeTelas>
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.3"} tempo={"10 min"} tarefa={"Monte no Figma as coleções Primitivos e Semânticos do Prumo, com os modos Claro e Escuro. Ligue um card de proposta às variables e troque o modo para conferir."} dica={"Use a tabela de tokens da aula 12.2. Crie os semânticos como alias dos primitivos."} gabarito={"Confira: ao trocar o modo do frame, fundo, texto, borda e botão mudam juntos, e nada fica com cor fixa. Se algo não mudar, é porque está com valor direto em vez de variable: troque. Bônus: crie uma coleção Densidade com modos Confortável e Compacta para o espaçamento."} />

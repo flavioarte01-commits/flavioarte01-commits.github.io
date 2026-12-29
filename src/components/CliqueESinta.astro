@@ -1,0 +1,60 @@
+---
+/** Dois botões com a mesma espera: um calado, outro que responde (aula 6.3). */
+interface Props { segundos?: number }
+const { segundos = 4 } = Astro.props;
+---
+<div class="sinta" data-sinta={segundos}>
+  <p class="rotulo">Experimente: a mesma espera de {segundos} segundos</p>
+  <div class="sinta__lados">
+    {([['calado', 'Sem resposta'], ['fala', 'Com resposta']] as const).map(([tipo, nome]) => (
+      <div class="lado" data-lado={tipo}>
+        <p class="nome">{nome}</p>
+        <button type="button" class="botao botao--primario">Gerar proposta</button>
+        <p class="saida" role="status"></p>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sinta]').forEach((caixa) => {
+    const total = Number(caixa.dataset.sinta) * 1000;
+    caixa.querySelectorAll<HTMLElement>('[data-lado]').forEach((lado) => {
+      const botao = lado.querySelector('button')!;
+      const saida = lado.querySelector<HTMLElement>('.saida')!;
+      const calado = lado.dataset.lado === 'calado';
+      let rodando = false;
+      let cliques = 0;
+      botao.addEventListener('click', () => {
+        cliques += 1;
+        if (rodando) return;
+        rodando = true;
+        saida.textContent = '';
+        if (!calado) {
+          botao.textContent = 'Gerando…';
+          botao.setAttribute('aria-disabled', 'true');
+          saida.textContent = 'Lendo o pedido…';
+          setTimeout(() => (saida.textContent = 'Escrevendo o escopo…'), total / 3);
+          setTimeout(() => (saida.textContent = 'Calculando prazo e preço…'), (total * 2) / 3);
+        }
+        setTimeout(() => {
+          rodando = false;
+          botao.textContent = 'Gerar proposta';
+          botao.removeAttribute('aria-disabled');
+          saida.textContent = !calado
+            ? 'Pronto. Você sabia o que estava acontecendo o tempo todo.'
+            : cliques > 1
+              ? `Pronto. Você clicou ${cliques} vezes: sem resposta, dá vontade de insistir.`
+              : 'Pronto. Em algum momento você achou que tinha travado?';
+          cliques = 0;
+        }, total);
+      });
+    });
+  });
+</script>
+<style>
+  .sinta { margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  .sinta__lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-3); }
+  .nome { margin-bottom: var(--espaco-2); font-size: var(--texto-sm); font-weight: 600; }
+  .saida { min-height: 4.8em; margin-top: var(--espaco-3); font-size: var(--texto-sm); color: var(--texto-2); }
+  [aria-disabled='true'] { opacity: 0.7; cursor: progress; }
+</style>

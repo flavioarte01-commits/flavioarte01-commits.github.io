@@ -1,0 +1,36 @@
+---
+/** Calculadora do SUS (8.8). */
+import Experimento from '../Experimento.astro';
+const itens = ['Usaria com frequência', 'Achei complexo demais', 'Foi fácil de usar', 'Precisaria de ajuda técnica', 'As funções combinam entre si', 'Há inconsistência demais', 'A maioria aprenderia rápido', 'Achei desajeitado', 'Me senti confiante', 'Tive de aprender muito antes'];
+---
+<Experimento titulo="responda como quem usou o Prumo" id="sus">
+  <p class="exp__nota">1 é discordo totalmente. 5 é concordo totalmente.</p>
+  <div class="itens">{itens.map((t, i) => <label><span><b>{i + 1}</b> {t}</span><select class="campo" aria-label={`Item ${i + 1}: ${t}`}>{[1, 2, 3, 4, 5].map((n) => <option value={n} selected={n === 3}>{n}</option>)}</select></label>)}</div>
+  <div class="escala"><i class="media"></i><i class="voce" data-voce></i></div>
+  <p class="eixo"><span>0</span><span class="ref">68, média</span><span>100</span></p>
+  <p class="exp__nota" role="status" data-nota></p>
+</Experimento>
+<script>
+  import { montar, numero } from '../../lib/exp';
+  montar('sus', (c, q) => {
+    const sel = [...c.querySelectorAll('select')];
+    const pintar = () => {
+      const pts = sel.map((s, i) => (i % 2 ? 5 - Number(s.value) : Number(s.value) - 1));
+      const soma = pts.reduce((a, b) => a + b, 0); const nota = soma * 2.5;
+      q('[data-voce]').style.left = `${nota}%`;
+      q('[data-nota]').textContent = `Soma ${soma} × 2,5 = SUS ${numero(nota, nota % 1 ? 1 : 0)}. ${nota >= 68 ? 'Na média de referência ou acima.' : 'Abaixo da média de referência.'} Nos itens pares, nota alta é ruim: por isso a conta inverte.`;
+    };
+    c.addEventListener('input', pintar); pintar();
+  });
+</script>
+<style>
+  .itens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--espaco-2) var(--espaco-5); }
+  label { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); font-size: var(--texto-sm); }
+  select { flex: none; width: 72px; min-height: 40px; }
+  .escala { position: relative; height: 14px; margin-top: var(--espaco-3); border-radius: 99px; background: var(--superficie-3); }
+  .escala i { position: absolute; top: -5px; width: 4px; height: 24px; border-radius: 2px; transform: translateX(-50%); }
+  .media { left: 68%; background: var(--texto-suave); }
+  .voce { width: 14px !important; background: var(--destaque); }
+  .eixo { position: relative; display: flex; justify-content: space-between; font-size: var(--texto-xs); color: var(--texto-suave); }
+  .ref { position: absolute; left: 68%; transform: translateX(-50%); }
+</style>

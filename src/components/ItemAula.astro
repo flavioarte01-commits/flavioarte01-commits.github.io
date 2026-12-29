@@ -1,0 +1,21 @@
+---
+import Icone from './Icone.astro';
+
+interface Props {
+  aula: { id: string; titulo: string; objetivo: string; url: string | null; minutos: number | null };
+  objetivo?: boolean;
+}
+const { aula, objetivo = false } = Astro.props;
+const Tag = aula.url ? 'a' : 'div';
+---
+
+<li>
+  <Tag class:list={['item-aula', { 'item-aula--bloqueada': !aula.url }]} href={aula.url ?? undefined} data-aula-id={aula.id}>
+    <span class="item-aula__marca" aria-hidden="true"><span>{aula.id}</span><Icone nome="check" tamanho={14} /></span>
+    <span class="item-aula__titulo">
+      <span class="visualmente-oculto">Aula {aula.id}: </span>{aula.titulo}<span class="visualmente-oculto" data-estado-sr></span>
+      {objetivo && <span class="item-aula__obj">{aula.objetivo}</span>}
+    </span>
+    <span class="item-aula__lado">{aula.url ? `~${aula.minutos} min` : 'em breve'}</span>
+  </Tag>
+</li>

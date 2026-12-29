@@ -1,0 +1,256 @@
+---
+/**
+ * Diagramas de processo. Uso no MDX:
+ * <Diagrama tipo="fluxo" titulo="..." passos={[{ titulo: 'A', texto: '...' }, ...]} />
+ * <Diagrama tipo="ciclo" ... />            (a seta final volta ao começo)
+ * <Diagrama tipo="duplo-diamante" titulo="..." />
+ */
+interface Passo {
+  titulo: string;
+  texto?: string;
+}
+interface Props {
+  tipo?: 'fluxo' | 'ciclo' | 'duplo-diamante';
+  titulo?: string;
+  passos?: Passo[];
+  legenda?: string;
+}
+const { tipo = 'fluxo', titulo, passos = [], legenda } = Astro.props;
+// Muitos passos ou títulos longos não cabem lado a lado: viram lista vertical
+const maiorPalavra = Math.max(0, ...passos.flatMap((p) => p.titulo.split(/\s+/).map((w) => w.length)));
+const vertical = passos.length >= 5 || maiorPalavra * passos.length >= 48;
+const fases = [
+  { nome: 'Descobrir', en: 'Discover', acao: 'abrir', texto: 'Entender o problema de verdade' },
+  { nome: 'Definir', en: 'Define', acao: 'fechar', texto: 'Escolher o problema certo' },
+  { nome: 'Desenvolver', en: 'Develop', acao: 'abrir', texto: 'Gerar e testar soluções' },
+  { nome: 'Entregar', en: 'Deliver', acao: 'fechar', texto: 'Refinar e lançar o que funciona' },
+];
+---
+
+<figure class="diagrama">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+
+  {
+    tipo === 'duplo-diamante' ? (
+      <div class="dd">
+        <svg viewBox="0 0 800 220" role="img" aria-labelledby="dd-titulo dd-desc">
+          <title id="dd-titulo">Double Diamond</title>
+          <desc id="dd-desc">
+            Dois losangos lado a lado. O primeiro cobre o espaço do problema: Descobrir abre possibilidades, Definir fecha num problema. O segundo cobre o
+            espaço da solução: Desenvolver abre alternativas, Entregar fecha na solução.
+          </desc>
+          <path d="M20 110 L200 20 L380 110 L200 200 Z" class="dd__forma" />
+          <path d="M420 110 L600 20 L780 110 L600 200 Z" class="dd__forma dd__forma--2" />
+          <line x1="200" y1="20" x2="200" y2="200" class="dd__divisa" />
+          <line x1="600" y1="20" x2="600" y2="200" class="dd__divisa" />
+          <line x1="380" y1="110" x2="420" y2="110" class="dd__ponte" />
+          <text x="110" y="116" class="dd__fase">Descobrir</text>
+          <text x="290" y="116" class="dd__fase">Definir</text>
+          <text x="510" y="116" class="dd__fase">Desenvolver</text>
+          <text x="690" y="116" class="dd__fase">Entregar</text>
+        </svg>
+        <div class="dd__espacos">
+          <p>
+            <strong>Espaço do problema</strong> · fazer a coisa certa
+          </p>
+          <p>
+            <strong>Espaço da solução</strong> · fazer a coisa do jeito certo
+          </p>
+        </div>
+        <ol class="dd__fases">
+          {fases.map((f) => (
+            <li>
+              <span class={`selo ${f.acao === 'abrir' ? 'selo--destaque' : ''}`}>{f.acao === 'abrir' ? '↔ diverge' : '→← converge'}</span>
+              <strong>
+                {f.nome} <span class="suave">({f.en})</span>
+              </strong>
+              <span>{f.texto}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : (
+      <ol class:list={["fluxo", `fluxo--${tipo}`, { "fluxo--vertical": vertical }]}>
+        {passos.map((p, i) => (
+          <li class="fluxo__passo">
+            <span class="fluxo__num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <strong>{p.titulo}</strong>
+            {p.texto && <span>{p.texto}</span>}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {tipo === 'ciclo' && <p class="fluxo__volta">↺ Depois do último passo, o ciclo recomeça com o que você aprendeu.</p>}
+  {legenda && <p class="diagrama__legenda">{legenda}</p>}
+</figure>
+
+<style>
+  .diagrama {
+    margin: var(--espaco-6) 0;
+    padding: var(--espaco-5);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
+  }
+  .diagrama figcaption {
+    margin-bottom: var(--espaco-4);
+  }
+  .diagrama__legenda,
+  .fluxo__volta {
+    margin-top: var(--espaco-4);
+    font-size: var(--texto-sm);
+    color: var(--texto-suave);
+  }
+
+  .fluxo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--espaco-5);
+    counter-reset: passo;
+  }
+  .fluxo__passo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: var(--espaco-4);
+    border-radius: var(--raio-2);
+    background: var(--superficie-2);
+    border: 1px solid var(--borda);
+    font-size: var(--texto-sm);
+    margin: 0 !important;
+  }
+  .fluxo__passo > span:last-child:not(.fluxo__num) {
+    color: var(--texto-suave);
+    font-size: var(--texto-xs);
+    line-height: 1.5;
+  }
+  .fluxo__passo:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: calc(-1 * var(--espaco-5) + 4px);
+    top: 50%;
+    width: calc(var(--espaco-5) - 8px);
+    height: 2px;
+    background: var(--borda-forte);
+  }
+  .fluxo__num {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--destaque-fundo);
+    color: var(--destaque);
+    font-weight: 700;
+    font-size: var(--texto-xs);
+    margin-bottom: var(--espaco-1);
+  }
+  @media (max-width: 720px) {
+    .fluxo {
+      grid-auto-flow: row;
+      gap: var(--espaco-4);
+    }
+    .fluxo__passo:not(:last-child)::after {
+      right: auto;
+      left: 50%;
+      top: auto;
+      bottom: calc(-1 * var(--espaco-4));
+      width: 2px;
+      height: var(--espaco-4);
+    }
+  }
+
+  .fluxo--vertical {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: var(--espaco-3);
+  }
+  .fluxo--vertical .fluxo__passo {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: var(--espaco-3);
+    padding: var(--espaco-3) var(--espaco-4);
+  }
+  .fluxo--vertical .fluxo__num {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .fluxo--vertical .fluxo__passo:not(:last-child)::after {
+    right: auto;
+    left: calc(var(--espaco-4) + 12px);
+    top: auto;
+    bottom: calc(-1 * var(--espaco-3) - 1px);
+    width: 2px;
+    height: var(--espaco-3);
+  }
+
+  .dd svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .dd__forma {
+    fill: var(--destaque-fundo);
+    stroke: var(--destaque);
+    stroke-width: 2;
+  }
+  .dd__forma--2 {
+    fill: var(--sucesso-fundo);
+    stroke: var(--sucesso);
+  }
+  .dd__divisa {
+    stroke: var(--borda-forte);
+    stroke-dasharray: 4 4;
+  }
+  .dd__ponte {
+    stroke: var(--borda-forte);
+    stroke-width: 2;
+  }
+  .dd__fase {
+    fill: var(--texto);
+    font: 600 17px var(--fonte);
+    text-anchor: middle;
+  }
+  .dd__espacos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-3);
+    text-align: center;
+    font-size: var(--texto-xs);
+    color: var(--texto-suave);
+  }
+  .dd__fases {
+    list-style: none;
+    margin: var(--espaco-5) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espaco-3);
+  }
+  @media (max-width: 640px) {
+    .dd__fases {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .dd__fases li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-1);
+    margin: 0 !important;
+    font-size: var(--texto-sm);
+  }
+  .dd__fases li > span:last-child {
+    color: var(--texto-suave);
+    font-size: var(--texto-xs);
+  }
+</style>

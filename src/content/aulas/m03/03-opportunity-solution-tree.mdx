@@ -1,0 +1,116 @@
+---
+{
+  "modulo": 3,
+  "ordem": 3,
+  "titulo": "Opportunity Solution Tree",
+  "objetivo": "Ligar objetivo, oportunidades e soluções",
+  "situacao": {
+    "pergunta": "Surgiram 12 ideias de funcionalidade. Como saber se alguma ajuda o seu objetivo?",
+    "resposta": "Ligue cada ideia a uma dor, e cada dor a um resultado desejado. Ideia que não se liga a nada sai. É o que a árvore de oportunidades mostra de um olhar."
+  },
+  "conceitos": [
+    "opportunity-solution-tree",
+    "oportunidade",
+    "outcome-output"
+  ],
+  "resumo": [
+    "A raiz é um outcome, não uma funcionalidade.",
+    "Oportunidades são dores e necessidades.",
+    "Compare várias soluções para a mesma oportunidade."
+  ],
+  "revisao": "Qual oportunidade da sua árvore você atacaria primeiro, e por quê?",
+  "quiz": [
+    {
+      "pergunta": "O que vai na raiz?",
+      "alternativas": [
+        {
+          "texto": "Um outcome",
+          "correta": true,
+          "explicacao": "A árvore serve a um resultado."
+        },
+        {
+          "texto": "Uma funcionalidade",
+          "correta": false,
+          "explicacao": "Isso fica embaixo."
+        },
+        {
+          "texto": "O nome do produto",
+          "correta": false,
+          "explicacao": "Não orienta escolha."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual é uma oportunidade?",
+      "alternativas": [
+        {
+          "texto": "Botão de exportar a proposta em PDF e em link",
+          "correta": false,
+          "explicacao": "É solução."
+        },
+        {
+          "texto": "Lançar em maio",
+          "correta": false,
+          "explicacao": "É prazo."
+        },
+        {
+          "texto": "“Não sei o que ainda falta perguntar”",
+          "correta": true,
+          "explicacao": "É uma dor do usuário."
+        }
+      ]
+    },
+    {
+      "pergunta": "Há uma única solução sob uma oportunidade. O que fazer?",
+      "alternativas": [
+        {
+          "texto": "Construir logo, já que não há dúvida sobre o caminho",
+          "correta": false,
+          "explicacao": "Sem alternativas não há escolha."
+        },
+        {
+          "texto": "Gerar ao menos mais duas para comparar",
+          "correta": true,
+          "explicacao": "Comparar evita apego à primeira."
+        },
+        {
+          "texto": "Apagar a oportunidade",
+          "correta": false,
+          "explicacao": "A dor continua."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Teresa Torres, Continuous Discovery Habits (2021)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+A <Termo id="opportunity-solution-tree">Opportunity Solution Tree</Termo> desce do resultado até as ideias. A raiz é um <Termo id="outcome-output">outcome</Termo> (o que muda para a pessoa), nunca um output (o que você entrega). Uma <Termo id="oportunidade">oportunidade</Termo> é uma dor, não uma tela.
+
+<Arvore titulo={"Exemplo ilustrativo"} raiz={"Menos retrabalho no começo dos projetos"} niveis={["Outcome", "Oportunidade", "Solução"]} ramos={[{"titulo": "Não sei o que falta perguntar", "folhas": ["Lista do que falta", "Perguntas sugeridas"]}, {"titulo": "O combinado se perde no chat", "folhas": ["Resumo do acordo", "Mensagem de confirmação"]}]} />
+
+Treine os três níveis com uma livraria:
+
+<Classificar id="arvore-niveis" titulo="em que nível da árvore entra?" grupos={["Resultado", "Oportunidade", "Solução"]} itens={[{"t": "Mais pessoas voltam a um segundo evento.", "g": 0, "p": "É o que muda para o negócio e para a pessoa."}, {"t": "“Só fico sabendo do evento depois que passou.”", "g": 1, "p": "É uma dor, na voz de quem vive."}, {"t": "Aviso no celular dois dias antes.", "g": 2, "p": "É uma forma, entre várias, de atender à dor."}, {"t": "“Não sei se é adequado para o meu filho.”", "g": 1, "p": "Outra dor. Pode render outras soluções."}, {"t": "Selo com a idade indicada.", "g": 2, "p": "Responde à dor anterior."}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** mantém o time ligado a um resultado, e não a uma lista de pedidos.
+
+## Exemplo real
+
+**Streaming (ilustrativo).** Para aumentar o tempo assistido, “não acho nada para ver” é uma oportunidade; recomendações e listas por humor são soluções concorrentes para ela.
+
+## Erro comum
+
+<CertoErrado errado={"Raiz: lançar o app."} certo={"Raiz: reduzir o retrabalho no começo do projeto."} porque={"Lançar é entrega. Reduzir retrabalho é resultado."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"3.3"} tempo={"10 min"} tarefa={"Coloque na árvore: “transcrever áudio do cliente”. Qual outcome e qual oportunidade?"} dica={"Suba dois níveis."} gabarito={"Outcome: menos retrabalho. Oportunidade: detalhes ditos em áudio se perdem. Solução: transcrever o áudio."} />

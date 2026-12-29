@@ -1,0 +1,59 @@
+---
+/** Modal com e sem cuidado de foco (12.5). O segundo usa <dialog>, que já cuida de foco e Esc. */
+import Experimento from '../Experimento.astro';
+---
+<Experimento titulo="abra cada modal e aperte Tab algumas vezes" id="modal">
+  <div class="palco">
+    <div class="acoes">
+      <button type="button" class="botao" data-abre="ruim">Modal sem cuidado</button>
+      <button type="button" class="botao botao--primario" data-abre="bom">Modal com cuidado</button>
+    </div>
+    <div class="atras"><button type="button" class="botao" data-nome="Baixar">Baixar</button><button type="button" class="botao" data-nome="Duplicar">Duplicar</button></div>
+    <div class="ruim" data-ruim hidden>
+      <div class="caixa"><strong>Descartar o rascunho?</strong><p>O texto não salvo será perdido.</p><div class="acoes"><button type="button" class="botao" data-nome="Manter rascunho" data-fecha>Manter rascunho</button><button type="button" class="botao" data-nome="Descartar" data-fecha>Descartar</button></div></div>
+    </div>
+  </div>
+  <p class="foco-atual">Foco agora: <strong data-foco>fora do exemplo</strong></p>
+  <p class="exp__nota" role="status" data-nota>Sem teclado? Abra os dois e repare onde o foco começa.</p>
+  <dialog aria-labelledby="modal-vivo-t">
+    <strong id="modal-vivo-t">Descartar o rascunho?</strong>
+    <p>O texto não salvo será perdido.</p>
+    <div class="acoes"><button type="button" class="botao" data-nome="Manter rascunho" data-fecha>Manter rascunho</button><button type="button" class="botao" data-nome="Descartar" data-fecha>Descartar</button></div>
+    <p class="foco-atual">Foco agora: <strong data-foco></strong></p>
+  </dialog>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exp=modal]').forEach((c) => {
+    const ruim = c.querySelector<HTMLElement>('[data-ruim]')!;
+    const dialogo = c.querySelector('dialog')!;
+    const nota = c.querySelector('[data-nota]')!;
+    const botao = (t: string) => c.querySelector<HTMLElement>(`[data-abre=${t}]`)!;
+    document.addEventListener('focusin', (e) => {
+      const alvo = e.target as HTMLElement;
+      const nome = c.contains(alvo) ? alvo.dataset.nome ?? alvo.textContent ?? '' : 'fora do exemplo';
+      const atras = !ruim.hidden && c.contains(alvo) && !ruim.contains(alvo);
+      c.querySelectorAll('[data-foco]').forEach((f) => (f.textContent = nome + (atras ? ' (atrás do modal!)' : '')));
+    });
+    botao('ruim').addEventListener('click', () => {
+      ruim.hidden = false;
+      c.querySelectorAll('[data-foco]').forEach((f) => (f.textContent = 'Modal sem cuidado (atrás do modal!)'));
+      nota.textContent = 'O foco ficou atrás. O Tab passa por botões cobertos antes de chegar ao modal, e o Esc não fecha.';
+    });
+    ruim.querySelectorAll('[data-fecha]').forEach((b) => b.addEventListener('click', () => { ruim.hidden = true; nota.textContent = 'Fechou, e o foco se perdeu: quem usa teclado recomeça a procurar onde estava.'; }));
+    botao('bom').addEventListener('click', () => { ruim.hidden = true; dialogo.showModal(); });
+    dialogo.querySelectorAll('[data-fecha]').forEach((b) => b.addEventListener('click', () => dialogo.close()));
+    dialogo.addEventListener('close', () => { botao('bom').focus(); nota.textContent = 'O foco entrou no modal, ficou nele e voltou ao botão que abriu. O Esc também fecha.'; });
+  });
+</script>
+<style>
+  .palco { position: relative; display: grid; align-content: start; gap: var(--espaco-4); min-height: 230px; }
+  .acoes, .atras { display: flex; flex-wrap: wrap; gap: var(--espaco-3); }
+  .ruim { position: absolute; inset: 60px 0 0; display: grid; place-items: center; border-radius: var(--raio-2); background: rgb(0 0 0 / 0.55); }
+  .ruim[hidden] { display: none; }
+  .caixa, dialog { padding: var(--espaco-4); border: 1px solid var(--borda-forte); border-radius: var(--raio-2); background: var(--superficie-2); color: var(--texto); font-size: var(--texto-sm); }
+  .caixa .acoes, dialog .acoes { margin-top: var(--espaco-3); }
+  dialog { max-width: min(400px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  .foco-atual { font-size: var(--texto-sm); }
+  dialog .foco-atual { margin-top: var(--espaco-4); }
+</style>

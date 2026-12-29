@@ -1,0 +1,137 @@
+---
+{
+  "modulo": 5,
+  "ordem": 1,
+  "titulo": "Princípios da arquitetura da informação",
+  "objetivo": "Organizar, rotular, navegar e buscar",
+  "situacao": {
+    "pergunta": "No menu do Prumo, os assistentes de IA ficam numa aba “IA”, separada dos clientes e das propostas. Isso ajuda quem usa?",
+    "resposta": "Provavelmente não. É organizar pela tecnologia, não pela tarefa. Quem está escrevendo uma proposta quer o assistente ali, na tela da proposta. Uma aba de assistentes pode existir como atalho, não como única porta."
+  },
+  "conceitos": [
+    "arquitetura-da-informacao",
+    "sistema-de-organizacao",
+    "rotulo",
+    "sistema-de-navegacao",
+    "sistema-de-busca"
+  ],
+  "resumo": [
+    "Arquitetura é onde cada coisa mora e como se chega até ela.",
+    "Quatro sistemas: organização, rotulagem, navegação e busca.",
+    "Organize pela tarefa de quem usa, não pela tecnologia."
+  ],
+  "revisao": "Em que seção do Prumo cada assistente deveria aparecer?",
+  "quiz": [
+    {
+      "pergunta": "Quais são os quatro sistemas da arquitetura da informação?",
+      "alternativas": [
+        {
+          "texto": "Hierarquia, contraste, proximidade e alinhamento",
+          "correta": false,
+          "explicacao": "São princípios de composição visual."
+        },
+        {
+          "texto": "Pesquisa, ideação, protótipo e teste",
+          "correta": false,
+          "explicacao": "Isso é processo de design."
+        },
+        {
+          "texto": "Organização, rotulagem, navegação e busca",
+          "correta": true,
+          "explicacao": "A divisão clássica de Rosenfeld e Morville."
+        }
+      ]
+    },
+    {
+      "pergunta": "O menu tem uma seção “Módulo IA”. Qual o problema mais provável?",
+      "alternativas": [
+        {
+          "texto": "Falta um ícone que explique melhor o que a seção faz no produto",
+          "correta": false,
+          "explicacao": "Ícone não conserta um agrupamento errado."
+        },
+        {
+          "texto": "Organiza pela tecnologia, e as pessoas procuram pela tarefa",
+          "correta": true,
+          "explicacao": "Quem usa pensa em “fazer a proposta”, não em “usar IA”."
+        },
+        {
+          "texto": "O nome é longo demais",
+          "correta": false,
+          "explicacao": "O problema é a lógica, não o tamanho."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual rótulo é melhor para a lista de clientes de uma agência?",
+      "alternativas": [
+        {
+          "texto": "Clientes",
+          "correta": true,
+          "explicacao": "É a palavra de quem usa."
+        },
+        {
+          "texto": "CRM",
+          "correta": false,
+          "explicacao": "Jargão de sistema; nem todo mundo usa."
+        },
+        {
+          "texto": "Gestão de relacionamento",
+          "correta": false,
+          "explicacao": "Abstrato; obriga a pensar."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Rosenfeld, Morville e Arango, Information Architecture, 4ª ed. (O'Reilly, 2015)"
+    },
+    {
+      "titulo": "Abby Covert, How to Make Sense of Any Mess (2014)"
+    },
+    {
+      "titulo": "Government Digital Service, GOV.UK",
+      "url": "https://www.gov.uk/government/organisations/government-digital-service"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+<Termo id="arquitetura-da-informacao">Arquitetura da informação</Termo> é decidir onde cada coisa mora e como a pessoa chega até ela. No Brasil se escreve AI; em inglês, IA (information architecture). Fácil de confundir com inteligência artificial: aqui, AI é arquitetura.
+
+<Quadrantes titulo={"Os quatro sistemas"} itens={[{"titulo": "Organização", "texto": "Como agrupar: por tema, tarefa, público ou data.", "destaque": true}, {"titulo": "Rotulagem", "texto": "Que nome dar a cada grupo, link e botão."}, {"titulo": "Navegação", "texto": "Como se mover: menu global, menu local e links no conteúdo."}, {"titulo": "Busca", "texto": "Como achar quando já se sabe o nome."}]} />
+
+- <Termo id="sistema-de-organizacao">Organização</Termo>: escolha uma lógica e mantenha.
+- <Termo id="rotulo">Rótulos</Termo>: a palavra de quem usa, não a do sistema.
+- <Termo id="sistema-de-navegacao">Navegação</Termo> e <Termo id="sistema-de-busca">busca</Termo>: dois caminhos, para quem explora e para quem sabe o que quer.
+
+A regra que mais pesa: organize pelo <Termo id="modelo-mental">modelo mental</Termo> de quem usa, não pelo organograma nem pela tecnologia.
+
+<Quadro titulo={"O mesmo conteúdo, duas organizações"} colunas={[{"titulo": "Pela tecnologia", "notas": ["CRM", "Gerador de propostas", "IA: propostas, feedback, cobrança", "Configurações"]}, {"titulo": "Pela tarefa", "notas": ["Clientes", "Projetos: proposta, revisões e arquivos, cada um com seu assistente", "Financeiro", "Ajustes"]}]} />
+
+Procure a mesma coisa nos dois menus:
+
+<ParDeTelas telas={[{"tela": "cena", "estado": "menu-sistema", "rotulo": "Pela tecnologia"}, {"tela": "cena", "estado": "menu-tarefa", "rotulo": "Pela tarefa"}]} pergunta="Você precisa do contrato da Padaria Aurora. Onde clicaria em cada um?" abrir="Já procurei. Ver">
+
+**No primeiro, é um chute:** CRM? Gerador? O menu fala de módulos. **No segundo, o caminho sai do seu dia:** contrato é assunto de dinheiro, então Financeiro.
+
+</ParDeTelas>
+
+## Por que importa na prática
+
+- **Em empresa:** a arquitetura é decidida cedo e custa caro mudar depois; quem a domina participa das decisões de produto.
+
+## Exemplo real
+
+**GOV.UK (2012).** O governo britânico juntou centenas de sites de órgãos num endereço só. Em vez de organizar por ministério, organizou pelo que o cidadão quer fazer: tirar passaporte, pagar imposto. Quem usa não precisa saber qual órgão cuida de quê.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"O menu do Prumo espelha os módulos do sistema: CRM, Gerador, IA, Configurações."} certo={"O menu espelha o trabalho: Clientes, Projetos, Financeiro. Os assistentes aparecem dentro da etapa em que ajudam."} porque={"As pessoas procuram tarefas, não módulos."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"5.1"} tempo={"10 min"} tarefa={"Liste 12 itens do Prumo (telas e funções) e agrupe em no máximo 5 seções, pensando nas suas tarefas da semana. Dê um rótulo a cada seção."} dica={"Use as palavras do seu dia: “Clientes”, não “CRM”."} gabarito={"Uma resposta possível: Início (resumo do dia); Clientes (lista, ficha, histórico); Projetos (proposta com o assistente, revisões com o organizador de feedback, arquivos); Financeiro (contratos, cobranças com o assistente de cobrança, recibos); Ajustes. O ponto-chave: cada assistente mora na etapa em que ajuda."} />

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fitts",
+    "nome": "Lei de Fitts",
+    "categoria": "Movimento",
+    "origem": "Paul Fitts, 1954",
+    "enunciado": "O tempo para alcançar um alvo depende da distância até ele e do tamanho dele: longe e pequeno é lento; perto e grande é rápido.",
+    "pratica": "Ações frequentes ou importantes ficam grandes e perto de onde a mão ou o cursor já está. Ações perigosas, como excluir, ficam mais longe.",
+    "exemplo": "Botões de ação no rodapé de apps de celular, na área do polegar, e menus nas bordas da tela no desktop, que funcionam como alvo infinito.",
+    "cuidado": "Alvo grande não basta se o espaçamento for pequeno: toques errados no vizinho também custam tempo."
+  },
+  {
+    "id": "hick",
+    "nome": "Lei de Hick (Hick-Hyman)",
+    "categoria": "Decisão",
+    "origem": "William Hick e Ray Hyman, 1952",
+    "enunciado": "O tempo para decidir cresce com o número e a complexidade das opções.",
+    "pratica": "Reduza ou agrupe escolhas no momento da decisão, destaque a opção recomendada e mostre o resto só quando for preciso.",
+    "exemplo": "Telas de planos com três opções e uma marcada como “mais popular”.",
+    "cuidado": "Vale para escolhas entre opções parecidas. Quem já sabe o que procura acha rápido mesmo numa lista longa e bem ordenada."
+  },
+  {
+    "id": "jakob",
+    "nome": "Lei de Jakob",
+    "categoria": "Expectativa",
+    "origem": "Jakob Nielsen, 2000",
+    "enunciado": "As pessoas passam a maior parte do tempo em outros produtos. Elas esperam que o seu funcione do mesmo jeito que os que já conhecem.",
+    "pratica": "Use convenções (logo leva ao início, carrinho no canto, busca com lupa) e guarde a originalidade para o que diferencia o produto.",
+    "exemplo": "Quase todo CRM usa lista com filtros e página de detalhe do contato: quem chega sabe usar sem tutorial.",
+    "cuidado": "Convenção não é cópia de visual: é seguir o modelo mental que a pessoa já tem."
+  },
+  {
+    "id": "miller",
+    "nome": "Lei de Miller",
+    "categoria": "Memória",
+    "origem": "George Miller, 1956",
+    "enunciado": "A memória de trabalho guarda poucos itens de cada vez. Agrupar informação em blocos (chunking) ajuda a lembrar.",
+    "pratica": "Agrupe informação em blocos com sentido: telefone em partes, formulário em seções, código de verificação separado.",
+    "exemplo": "Números de cartão exibidos em quatro grupos de quatro dígitos.",
+    "cuidado": "O famoso “7±2” é muito mal usado: ele não limita itens de menu, que ficam visíveis e não precisam ser memorizados. Pesquisas posteriores (Cowan, 2001) apontam algo perto de 4 blocos."
+  },
+  {
+    "id": "tesler",
+    "nome": "Lei de Tesler (conservação da complexidade)",
+    "categoria": "Complexidade",
+    "origem": "Larry Tesler, anos 1980",
+    "enunciado": "Todo sistema tem uma complexidade que não pode ser eliminada, só transferida. A pergunta é quem vai lidar com ela: o usuário ou o produto.",
+    "pratica": "Faça o sistema absorver o trabalho chato: preencher padrões, deduzir dados, lembrar escolhas.",
+    "exemplo": "Apps de transporte que já sugerem o endereço de casa e do trabalho.",
+    "cuidado": "Esconder complexidade demais tira o controle de quem precisa dele. Ofereça um caminho avançado."
+  },
+  {
+    "id": "doherty",
+    "nome": "Limiar de Doherty",
+    "categoria": "Tempo",
+    "origem": "Walter Doherty e Ahrvind Thadani (IBM), 1982",
+    "enunciado": "A produtividade dispara quando o sistema responde em menos de 400 ms, rápido o bastante para não quebrar o raciocínio.",
+    "pratica": "Dê retorno imediato a cada ação, mesmo que o resultado demore: estados de carregamento, atualização otimista, skeletons.",
+    "exemplo": "Curtir um post muda o ícone na hora, antes de o servidor confirmar.",
+    "cuidado": "Em respostas de IA, que levam segundos, o foco muda: mostrar progresso e entregar a resposta aos poucos (streaming)."
+  },
+  {
+    "id": "pico-fim",
+    "nome": "Regra do pico-fim",
+    "categoria": "Memória",
+    "origem": "Daniel Kahneman e colegas, 1993",
+    "enunciado": "As pessoas julgam uma experiência principalmente pelo momento mais intenso e pelo final, não pela média.",
+    "pratica": "Cuide dos momentos de maior emoção (erro, sucesso, pagamento) e de como o fluxo termina.",
+    "exemplo": "A animação de comemoração ao concluir uma lição no Duolingo.",
+    "cuidado": "Um final caprichado não compensa um meio ruim para quem desiste no meio."
+  },
+  {
+    "id": "von-restorff",
+    "nome": "Efeito Von Restorff (isolamento)",
+    "categoria": "Percepção",
+    "origem": "Hedwig von Restorff, 1933",
+    "enunciado": "Entre itens parecidos, o que se diferencia é o mais lembrado.",
+    "pratica": "Destaque uma única coisa por tela: a ação principal. Se tudo se destaca, nada se destaca.",
+    "exemplo": "Um único botão preenchido ao lado de botões de contorno.",
+    "cuidado": "Não use só cor para diferenciar: quem não distingue cores precisa de forma, peso ou texto."
+  },
+  {
+    "id": "estetica-usabilidade",
+    "nome": "Efeito estética-usabilidade",
+    "categoria": "Percepção",
+    "origem": "Masaaki Kurosu e Kaori Kashimura (Hitachi), 1995",
+    "enunciado": "Interfaces bonitas são percebidas como mais fáceis de usar e geram mais tolerância a pequenos problemas.",
+    "pratica": "O acabamento visual importa, inclusive em protótipos de teste, mas não substitui usabilidade.",
+    "exemplo": "No estudo original, com 26 layouts de caixa eletrônico, os que as pessoas acharam mais bonitos também foram avaliados como mais fáceis de usar.",
+    "cuidado": "Isso engana testes: pessoas encantadas com o visual relatam menos problemas. Observe o que elas fazem, não só o que dizem."
+  },
+  {
+    "id": "postel",
+    "nome": "Lei de Postel (robustez)",
+    "categoria": "Entrada de dados",
+    "origem": "Jon Postel, 1980",
+    "enunciado": "Seja tolerante com o que você aceita e rigoroso com o que você entrega.",
+    "pratica": "Aceite telefone com ou sem parênteses, CPF com ou sem pontos, e formate você mesmo.",
+    "exemplo": "Campos de data que entendem “14/12”, “14-12-2026” e “14 dez”.",
+    "cuidado": "Tolerância não é aceitar dado errado em silêncio: valide e avise com clareza."
+  },
+  {
+    "id": "gradiente-meta",
+    "nome": "Efeito gradiente de meta",
+    "categoria": "Motivação",
+    "origem": "Clark Hull, 1932",
+    "enunciado": "A motivação aumenta conforme a pessoa se aproxima do objetivo.",
+    "pratica": "Mostre progresso e comece a barra com algum avanço já feito.",
+    "exemplo": "Cartões de fidelidade que já vêm com 2 de 10 carimbos (Kivetz e colegas, 2006).",
+    "cuidado": "Progresso falso destrói confiança. Mostre avanço real."
+  },
+  {
+    "id": "posicao-serial",
+    "nome": "Efeito de posição serial",
+    "categoria": "Memória",
+    "origem": "Hermann Ebbinghaus, 1885",
+    "enunciado": "Em uma sequência, lembramos melhor do primeiro e do último item.",
+    "pratica": "Ponha os itens mais importantes no início e no fim de listas e barras de navegação.",
+    "exemplo": "Barras de abas de apps com Início na primeira posição e Perfil na última.",
+    "cuidado": "Em listas que a pessoa escaneia, como resultados de busca, a ordem por relevância vale mais."
+  }
+]

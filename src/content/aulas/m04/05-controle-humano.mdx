@@ -1,0 +1,126 @@
+---
+{
+  "modulo": 4,
+  "ordem": 5,
+  "titulo": "Controle humano",
+  "objetivo": "Revisar, editar, desfazer e aprovar",
+  "situacao": {
+    "pergunta": "O assistente de cobrança pode enviar o lembrete direto ao cliente no dia do vencimento. Boa ideia?",
+    "resposta": "Arriscado. Enviar ao cliente é difícil de desfazer. Melhor: o agente prepara, você revisa e aprova o envio. Para ações internas e reversíveis, dá para automatizar mais."
+  },
+  "conceitos": [
+    "humano-no-circuito",
+    "nivel-de-automacao",
+    "desfazer"
+  ],
+  "resumo": [
+    "Quanto mais difícil de desfazer, mais controle humano.",
+    "Deixe editar o resultado, não só aceitar ou recusar.",
+    "Desfazer fácil reduz a necessidade de perguntar “tem certeza?”."
+  ],
+  "revisao": "Qual ação de cada assistente precisa de aprovação antes de acontecer?",
+  "quiz": [
+    {
+      "pergunta": "Qual ação pede aprovação humana antes?",
+      "alternativas": [
+        {
+          "texto": "Reordenar as propostas na sua própria lista",
+          "correta": false,
+          "explicacao": "Interno e reversível."
+        },
+        {
+          "texto": "Enviar a proposta ao cliente",
+          "correta": true,
+          "explicacao": "Externa e difícil de desfazer."
+        },
+        {
+          "texto": "Sugerir 3 textos de abertura",
+          "correta": false,
+          "explicacao": "É só sugestão."
+        }
+      ]
+    },
+    {
+      "pergunta": "Melhor controle sobre uma proposta gerada?",
+      "alternativas": [
+        {
+          "texto": "Editar trechos e pedir para refazer uma parte",
+          "correta": true,
+          "explicacao": "Controle fino aproveita o acerto."
+        },
+        {
+          "texto": "Aceitar ou recusar a proposta inteira de uma vez",
+          "correta": false,
+          "explicacao": "Joga fora o que estava bom."
+        },
+        {
+          "texto": "Nenhum: a IA sabe melhor",
+          "correta": false,
+          "explicacao": "A responsabilidade é sua."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que o desfazer reduz confirmações?",
+      "alternativas": [
+        {
+          "texto": "Porque esconde os erros antes que a pessoa perceba o que aconteceu",
+          "correta": false,
+          "explicacao": "Não esconde."
+        },
+        {
+          "texto": "Porque deixa a tela mais limpa",
+          "correta": false,
+          "explicacao": "É uma consequência possível, não o motivo."
+        },
+        {
+          "texto": "Porque, se dá para voltar, não é preciso perguntar antes",
+          "correta": true,
+          "explicacao": "Confirmação demais vira clique automático."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Amershi et al., Guidelines for Human-AI Interaction (CHI 2019, Microsoft)",
+      "url": "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
+    },
+    {
+      "titulo": "Thomas Sheridan e William Verplank, Human and Computer Control of Undersea Teleoperators (MIT, 1978)"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Defina o <Termo id="nivel-de-automacao">nível de automação</Termo> pela reversibilidade da ação.
+
+<Diagrama tipo={"fluxo"} titulo={"Degraus de autonomia"} passos={[{"titulo": "Sugere", "texto": "Você escolhe"}, {"titulo": "Rascunha", "texto": "Você edita e aprova"}, {"titulo": "Age e avisa", "texto": "Você pode desfazer"}, {"titulo": "Age sozinho", "texto": "Só para o que é seguro"}]} />
+
+Regras práticas:
+
+- Ação externa ou irreversível: <Termo id="humano-no-circuito">humano no circuito</Termo>.
+- Ação interna e reversível: aja e ofereça <Termo id="desfazer">desfazer</Termo>.
+- Sempre deixe editar a parte, não só o todo.
+
+Uma tarefa interna e reversível, nos quatro degraus:
+
+<EstadosDaTela titulo="Organizar arquivos (exemplo fictício)" tela="cena" estados={[{"estado": "aut-sugere", "nome": "Sugere", "quando": "Você faz a escolha.", "notas": ["Nada acontece sem o clique."]}, {"estado": "aut-rascunha", "nome": "Rascunha", "quando": "O trabalho vem pronto, mas parado.", "notas": ["Você vê o resultado antes.", "E pode mudar uma parte só."]}, {"estado": "aut-avisa", "nome": "Age e avisa", "quando": "Já aconteceu, e dá para voltar.", "notas": ["“Desfazer” é o que torna este degrau aceitável."]}, {"estado": "aut-sozinho", "nome": "Age sozinho", "quando": "Só para o que nunca causa dano.", "notas": ["Fica um registro, sem interromper."]}]} />
+
+## Por que importa na prática
+
+- **Em empresa:** decidir o nível de autonomia de um agente é decisão de design e de risco.
+
+## Exemplo real
+
+**Gmail Smart Compose (2018).** A sugestão aparece em cinza enquanto você escreve, e só entra no e-mail se você aceitar com Tab. A IA ajuda sem nunca enviar nada por você.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"O agente envia ao cliente assim que termina."} certo={"O agente prepara; você edita e aprova o envio; ações internas acontecem com opção de desfazer."} porque={"Reversibilidade define a autonomia."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"4.5"} tempo={"10 min"} tarefa={"Para cada assistente do Prumo, escolha o degrau de autonomia da sua principal ação."} dica={"Pergunte: dá para desfazer? Chega ao cliente?"} gabarito={"Propostas: rascunha (você revisa antes de enviar). Feedback: sugere a lista, você confirma. Cobrança: rascunha o lembrete; o envio ao cliente sempre pede aprovação."} />

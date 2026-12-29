@@ -1,0 +1,18 @@
+---
+/** Diálogo em balões. <Conversa titulo falas={[{quem:'voce'|'pessoa',texto,nota}]} /> */
+interface Props { titulo?: string; falas: { quem: 'voce' | 'pessoa'; texto: string; nota?: string }[] }
+const { titulo, falas } = Astro.props;
+---
+<figure class="conversa">
+  {titulo && <figcaption class="rotulo">{titulo}</figcaption>}
+  <ul>{falas.map((f) => <li class={f.quem}><b>{f.quem === 'voce' ? 'Você' : 'Pessoa'}</b><span>{f.texto}</span>{f.nota && <small>{f.nota}</small>}</li>)}</ul>
+</figure>
+<style>
+  .conversa { margin: var(--espaco-6) 0; }
+  figcaption { margin-bottom: var(--espaco-3); }
+  ul { list-style: none; margin: 0; padding: 0 !important; display: flex; flex-direction: column; gap: var(--espaco-3); }
+  li { margin: 0 !important; max-width: 85%; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-3); font-size: var(--texto-sm); background: var(--superficie-2); align-self: flex-start; }
+  li.voce { align-self: flex-end; background: var(--destaque-fundo); }
+  b { display: block; font-size: var(--texto-xs); color: var(--texto-suave); }
+  small { display: block; margin-top: var(--espaco-2); font-size: var(--texto-xs); color: var(--destaque); font-weight: 600; }
+</style>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Buscar">
+  <div class="pagina">
+    <h1>Buscar no curso</h1>
+    <label class="visualmente-oculto" for="q">O que você procura</label>
+    <input class="campo" type="search" id="q" placeholder="Ex.: contraste, entrevista, preço" autocomplete="off" />
+    <p class="suave" id="conta" aria-live="polite">Procura nas aulas, no glossário e nos desafios.</p>
+    <ul id="res"></ul>
+  </div>
+</Base>
+<script>
+  const campo = document.getElementById('q') as HTMLInputElement;
+  const res = document.getElementById('res')!;
+  const conta = document.getElementById('conta')!;
+  // Sem acento e em minúsculas, mantendo o mesmo comprimento para recortar o trecho certo
+  const plano = (s: string) => s.normalize('NFC').replace(/[À-ÿ]/g, (c) => c.normalize('NFD')[0]).toLowerCase();
+  type Item = { tipo: string; t: string; u: string; x: string; pt?: string; px?: string };
+  let itens: Item[] | null = null;
+  const buscar = async () => {
+    const q = plano(campo.value.trim());
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(campo.value)}` : location.pathname);
+    res.replaceChildren();
+    if (q.length < 2) return void (conta.textContent = 'Procura nas aulas, no glossário e nos desafios.');
+    try {
+      itens ??= ((await (await fetch('/busca.json')).json()) as Item[]).map((i) => ({ ...i, pt: plano(i.t), px: plano(i.x) }));
+    } catch {
+      return void (conta.textContent = 'Não consegui carregar a busca. Recarregue a página.');
+    }
+    if (plano(campo.value.trim()) !== q) return;
+    const termos = q.split(/\s+/);
+    const achados = itens
+      .filter((i) => termos.every((t) => i.pt!.includes(t) || i.px!.includes(t)))
+      .sort((a, b) => Number(termos.every((t) => b.pt!.includes(t))) - Number(termos.every((t) => a.pt!.includes(t))));
+    conta.textContent = achados.length ? `${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'}` : 'Nada encontrado. Tente uma palavra só.';
+    for (const i of achados.slice(0, 40)) {
+      const p = i.px!.indexOf(termos[0]);
+      const de = Math.max(0, p - 60);
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: i.u, className: 'cartao' });
+      a.append(
+        Object.assign(document.createElement('span'), { className: 'rotulo', textContent: i.tipo }),
+        Object.assign(document.createElement('strong'), { textContent: i.t }),
+        Object.assign(document.createElement('span'), { className: 'suave', textContent: `${de ? '…' : ''}${i.x.slice(de, de + 160)}…` }),
+      );
+      li.append(a);
+      res.append(li);
+    }
+  };
+  campo.addEventListener('input', buscar);
+  campo.value = new URLSearchParams(location.search).get('q') ?? '';
+  campo.focus();
+  buscar();
+</script>
+<style>
+  .pagina { max-width: 760px; margin: 0 auto; display: grid; gap: var(--espaco-4); }
+  #q { min-height: 48px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); }
+  ul :global(a) { display: grid; gap: 4px; padding: var(--espaco-4); color: var(--texto); text-decoration: none; overflow-wrap: anywhere; }
+  ul :global(a span) { font-size: var(--texto-sm); }
+  ul :global(a:hover) { border-color: var(--destaque); }
+</style>

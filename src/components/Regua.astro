@@ -1,0 +1,18 @@
+---
+/** Controle deslizante com o valor à vista. */
+interface Props { nome: string; texto: string; min: number; max: number; passo?: number; valor: number; prefixo?: string; sufixo?: string }
+const { nome, texto, min, max, passo = 1, valor, prefixo = '', sufixo = '' } = Astro.props;
+---
+<label class="regua"><span>{texto} <output data-pre={prefixo} data-suf={sufixo}>{prefixo}{valor.toLocaleString('pt-BR')}{sufixo}</output></span><input type="range" name={nome} min={min} max={max} step={passo} value={valor} /></label>
+<script>
+  document.querySelectorAll<HTMLInputElement>('.regua input').forEach((i) => {
+    const o = i.closest('.regua')!.querySelector('output')!;
+    i.addEventListener('input', () => { o.textContent = `${o.dataset.pre}${Number(i.value).toLocaleString('pt-BR')}${o.dataset.suf}`; });
+  });
+</script>
+<style>
+  .regua { display: block; font-size: var(--texto-sm); }
+  .regua > span { display: flex; justify-content: space-between; gap: var(--espaco-3); }
+  output { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+  input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--destaque); }
+</style>

@@ -1,0 +1,136 @@
+---
+{
+  "modulo": 12,
+  "ordem": 7,
+  "titulo": "Handoff para dev",
+  "objetivo": "Especificar comportamento e acompanhar a entrega",
+  "situacao": {
+    "pergunta": "Você entrega o link do Figma do Prumo para o dev e diz “está tudo lá”. Duas semanas depois, a tela está no ar sem estado vazio, com o erro em inglês e o modal sem Esc. O que deu errado?",
+    "resposta": "O handoff foi tratado como entrega de arquivo, e não como comunicação. Faltou especificar o que o Figma não mostra (estados, casos de borda, comportamento, textos), combinar critérios de aceite e revisar a implementação antes de ir para o ar."
+  },
+  "conceitos": [
+    "handoff",
+    "design-qa",
+    "caso-de-borda",
+    "estados-da-interface"
+  ],
+  "resumo": [
+    "Handoff é conversa contínua, não entrega de arquivo.",
+    "Especifique o que o layout não mostra: estados, bordas, comportamento, textos.",
+    "Revise a implementação (design QA) antes de ir para o ar."
+  ],
+  "revisao": "O que o handoff da tela de revisão de proposta do Prumo precisa conter?",
+  "quiz": [
+    {
+      "pergunta": "O que o dev NÃO consegue ver só pelo layout?",
+      "alternativas": [
+        {
+          "texto": "As cores, as fontes e os espaços usados na tela",
+          "correta": false,
+          "explicacao": "Isso o Dev Mode mostra."
+        },
+        {
+          "texto": "O tamanho da fonte",
+          "correta": false,
+          "explicacao": "Isso também aparece no arquivo."
+        },
+        {
+          "texto": "Comportamentos, estados e casos de borda",
+          "correta": true,
+          "explicacao": "Por isso eles precisam ser escritos ou desenhados."
+        }
+      ]
+    },
+    {
+      "pergunta": "O que é design QA?",
+      "alternativas": [
+        {
+          "texto": "Testar o protótipo com usuários antes de desenvolver",
+          "correta": false,
+          "explicacao": "É outra atividade."
+        },
+        {
+          "texto": "Revisar o que foi implementado antes de ir para o ar",
+          "correta": true,
+          "explicacao": "Compara a tela real com o design e registra diferenças."
+        },
+        {
+          "texto": "Criar o protótipo",
+          "correta": false,
+          "explicacao": "Vem antes."
+        }
+      ]
+    },
+    {
+      "pergunta": "Quando o handoff deve começar?",
+      "alternativas": [
+        {
+          "texto": "Ainda no desenho, com o dev participando",
+          "correta": true,
+          "explicacao": "Viabilidade e dúvidas aparecem cedo."
+        },
+        {
+          "texto": "Só quando o design estiver 100% pronto",
+          "correta": false,
+          "explicacao": "Aí as surpresas custam mais."
+        },
+        {
+          "texto": "Depois da implementação",
+          "correta": false,
+          "explicacao": "Então já não é handoff."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Figma, Guide to Dev Mode"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+O <Termo id="handoff">handoff</Termo> não é um momento: é uma conversa que começa no desenho e termina depois do lançamento.
+
+<Diagrama tipo={"fluxo"} titulo={"Handoff como processo"} passos={[{"titulo": "Durante o desenho", "texto": "dev opina sobre viabilidade"}, {"titulo": "Antes de construir", "texto": "revisão juntos da especificação"}, {"titulo": "Durante a construção", "texto": "dúvidas respondidas rápido"}, {"titulo": "Antes de ir ao ar", "texto": "design QA"}]} />
+
+O layout mostra medidas e cores. Todo o resto precisa ser especificado:
+
+<Quadro titulo={"O que especificar além do layout"} colunas={[{"titulo": "Estados", "notas": ["vazio, carregando, erro, sucesso"]}, {"titulo": "Casos de borda", "notas": ["nome longo, valor alto, sem conexão"]}, {"titulo": "Comportamento", "notas": ["o que acontece ao clicar, abrir, fechar"]}, {"titulo": "Conteúdo e acessibilidade", "notas": ["textos finais, ordem de foco, nomes"]}]} />
+
+Os <Termo id="estados-da-interface">estados</Termo> e os <Termo id="caso-de-borda">casos de borda</Termo> são o que mais falta:
+
+<ParDeTelas telas={[{ tela: "peca", estado: "borda-quebra", rotulo: "Sem especificar" }, { tela: "peca", estado: "borda-tratada", rotulo: "Com os casos de borda especificados" }]} />
+
+No fim, faça o <Termo id="design-qa">design QA</Termo>: abra a tela implementada, compare e registre cada diferença como tarefa, com prioridade. Treine o olho:
+
+<ParDeTelas telas={[{ tela: "peca", estado: "qa-desenho", rotulo: "No Figma" }, { tela: "peca", estado: "qa-feito", rotulo: "Implementado" }]} pergunta="Ache as 5 diferenças." abrir="Já achei. Conferir">
+
+<ParDeTelas telas={[{ tela: "peca", estado: "qa-marcado", rotulo: "Implementado, com as diferenças" }]} />
+
+**1.** O valor perdeu o ponto de milhar. **2.** O status perdeu o ícone e o prazo. **3.** O espaço entre as partes encolheu. **4.** O botão não diz o que envia. **5.** Os cantos ficaram retos.
+
+Comece pelo 2 e pelo 4: mudam o que a pessoa entende. O espaço e os cantos vêm depois.
+
+</ParDeTelas>
+
+<Formula titulo={"Critério de aceite"} pecas={[{"rotulo": "Dado", "texto": "a lista de propostas vazia"}, {"rotulo": "Quando", "texto": "a pessoa abre Projetos"}, {"rotulo": "Então", "texto": "vê o estado vazio com “Criar proposta”"}]} />
+
+## Por que importa na prática
+
+- **No dia a dia:** um handoff bem feito reduz as rodadas de correção, que normalmente não estão no orçamento.
+- **Em empresa:** a relação com engenharia é parte da avaliação de um Product Designer; especificar bem gera confiança.
+
+## Exemplo real
+
+**Figma Dev Mode (2023).** O Figma criou um modo específico para desenvolvedores, em que as seções podem ser marcadas como “prontas para desenvolvimento”, com medidas, variables e código de referência. Mesmo assim, o próprio Figma recomenda anotar o que não está visível, como comportamentos e estados, porque a ferramenta mostra o desenho, não a intenção.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Mandar o link do Figma e considerar o trabalho encerrado."} certo={"Revisar a especificação com o dev e fazer o design QA antes de ir ao ar."} porque={"O arquivo responde “como parece”; a conversa responde “como funciona”."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.7"} tempo={"10 min"} tarefa={"Escreva a especificação de handoff da tela de revisão de proposta do Prumo: 4 estados, 3 casos de borda, 3 comportamentos e 2 critérios de aceite no formato Dado, Quando, Então."} dica={"Pense no que acontece quando a IA demora, falha ou devolve texto longo."} gabarito={"Exemplo: estados: carregando a proposta, gerando com IA (texto aparecendo aos poucos), erro na geração, enviada. Bordas: proposta com 30 itens, cliente sem e-mail, valor com 7 dígitos. Comportamentos: Enviar abre modal de confirmação; Desfazer por 10 segundos após enviar; Editar mantém o rascunho salvo. Critérios: Dado cliente sem e-mail, Quando clicar Enviar, Então ver aviso “Adicione o e-mail de Ana para enviar” com link para o cadastro."} />

@@ -1,0 +1,129 @@
+---
+{
+  "modulo": 12,
+  "ordem": 2,
+  "titulo": "Tokens",
+  "objetivo": "Primitivos, semânticos e de componente",
+  "situacao": {
+    "pergunta": "No tema escuro do Prumo, você troca o fundo de branco para cinza-escuro e precisa achar à mão 140 lugares onde o texto usa “#1A1A1A”. Como evitar isso?",
+    "resposta": "Com tokens em camadas. A tela não usa a cor bruta: usa um token semântico, como cor-texto-principal. No tema escuro, só o semântico muda de valor. Os 140 lugares mudam juntos."
+  },
+  "conceitos": [
+    "design-token",
+    "token-primitivo",
+    "token-semantico",
+    "token-de-componente"
+  ],
+  "resumo": [
+    "Primitivos guardam valores; semânticos dizem a função.",
+    "As telas usam semânticos, nunca valores brutos.",
+    "Token de componente só quando o componente precisa variar sozinho."
+  ],
+  "revisao": "Que tokens semânticos de cor o Prumo precisa no mínimo?",
+  "quiz": [
+    {
+      "pergunta": "Qual é a função de um token semântico?",
+      "alternativas": [
+        {
+          "texto": "Guardar o código hexadecimal",
+          "correta": false,
+          "explicacao": "Isso é o primitivo."
+        },
+        {
+          "texto": "Dar nome à função, como cor-texto-principal",
+          "correta": true,
+          "explicacao": "Assim o tema troca o valor sem mexer nas telas."
+        },
+        {
+          "texto": "Substituir os componentes",
+          "correta": false,
+          "explicacao": "Tokens alimentam componentes."
+        }
+      ]
+    },
+    {
+      "pergunta": "Qual nome é de token semântico?",
+      "alternativas": [
+        {
+          "texto": "cor-perigo",
+          "correta": true,
+          "explicacao": "Diz para que serve."
+        },
+        {
+          "texto": "vermelho-600",
+          "correta": false,
+          "explicacao": "É um primitivo."
+        },
+        {
+          "texto": "#D32F2F",
+          "correta": false,
+          "explicacao": "É um valor bruto."
+        }
+      ]
+    },
+    {
+      "pergunta": "Por que as telas não devem usar primitivos direto?",
+      "alternativas": [
+        {
+          "texto": "Porque primitivos deixam o arquivo lento",
+          "correta": false,
+          "explicacao": "Não há diferença de desempenho."
+        },
+        {
+          "texto": "Porque o Figma não permite",
+          "correta": false,
+          "explicacao": "Permite, e esse é o problema."
+        },
+        {
+          "texto": "Porque um tema novo exigiria trocar tudo à mão",
+          "correta": true,
+          "explicacao": "O semântico é a camada que absorve a troca."
+        }
+      ]
+    }
+  ],
+  "fontes": [
+    {
+      "titulo": "Google, Material Design 3, Design tokens",
+      "url": "https://m3.material.io/foundations/design-tokens/overview"
+    },
+    {
+      "titulo": "W3C Design Tokens Community Group",
+      "url": "https://www.designtokens.org/"
+    }
+  ]
+}
+---
+
+## Conceito central
+
+Um <Termo id="design-token">token</Termo> é uma decisão de design com nome, usada igual no Figma e no código. Você já criou os primeiros na aula 7.5; agora eles viram um sistema. Os tokens se organizam em três camadas:
+
+<Diagrama tipo={"fluxo"} titulo={"Três camadas de tokens"} passos={[{"titulo": "Primitivo", "texto": "laranja-600 = #C2410C"}, {"titulo": "Semântico", "texto": "cor-acao-principal → laranja-600"}, {"titulo": "Componente", "texto": "botao-principal-fundo → cor-acao-principal"}]} />
+
+O <Termo id="token-primitivo">primitivo</Termo> guarda o valor. O <Termo id="token-semantico">semântico</Termo> diz a função e aponta para um primitivo. O <Termo id="token-de-componente">token de componente</Termo> é opcional e serve a um componente só.
+
+<Quadro titulo={"O que muda no tema escuro"} colunas={[{"titulo": "Primitivos", "notas": ["Não mudam", "cinza-50, cinza-900…"]}, {"titulo": "Semânticos", "notas": ["Mudam de alvo", "cor-fundo: cinza-50 → cinza-900"]}, {"titulo": "Telas", "notas": ["Não mudam", "usam só semânticos"]}]} />
+
+<MarcaAoVivo />
+
+<Nota tipo="dica" titulo="Como nomear">Uma ordem comum é categoria-função-variação-estado: cor-texto-secundario, cor-borda-campo-foco, espaco-16. O importante é ser previsível: alguém novo deve adivinhar o nome.</Nota>
+
+Este site do curso usa a mesma lógica: o arquivo de estilos tem primitivos e semânticos, e o tema escuro só troca os semânticos.
+
+## Por que importa na prática
+
+- **No dia a dia:** tokens deixam o tema escuro, uma nova marca ou um cliente white label baratos de fazer.
+- **Em empresa:** tokens são a língua comum entre design e código; ferramentas exportam os mesmos nomes para as duas pontas.
+
+## Exemplo real
+
+**Material Design 3.** O sistema do Google publica seus tokens em três níveis: referência (a paleta), sistema (papéis como primary e surface) e componente (como a cor do contêiner do botão preenchido). O termo design token surgiu na Salesforce, por volta de 2014, e hoje um grupo do W3C trabalha num formato padrão para trocar tokens entre ferramentas.
+
+## Erro comum
+
+<CertoErrado titulo={"Na prática"} errado={"Nomear tokens pela aparência: laranja-botao, cinza-claro-texto."} certo={"Nomear pela função: cor-acao-principal, cor-texto-secundario."} porque={"Se a marca trocar o laranja por verde, “laranja-botao” vira mentira; “cor-acao-principal” continua certo."} />
+
+## Aplicação no Prumo
+
+<FacaAgora id={"12.2"} tempo={"10 min"} tarefa={"Monte a tabela de tokens de cor do Prumo: 8 primitivos e 8 semânticos, com o valor de cada semântico nos temas claro e escuro."} dica={"Semânticos mínimos: fundo, superfície, texto principal, texto secundário, borda, ação principal, sucesso e perigo."} gabarito={"Exemplo: primitivos cinza-50, cinza-200, cinza-600, cinza-900, laranja-600, laranja-300, verde-600, vermelho-600. Semânticos (claro → escuro): cor-fundo cinza-50 → cinza-900; cor-texto-principal cinza-900 → cinza-50; cor-texto-secundario cinza-600 → cinza-200; cor-acao-principal laranja-600 → laranja-300; cor-perigo vermelho-600 → uma versão mais clara para o escuro. Confira o contraste de cada par (aula 11.2)."} />

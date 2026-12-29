@@ -1,0 +1,34 @@
+---
+/** O aluno escolhe a próxima fala e vê a consequência. Pode testar todas. */
+import Experimento from './Experimento.astro';
+interface Props { id: string; titulo: string; situacao: string; fala: string; opcoes: { t: string; r: string; n: string; boa?: boolean }[] }
+const { id, titulo, situacao, fala, opcoes } = Astro.props;
+---
+<Experimento titulo={titulo} id={`fala-${id}`}>
+  <div data-escolha>
+    <p class="sit">{situacao}</p>
+    <p class="balao outra">{fala}</p>
+    <p class="exp__nome">O que você diz?</p>
+    <div class="ops">{opcoes.map((o, i) => <button type="button" class="botao" aria-pressed="false" data-op={i}>{o.t}</button>)}</div>
+    <div role="status">{opcoes.map((o) => <div class="efeito" data-efeito hidden><p class="balao outra">{o.r}</p><p class:list={['juizo', { boa: o.boa }]}><strong>{o.boa ? 'Abre a conversa.' : 'Fecha a conversa.'}</strong> {o.n}</p></div>)}</div>
+  </div>
+</Experimento>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-escolha]').forEach((c) => {
+    const ops = c.querySelectorAll<HTMLButtonElement>('[data-op]');
+    const ef = c.querySelectorAll<HTMLElement>('[data-efeito]');
+    ops.forEach((b, i) => b.addEventListener('click', () => {
+      ops.forEach((x, n) => { x.setAttribute('aria-pressed', String(n === i)); ef[n].hidden = n !== i; });
+    }));
+  });
+</script>
+<style>
+  .sit { margin-bottom: var(--espaco-3); font-size: var(--texto-sm); color: var(--texto-2); }
+  .balao { width: fit-content; max-width: 90%; margin-bottom: var(--espaco-4); padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--superficie-3); font-size: var(--texto-sm); }
+  .ops { display: grid; gap: var(--espaco-2); }
+  .ops button { justify-content: flex-start; padding-block: 10px; line-height: 1.4; white-space: normal; text-align: left; font-weight: 500; }
+  .ops [aria-pressed='true'] { border-color: var(--destaque); background: var(--destaque-fundo); }
+  .efeito { margin-top: var(--espaco-4); }
+  .juizo { padding-left: var(--espaco-3); border-left: 3px solid var(--alerta); font-size: var(--texto-sm); }
+  .juizo.boa { border-color: var(--sucesso); }
+</style>
