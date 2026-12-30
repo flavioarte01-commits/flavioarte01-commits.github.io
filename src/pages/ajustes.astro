@@ -151,6 +151,7 @@ import Base from '../layouts/Base.astro';
   $('zerar').addEventListener('click', () => {
     if (!confirm('Apagar todo o progresso deste navegador? Isso não pode ser desfeito.')) return;
     localStorage.removeItem(CHAVE);
+    localStorage.removeItem('uiux-curso:etapas');
     salvar(ler());
     campo.value = INICIO_PADRAO;
     avisar('Progresso apagado.');

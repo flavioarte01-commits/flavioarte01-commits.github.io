@@ -90,9 +90,8 @@ const fases = [
 <style>
   .diagrama {
     margin: var(--espaco-6) 0;
-    padding: var(--espaco-5);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-3);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: 36px;
     background: var(--superficie);
   }
   .diagrama figcaption {
@@ -112,84 +111,93 @@ const fases = [
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: var(--espaco-5);
-    counter-reset: passo;
+    gap: var(--espaco-3);
+    text-align: center;
   }
   .fluxo__passo {
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--espaco-1);
-    padding: var(--espaco-4);
-    border-radius: var(--raio-2);
-    background: var(--superficie-2);
-    border: 1px solid var(--borda);
     font-size: var(--texto-sm);
+    line-height: 1.35;
     margin: 0 !important;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .fluxo__passo > span:last-child:not(.fluxo__num) {
-    color: var(--texto-suave);
-    font-size: var(--texto-xs);
-    line-height: 1.5;
+    color: var(--texto-2);
+    line-height: 1.45;
   }
   .fluxo__passo:not(:last-child)::after {
     content: '';
     position: absolute;
-    right: calc(-1 * var(--espaco-5) + 4px);
-    top: 50%;
-    width: calc(var(--espaco-5) - 8px);
-    height: 2px;
-    background: var(--borda-forte);
+    left: calc(50% + 32px);
+    top: 25px;
+    width: calc(100% - 64px + var(--espaco-3));
+    height: 6px;
+    background: var(--superficie-3);
   }
   .fluxo__num {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 56px;
+    height: 56px;
+    flex: none;
     border-radius: 50%;
-    background: var(--destaque-fundo);
-    color: var(--destaque);
-    font-weight: 700;
-    font-size: var(--texto-xs);
-    margin-bottom: var(--espaco-1);
+    background: var(--fase);
+    color: var(--tinta);
+    font: 800 1.375rem var(--fonte-titulo);
+    margin-bottom: var(--espaco-2);
+    transition: scale var(--mola);
+  }
+  .fluxo__passo:hover .fluxo__num { scale: 1.14; }
+  .fluxo--vertical {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: var(--espaco-5);
+    text-align: left;
+  }
+  .fluxo--vertical .fluxo__passo {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: var(--espaco-4);
+    align-content: center;
+    min-height: 48px;
+  }
+  .fluxo--vertical .fluxo__num {
+    grid-row: span 2;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+  .fluxo--vertical .fluxo__passo:not(:last-child)::after {
+    left: 21px;
+    top: 48px;
+    width: 6px;
+    height: calc(100% - 48px + var(--espaco-5));
   }
   @media (max-width: 720px) {
     .fluxo {
       grid-auto-flow: row;
-      gap: var(--espaco-4);
+      gap: var(--espaco-5);
+      text-align: left;
     }
+    .fluxo__passo {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: var(--espaco-4);
+      align-content: center;
+      min-height: 48px;
+    }
+    .fluxo__num { grid-row: span 2; width: 48px; height: 48px; margin: 0; }
     .fluxo__passo:not(:last-child)::after {
-      right: auto;
-      left: 50%;
-      top: auto;
-      bottom: calc(-1 * var(--espaco-4));
-      width: 2px;
-      height: var(--espaco-4);
+      left: 21px;
+      top: 48px;
+      width: 6px;
+      height: calc(100% - 48px + var(--espaco-5));
     }
-  }
-
-  .fluxo--vertical {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    gap: var(--espaco-3);
-  }
-  .fluxo--vertical .fluxo__passo {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
-    column-gap: var(--espaco-3);
-    padding: var(--espaco-3) var(--espaco-4);
-  }
-  .fluxo--vertical .fluxo__num {
-    grid-row: span 2;
-    margin: 0;
-  }
-  .fluxo--vertical .fluxo__passo:not(:last-child)::after {
-    right: auto;
-    left: calc(var(--espaco-4) + 12px);
-    top: auto;
-    bottom: calc(-1 * var(--espaco-3) - 1px);
-    width: 2px;
-    height: var(--espaco-3);
   }
 
   .dd svg {

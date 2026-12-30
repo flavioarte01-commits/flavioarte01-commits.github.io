@@ -1,0 +1,59 @@
+---
+/**
+ * Ilustração de cada módulo, feita só de formas simples. Reage ao ponteiro (ver Base.astro).
+ * Classes de cor: t = tinta, b = branco, c = cor da fase clareada, d = cor da fase escurecida.
+ * p1, p2 e p3 são camadas: quanto maior o número, mais a peça se move.
+ */
+interface Props { n: number; class?: string }
+const { n, class: classe } = Astro.props;
+---
+<svg class:list={['forma', classe]} data-forma={n} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  {n === 1 && <><circle class="d p1" cx="100" cy="100" r="88" /><circle class="c p2" cx="100" cy="122" r="62" /><circle class="t p3" cx="100" cy="146" r="34" /></>}
+  {n === 2 && <><path class="b p1" d="M54 22h62a40 40 0 0 1 0 80H74l-30 24 4-26a40 40 0 0 1 6-78z" /><path class="t p3" d="M96 88h52a36 36 0 0 1 8 71l4 25-30-24H96a36 36 0 0 1 0-72z" /><g class="c p3 pulsa"><circle cx="98" cy="124" r="7" /><circle cx="122" cy="124" r="7" /><circle cx="146" cy="124" r="7" /></g></>}
+  {n === 3 && <><circle class="d p1" cx="96" cy="106" r="84" /><circle class="b p1" cx="96" cy="106" r="58" /><circle class="d p2" cx="96" cy="106" r="33" /><circle class="t p2" cx="96" cy="106" r="12" /><g class="p3"><path class="lt" stroke-width="10" d="M100 102 168 34" /><path class="t" d="M150 14v36h36l12-14h-26V8z" /></g></>}
+  {n === 4 && <><circle class="d p1" cx="142" cy="58" r="40" /><path class="t p2 gira" d="M90 22c8 58 26 78 84 86-58 8-76 28-84 86-8-58-26-78-84-86 58-8 76-28 84-86z" /><path class="b p3" d="M158 122c4 22 12 30 34 34-22 4-30 12-34 34-4-22-12-30-34-34 22-4 30-12 34-34z" /></>}
+  {n === 5 && <><path class="ld p1" stroke-width="8" d="M100 40v62M100 74H42v30M100 74h58v30M42 110l-18 56M42 110l20 56M158 110l-20 56M158 110l18 56" /><circle class="t p3" cx="100" cy="36" r="28" /><circle class="b p2" cx="42" cy="108" r="22" /><circle class="b p2" cx="100" cy="108" r="22" /><circle class="b p2" cx="158" cy="108" r="22" /><g class="c p1"><circle cx="24" cy="172" r="14" /><circle cx="62" cy="172" r="14" /><circle cx="138" cy="172" r="14" /><circle cx="176" cy="172" r="14" /></g></>}
+  {n === 6 && <><rect class="d p1" x="8" y="22" width="120" height="60" rx="30" /><circle class="c p1" cx="40" cy="52" r="21" /><rect class="t p2" x="20" y="92" width="172" height="86" rx="43" /><circle class="b p2 liga" cx="149" cy="135" r="33" /></>}
+  {n === 7 && <><rect class="d p1" x="18" y="34" width="92" height="142" rx="24" transform="rotate(-10 64 105)" /><g class="p2"><rect class="b" x="76" y="18" width="104" height="164" rx="26" /><rect class="c" x="90" y="34" width="76" height="52" rx="14" /><rect class="d" x="90" y="98" width="52" height="12" rx="6" /><rect class="d" x="90" y="118" width="68" height="12" rx="6" /></g><rect class="t p3" x="90" y="142" width="76" height="26" rx="13" /></>}
+  {n === 8 && <><path class="b p1" d="M4 104c44-86 148-86 192 0-44 86-148 86-192 0z" /><circle class="d p2" cx="100" cy="104" r="46" /><g class="pupila"><circle class="t" cx="100" cy="104" r="27" /><circle class="b" cx="110" cy="94" r="8" /></g></>}
+  {n === 9 && <><path class="b p1" d="M50 18h100a42 42 0 0 1 42 42v28a42 42 0 0 1-42 42H92l-42 48 2-48h-2a42 42 0 0 1-42-42V60a42 42 0 0 1 42-42z" /><rect class="t p2" x="40" y="52" width="112" height="15" rx="7.5" /><rect class="t p2" x="40" y="82" width="58" height="15" rx="7.5" /><rect class="d p2 pisca" x="108" y="74" width="8" height="32" rx="4" /></>}
+  {n === 10 && <><path class="t p2" d="M10 94A84 84 0 0 1 94 10v84z" /><circle class="b p3" cx="148" cy="52" r="42" /><rect class="c p1" x="10" y="106" width="84" height="84" rx="26" /><path class="d p2" d="M106 148a42 42 0 0 1 84 0z" /><rect class="t p3" x="106" y="160" width="84" height="30" rx="15" /></>}
+  {n === 11 && <><circle class="d p1" cx="100" cy="100" r="92" /><g class="p2"><circle class="b" cx="100" cy="50" r="19" /><path class="lb" stroke-width="18" d="M48 84c34 14 70 14 104 0M100 98v32M100 128l-24 42M100 128l24 42" /></g></>}
+  {n === 12 && <><rect class="t p2" x="8" y="8" width="56" height="56" rx="18" /><circle class="b p1" cx="100" cy="36" r="28" /><rect class="d p3" x="136" y="8" width="56" height="56" rx="18" /><circle class="c p3" cx="36" cy="100" r="28" /><rect class="d p1" x="72" y="72" width="56" height="56" rx="18" /><circle class="t p2" cx="164" cy="100" r="28" /><rect class="b p1" x="8" y="136" width="56" height="56" rx="18" /><circle class="t p3" cx="100" cy="164" r="28" /><rect class="c p2" x="136" y="136" width="56" height="56" rx="18" /></>}
+  {n === 13 && <><rect class="d p1" x="12" y="126" width="50" height="62" rx="20" /><rect class="b p1" x="75" y="92" width="50" height="96" rx="20" /><rect class="t p2" x="138" y="50" width="50" height="138" rx="20" /><path class="lt p2" stroke-width="7" stroke-dasharray="1 15" d="M36 100Q90 78 130 34" /><circle class="c p3" cx="146" cy="24" r="18" /></>}
+  {n === 14 && <><circle class="b p1" cx="70" cy="100" r="62" /><circle class="t p3" cx="130" cy="100" r="62" /><path class="d p2" d="M100 45.700a62 62 0 0 1 0 108.600 62 62 0 0 1 0-108.600z" /></>}
+  {n === 15 && <><path class="d p1" d="M12 188v-26a18 18 0 0 1 18-18h30v-28a18 18 0 0 1 18-18h32V70a18 18 0 0 1 18-18h42a18 18 0 0 1 18 18v100a18 18 0 0 1-18 18z" /><circle class="t p3 sobe" cx="34" cy="118" r="24" /><circle class="b p2" cx="156" cy="28" r="14" /></>}
+  {n === 16 && <><g class="b gira">{[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a) => <circle cx="100" cy="26" r="20" transform={`rotate(${a} 100 100)`} />)}</g><circle class="t p1" cx="100" cy="100" r="62" /><path class="lc p2" stroke-width="16" d="m70 102 22 22 40-44" /></>}
+</svg>
+<style>
+  .forma { display: block; width: 100%; height: auto; overflow: visible; }
+  .t { fill: var(--tinta); }
+  .b { fill: #fff; }
+  .c { fill: color-mix(in srgb, var(--fase) 45%, #fff); }
+  .d { fill: color-mix(in srgb, var(--fase) 72%, #35203a); }
+  .lt, .lb, .lc, .ld { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .lt { stroke: var(--tinta); }
+  .lb { stroke: #fff; }
+  .lc { stroke: var(--fase); }
+  .ld { stroke: color-mix(in srgb, var(--fase) 72%, #35203a); }
+  .p1, .p2, .p3, .pupila { transition: translate 260ms ease-out; }
+  .p1 { translate: calc(var(--mx, 0) * 4px) calc(var(--my, 0) * 4px); }
+  .p2 { translate: calc(var(--mx, 0) * 9px) calc(var(--my, 0) * 9px); }
+  .p3 { translate: calc(var(--mx, 0) * 16px) calc(var(--my, 0) * 16px); }
+  .pupila { translate: calc(var(--mx, 0) * 30px) calc(var(--my, 0) * 16px); }
+  .gira { transform-origin: 100px 100px; animation: girar 40s linear infinite; }
+  .pulsa circle { animation: pulsar 1.8s ease-in-out infinite; }
+  .pulsa circle:nth-child(2) { animation-delay: 0.2s; }
+  .pulsa circle:nth-child(3) { animation-delay: 0.4s; }
+  .pisca { animation: piscar 1.2s steps(2, jump-none) infinite; }
+  .liga { transition: translate 260ms cubic-bezier(0.3, 1.5, 0.6, 1); }
+  :global([data-cena]:hover) .liga { translate: -86px 0; }
+  .sobe { transition: translate 500ms cubic-bezier(0.3, 1.4, 0.6, 1); }
+  :global([data-cena]:hover) .sobe { translate: 50px -46px; }
+  @keyframes girar { to { rotate: 360deg; } }
+  @keyframes pulsar { 50% { opacity: 0.25; } }
+  @keyframes piscar { from { opacity: 1; } to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .gira, .pulsa circle, .pisca { animation: none; }
+  }
+</style>

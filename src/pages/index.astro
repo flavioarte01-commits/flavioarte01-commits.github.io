@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icone from '../components/Icone.astro';
+import Forma from '../components/Forma.astro';
+import { faseDe } from '../lib/fases';
 import { carregar, paraCliente } from '../lib/dados';
 import '../styles/trilha.css';
 
@@ -10,100 +12,85 @@ const dados = await carregar();
 <Base titulo="Painel" dados={paraCliente(dados)}>
   <div class="painel">
     <header class="ola">
-      <p class="rotulo" id="hoje-data">&nbsp;</p>
+      <p class="suave" id="hoje-data">&nbsp;</p>
       <h1 id="saudacao">Olá</h1>
       <p class="suave" id="contexto">&nbsp;</p>
     </header>
 
-    <section class="boas cartao" id="boas" aria-labelledby="boas-t" hidden>
+    <section class="boas" id="boas" aria-labelledby="boas-t" hidden>
       <h2 id="boas-t">Bem-vindo. É assim que se estuda aqui</h2>
       <ol>
-        <li><strong>Faça uma aula.</strong> Leia, mexa nos experimentos, escreva o “Faça agora” e responda o quiz.</li>
-        <li><strong>Marque como concluída.</strong> Os conceitos viram flashcards.</li>
-        <li><strong>Revise um pouco por dia</strong> em Revisão. Suas respostas ficam no Caderno.</li>
+        <li data-fase="1"><b aria-hidden="true">1</b><span><strong>Faça uma aula.</strong> Avance pelas etapas, mexa nos experimentos e responda o quiz.</span></li>
+        <li data-fase="3"><b aria-hidden="true">2</b><span><strong>Marque como concluída.</strong> Os conceitos viram flashcards.</span></li>
+        <li data-fase="4"><b aria-hidden="true">3</b><span><strong>Revise um pouco por dia</strong> em Revisão. Suas respostas ficam no Caderno.</span></li>
       </ol>
       <form id="boas-form">
         <label>Como quer ser chamado? (opcional)<input class="campo" id="boas-nome" maxlength="30" autocomplete="given-name" /></label>
         <button class="botao botao--primario" type="submit">Entendi, vamos começar</button>
       </form>
     </section>
-    <section class="hoje cartao" aria-labelledby="hoje-titulo">
-      <div class="hoje__principal">
-        <p class="rotulo" id="hoje-tipo">Hoje</p>
+
+    <section class="palco" id="hoje" data-fase="1" data-cena aria-labelledby="hoje-titulo">
+      <div>
+        <p class="palco__sub" id="hoje-tipo">Hoje</p>
         <h2 id="hoje-titulo">Carregando…</h2>
-        <p id="hoje-texto" class="suave"></p>
+        <p id="hoje-texto"></p>
         <div class="hoje__acoes">
           <a class="botao botao--primario" id="hoje-cta" href="/trilha/">Abrir</a>
-          <a class="botao botao--fantasma botao--pequeno" id="hoje-alt" href="/trilha/" hidden></a>
+          <a class="botao botao--fantasma" id="hoje-alt" href="/trilha/" hidden></a>
         </div>
       </div>
-      <a class="hoje__revisao" href="/revisao/" id="hoje-revisao">
-        <Icone nome="cartas" tamanho={22} />
-        <span><strong id="rev-n">0</strong> <span id="rev-txt">flashcards para hoje</span></span>
-        <Icone nome="seta" tamanho={18} />
-      </a>
+      <div class="palco__arte">{dados.modulos.map((m) => <span data-arte={m.numero} hidden={m.numero !== 1}><Forma n={m.numero} /></span>)}</div>
     </section>
 
-    <section class="numeros" aria-label="Seu progresso">
-      <div class="numero">
-        <p class="rotulo">Progresso</p>
-        <p class="numero__valor"><span id="n-aulas">0</span><span class="suave"> / {dados.aulas.length} aulas</span></p>
-        <div class="barra"><span id="barra-geral"></span></div>
-      </div>
-      <div class="numero">
-        <p class="rotulo">Sequência</p>
-        <p class="numero__valor"><Icone nome="fogo" tamanho={22} /> <span id="n-seq">0</span><span class="suave" id="n-seq-txt"> dias</span></p>
-        <p class="numero__nota suave">Sexta é folga e não quebra a sequência</p>
-      </div>
-      <div class="numero">
-        <p class="rotulo">Conceitos na memória</p>
-        <p class="numero__valor"><span id="n-cards">0</span></p>
-        <p class="numero__nota suave" id="n-cards-txt">Conclua aulas para ganhar flashcards</p>
-      </div>
-      <div class="numero">
-        <p class="rotulo">Acertos no quiz</p>
-        <p class="numero__valor"><span id="n-quiz">–</span></p>
-        <p class="numero__nota suave">Na primeira tentativa</p>
-      </div>
-    </section>
+    <div class="aviso" id="atraso" hidden>
+      <p><Icone nome="alerta" tamanho={18} /> <span id="atraso-txt"></span></p>
+      <button class="botao botao--pequeno" type="button" id="replanejar">Replanejar datas</button>
+    </div>
 
-    <section class="semana" aria-labelledby="semana-titulo">
-      <div class="secao-topo">
-        <h2 id="semana-titulo">Esta semana</h2>
-        <p class="suave" id="semana-datas"></p>
+    <div class="dupla">
+      <section class="semana cartao" aria-labelledby="semana-titulo">
+        <div class="secao-topo">
+          <h2 id="semana-titulo">Esta semana</h2>
+          <p class="suave" id="semana-datas"></p>
+        </div>
+        <ol class="dias" id="dias" aria-label="Dias de estudo"></ol>
+        <ul class="lista-aulas" id="semana-lista"></ul>
+      </section>
+      <div class="lado">
+        <a class="revisar cartao" href="/revisao/" id="hoje-revisao">
+          <span class="revisar__pilha" aria-hidden="true"><i></i><i></i><i id="rev-n">0</i></span>
+          <span id="rev-txt">flashcards para hoje</span>
+        </a>
+        <section class="numeros cartao" aria-label="Seu progresso">
+          <p><strong><Icone nome="fogo" tamanho={26} /><span id="n-seq">0</span></strong><span><span id="n-seq-txt">dias seguidos</span>. Sexta é folga e não quebra a sequência.</span></p>
+          <p><strong id="n-cards">0</strong><span id="n-cards-txt">Conclua aulas para ganhar flashcards</span></p>
+          <p><strong id="n-quiz">–</strong><span>de acertos no quiz, na primeira tentativa</span></p>
+        </section>
       </div>
-      <div class="aviso" id="atraso" hidden>
-        <p><Icone nome="alerta" tamanho={18} /> <span id="atraso-txt"></span></p>
-        <button class="botao botao--pequeno" type="button" id="replanejar">Replanejar datas</button>
-      </div>
-      <ul class="lista-aulas cartao" id="semana-lista"></ul>
-    </section>
+    </div>
 
     <section aria-labelledby="trilha-titulo">
       <div class="secao-topo">
-        <h2 id="trilha-titulo">Trilha</h2>
-        <a href="/trilha/">Ver todas as aulas</a>
+        <h2 id="trilha-titulo"><span id="n-aulas">0</span> de {dados.aulas.length} aulas</h2>
+        <a href="/trilha/">Ver a trilha</a>
       </div>
-      <ol class="modulos">
+      <div class="barra"><span id="barra-geral"></span></div>
+      <p class="leitor" id="leitor">Cada bolinha é uma aula. Passe o mouse ou toque para ver qual é.</p>
+      <ol class="contas">
         {
-          dados.modulos.map((m) => {
-            const publicadas = dados.aulas.filter((a) => a.modulo === m.numero && a.publicada).length;
-            return (
-              <li>
-                <a href={`/modulo/${m.numero}/`} class:list={['modulo', { 'modulo--breve': !publicadas }]}>
-                  <span class="modulo__num">{String(m.numero).padStart(2, '0')}</span>
-                  <span class="modulo__nome">{m.nome}</span>
-                  <span class="modulo__meta suave" data-modulo-txt>
-                    {m.aulas.length} aulas
-                  </span>
-                  <span class="barra">
-                    <span data-modulo-prog={m.numero} />
-                  </span>
-                  {!publicadas && <span class="modulo__breve">em breve</span>}
-                </a>
-              </li>
-            );
-          })
+          dados.modulos.map((m) => (
+            <li data-fase={faseDe(m.numero).numero}>
+              <span class="contas__pilha" aria-hidden="true">
+                {dados.aulas.filter((a) => a.modulo === m.numero).map((a) => <button type="button" tabindex="-1" class="conta" data-aula-id={a.id} data-nome={a.titulo} data-url={a.url} />)}
+              </span>
+              <a href={`/modulo/${m.numero}/`} title={m.nome}>
+                <span class="visualmente-oculto">Módulo </span>{m.numero}<span class="visualmente-oculto">: {m.nome}, </span>
+                <span hidden data-modulo-prog={m.numero} />
+                <span class="visualmente-oculto" data-modulo-txt>{m.aulas.length} aulas</span>
+              </a>
+            </li>
+          ))
         }
       </ol>
     </section>
@@ -113,8 +100,9 @@ const dados = await carregar();
 <script>
   import { lerDados, pintarStatus, plural, situacao } from '../lib/cliente';
   import { ler, pendentes, salvar, sequenciaDeDias } from '../lib/estado';
-  import { curta, dataISO, deISO, longa, somarDias } from '../lib/datas';
+  import { curta, dataISO, deISO, longa, sabadoAnterior, somarDias } from '../lib/datas';
   import { inicioDaSemana } from '../lib/cronograma';
+  import { faseDe } from '../lib/fases';
 
   const d = lerDados();
   const $ = (id: string) => document.getElementById(id)!;
@@ -141,7 +129,9 @@ const dados = await carregar();
     const ultimaFeita = [...d.aulas].reverse().find((a) => e.concluidas[a.id]);
     const moduloPratica = ultimaFeita?.modulo ?? 1;
     const semanaPratica = s.atual >= 1 && s.semana?.tipo === 'pratica';
-    const ehDiaDeAula = ({ 5: [6, 0, 1, 2, 3], 6: [6, 0, 1, 2, 3, 4] }[e.ritmo ?? 3] ?? [6, 1, 3]).includes(dia);
+    const diasDeAula = { 5: [6, 0, 1, 2, 3], 6: [6, 0, 1, 2, 3, 4] }[e.ritmo ?? 3] ?? [6, 1, 3];
+    const ehDiaDeAula = diasDeAula.includes(dia);
+    let moduloDaArte = modAtual.numero;
     const ehSexta = dia === 5;
     const tipo = $('hoje-tipo');
     const titulo = $('hoje-titulo');
@@ -152,9 +142,11 @@ const dados = await carregar();
 
     const mostrarAula = (rotulo: string) => {
       const p = s.prox!;
+      moduloDaArte = p.modulo;
       tipo.textContent = rotulo;
       if (p.publicada) {
-        titulo.textContent = `Aula ${p.id}: ${p.titulo}`;
+        tipo.textContent = `${rotulo} ${p.id}`;
+        titulo.textContent = p.titulo;
         texto.textContent = `${p.objetivo}. Cerca de ${p.minutos} min, com o Faça agora e o quiz.`;
         cta.textContent = e.notas[p.id] ? 'Continuar aula' : 'Começar aula';
         cta.href = p.url!;
@@ -173,11 +165,11 @@ const dados = await carregar();
       cta.textContent = 'Ver desafio final';
       cta.href = `/desafio/${d.modulos.length}/`;
     } else if (s.atual < 1) {
-      mostrarAula('Antes do início · opcional');
+      mostrarAula('Antes do início, se quiser: aula');
     } else if (ehSexta) {
-      if (s.atraso) mostrarAula('Sexta · dia de recuperar');
+      if (s.atraso) mostrarAula('Sexta, dia de recuperar: aula');
       else {
-        tipo.textContent = 'Sexta · folga';
+        tipo.textContent = 'Sexta, folga';
         titulo.textContent = 'Descanse. Você está em dia.';
         texto.textContent = 'Se quiser, faça só os flashcards. Descansar também consolida a memória.';
         cta.textContent = 'Ver trilha';
@@ -185,11 +177,12 @@ const dados = await carregar();
       }
     } else if (!ultimaFeita || (ehDiaDeAula && !semanaPratica)) {
       // Sem nenhuma aula feita, o desafio ainda não faz sentido: comece pela aula 1.1
-      mostrarAula('Hoje · aula');
+      mostrarAula('Hoje, aula');
     } else {
-      tipo.textContent = semanaPratica ? 'Semana de prática' : 'Hoje · prática no projeto (~20 min)';
+      tipo.textContent = semanaPratica ? 'Semana de prática' : 'Hoje, prática no projeto (~20 min)';
       const m = d.modulos.find((x) => x.numero === (semanaPratica ? s.semana.modulo : moduloPratica))!;
-      titulo.textContent = `Desafio do Módulo ${m.numero}: ${m.nome}`;
+      moduloDaArte = m.numero;
+      titulo.textContent = `Desafio: ${m.nome}`;
       texto.textContent = `${m.desafio}. Avance um item do checklist hoje.`;
       cta.textContent = 'Abrir desafio';
       cta.href = `/desafio/${m.numero}/`;
@@ -200,28 +193,30 @@ const dados = await carregar();
       }
     }
 
+    $('hoje').dataset.fase = String(faseDe(moduloDaArte).numero);
+    document.querySelectorAll<HTMLElement>('[data-arte]').forEach((x) => (x.hidden = Number(x.dataset.arte) !== moduloDaArte));
+
     // ——— Revisão ———
     const rev = pendentes(e, hoje).length;
     const temCards = Object.keys(e.cards).length > 0;
-    $('rev-n').textContent = String(rev);
-    $('rev-n').hidden = !rev;
+    $('rev-n').textContent = rev || !temCards ? String(rev) : '✓';
     $('rev-txt').textContent = rev
       ? `${rev === 1 ? 'flashcard' : 'flashcards'} para hoje · ~${Math.max(1, Math.round(rev * 0.4))} min`
       : temCards
         ? 'Revisão em dia. Nada para hoje.'
         : 'Seus flashcards aparecem aqui quando você concluir a primeira aula.';
-    $('hoje-revisao').classList.toggle('hoje__revisao--ok', !rev);
+    $('hoje-revisao').classList.toggle('revisar--ok', !rev);
 
     // ——— Números ———
     $('n-aulas').textContent = String(feitas);
     $('barra-geral').style.setProperty('--v', `${(feitas / d.aulas.length) * 100}%`);
     const seq = sequenciaDeDias(e.dias, hoje);
     $('n-seq').textContent = String(seq);
-    $('n-seq-txt').textContent = seq === 1 ? ' dia' : ' dias';
+    $('n-seq-txt').textContent = seq === 1 ? 'dia seguido' : 'dias seguidos';
     const cards = Object.values(e.cards);
     const maduros = cards.filter((c) => c.intervalo >= 21).length;
     $('n-cards').textContent = String(cards.length);
-    $('n-cards-txt').textContent = cards.length ? `${maduros} já firmes (revisão a cada 3+ semanas)` : 'Conclua aulas para ganhar flashcards';
+    $('n-cards-txt').textContent = cards.length ? `${cards.length === 1 ? 'conceito' : 'conceitos'} na memória, ${maduros} já firmes` : 'conceitos na memória. Conclua aulas para ganhar flashcards.';
     const q = Object.values(e.quiz);
     const total = q.reduce((t, x) => t + x.total, 0);
     $('n-quiz').textContent = total ? `${Math.round((q.reduce((t, x) => t + (x.primeira ?? x.acertos), 0) / total) * 100)}%` : '–';
@@ -231,6 +226,18 @@ const dados = await carregar();
     const ini = inicioDaSemana(s.inicio, sem.numero);
     $('semana-titulo').textContent = s.atual < 1 ? 'Primeira semana' : 'Esta semana';
     $('semana-datas').textContent = `Semana ${sem.numero} · ${curta(ini)} a ${curta(somarDias(ini, 6))}`;
+    const sabado = sabadoAnterior(hoje);
+    $('dias').replaceChildren(
+      ...[6, 0, 1, 2, 3, 4, 5].map((n, i) => {
+        const data = somarDias(sabado, i);
+        const feito = e.dias.includes(data);
+        const oque = n === 5 ? 'folga' : diasDeAula.includes(n) && !semanaPratica ? 'aula' : 'prática';
+        const li = document.createElement('li');
+        li.className = `dia--${oque === 'prática' ? 'pratica' : oque}${feito ? ' dia--feito' : ''}${data === hoje ? ' dia--hoje' : ''}`;
+        li.innerHTML = `<span class="visualmente-oculto">${['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'][n]}: </span><b aria-hidden="true">${feito ? '✓' : 'DSTQQSS'[n]}</b><span>${oque}</span><span class="visualmente-oculto">${feito ? ', você estudou' : ''}${data === hoje ? ' (hoje)' : ''}</span>`;
+        return li;
+      }),
+    );
     const lista = $('semana-lista');
     lista.replaceChildren();
     const itens =
@@ -288,196 +295,88 @@ const dados = await carregar();
   });
   pintar();
   window.addEventListener('estado-mudou', pintar);
+
+  // Mapa de aulas: passar o mouse mostra o nome; tocar deixa o atalho para abrir
+  const leitor = $('leitor');
+  document.querySelectorAll<HTMLButtonElement>('.conta').forEach((c) => {
+    const mostrar = () => {
+      document.querySelector('.conta--vista')?.classList.remove('conta--vista');
+      c.classList.add('conta--vista');
+      const a = Object.assign(document.createElement('a'), { href: c.dataset.url ?? '/trilha/', textContent: 'Abrir aula' });
+      leitor.replaceChildren(`${c.dataset.aulaId} ${c.dataset.nome} `, a);
+    };
+    c.addEventListener('pointerenter', mostrar);
+    c.addEventListener('click', mostrar);
+  });
 </script>
 
 <style>
-  .boas { padding: var(--espaco-5); }
+  .painel { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+  .painel > * { animation: chega 480ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  @keyframes chega { from { opacity: 0; translate: 0 18px; } }
+  @media (prefers-reduced-motion: reduce) { .painel > * { animation: none; } }
+  .ola h1 { margin: var(--espaco-1) 0 var(--espaco-2); }
+  #hoje-data::first-letter { text-transform: uppercase; }
+  .ola + .palco, .ola + .boas { margin-top: calc(-1 * var(--espaco-4)); }
+
+  .boas { padding: clamp(24px, 4vw, 40px); border-radius: 40px; background: var(--superficie); }
   .boas[hidden] { display: none; }
-  .boas ol { display: grid; gap: var(--espaco-2); margin: var(--espaco-3) 0 var(--espaco-4); padding-left: 1.2em; }
+  .boas ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--espaco-5); margin: var(--espaco-5) 0; padding: 0; }
+  .boas li { display: grid; gap: var(--espaco-3); align-content: start; }
+  .boas li b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--fase); color: var(--tinta); font: 800 1.75rem var(--fonte-titulo); }
+  .boas li strong { display: block; font: 700 var(--texto-lg) / 1.2 var(--fonte-titulo); }
   .boas form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--espaco-3); }
   .boas label { display: grid; gap: 4px; flex: 1 1 200px; font-size: var(--texto-sm); }
-  .painel {
-    max-width: 1080px;
-    margin: 0 auto;
-    display: grid;
-    gap: var(--espaco-7);
-  }
-  .ola h1 {
-    margin: var(--espaco-1) 0 var(--espaco-2);
-  }
-  .ola .rotulo::first-letter {
-    text-transform: uppercase;
-  }
 
-  .hoje {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: var(--espaco-5);
-    padding: var(--espaco-6);
-    background: radial-gradient(120% 140% at 0% 0%, var(--destaque-fundo), transparent 55%), var(--superficie);
-  }
-  .hoje__principal h2 {
-    margin: var(--espaco-2) 0;
-    font-size: var(--texto-xl);
-  }
-  .hoje__principal #hoje-texto {
-    max-width: 60ch;
-  }
-  .hoje__acoes {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--espaco-3);
-    margin-top: var(--espaco-5);
-  }
-  .hoje__revisao {
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    gap: var(--espaco-3);
-    padding: var(--espaco-4);
-    border-radius: var(--raio-2);
-    border: 1px solid var(--borda);
-    background: var(--superficie-2);
-    color: var(--texto);
-    text-decoration: none;
-    font-size: var(--texto-sm);
-  }
-  .hoje__revisao > span {
-    flex: 1;
-  }
-  .hoje__revisao strong {
-    display: block;
-    font-size: var(--texto-2xl);
-    line-height: 1.1;
-  }
-  .hoje__revisao:hover {
-    border-color: var(--destaque);
-  }
-  .hoje__revisao--ok {
-    color: var(--texto-suave);
-  }
-  @media (max-width: 760px) {
-    .hoje {
-      grid-template-columns: 1fr;
-      padding: var(--espaco-5);
-    }
-  }
+  .palco__sub { font-weight: 700; }
+  #hoje-texto { max-width: 52ch; }
+  .hoje__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+  .hoje__acoes .botao { min-height: 54px; font-size: var(--texto-md); white-space: normal; }
+  @media (max-width: 700px) { .palco__arte { width: min(150px, 44vw); order: -1; } .palco__arte :global(.forma) { width: 100%; } }
 
-  .numeros {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: var(--espaco-3);
-  }
-  .numero {
-    padding: var(--espaco-4) var(--espaco-5);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-2);
-    background: var(--superficie);
-  }
-  .numero__valor {
-    display: flex;
-    align-items: center;
-    gap: var(--espaco-1);
-    margin: var(--espaco-1) 0 var(--espaco-2);
-    font-size: var(--texto-xl);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-  .numero__valor .suave {
-    font-size: var(--texto-sm);
-    font-weight: 500;
-  }
-  .numero__valor :global(svg) {
-    color: var(--alerta);
-  }
-  .numero__nota {
-    font-size: var(--texto-xs);
-  }
+  .dupla { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--espaco-4); }
+  .lado { display: grid; gap: var(--espaco-4); align-content: start; }
+  .cartao { padding: 28px; border-radius: 36px; }
+  .secao-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--espaco-2) var(--espaco-3); margin-bottom: var(--espaco-4); font-size: var(--texto-sm); }
+  .dias { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0 0 var(--espaco-5); padding: 0; text-align: center; font-size: var(--texto-xs); color: var(--texto-suave); }
+  .dias :global(b) { display: grid; place-items: center; width: min(50px, 100%); aspect-ratio: 1; margin: 0 auto 6px; border-radius: 50%; background: var(--superficie-3); color: var(--texto); font: 700 var(--texto-sm) var(--fonte-titulo); }
+  .dias :global(.dia--pratica b) { border-radius: 32%; }
+  .dias :global(.dia--folga b) { background: none; border: 2px dashed var(--borda-forte); }
+  .dias :global(.dia--feito b) { background: var(--fase); border: 0; color: var(--tinta); }
+  .dias :global(.dia--hoje b) { outline: 3px solid var(--texto); outline-offset: 3px; }
+  .dias :global(.dia--hoje) { color: var(--texto); font-weight: 700; }
 
-  .secao-topo {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--espaco-3);
-    margin-bottom: var(--espaco-4);
-    font-size: var(--texto-sm);
-  }
-  .secao-topo h2 {
-    font-size: var(--texto-lg);
-  }
-  .semana .cartao {
-    padding: var(--espaco-2);
-  }
+  .revisar { display: flex; align-items: center; gap: 28px; color: var(--texto); text-decoration: none; font: 700 var(--texto-lg) / 1.25 var(--fonte-titulo); }
+  .revisar__pilha { position: relative; flex: none; width: 72px; height: 92px; margin: 6px 4px; }
+  .revisar__pilha i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 20px; font: 800 2.125rem var(--fonte-titulo); font-style: normal; transition: transform var(--mola); }
+  .revisar__pilha i:nth-child(1) { background: #7da2ff; transform: rotate(-13deg); }
+  .revisar__pilha i:nth-child(2) { background: #ffd043; transform: rotate(8deg); }
+  .revisar__pilha i:nth-child(3) { background: #fff; color: var(--tinta); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); transform: rotate(-3deg); }
+  .revisar:hover i:nth-child(1) { transform: rotate(-24deg) translateX(-10px); }
+  .revisar:hover i:nth-child(2) { transform: rotate(20deg) translateX(12px); }
+  .revisar--ok { font-size: var(--texto-md); }
+  .numeros { display: grid; gap: var(--espaco-4); }
+  .numeros p { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--espaco-3); align-items: center; font-size: var(--texto-sm); line-height: 1.4; color: var(--texto-2); }
+  .numeros strong { display: flex; align-items: center; gap: 4px; color: var(--texto); font: 800 2rem / 1 var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+  .numeros :global(svg) { color: #ff8466; }
 
-  .aviso {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espaco-3);
-    margin-bottom: var(--espaco-3);
-    padding: var(--espaco-3) var(--espaco-4);
-    border-radius: var(--raio-2);
-    background: var(--alerta-fundo);
-    font-size: var(--texto-sm);
-  }
-  .aviso p {
-    display: flex;
-    gap: var(--espaco-2);
-    align-items: flex-start;
-    flex: 1 1 320px;
-  }
-  .aviso :global(svg) {
-    color: var(--alerta);
-    margin-top: 3px;
-  }
+  .aviso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3); margin-top: calc(-1 * var(--espaco-4)); padding: var(--espaco-4) var(--espaco-5); border-radius: var(--raio-3); background: var(--alerta-fundo); font-size: var(--texto-sm); }
+  .aviso[hidden] { display: none; }
+  .aviso p { display: flex; gap: var(--espaco-2); align-items: flex-start; flex: 1 1 260px; }
+  .aviso :global(svg) { flex: none; color: var(--alerta); margin-top: 3px; }
 
-  .modulos {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: var(--espaco-3);
-  }
-  .modulo {
-    position: relative;
-    display: grid;
-    gap: var(--espaco-1);
-    height: 100%;
-    padding: var(--espaco-4);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-2);
-    background: var(--superficie);
-    color: var(--texto);
-    text-decoration: none;
-  }
-  .modulo:hover {
-    border-color: var(--destaque);
-  }
-  .modulo__num {
-    font: 700 var(--texto-xs) / 1 var(--fonte-mono);
-    color: var(--destaque);
-  }
-  .modulo__nome {
-    font-weight: 600;
-    font-size: var(--texto-sm);
-    line-height: 1.35;
-  }
-  .modulo__meta {
-    font-size: var(--texto-xs);
-    margin-bottom: var(--espaco-2);
-  }
-  .modulo--breve .modulo__nome,
-  .modulo--breve .modulo__num {
-    color: var(--texto-suave);
-  }
-  .modulo__breve {
-    position: absolute;
-    top: var(--espaco-3);
-    right: var(--espaco-3);
-    font-size: 11px;
-    color: var(--texto-suave);
-  }
+  .leitor { min-height: 3.2em; margin: var(--espaco-3) 0 0; color: var(--texto-2); }
+  .contas { list-style: none; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; }
+  .contas li { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 8px 0 4px; border-radius: 99px; background: var(--superficie); }
+  .contas__pilha { display: grid; justify-items: center; }
+  .contas a { display: grid; place-items: center; width: 100%; min-height: 44px; border-radius: 99px; color: var(--texto-2); text-decoration: none; font: 700 var(--texto-sm) var(--fonte-titulo); }
+  .contas a:hover { background: var(--fase); color: var(--tinta); }
+  .conta { display: grid; place-items: center; width: min(100%, 36px); height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .conta::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--fase) 30%, var(--superficie)); transition: scale var(--mola); }
+  .conta[data-estado='concluida']::before { background: var(--fase); }
+  .conta[data-estado='proxima']::before { background: var(--superficie); border: 4px solid var(--fase); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fase) 30%, transparent); }
+  .conta--vista::before { scale: 1.4; }
+  @media (max-width: 1160px) { .contas { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  @media (max-width: 1060px) { .dupla { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .cartao { padding: 22px 16px; border-radius: 30px; } .contas { gap: 5px; } .dias { gap: 4px; font-size: 0.6875rem; } }
 </style>

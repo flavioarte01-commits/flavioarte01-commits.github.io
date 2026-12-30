@@ -15,10 +15,11 @@ const { titulo, raiz, ramos, niveis = [] } = Astro.props;
   figcaption { margin-bottom: var(--espaco-3); }
   ul { list-style: none; margin: 0; padding: 0 !important; }
   li { margin: 0 !important; }
-  .no { padding: var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-2); background: var(--superficie); font-size: var(--texto-sm); }
-  .no span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--texto-suave); }
-  .raiz { border-color: var(--destaque); background: var(--destaque-fundo); text-align: center; }
+  .no { padding: var(--espaco-3); border-radius: var(--raio-2); background: var(--superficie-2); font-size: var(--texto-sm); }
+  .no span { display: block; font-size: 11px; font-weight: 700; color: var(--texto-suave); }
+  .raiz { border-radius: 99px; background: var(--fase); color: var(--tinta); font-weight: 700; text-align: center; }
   .ramos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--espaco-3); margin-top: var(--espaco-4); }
-  .folhas { display: grid; gap: var(--espaco-2); margin-top: var(--espaco-2); padding-left: var(--espaco-4) !important; border-left: 2px solid var(--borda-forte); }
+  .folhas { display: grid; gap: var(--espaco-2); margin-top: var(--espaco-2); padding-left: var(--espaco-4) !important; border-left: 6px solid var(--superficie-3); margin-left: var(--espaco-4); }
+  .raiz span { color: var(--tinta); }
   .folhas .no { font-size: var(--texto-xs); }
 </style>

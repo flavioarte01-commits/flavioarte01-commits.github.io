@@ -24,11 +24,11 @@ const { id, titulo, situacao, fala, opcoes } = Astro.props;
 </script>
 <style>
   .sit { margin-bottom: var(--espaco-3); font-size: var(--texto-sm); color: var(--texto-2); }
-  .balao { width: fit-content; max-width: 90%; margin-bottom: var(--espaco-4); padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--superficie-3); font-size: var(--texto-sm); }
+  .balao { width: fit-content; max-width: 90%; margin-bottom: var(--espaco-4); padding: 14px 20px; border-radius: 6px 24px 24px 24px; background: var(--superficie-3); font-size: var(--texto-sm); }
   .ops { display: grid; gap: var(--espaco-2); }
   .ops button { justify-content: flex-start; padding-block: 10px; line-height: 1.4; white-space: normal; text-align: left; font-weight: 500; }
   .ops [aria-pressed='true'] { border-color: var(--destaque); background: var(--destaque-fundo); }
   .efeito { margin-top: var(--espaco-4); }
-  .juizo { padding-left: var(--espaco-3); border-left: 3px solid var(--alerta); font-size: var(--texto-sm); }
-  .juizo.boa { border-color: var(--sucesso); }
+  .juizo { padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-2); background: var(--alerta-fundo); font-size: var(--texto-sm); }
+  .juizo.boa { background: var(--sucesso-fundo); }
 </style>

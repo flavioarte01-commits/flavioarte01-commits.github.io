@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icone from '../../components/Icone.astro';
+import Forma from '../../components/Forma.astro';
+import { faseDe } from '../../lib/fases';
 import Termo from '../../components/Termo.astro';
 import CertoErrado from '../../components/CertoErrado.astro';
 import Diagrama from '../../components/Diagrama.astro';
@@ -29,16 +31,19 @@ const desafio = (await getCollection('desafios')).find((d) => d.data.modulo === 
 const Conteudo = desafio ? (await render(desafio)).Content : null;
 ---
 
-<Base titulo={`Desafio do Módulo ${n}`}>
+<Base titulo={`Desafio do Módulo ${n}`} fase={faseDe(n).numero}>
   <div class="pagina">
     <nav class="trilha-nav" aria-label="Você está em">
       <a href="/trilha/">Trilha</a> <span aria-hidden="true">/</span> <a href={`/modulo/${n}/`}>Módulo {n} · {m.nome}</a>
     </nav>
 
-    <header class="cabeca">
-      <p class="rotulo">Desafio prático · Módulo {n}</p>
+    <header class="cabeca palco" data-cena>
+      <div>
+      <p class="cabeca__sub">Desafio prático do Módulo {n}</p>
       <h1>{desafio?.data.titulo ?? m.desafio}</h1>
       {desafio && <p class="cabeca__meta"><span class="selo"><Icone nome="relogio" tamanho={14} /> {desafio.data.tempo}</span> <span class="selo selo--destaque">Prumo</span></p>}
+      </div>
+      <Forma n={n} />
     </header>
 
     {
@@ -137,12 +142,12 @@ const Conteudo = desafio ? (await render(desafio)).Content : null;
 </script>
 
 <style>
-  .extra { padding: var(--espaco-4); margin-bottom: var(--espaco-5); }
+  .extra { margin: var(--espaco-4) 0; border-radius: 36px; }
   .extra summary { cursor: pointer; font-weight: 600; color: var(--destaque); }
   .extra[open] summary { margin-bottom: var(--espaco-3); }
   .pedido { padding: var(--espaco-3); border-radius: var(--raio-2); background: var(--superficie-2); margin: var(--espaco-3) 0; }
   .pagina {
-    max-width: 880px;
+    max-width: 940px;
     margin: 0 auto;
   }
   .trilha-nav {
@@ -157,9 +162,7 @@ const Conteudo = desafio ? (await render(desafio)).Content : null;
   .cabeca {
     margin: var(--espaco-4) 0 var(--espaco-6);
   }
-  .cabeca h1 {
-    margin-top: var(--espaco-2);
-  }
+  .cabeca__sub { font-weight: 700; }
   .cabeca__meta {
     flex-wrap: wrap;
     display: flex;
@@ -171,8 +174,7 @@ const Conteudo = desafio ? (await render(desafio)).Content : null;
   }
   .briefing {
     padding: var(--espaco-5);
-    border-left: 4px solid var(--destaque);
-    border-radius: var(--raio-2);
+    border-radius: 8px 36px 36px;
     background: var(--superficie-2);
     font-size: var(--texto-lg);
     line-height: 1.5;
@@ -180,6 +182,7 @@ const Conteudo = desafio ? (await render(desafio)).Content : null;
   .briefing .rotulo {
     margin-bottom: var(--espaco-2);
   }
+  .colunas .cartao { border-radius: 36px; }
   .colunas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));

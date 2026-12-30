@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/gabarito';
+import '@fontsource-variable/atkinson-hyperlegible-next';
 import '../styles/global.css';
 import Icone from '../components/Icone.astro';
 import type { Dados } from '../lib/dados';
@@ -12,8 +14,10 @@ interface Props {
   titulo: string;
   descricao?: string;
   dados?: Dados;
+  /** Fase do curso (1 a 5): define a cor da página. */
+  fase?: number;
 }
-const { titulo, descricao = 'Curso de UI/UX aplicado ao Prumo', dados } = Astro.props;
+const { titulo, descricao = 'Curso de UI/UX aplicado ao Prumo', dados, fase = 1 } = Astro.props;
 const atual = Astro.url.pathname;
 
 const nav = [
@@ -42,7 +46,7 @@ const ativo = (href: string) =>
     <link rel="icon" href="/icones/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/icones/apple-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="theme-color" content="#101114" />
     <script is:inline>
       // Escuro por padrão. Aplica o tema salvo antes de pintar a tela, para não piscar.
       try {
@@ -50,7 +54,7 @@ const ativo = (href: string) =>
       } catch {}
     </script>
   </head>
-  <body>
+  <body data-fase={fase}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
     <div class="casca">
@@ -137,6 +141,24 @@ const ativo = (href: string) =>
       contar();
       window.addEventListener('estado-mudou', contar);
 
+      // As ilustrações acompanham o ponteiro
+      const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+      const cenas = [...document.querySelectorAll<HTMLElement>('[data-cena]')];
+      let quadro = 0;
+      if (cenas.length) document.addEventListener('pointermove', (ev) => {
+        if (calmo.matches || quadro) return;
+        quadro = requestAnimationFrame(() => {
+          quadro = 0;
+          const limite = (v: number) => String(Math.max(-1, Math.min(1, v)));
+          cenas.forEach((c) => {
+            const r = c.getBoundingClientRect();
+            if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+            c.style.setProperty('--mx', limite((ev.clientX - r.left - r.width / 2) / (innerWidth / 2)));
+            c.style.setProperty('--my', limite((ev.clientY - r.top - r.height / 2) / (innerHeight / 2)));
+          });
+        });
+      });
+
       // App instalável e sem internet. Só na versão publicada: no desenvolvimento o cache atrapalha.
       if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
       window.addEventListener('beforeinstallprompt', (ev) => {
@@ -166,25 +188,30 @@ const ativo = (href: string) =>
 
   .casca {
     display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 264px minmax(0, 1fr);
     min-height: 100dvh;
   }
 
   .marca {
     display: flex;
     align-items: center;
-    gap: var(--espaco-2);
+    gap: 14px;
+    min-height: 44px;
     color: var(--texto);
     text-decoration: none;
-    font-size: var(--texto-sm);
+    font: 800 1.25rem var(--fonte-titulo);
   }
+  .marca strong { font-weight: inherit; }
   .marca__ponto {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
+    margin-left: 5px;
     border-radius: 50%;
-    background: var(--destaque);
-    box-shadow: 0 0 0 4px var(--destaque-fundo);
+    background: var(--fase);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--fase) 28%, transparent);
+    transition: scale var(--mola);
   }
+  .marca:hover .marca__ponto { scale: 1.2; }
 
   .topo {
     display: none;
@@ -192,17 +219,19 @@ const ativo = (href: string) =>
 
   .lateral {
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: 16px;
+    height: calc(100dvh - 32px);
+    margin: 16px 0 16px 16px;
     display: flex;
     flex-direction: column;
-    gap: var(--espaco-5);
-    padding: var(--espaco-5) var(--espaco-3);
-    border-right: 1px solid var(--borda);
+    gap: 16px;
+    padding: 16px 12px 14px;
+    border-radius: 36px;
     background: var(--superficie);
+    overflow-y: auto;
   }
   .marca--lateral {
-    padding: 0 var(--espaco-3);
+    padding-left: 12px;
   }
   .lateral ul {
     list-style: none;
@@ -211,43 +240,51 @@ const ativo = (href: string) =>
     display: grid;
     gap: 2px;
   }
-  .lateral a[href]:not(.marca) {
+  .lateral li a {
     display: flex;
     align-items: center;
-    gap: var(--espaco-3);
-    min-height: 40px;
-    padding: 0 var(--espaco-3);
-    border-radius: var(--raio-2);
-    color: var(--texto-suave);
+    gap: 14px;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 99px;
+    color: var(--texto-2);
     text-decoration: none;
-    font-size: var(--texto-sm);
     font-weight: 500;
     transition:
       background var(--transicao),
       color var(--transicao);
   }
-  .lateral a[href]:not(.marca):hover {
+  .lateral li a:hover {
     background: var(--superficie-2);
     color: var(--texto);
   }
-  .lateral a[aria-current='page'] {
-    background: var(--destaque-fundo);
-    color: var(--texto) !important;
-  }
-  .lateral a[aria-current='page'] :global(.icone) {
-    color: var(--destaque);
+  .lateral li a :global(.icone) { transition: rotate var(--mola), scale var(--mola); }
+  .lateral li a:hover :global(.icone) { rotate: -8deg; scale: 1.12; }
+  .lateral li a[aria-current='page'] {
+    background: var(--fase);
+    color: var(--tinta);
+    font-weight: 700;
   }
   .contador {
     margin-left: auto;
-    min-width: 22px;
-    padding: 0 6px;
+    min-width: 26px;
+    padding: 0 7px;
     border-radius: 999px;
-    background: var(--destaque);
-    color: var(--destaque-texto);
+    background: var(--fase);
+    color: var(--tinta);
     font-size: var(--texto-xs);
     font-weight: 700;
-    line-height: 20px;
+    line-height: 24px;
     text-align: center;
+  }
+  [aria-current='page'] .contador { background: var(--tinta); color: #fff; }
+  .versao {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 16px;
+    color: var(--texto-suave);
+    font-size: var(--texto-xs);
   }
   .lateral__rodape {
     margin-top: auto;
@@ -276,12 +313,12 @@ const ativo = (href: string) =>
     z-index: 50;
     max-width: min(90vw, 480px);
     padding: var(--espaco-3) var(--espaco-5);
-    border: 1px solid var(--borda-forte);
-    border-radius: var(--raio-2);
-    background: var(--superficie-3);
+    border-radius: 99px;
+    background: var(--texto);
+    color: var(--fundo);
     box-shadow: var(--sombra);
     font-size: var(--texto-sm);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   @media (max-width: 900px) {
@@ -295,18 +332,17 @@ const ativo = (href: string) =>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: var(--espaco-2) var(--espaco-4);
-      border-bottom: 1px solid var(--borda);
+      padding: var(--espaco-1) var(--espaco-4);
       background: var(--superficie);
     }
     .lateral {
       display: none;
       position: fixed;
-      inset: 53px 0 auto 0;
+      inset: 64px 8px auto 8px;
       height: auto;
+      max-height: calc(100dvh - 76px);
+      margin: 0;
       z-index: 19;
-      border-right: 0;
-      border-bottom: 1px solid var(--borda);
       box-shadow: var(--sombra);
     }
     .lateral.aberta {

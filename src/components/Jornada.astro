@@ -22,15 +22,15 @@ const pior = Math.min(...passos.map((p) => p.emocao));
   </div>
 </figure>
 <style>
-  .jornada { margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  .jornada { margin: var(--espaco-6) 0; padding: clamp(18px, 3vw, 28px); border-radius: var(--raio-3); background: var(--superficie); }
   figcaption { margin-bottom: var(--espaco-3); }
   .rolagem { overflow-x: auto; max-width: 100%; contain: inline-size; }
   .area { min-width: 520px; }
-  .grafico { position: relative; height: 110px; margin: 8px 0; }
+  .grafico { position: relative; height: 110px; margin: 20px 0; }
   svg { width: 100%; height: 100%; overflow: visible; }
-  polyline { fill: none; stroke: var(--destaque); stroke-width: 2; vector-effect: non-scaling-stroke; }
-  .ponto { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--destaque); transform: translate(-50%, -50%); }
-  .ponto.pior { background: var(--erro); width: 16px; height: 16px; }
+  polyline { fill: none; stroke: var(--destaque); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .ponto { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--destaque); transform: translate(-50%, -50%); }
+  .ponto.pior { background: var(--erro); width: 30px; height: 30px; }
   ol { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: var(--espaco-2); text-align: center; }
   li { margin: 0 !important; display: flex; flex-direction: column; gap: 2px; font-size: var(--texto-xs); }
   li span { color: var(--texto-2); }

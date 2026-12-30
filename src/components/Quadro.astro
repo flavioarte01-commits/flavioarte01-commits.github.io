@@ -10,12 +10,13 @@ const { titulo, colunas } = Astro.props;
   </div>
 </figure>
 <style>
-  .quadro { margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  .quadro { margin: var(--espaco-6) 0; padding: clamp(18px, 3vw, 28px); border-radius: var(--raio-3); background: var(--superficie); }
   figcaption { margin-bottom: var(--espaco-3); }
   .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: var(--espaco-3); }
   .nome { font-weight: 700; font-size: var(--texto-sm); margin-bottom: var(--espaco-2); }
   ul { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: var(--espaco-2); }
-  li { margin: 0 !important; padding: var(--espaco-3); border-radius: 4px; background: #fde68a; color: #27210a; font-size: var(--texto-xs); line-height: 1.45; box-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
+  li { margin: 0 !important; padding: var(--espaco-3); border-radius: 4px 18px 18px 18px; background: #fde68a; color: #27210a; font-size: var(--texto-sm); line-height: 1.4; transition: rotate var(--mola), scale var(--mola); }
+  li:hover { rotate: -1.5deg; scale: 1.03; }
   .col:nth-child(3n + 2) li { background: #bfdbfe; }
   .col:nth-child(3n) li { background: #bbf7d0; }
 </style>

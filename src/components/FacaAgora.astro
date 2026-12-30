@@ -68,10 +68,9 @@ const campo = `faca-${id.replace(/\W/g, '-')}`;
 <style>
   .faca {
     margin: var(--espaco-6) 0;
-    padding: var(--espaco-5);
-    border-radius: var(--raio-3);
-    border: 1px solid color-mix(in srgb, var(--destaque) 40%, transparent);
-    background: linear-gradient(180deg, var(--destaque-fundo), transparent 70%), var(--superficie);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: 36px;
+    background: var(--destaque-fundo);
   }
   .faca__topo {
     display: flex;
@@ -85,7 +84,7 @@ const campo = `faca-${id.replace(/\W/g, '-')}`;
     align-items: center;
     gap: var(--espaco-2);
     color: var(--destaque);
-    font-weight: 700;
+    font: 800 1.375rem / 1.1 var(--fonte-titulo);
   }
   .faca__tarefa {
     display: block;

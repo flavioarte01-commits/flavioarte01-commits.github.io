@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Quiz from '../../../components/Quiz.astro';
 import perguntas from '../../../data/revisao-modulo.json';
+import { faseDe } from '../../../lib/fases';
 import { modulos } from '../../../lib/cronograma';
 
 export function getStaticPaths() {
@@ -11,7 +12,7 @@ const n = Number(Astro.params.n);
 const m = modulos.find((x) => x.numero === n)!;
 ---
 
-<Base titulo={`Revisão do Módulo ${n}`}>
+<Base titulo={`Revisão do Módulo ${n}`} fase={faseDe(n).numero}>
   <div class="pagina">
     <nav aria-label="Você está em"><a href="/trilha/">Trilha</a> / <a href={`/modulo/${n}/`}>Módulo {n} · {m.nome}</a></nav>
     <h1>Revisão do módulo</h1>

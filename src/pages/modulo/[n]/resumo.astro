@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { carregar } from '../../../lib/dados';
+import { faseDe } from '../../../lib/fases';
 import { modulos } from '../../../lib/cronograma';
 
 export function getStaticPaths() {
@@ -12,7 +13,7 @@ const m = modulos.find((x) => x.numero === n)!;
 const aulas = dados.entradas.aulas.filter((a) => a.data.modulo === n).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
-<Base titulo={`Resumo do Módulo ${n}`}>
+<Base titulo={`Resumo do Módulo ${n}`} fase={faseDe(n).numero}>
   <div class="pagina">
     <nav class="so-tela" aria-label="Você está em"><a href="/trilha/">Trilha</a> / <a href={`/modulo/${n}/`}>Módulo {n} · {m.nome}</a></nav>
     <header>

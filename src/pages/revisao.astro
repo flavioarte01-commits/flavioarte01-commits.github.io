@@ -11,7 +11,7 @@ const dados = await carregar();
     <header class="cabeca">
       <h1>Revisão</h1>
       <p class="suave">
-        Tente lembrar a resposta antes de virar o cartão. Os cartões voltam em intervalos cada vez maiores conforme você acerta (repetição espaçada, algoritmo SM-2).
+        Tente lembrar antes de virar o cartão. Eles voltam em intervalos cada vez maiores conforme você acerta (repetição espaçada, algoritmo SM-2).
       </p>
     </header>
 
@@ -21,10 +21,13 @@ const dados = await carregar();
         <div class="barra"><span id="barra"></span></div>
       </div>
 
-      <article class="carta" aria-live="polite">
-        <p class="rotulo" id="carta-origem"></p>
-        <h2 id="carta-frente"></h2>
-        <div id="carta-verso" hidden>
+      <article class="carta" id="carta" data-fase="1" aria-live="polite">
+        <div class="carta__face carta__face--frente" id="carta-lado">
+          <p id="carta-origem"></p>
+          <h2 id="carta-frente"></h2>
+        </div>
+        <div class="carta__face carta__face--verso" id="carta-verso" inert>
+          <p id="carta-lembrete"></p>
           <p class="carta__termo" id="carta-termo"></p>
           <p id="carta-resposta"></p>
           <a id="carta-link" href="/glossario/">Ver no glossário</a>
@@ -60,6 +63,8 @@ const dados = await carregar();
   import { lerDados, plural } from '../lib/cliente';
   import { agendar, atualizar, ler, marcarDia, pendentes } from '../lib/estado';
   import { curta, relativa } from '../lib/datas';
+  import { faseDe } from '../lib/fases';
+  import { festa } from '../lib/festa';
 
   const d = lerDados();
   const $ = (id: string) => document.getElementById(id)!;
@@ -97,12 +102,16 @@ const dados = await carregar();
     virada = false;
     const c = d.conceitos[atual];
     const a = origem(atual);
-    $('carta-origem').textContent = a ? `Aula ${a.id} · ${a.titulo}` : 'Conceito';
+    $('carta-origem').textContent = a ? `Aula ${a.id}: ${a.titulo}` : 'Conceito';
     $('carta-frente').textContent = c?.pergunta ?? atual;
     $('carta-termo').textContent = c ? `${c.titulo}${c.ingles ? ` (${c.ingles})` : ''}` : atual;
     $('carta-resposta').textContent = c?.resumo ?? '';
     ($('carta-link') as HTMLAnchorElement).href = `/glossario/#${atual}`;
-    $('carta-verso').hidden = true;
+    $('carta-lembrete').textContent = c?.pergunta ?? '';
+    $('carta').dataset.fase = String(a ? faseDe(a.modulo).numero : 1);
+    $('carta').classList.remove('carta--virada');
+    $('carta-verso').inert = true;
+    $('carta-lado').inert = false;
     $('acao-virar').hidden = false;
     $('acao-notas').hidden = true;
     const feitos = total - new Set(fila).size;
@@ -114,7 +123,9 @@ const dados = await carregar();
   function virar() {
     if (!atual || virada) return;
     virada = true;
-    $('carta-verso').hidden = false;
+    $('carta').classList.add('carta--virada');
+    $('carta-verso').inert = false;
+    $('carta-lado').inert = true;
     $('acao-virar').hidden = true;
     $('acao-notas').hidden = false;
     const card = ler().cards[atual];
@@ -138,9 +149,11 @@ const dados = await carregar();
     fila.shift();
     if (q < 4) fila.push(id); // SM-2: repetir no mesmo dia até lembrar bem
     mostrar();
+    if (!fila.length) festa($('vazio'));
   }
 
   $('virar').addEventListener('click', virar);
+  $('carta').addEventListener('click', virar);
   document.querySelectorAll<HTMLElement>('[data-q]').forEach((b) => b.addEventListener('click', () => avaliar(Number(b.dataset.q))));
   document.addEventListener('keydown', (ev) => {
     if (ev.target instanceof HTMLTextAreaElement || ev.target instanceof HTMLInputElement) return;
@@ -175,34 +188,20 @@ const dados = await carregar();
     font-size: var(--texto-xs);
     margin-bottom: var(--espaco-4);
   }
-  .carta {
-    min-height: 260px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--espaco-3);
-    padding: var(--espaco-7) var(--espaco-6);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-3);
-    background: var(--superficie);
-    box-shadow: var(--sombra);
-    text-align: center;
-  }
-  .carta h2 {
-    font-size: var(--texto-xl);
-    line-height: 1.3;
-  }
-  #carta-verso {
-    margin-top: var(--espaco-4);
-    padding-top: var(--espaco-4);
-    border-top: 1px dashed var(--borda-forte);
-    display: grid;
-    gap: var(--espaco-3);
-  }
-  .carta__termo {
-    font-weight: 700;
-    color: var(--destaque);
-  }
+  /* As duas faces ocupam a mesma célula, então a altura é sempre a da maior */
+  .carta { position: relative; display: grid; min-height: 320px; margin: 0 10px; perspective: 1400px; cursor: pointer; }
+  .carta::before, .carta::after { content: ''; position: absolute; inset: 0; border-radius: 44px; background: color-mix(in srgb, var(--fase) 55%, var(--fundo)); rotate: -2.5deg; }
+  .carta::after { z-index: 0; background: color-mix(in srgb, var(--fase) 28%, var(--fundo)); rotate: 2deg; }
+  .carta__face { grid-area: 1 / 1; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--espaco-3); min-width: 0; padding: clamp(24px, 5vw, 48px); border-radius: 44px; text-align: center; backface-visibility: hidden; transition: transform 520ms cubic-bezier(0.3, 1.2, 0.5, 1); }
+  .carta__face--frente { background: var(--fase); color: var(--tinta); }
+  .carta__face--verso { background: var(--superficie-2); color: var(--texto); transform: rotateY(-180deg); }
+  .carta--virada .carta__face--frente { transform: rotateY(180deg); }
+  .carta--virada .carta__face--verso { transform: none; }
+  .carta--virada { cursor: default; }
+  @media (prefers-reduced-motion: reduce) { .carta__face { transition: none; } }
+  .carta h2 { font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.125rem); line-height: 1.2; }
+  #carta-lembrete { font-size: var(--texto-sm); color: var(--texto-2); }
+  .carta__termo { font: 800 1.625rem / 1.15 var(--fonte-titulo); color: var(--destaque); }
   #carta-link {
     font-size: var(--texto-sm);
   }
@@ -229,8 +228,9 @@ const dados = await carregar();
   .nota {
     flex-direction: column;
     gap: 2px;
-    min-height: 72px;
+    min-height: 84px;
     padding: var(--espaco-2);
+    border-radius: var(--raio-3);
   }
   .nota small {
     font-weight: 500;
@@ -256,7 +256,8 @@ const dados = await carregar();
     display: grid;
     justify-items: center;
     gap: var(--espaco-3);
-    padding: var(--espaco-7);
+    padding: var(--espaco-7) var(--espaco-5);
+    border-radius: 44px;
     text-align: center;
   }
   .vazio :global(svg) {

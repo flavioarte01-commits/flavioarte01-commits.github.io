@@ -1,112 +1,137 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemAula from '../components/ItemAula.astro';
+import Forma from '../components/Forma.astro';
 import { carregar, paraCliente } from '../lib/dados';
+import { fases } from '../lib/fases';
 import '../styles/trilha.css';
 
 const dados = await carregar();
+/** Desvio de cada módulo, para o caminho serpentear. */
+const desvio = [0, 22, 34, 14, 28, 6];
 ---
 
 <Base titulo="Trilha" dados={paraCliente(dados)}>
   <div class="pagina">
     <header>
       <h1>Trilha</h1>
-      <p class="suave intro">{dados.modulos.length} módulos e {dados.aulas.length} aulas. Cada módulo termina com um desafio aplicado ao Prumo.</p>
+      <p class="suave intro">{dados.modulos.length} módulos e {dados.aulas.length} aulas. Toque num módulo para ver as aulas. A cor mostra a fase do curso.</p>
     </header>
 
-    {
-      dados.modulos.map((m) => (
-        <section class="bloco" aria-labelledby={`m${m.numero}`}>
-          <div class="bloco__topo">
-            <div>
-              <p class="rotulo">Módulo {m.numero}</p>
-              <h2 id={`m${m.numero}`}>
-                <a href={`/modulo/${m.numero}/`}>{m.nome}</a>
-              </h2>
-            </div>
-            <div class="bloco__prog">
-              <span class="suave" data-modulo-txt>
-                {m.aulas.length} aulas
-              </span>
-              <span class="barra">
-                <span data-modulo-prog={m.numero} />
-              </span>
-            </div>
-          </div>
-          <ul class="lista-aulas">
-            {dados.aulas
-              .filter((a) => a.modulo === m.numero)
-              .map((a) => (
-                <ItemAula aula={a} objetivo />
-              ))}
-            <li>
-              <a class:list={['item-aula', 'item-aula--desafio', { 'item-aula--bloqueada': !m.desafioPublicado }]} href={`/desafio/${m.numero}/`}>
-                <span class="item-aula__marca" aria-hidden="true">
-                  ★
-                </span>
-                <span class="item-aula__titulo">
-                  Desafio: {m.desafio}
-                </span>
-                <span class="item-aula__lado">{m.desafioPublicado ? 'prática' : 'em breve'}</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-      ))
-    }
+    <div class="mapa" id="mapa">
+      <svg class="mapa__linha" aria-hidden="true"><path class="todo"></path><path class="andado"></path></svg>
+      {
+        fases.map((f) => (
+          <section class="terra" data-fase={f.numero} aria-labelledby={`f${f.numero}`}>
+            <h2 id={`f${f.numero}`}><span class="visualmente-oculto">Fase </span><b>{f.numero}</b>{f.nome}</h2>
+            {f.modulos.map((n) => {
+              const m = dados.modulos.find((x) => x.numero === n)!;
+              return (
+                <details class="no" id={`m${n}`} data-modulo={n} style={`--x: ${desvio[(n - 1) % 6]}`}>
+                  <summary>
+                    <span class="medalha" data-cena data-modulo-prog={n}><Forma n={n} /></span>
+                    <span>
+                      <strong><span class="visualmente-oculto">Módulo {n}: </span>{m.nome}</strong>
+                      <span class="no__meta"><span data-aqui hidden>Você está aqui, </span><span data-modulo-conta>{m.aulas.length} aulas</span></span>
+                    </span>
+                  </summary>
+                  <ul class="lista-aulas">
+                    {dados.aulas.filter((a) => a.modulo === n).map((a) => <ItemAula aula={a} objetivo />)}
+                    <li>
+                      <a class:list={['item-aula', 'item-aula--desafio', { 'item-aula--bloqueada': !m.desafioPublicado }]} href={`/desafio/${n}/`}>
+                        <span class="item-aula__marca" aria-hidden="true">★</span>
+                        <span class="item-aula__titulo">Desafio: {m.desafio}</span>
+                        <span class="item-aula__lado">{m.desafioPublicado ? 'prática' : 'em breve'}</span>
+                      </a>
+                    </li>
+                  </ul>
+                  <a class="botao botao--pequeno no__pagina" href={`/modulo/${n}/`}>Página do módulo</a>
+                </details>
+              );
+            })}
+          </section>
+        ))
+      }
+    </div>
   </div>
 </Base>
 
 <script>
-  import { lerDados, pintarStatus } from '../lib/cliente';
+  import { lerDados, pintarStatus, proximaAula } from '../lib/cliente';
   import { ler } from '../lib/estado';
   const d = lerDados();
-  const pintar = () => pintarStatus(d, ler());
+  const mapa = document.getElementById('mapa')!;
+  const nos = [...mapa.querySelectorAll<HTMLDetailsElement>('.no')];
+  let atual = 1;
+
+  const pintar = () => {
+    const e = ler();
+    pintarStatus(d, e);
+    atual = proximaAula(d, e)?.modulo ?? nos.length;
+    nos.forEach((no) => {
+      const m = d.modulos.find((x) => String(x.numero) === no.dataset.modulo)!;
+      const feitas = m.aulas.filter((a) => e.concluidas[a]).length;
+      no.querySelector<HTMLElement>('[data-aqui]')!.hidden = m.numero !== atual;
+      no.querySelector('[data-modulo-conta]')!.textContent = feitas === m.aulas.length ? 'concluído' : feitas ? `${feitas} de ${m.aulas.length} aulas` : `${m.aulas.length} aulas`;
+    });
+    riscar();
+  };
+
+  // Caminho que liga os módulos; o trecho andado vai até o módulo atual
+  function riscar() {
+    const base = mapa.getBoundingClientRect();
+    const pts = nos.map((n) => {
+      const r = n.querySelector('.medalha')!.getBoundingClientRect();
+      return [r.left + r.width / 2 - base.left, r.top + r.height / 2 - base.top];
+    });
+    const risco = (l: number[][]) =>
+      l.map(([x, y], i) => {
+        if (!i) return `M${x} ${y}`;
+        const [a, b] = l[i - 1];
+        return `C${a} ${(b + y) / 2} ${x} ${(b + y) / 2} ${x} ${y}`;
+      }).join('');
+    mapa.querySelector('.todo')!.setAttribute('d', risco(pts));
+    mapa.querySelector('.andado')!.setAttribute('d', risco(pts.slice(0, atual)));
+  }
+
   pintar();
+  (document.getElementById(location.hash.slice(1)) as HTMLDetailsElement | null)?.setAttribute('open', '');
+  if (!mapa.querySelector('.no[open]')) nos[atual - 1].open = true;
+  new ResizeObserver(riscar).observe(mapa);
   window.addEventListener('estado-mudou', pintar);
 </script>
-
 <style>
-  .pagina {
-    max-width: 820px;
-    margin: 0 auto;
-  }
-  .intro {
-    margin-top: var(--espaco-2);
-  }
-  .bloco {
-    margin-top: var(--espaco-7);
-  }
-  .bloco__topo {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--espaco-3);
-    margin-bottom: var(--espaco-3);
-    padding-bottom: var(--espaco-3);
-    border-bottom: 1px solid var(--borda);
-  }
-  .bloco__topo h2 {
-    font-size: var(--texto-lg);
-    margin-top: var(--espaco-1);
-  }
-  .bloco__topo h2 a {
-    color: var(--texto);
-    text-decoration: none;
-  }
-  .bloco__topo h2 a:hover {
-    color: var(--destaque);
-  }
-  .bloco__prog {
-    display: grid;
-    gap: var(--espaco-1);
-    width: 160px;
-    font-size: var(--texto-xs);
-    text-align: right;
-  }
-  .item-aula--desafio .item-aula__marca {
-    border-style: dashed;
-    color: var(--alerta);
+  .pagina { max-width: 980px; margin: 0 auto; }
+  .intro { margin-top: var(--espaco-2); }
+  .mapa { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: var(--espaco-6); }
+  .mapa__linha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .mapa__linha path { fill: none; stroke-width: 12; stroke-linecap: round; }
+  .todo { stroke: var(--superficie-3); }
+  .andado { stroke: var(--texto); }
+  .terra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 32px; border-radius: 56px; background: color-mix(in srgb, var(--fase) 11%, var(--fundo)); }
+  .terra h2 { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; width: fit-content; padding-right: 14px; border-radius: 99px; background: color-mix(in srgb, var(--fase) 11%, var(--fundo)); }
+  .terra h2 b { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fase); color: var(--tinta); font-size: var(--texto-lg); }
+  .no { position: relative; z-index: 2; margin-left: calc(var(--x) * 1%); scroll-margin-top: 80px; }
+  .no[open] { margin-left: 0; }
+  .no summary { display: flex; align-items: center; gap: 24px; width: fit-content; max-width: 100%; list-style: none; border-radius: 80px; cursor: pointer; }
+  .no summary::-webkit-details-marker { display: none; }
+  .medalha { position: relative; flex: none; display: grid; place-items: center; width: 120px; aspect-ratio: 1; margin: 10px; padding: 24px; border-radius: 50%; background: var(--fase); isolation: isolate; transition: scale var(--mola); }
+  .medalha::before { content: ''; position: absolute; inset: -10px; z-index: -1; border-radius: 50%; background: conic-gradient(var(--texto) var(--v, 0%), var(--superficie-3) 0); mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
+  .no summary:hover .medalha { scale: 1.07; }
+  .no strong { display: block; font: 700 1.5rem / 1.1 var(--fonte-titulo); }
+  .no__meta { display: block; margin-top: 4px; color: var(--texto-2); }
+  .no .lista-aulas { margin: 20px 0 0 82px; }
+  .no .lista-aulas :global(.item-aula) { background: var(--superficie); }
+  .no .lista-aulas :global(a.item-aula:hover) { background: var(--superficie-2); }
+  .no__pagina { margin: 12px 0 0 82px; }
+  .item-aula--desafio .item-aula__marca { border: 2px dashed var(--fase); background: none; color: var(--destaque); }
+  @media (max-width: 700px) {
+    .terra { margin: 0 -8px; padding: 24px 16px; border-radius: 40px; }
+    .no { margin-left: calc(var(--x) * 0.4%); }
+    .no summary { gap: 14px; }
+    .medalha { width: 84px; padding: 16px; }
+    .no strong { font-size: 1.25rem; }
+    .no .lista-aulas, .no__pagina { margin-left: 0; }
+    .no[open] { background: color-mix(in srgb, var(--fase) 11%, var(--fundo)); border-radius: 40px; }
   }
 </style>

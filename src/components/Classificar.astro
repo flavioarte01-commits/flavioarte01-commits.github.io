@@ -60,7 +60,7 @@ itens.forEach((i) => { if (!grupos[i.g]) throw new Error(`Classificar ${id}: gru
   .classificar { min-height: 230px; }
   .carta:not([hidden]) { display: grid; justify-items: start; gap: var(--espaco-3); }
   .conta { font-size: var(--texto-xs); color: var(--texto-suave); }
-  .frase { font-size: var(--texto-lg); font-weight: 600; line-height: 1.35; outline: none; }
+  .frase { font: 700 1.5rem / 1.25 var(--fonte-titulo); outline: none; }
   .grupos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
   .grupos button { white-space: normal; text-align: left; }
   .grupos button:disabled { opacity: 1; color: var(--texto-suave); }

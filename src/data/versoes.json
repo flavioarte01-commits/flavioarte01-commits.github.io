@@ -1,5 +1,19 @@
 [
   {
+    "versao": "2.0",
+    "data": "2026-12-30",
+    "titulo": "Visual novo, mais cor e mais interação",
+    "mudancas": [
+      "Cada fase do curso ganhou uma cor, e cada módulo, uma ilustração que acompanha o mouse.",
+      "Formas redondas no lugar das caixas com borda, e letras novas, feitas para facilitar a leitura.",
+      "A aula agora anda por etapas e volta de onde você parou. Quem preferir pode usar “Ver tudo”.",
+      "A trilha virou um caminho, e o painel mostra as 96 aulas e os dias da sua semana.",
+      "No “certo e errado”, você escolhe antes de ver a resposta. O quiz mostra uma pergunta por vez.",
+      "Os cartões da revisão viram de verdade.",
+      "O painel lateral continua com as mesmas opções."
+    ]
+  },
+  {
     "versao": "1.5",
     "data": "2026-12-29",
     "titulo": "Estudar ficou mais fácil, e o curso vira app",

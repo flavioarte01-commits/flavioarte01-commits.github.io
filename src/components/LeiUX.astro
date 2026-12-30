@@ -42,13 +42,12 @@ if (!lei) throw new Error(`<LeiUX id="${Astro.props.id}">: lei não existe em sr
     flex-direction: column;
     gap: var(--espaco-3);
     padding: var(--espaco-5);
-    border: 1px solid var(--borda);
     border-radius: var(--raio-3);
     background: var(--superficie);
     scroll-margin-top: var(--espaco-6);
   }
   .lei:target {
-    border-color: var(--destaque);
+    outline: 4px solid var(--destaque);
   }
   .lei h3 {
     margin-top: var(--espaco-1);
@@ -61,8 +60,9 @@ if (!lei) throw new Error(`<LeiUX id="${Astro.props.id}">: lei não existe em sr
     font-size: var(--texto-md);
     font-weight: 500;
     color: var(--texto);
-    padding-left: var(--espaco-3);
-    border-left: 3px solid var(--destaque);
+    padding: var(--espaco-3) var(--espaco-4);
+    border-radius: 6px var(--raio-2) var(--raio-2);
+    background: var(--destaque-fundo);
   }
   dl {
     margin: 0;
@@ -74,8 +74,6 @@ if (!lei) throw new Error(`<LeiUX id="${Astro.props.id}">: lei não existe em sr
     font-weight: 700;
     font-size: var(--texto-xs);
     color: var(--texto-suave);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
   dd {
     margin: 2px 0 0;

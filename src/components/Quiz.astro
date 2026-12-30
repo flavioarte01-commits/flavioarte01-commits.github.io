@@ -1,7 +1,8 @@
 ---
 /**
  * Quiz com explicação de cada alternativa. As alternativas são embaralhadas a cada visita,
- * e a resposta só vale depois de “Conferir” (assim as setas do teclado servem para escolher).
+ * Uma pergunta por vez. Com o mouse ou o toque, escolher já confere; pelo teclado, as setas escolhem
+ * e o botão “Conferir” vale a resposta. Sem JavaScript e na impressão, todas aparecem.
  */
 interface Alternativa {
   texto: string;
@@ -20,9 +21,12 @@ const letras = 'ABCDEF';
   <header class="quiz__topo">
     <h2 id="quiz-titulo">Quiz</h2>
     <p class="suave">
-      {perguntas.length} perguntas. Responda antes de olhar o resumo de novo: lembrar é o que fixa. Cada alternativa tem explicação.
+      {perguntas.length} perguntas. Responda sem olhar o resumo: lembrar é o que fixa.
     </p>
   </header>
+
+  <p class="quiz__antes suave" hidden></p>
+  <div class="quiz__passos" aria-hidden="true">{perguntas.map(() => <i />)}</div>
 
   {
     perguntas.map((p, i) => (
@@ -51,13 +55,14 @@ const letras = 'ABCDEF';
         <div class="quiz__acao">
           <button class="botao botao--pequeno" type="button" data-conferir disabled>Conferir resposta</button>
           <p class="quiz__retorno" tabindex="-1" />
+          <button class="botao botao--primario" type="button" data-seguir hidden>{i < perguntas.length - 1 ? 'Próxima pergunta' : 'Ver resultado'}</button>
         </div>
       </fieldset>
     ))
   }
 
   <div class="quiz__fim" hidden>
-    <p class="quiz__placar" aria-live="polite"></p>
+    <p class="quiz__placar" tabindex="-1"></p>
     <button class="botao botao--pequeno" type="button" data-refazer>Refazer o quiz</button>
   </div>
 </section>
@@ -65,12 +70,18 @@ const letras = 'ABCDEF';
 <script>
   import { atualizar, ler, marcarDia } from '../lib/estado';
   import { dataISO } from '../lib/datas';
+  import { festa } from '../lib/festa';
 
   document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
     const id = quiz.dataset.quiz!;
     const total = Number(quiz.dataset.total);
     const fim = quiz.querySelector<HTMLElement>('.quiz__fim')!;
     const placar = quiz.querySelector<HTMLElement>('.quiz__placar')!;
+    const antes = quiz.querySelector<HTMLElement>('.quiz__antes')!;
+    const passos = [...quiz.querySelectorAll<HTMLElement>('.quiz__passos i')];
+    const perguntas = [...quiz.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+    const abrir = (n: number) => perguntas.forEach((p, i) => (p.hidden = i !== n));
+    abrir(0);
     let acertos = 0;
     let respondidas = 0;
 
@@ -94,17 +105,40 @@ const letras = 'ABCDEF';
 
     const anterior = ler().quiz[id];
     if (anterior) {
-      fim.hidden = false;
+      antes.hidden = false;
       const primeira = anterior.primeira ?? anterior.acertos;
-      placar.textContent = `Primeira tentativa: ${primeira} de ${anterior.total}. Última: ${anterior.acertos} de ${anterior.total}.`;
+      antes.textContent = `Primeira tentativa: ${primeira} de ${anterior.total}. Última: ${anterior.acertos} de ${anterior.total}.`;
     }
 
-    quiz.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach((fs) => {
+    perguntas.forEach((fs, n) => {
+      const seguir = fs.querySelector<HTMLButtonElement>('[data-seguir]')!;
       const conferir = fs.querySelector<HTMLButtonElement>('[data-conferir]')!;
       const retorno = fs.querySelector<HTMLElement>('.quiz__retorno')!;
       embaralhar(fs);
       fs.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
       fs.addEventListener('change', () => (conferir.disabled = false));
+      // detail > 0 é clique de verdade; as setas do teclado geram clique com detail 0. O clique chega antes da mudança, por isso a espera
+      fs.addEventListener('click', (ev) => {
+        if (ev.detail > 0 && ev.target instanceof HTMLInputElement)
+          setTimeout(() => {
+            if (!fs.classList.contains('respondida')) conferir.click();
+          });
+      });
+      seguir.addEventListener('click', () => {
+        if (n < total - 1) {
+          abrir(n + 1);
+          const legenda = perguntas[n + 1].querySelector<HTMLElement>('legend')!;
+          legenda.tabIndex = -1;
+          legenda.focus({ preventScroll: true });
+          quiz.scrollIntoView({ block: 'start' });
+          return;
+        }
+        abrir(-1);
+        fim.hidden = false;
+        quiz.scrollIntoView({ block: 'start' });
+        placar.focus({ preventScroll: true });
+        if (acertos === total) festa(fim);
+      });
       conferir.addEventListener('click', () => {
         const escolhida = fs.querySelector<HTMLInputElement>('input:checked')?.closest<HTMLElement>('.quiz__alt');
         if (!escolhida) return;
@@ -118,14 +152,15 @@ const letras = 'ABCDEF';
           ? 'Correto! Veja também por que as outras não servem.'
           : 'Não é essa. A correta está marcada em verde; leia as explicações.';
         retorno.focus();
+        passos[n].className = certa ? 'certa' : 'errada';
+        seguir.hidden = false;
         if (certa) acertos++;
         respondidas++;
         if (respondidas === total) {
-          fim.hidden = false;
           placar.textContent = mensagem(acertos);
           atualizar((e) => {
-            const antes = e.quiz[id];
-            const primeira = antes ? (antes.primeira ?? antes.acertos) : acertos;
+            const salvo = e.quiz[id];
+            const primeira = salvo ? (salvo.primeira ?? salvo.acertos) : acertos;
             e.quiz[id] = { acertos, total, primeira, data: dataISO() };
             marcarDia(e);
           });
@@ -149,146 +184,54 @@ const letras = 'ABCDEF';
         const conferir = fs.querySelector<HTMLButtonElement>('[data-conferir]')!;
         conferir.hidden = false;
         conferir.disabled = true;
+        fs.querySelector<HTMLElement>('[data-seguir]')!.hidden = true;
         embaralhar(fs);
       });
+      passos.forEach((p) => (p.className = ''));
+      antes.hidden = true;
+      abrir(0);
       quiz.querySelector<HTMLInputElement>('input')?.focus();
     });
   });
 </script>
 
 <style>
-  .quiz {
-    margin-top: var(--espaco-8);
-    padding-top: var(--espaco-5);
-    border-top: 1px solid var(--borda);
-    max-width: var(--largura-leitura);
-  }
-  .quiz__topo p {
-    margin-top: var(--espaco-2);
-    font-size: var(--texto-sm);
-  }
-  .quiz__pergunta {
-    margin: var(--espaco-6) 0 0;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-  legend {
-    display: flex;
-    gap: var(--espaco-3);
-    padding: 0;
-    margin-bottom: var(--espaco-3);
-    font-weight: 600;
-    line-height: 1.45;
-  }
-  .quiz__num {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--superficie-3);
-    font-size: var(--texto-xs);
-  }
-  .quiz__alternativas {
-    display: grid;
-    gap: var(--espaco-2);
-  }
-  .quiz__alt {
-    position: relative;
-    display: flex;
-    gap: var(--espaco-3);
-    align-items: flex-start;
-    padding: var(--espaco-3) var(--espaco-4);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-2);
-    background: var(--superficie);
-    font-size: var(--texto-sm);
-    cursor: pointer;
-    transition:
-      border-color var(--transicao),
-      background var(--transicao);
-  }
-  .quiz__alt:hover {
-    border-color: var(--borda-forte);
-  }
-  .quiz__alt input {
-    position: absolute;
-    opacity: 0;
-    inset: 0;
-    margin: 0;
-    cursor: pointer;
-  }
-  .quiz__alt:has(input:focus-visible) {
-    outline: 2px solid var(--foco);
-    outline-offset: 2px;
-  }
-  .quiz__letra {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: 1px solid var(--borda-forte);
-    font-size: var(--texto-xs);
-    font-weight: 700;
-    color: var(--texto-suave);
-  }
-  .quiz__exp {
-    display: block;
-    margin-top: var(--espaco-2);
-    color: var(--texto-2);
-    line-height: 1.55;
-  }
-  .respondida .quiz__alt {
-    cursor: default;
-  }
-  .respondida .quiz__alt input {
-    cursor: default;
-  }
-  .respondida .quiz__alt[data-correta='sim'] {
-    border-color: color-mix(in srgb, var(--sucesso) 55%, transparent);
-    background: var(--sucesso-fundo);
-  }
-  .respondida .quiz__alt[data-correta='sim'] .quiz__letra {
-    background: var(--sucesso);
-    border-color: var(--sucesso);
-    color: var(--fundo);
-  }
-  .respondida .quiz__alt.escolhida[data-correta='nao'] {
-    border-color: color-mix(in srgb, var(--erro) 55%, transparent);
-    background: var(--erro-fundo);
-  }
-  .respondida .quiz__alt.escolhida[data-correta='nao'] .quiz__letra {
-    background: var(--erro);
-    border-color: var(--erro);
-    color: var(--fundo);
-  }
-  .respondida .quiz__alt:not(.escolhida)[data-correta='nao'] {
-    opacity: 0.75;
-  }
-  .quiz__acao {
-    margin-top: var(--espaco-3);
-  }
-  .quiz__retorno {
-    outline: none;
-    font-size: var(--texto-sm);
-    font-weight: 600;
-  }
-  .quiz__fim {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espaco-3);
-    margin-top: var(--espaco-6);
-    padding: var(--espaco-4) var(--espaco-5);
-    border-radius: var(--raio-2);
-    background: var(--superficie-2);
-  }
-  .quiz__placar {
-    font-weight: 600;
-  }
+  .quiz { scroll-margin-top: 90px; }
+  @media (max-width: 900px) { .quiz { scroll-margin-top: 150px; } }
+  .quiz__topo p { margin-top: var(--espaco-2); }
+  .quiz__antes { margin-top: var(--espaco-2); font-size: var(--texto-sm); }
+  .quiz__passos { display: flex; gap: 8px; margin-top: var(--espaco-4); }
+  .quiz__passos i { flex: 1; height: 12px; border-radius: 99px; background: var(--superficie-3); transition: background 300ms; }
+  .quiz__passos .certa { background: var(--sucesso); }
+  .quiz__passos .errada { background: var(--erro); }
+  .quiz__pergunta { margin: var(--espaco-5) 0 0; padding: 0; border: 0; min-width: 0; }
+  .quiz__pergunta:not([hidden]) { animation: chega 380ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  @keyframes chega { from { opacity: 0; translate: 0 18px; } }
+  @media (prefers-reduced-motion: reduce) { .quiz__pergunta:not([hidden]) { animation: none; } }
+  legend { display: flex; gap: var(--espaco-3); padding: 0; margin-bottom: var(--espaco-4); font: 700 1.375rem / 1.35 var(--fonte-titulo); outline: none; }
+  .quiz__num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--fase); color: var(--tinta); font-size: var(--texto-md); }
+  .quiz__alternativas { display: grid; gap: 10px; }
+  .quiz__alt { position: relative; display: flex; gap: var(--espaco-4); align-items: flex-start; padding: 16px 22px 16px 16px; border-radius: 30px; background: var(--superficie-2); cursor: pointer; transition: translate var(--mola), background 200ms; }
+  .quiz__alt:hover { background: var(--superficie-3); translate: 6px 0; }
+  .quiz__alt input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .quiz__alt:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .quiz__letra { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--superficie); font-size: var(--texto-sm); font-weight: 700; }
+  .quiz__alt:has(input:checked) .quiz__letra { background: var(--fase); color: var(--tinta); }
+  .quiz__texto { padding-top: 4px; min-width: 0; line-height: 1.5; }
+  .quiz__exp { display: block; margin-top: var(--espaco-2); font-size: var(--texto-sm); }
+  .quiz__exp[hidden] { display: none; }
+  .respondida .quiz__alt, .respondida .quiz__alt input { cursor: default; }
+  .respondida .quiz__alt:hover { translate: none; background: var(--superficie-2); }
+  .respondida .quiz__alt[data-correta='sim'], .respondida .quiz__alt[data-correta='sim']:hover { background: #56d9a3; color: var(--tinta); }
+  .respondida .quiz__alt[data-correta='sim'] .quiz__letra { background: var(--tinta); color: #fff; }
+  .respondida .quiz__alt.escolhida[data-correta='nao'], .respondida .quiz__alt.escolhida[data-correta='nao']:hover { background: var(--erro-fundo); }
+  .respondida .quiz__alt.escolhida[data-correta='nao'] .quiz__letra { background: var(--erro); color: var(--fundo); }
+  .respondida .escolhida { outline: 3px solid var(--texto); outline-offset: 2px; }
+  .quiz__acao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .quiz__retorno { outline: none; font-weight: 600; flex: 1 1 240px; }
+  .quiz__retorno:empty { display: none; }
+  .quiz__fim { display: grid; justify-items: center; gap: var(--espaco-4); margin-top: var(--espaco-5); padding: clamp(28px, 5vw, 48px); border-radius: 44px; background: var(--fase); color: var(--tinta); text-align: center; }
+  .quiz__fim[hidden] { display: none; }
+  .quiz__placar { font: 800 1.75rem / 1.2 var(--fonte-titulo); outline: none; }
+  .quiz__fim .botao { --b-fundo: var(--tinta); --b-texto: #fff; --b-borda: transparent; }
 </style>

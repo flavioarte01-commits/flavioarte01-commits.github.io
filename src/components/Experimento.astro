@@ -5,7 +5,7 @@ const { titulo, id } = Astro.props;
 ---
 <div class="exp" data-exp={id}><p class="rotulo">Experimente: {titulo}</p><slot /></div>
 <style>
-  .exp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); margin: var(--espaco-6) 0; padding: var(--espaco-4); border: 1px solid var(--borda); border-radius: var(--raio-3); background: var(--superficie); }
+  .exp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); margin: var(--espaco-6) 0; padding: clamp(18px, 3vw, 28px); border-radius: var(--raio-3); background: var(--superficie); }
   .exp :global(.exp__nota) { min-height: 3.2em; font-size: var(--texto-sm); color: var(--texto-2); }
   .exp :global(.exp__nome) { margin-bottom: var(--espaco-2); font-size: var(--texto-sm); font-weight: 600; }
   .exp :global(.exp__lados) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: var(--espaco-4); }

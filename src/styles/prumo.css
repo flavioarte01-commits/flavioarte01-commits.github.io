@@ -18,6 +18,13 @@
   --cor-perigo: #f87171;
   container-type: inline-size;
   min-width: 0;
+  /* outro produto: não herda cantos, letra nem cor do curso */
+  --raio-1: 6px;
+  --raio-2: 10px;
+  --raio-3: 16px;
+  --fonte: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --fonte-titulo: var(--fonte);
+  font-family: var(--fonte);
 }
 [data-tema='claro'] .tela:not([data-prumo='escuro']),
 .tela[data-prumo='claro'] {

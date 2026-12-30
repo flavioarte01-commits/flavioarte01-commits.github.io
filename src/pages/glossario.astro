@@ -116,13 +116,13 @@ const lista = await Promise.all(
   }
   .busca :global(svg) {
     position: absolute;
-    left: var(--espaco-3);
+    left: var(--espaco-4);
     top: 50%;
     transform: translateY(-50%);
     color: var(--texto-suave);
   }
   .busca input {
-    padding-left: 40px;
+    padding-left: 48px;
     font-size: var(--texto-md);
   }
   .contagem {
@@ -134,15 +134,14 @@ const lista = await Promise.all(
     margin: var(--espaco-4) 0 0;
   }
   .termo {
-    padding: var(--espaco-5) 0;
-    border-top: 1px solid var(--borda);
+    margin-bottom: var(--espaco-3);
+    padding: var(--espaco-5);
+    border-radius: var(--raio-3);
+    background: var(--superficie);
     scroll-margin-top: var(--espaco-6);
   }
   .termo:target {
     background: var(--destaque-fundo);
-    margin-inline: calc(-1 * var(--espaco-4));
-    padding-inline: var(--espaco-4);
-    border-radius: var(--raio-2);
   }
   dt {
     display: flex;
@@ -167,12 +166,13 @@ const lista = await Promise.all(
   .termo__debate {
     margin-top: var(--espaco-3);
     font-size: var(--texto-sm);
-    padding-left: var(--espaco-3);
-    border-left: 2px dashed var(--alerta);
+    padding: var(--espaco-3) var(--espaco-4);
+    border-radius: var(--raio-2);
+    background: var(--alerta-fundo);
   }
   .termo__aulas {
     margin-top: var(--espaco-3);
     font-size: var(--texto-xs);
   }
-  .exemplo { margin-top: var(--espaco-2); padding-left: var(--espaco-3); border-left: 2px solid var(--destaque); font-size: var(--texto-sm); color: var(--texto-2); }
+  .exemplo { margin-top: var(--espaco-2); padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-2); background: var(--superficie-2); font-size: var(--texto-sm); color: var(--texto-2); }
 </style>
