@@ -1,0 +1,75 @@
+---
+/** Convite a um amigo. O site não envia nada sozinho nem guarda contatos: só abre o app que a pessoa escolher. */
+const endereco = 'https://flavioarte01-commits.github.io/';
+const texto = 'Lembrei de você! Estou estudando UI/UX num curso com aulas curtas, cheias de experimentos para mexer. Bora fazer também?';
+const mensagem = `${texto} ${endereco}`;
+---
+
+<dialog class="convite" id="convite" aria-labelledby="convite-titulo">
+  <h2 id="convite-titulo">Aprender com companhia rende mais</h2>
+  <p>Mande o convite. Seu progresso e suas anotações continuam só com você.</p>
+  <p class="convite__msg">{mensagem}</p>
+  <div class="convite__acoes">
+    <a class="botao botao--primario" href={`https://wa.me/?text=${encodeURIComponent(mensagem)}`} target="_blank" rel="noopener">Enviar no WhatsApp</a>
+    <button class="botao" type="button" id="convite-copiar" data-mensagem={mensagem}>Copiar convite</button>
+    <button class="botao" type="button" id="convite-outros" data-texto={texto} data-endereco={endereco} hidden>Outros apps</button>
+  </div>
+  <p class="convite__aviso" role="status" id="convite-aviso"></p>
+  <form method="dialog"><button class="botao botao--fantasma botao--pequeno">Fechar</button></form>
+</dialog>
+
+<script>
+  const janela = document.getElementById('convite') as HTMLDialogElement;
+  const aviso = document.getElementById('convite-aviso')!;
+  const copiar = document.getElementById('convite-copiar')!;
+  const outros = document.getElementById('convite-outros')!;
+
+  document.getElementById('abrir-convite')?.addEventListener('click', () => {
+    aviso.textContent = '';
+    janela.showModal();
+  });
+  janela.addEventListener('click', (ev) => {
+    if (ev.target === janela) janela.close(); // clique fora da janela
+  });
+  copiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copiar.dataset.mensagem!);
+      aviso.textContent = 'Convite copiado. Agora é só colar na conversa.';
+    } catch {
+      aviso.textContent = 'Não deu para copiar. Selecione o texto acima e copie.';
+    }
+  });
+  if ('share' in navigator) {
+    outros.hidden = false;
+    outros.addEventListener('click', () => {
+      navigator.share({ text: outros.dataset.texto, url: outros.dataset.endereco }).catch(() => {});
+    });
+  }
+</script>
+
+<style>
+  .convite {
+    width: min(92vw, 460px);
+    max-height: 90dvh;
+    margin: auto;
+    padding: var(--espaco-6);
+    border: 0;
+    border-radius: 28px;
+    background: var(--superficie);
+    color: var(--texto);
+    box-shadow: var(--sombra);
+  }
+  .convite::backdrop { background: rgb(0 0 0 / 0.6); }
+  .convite h2 { margin: 0 0 var(--espaco-3); font-size: 1.5rem; line-height: 1.15; }
+  .convite p { margin: 0 0 var(--espaco-4); }
+  .convite__msg {
+    padding: var(--espaco-4);
+    border-radius: 20px;
+    background: var(--superficie-2);
+    font-size: var(--texto-sm);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .convite__acoes { display: grid; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+  .convite__aviso { font-size: var(--texto-sm); font-weight: 600; min-height: 1.5em; }
+</style>

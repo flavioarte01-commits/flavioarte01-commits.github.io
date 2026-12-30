@@ -3,6 +3,7 @@ import '@fontsource-variable/gabarito';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import '../styles/global.css';
 import Icone from '../components/Icone.astro';
+import Convite from '../components/Convite.astro';
 import type { Dados } from '../lib/dados';
 import versoes from '../data/versoes.json';
 import pacote from '../../package.json';
@@ -88,6 +89,9 @@ const ativo = (href: string) =>
           }
         </ul>
         <div class="lateral__rodape">
+          <button class="botao botao--pequeno botao-convite" id="abrir-convite" type="button" aria-haspopup="dialog">
+            <Icone nome="convite" tamanho={18} /> Chamar um amigo
+          </button>
           <button class="botao botao--fantasma botao--pequeno" id="trocar-tema" type="button">
             <span class="so-escuro"><Icone nome="sol" tamanho={18} /> Tema claro</span>
             <span class="so-claro"><Icone nome="lua" tamanho={18} /> Tema escuro</span>
@@ -101,6 +105,8 @@ const ativo = (href: string) =>
         <slot />
       </main>
     </div>
+
+    <Convite />
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -301,6 +307,7 @@ const ativo = (href: string) =>
   .lateral__rodape {
     margin-top: auto;
   }
+  .botao-convite { width: 100%; margin-bottom: 4px; }
   :global([data-tema='claro']) .so-escuro,
   :global(html:not([data-tema='claro'])) .so-claro {
     display: none;
@@ -339,6 +346,8 @@ const ativo = (href: string) =>
     .lateral ul { gap: 0; }
     .lateral li a { min-height: 38px; padding-block: 2px; }
     .lateral .versao { min-height: 24px; }
+    .lateral .botao-convite, .lateral #trocar-tema { min-height: 32px; margin-bottom: 0; }
+    .marca--lateral { min-height: 32px; }
   }
   @media (max-width: 900px) {
     .casca {

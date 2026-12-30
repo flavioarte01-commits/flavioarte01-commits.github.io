@@ -2,7 +2,7 @@
   "name": "uiux-curso",
   "private": true,
   "type": "module",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Curso de UI/UX aplicado ao FechouAí, um produto fictício: site local de estudos.",
   "scripts": {
     "start": "astro dev --open",
