@@ -5,7 +5,7 @@
   "titulo": "Cor semântica e dark mode",
   "objetivo": "Dar função às cores e construir superfícies",
   "situacao": {
-    "pergunta": "No Prumo, as propostas atrasadas aparecem só com o texto em vermelho. Quem não distingue vermelho de verde percebe o atraso?",
+    "pergunta": "No FechouAí, as propostas atrasadas aparecem só com o texto em vermelho. Quem não distingue vermelho de verde percebe o atraso?",
     "resposta": "Talvez não. Cor sozinha nunca deve ser o único sinal, como pede a WCAG. Use cor com função (perigo, alerta, sucesso) e junte sempre um segundo sinal: ícone, texto ou forma."
   },
   "conceitos": [
@@ -18,7 +18,7 @@
     "Nunca use cor como único sinal.",
     "No escuro, profundidade vem de superfícies mais claras, não de sombra."
   ],
-  "revisao": "Que cores semânticas o Prumo precisa, e qual segundo sinal acompanha cada uma?",
+  "revisao": "Que cores semânticas o FechouAí precisa, e qual segundo sinal acompanha cada uma?",
   "quiz": [
     {
       "pergunta": "Por que não usar só cor para indicar “atrasado”?",
@@ -104,7 +104,7 @@ Em produto, cor tem trabalho a fazer. A <Termo id="cor-semantica">cor semântica
 
 <Quadro titulo={"Cores semânticas e o segundo sinal"} colunas={[{"titulo": "Perigo", "notas": ["Excluir, atrasado", "+ ícone de alerta e texto"]}, {"titulo": "Alerta", "notas": ["Vence em breve", "+ ícone e prazo escrito"]}, {"titulo": "Sucesso", "notas": ["Pago, enviado", "+ ícone de check"]}, {"titulo": "Informação", "notas": ["Dica, novidade", "+ ícone de “i”"]}]} />
 
-Por que o segundo sinal? Faça o teste do cinza, que você já usa em peça gráfica:
+Por que o segundo sinal? Faça o teste do cinza, comum em peças visuais:
 
 <EstadosDaTela titulo="Status das propostas (dados fictícios)" tela="status" estados={[
   { estado: "so-cor", nome: "Só cor", quando: "Uma bolinha por proposta. Parece resolvido.", notas: ["Vermelho é atrasada, verde é aprovada, amarelo vence logo. Você precisou desta legenda."] },
@@ -147,8 +147,8 @@ Fazer o dark mode invertendo as cores do tema claro:
 
 </ParDeTelas>
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"10.4"} tempo={"10 min"} tarefa={"Defina as cores semânticas da tela “Cobranças” do Prumo (perigo, alerta, sucesso, informação) com o segundo sinal de cada uma, e as 3 superfícies do tema escuro (fundo, card, menu)."} dica={"Diga para que serve cada cor e onde ela aparece no produto."} gabarito={"Perigo: cobrança atrasada e excluir, com ícone de alerta e texto “Atrasada há 5 dias”. Alerta: vence em 3 dias, com ícone de relógio. Sucesso: pago e enviado, com check. Informação: dicas do assistente, com ícone “i”. Superfícies escuras: fundo #121212, card um tom acima, menu e modal mais um tom; texto principal em cinza bem claro, não branco puro. Conferir 4,5:1 para texto e 3:1 para ícones e bordas."}>
+<FacaAgora id={"10.4"} tempo={"10 min"} tarefa={"Defina as cores semânticas da tela “Cobranças” do FechouAí (perigo, alerta, sucesso, informação) com o segundo sinal de cada uma, e as 3 superfícies do tema escuro (fundo, card, menu)."} dica={"Diga para que serve cada cor e onde ela aparece no produto."} gabarito={"Perigo: cobrança atrasada e excluir, com ícone de alerta e texto “Atrasada há 5 dias”. Alerta: vence em 3 dias, com ícone de relógio. Sucesso: pago e enviado, com check. Informação: dicas do assistente, com ícone “i”. Superfícies escuras: fundo #121212, card um tom acima, menu e modal mais um tom; texto principal em cinza bem claro, não branco puro. Conferir 4,5:1 para texto e 3:1 para ícones e bordas."}>
 <ParDeTelas telas={[{ tela: "status", estado: "cobrancas", rotulo: "Uma solução possível" }]} />
 </FacaAgora>

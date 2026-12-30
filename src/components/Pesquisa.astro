@@ -1,0 +1,221 @@
+---
+/** Formulário de uma pesquisa. As respostas vão por e-mail (Web3Forms); nada é guardado no site. */
+import type { Pesquisa } from '../data/pesquisas';
+import envio from '../data/envio.json';
+import versoes from '../data/versoes.json';
+
+interface Props { pesquisa: Pesquisa }
+const { pesquisa: p } = Astro.props;
+const seq = (de: number, ate: number) => Array.from({ length: ate - de + 1 }, (_, i) => String(de + i));
+---
+
+<form class="pesquisa" data-pesquisa={p.id} data-titulo={p.titulo} data-chave={envio.chave} data-versao={versoes[0].versao} novalidate>
+  {
+    p.perguntas.map((q) => {
+      const nome = `${p.id}-${q.id}`;
+      const grupo = q.opcoes ?? (q.tipo === 'escala' ? seq(1, 5) : q.tipo === 'nota' ? seq(0, 10) : null);
+      const dica = q.max ? `Escolha até ${q.max}.` : '';
+      return grupo ? (
+        <fieldset class="q" data-q={q.id} data-texto={q.texto} data-tipo={q.tipo} data-max={q.max} data-se={q.se && JSON.stringify(q.se)}>
+          <legend>{q.texto}</legend>
+          {dica && <p class="q__dica">{dica}</p>}
+          <div class:list={['q__opcoes', `q__opcoes--${q.tipo}`]}>
+            {grupo.map((o, i) => (
+              <label>
+                <input type={q.tipo === 'varias' ? 'checkbox' : 'radio'} name={nome} value={o} aria-describedby={q.pontas && (i === 0 || i === grupo.length - 1) ? `${nome}-${i ? 'max' : 'min'}` : undefined} />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+          {q.pontas && <p class="q__pontas"><span id={`${nome}-min`}>{q.pontas[0]}</span><span id={`${nome}-max`}>{q.pontas[1]}</span></p>}
+        </fieldset>
+      ) : (
+        <div class="q" data-q={q.id} data-texto={q.texto} data-tipo={q.tipo} data-obrigatoria={q.obrigatoria} data-se={q.se && JSON.stringify(q.se)}>
+          <label class="q__rotulo" for={nome}>{q.texto}{!q.obrigatoria && <span class="q__opcional"> (opcional)</span>}</label>
+          {q.tipo === 'texto'
+            ? <textarea class="campo" id={nome} name={nome} maxlength="2000" rows="4" aria-describedby={`${nome}-erro`} />
+            : <input class="campo" id={nome} name={nome} type={q.tipo === 'email' ? 'email' : 'text'} maxlength="120" autocomplete={q.tipo === 'email' ? 'email' : 'name'} aria-describedby={`${nome}-erro`} />}
+          <p class="q__erro" id={`${nome}-erro`} hidden></p>
+        </div>
+      );
+    })
+  }
+  <p class="pesquisa__aviso">
+    {p.id === 'plataforma' ? 'Sem seu e-mail, não dá para saber quem escreveu.' : 'Você pode pular perguntas. A resposta não leva seu nome, a não ser que você escreva.'}{' '}
+    Junto vão a versão do site e a última página que você abriu (<span data-pagina>nenhuma</span>). A mensagem chega por e-mail, pelo serviço Web3Forms.
+  </p>
+  <p class="pesquisa__erro" role="alert"></p>
+  <button class="botao botao--primario" type="submit">Enviar</button>
+</form>
+
+<section class="obrigado" data-obrigado={p.id} hidden>
+  <h2 tabindex="-1">Obrigado! Sua resposta foi enviada.</h2>
+  <p>Ela ajuda a decidir o que melhorar primeiro.</p>
+  <div class="obrigado__acoes">
+    <a class="botao botao--primario" href="/">Voltar ao painel</a>
+    {p.id === 'plataforma' && <button class="botao botao--fantasma" type="button" data-outra>Enviar outra</button>}
+  </div>
+</section>
+<section class="ensaio" data-ensaio={p.id} hidden>
+  <h2 tabindex="-1">Modo de teste: nada foi enviado</h2>
+  <p>O e-mail chegaria assim:</p>
+  <pre></pre>
+  <button class="botao" type="button" data-voltar>Voltar às perguntas</button>
+</section>
+
+<script>
+  import { atualizar } from '../lib/estado';
+  import { festa } from '../lib/festa';
+
+  document.querySelectorAll<HTMLFormElement>('[data-pesquisa]').forEach((form) => {
+    const id = form.dataset.pesquisa!;
+    const obrigado = document.querySelector<HTMLElement>(`[data-obrigado="${id}"]`)!;
+    const ensaio = document.querySelector<HTMLElement>(`[data-ensaio="${id}"]`)!;
+    const erroGeral = form.querySelector<HTMLElement>('.pesquisa__erro')!;
+    const botao = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const blocos = [...form.querySelectorAll<HTMLElement>('[data-q]')];
+    const pagina = sessionStorage.getItem('uiux-curso:pagina') ?? 'nenhuma';
+    form.querySelector('[data-pagina]')!.textContent = pagina;
+
+    const resposta = (b: HTMLElement) => {
+      const campo = b.querySelector<HTMLInputElement | HTMLTextAreaElement>('.campo');
+      return campo ? campo.value.trim() : [...b.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value).join(', ');
+    };
+    const bloco = (q: string) => blocos.find((b) => b.dataset.q === q)!;
+
+    const ajustar = () =>
+      blocos.forEach((b) => {
+        if (b.dataset.se) {
+          const se: { id: string; valores: string[] } = JSON.parse(b.dataset.se);
+          const r = resposta(bloco(se.id));
+          b.hidden = !r || !(se.valores.includes('*') || se.valores.includes(r));
+        }
+        // Ao chegar ao limite, trava só o que não foi marcado
+        const max = Number(b.dataset.max);
+        if (max) {
+          const caixas = [...b.querySelectorAll<HTMLInputElement>('input')];
+          const cheio = caixas.filter((c) => c.checked).length >= max;
+          caixas.forEach((c) => (c.disabled = cheio && !c.checked));
+        }
+      });
+    form.addEventListener('change', ajustar);
+    ajustar();
+
+    const marcarErro = (b: HTMLElement, texto: string) => {
+      const p = b.querySelector<HTMLElement>('.q__erro')!;
+      p.textContent = texto;
+      p.hidden = !texto;
+      b.querySelector('.campo')!.setAttribute('aria-invalid', String(Boolean(texto)));
+    };
+    form.addEventListener('input', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-q]');
+      if (b?.querySelector('.q__erro:not([hidden])')) marcarErro(b, '');
+      erroGeral.textContent = '';
+    });
+
+    const mostrar = (x: HTMLElement) => {
+      form.hidden = true;
+      x.hidden = false;
+      scrollTo({ top: 0, behavior: 'instant' });
+      x.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
+    };
+    const reabrir = (limpar: boolean) => {
+      if (limpar) form.reset();
+      ajustar();
+      obrigado.hidden = ensaio.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLElement>('input, textarea')!.focus();
+    };
+    obrigado.querySelector('[data-outra]')?.addEventListener('click', () => reabrir(true));
+    ensaio.querySelector('[data-voltar]')!.addEventListener('click', () => reabrir(false));
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (botao.disabled) return;
+      erroGeral.textContent = '';
+      const visiveis = blocos.filter((b) => !b.hidden);
+      const errados = visiveis.filter((b) => {
+        const campo = b.querySelector<HTMLInputElement>('.campo');
+        if (!campo) return false;
+        const texto = b.dataset.obrigatoria !== undefined && !campo.value.trim() ? 'Escreva uma mensagem para enviar.' : campo.type === 'email' && !campo.validity.valid ? 'Confira o e-mail. Exemplo: nome@site.com' : '';
+        marcarErro(b, texto);
+        return Boolean(texto);
+      });
+      if (errados.length) return errados[0].querySelector<HTMLElement>('.campo')!.focus();
+      const dadas = visiveis.map((b) => [b, resposta(b)] as const).filter(([, r]) => r);
+      if (!dadas.length) {
+        erroGeral.textContent = 'Responda pelo menos uma pergunta para enviar.';
+        return;
+      }
+
+      const mensagem =
+        dadas.map(([b, r]) => `${b.dataset.texto}\n${r}${b.dataset.tipo === 'escala' ? ' de 5' : b.dataset.tipo === 'nota' ? ' de 10' : ''}`).join('\n\n') +
+        `\n\n---\nVersão do site: ${form.dataset.versao}\nÚltima página aberta: ${pagina}`;
+      const assunto = `Curso UI/UX: ${form.dataset.titulo}`;
+      const chave = form.dataset.chave;
+      if (!chave) {
+        ensaio.querySelector('pre')!.textContent = `Assunto: ${assunto}\n\n${mensagem}`;
+        return mostrar(ensaio);
+      }
+
+      botao.disabled = true;
+      botao.textContent = 'Enviando…';
+      try {
+        const email = visiveis.find((b) => b.dataset.tipo === 'email');
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: chave, subject: assunto, from_name: 'Curso UI/UX', message: mensagem, ...(email && resposta(email) ? { email: resposta(email) } : {}) }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!r.ok || !(await r.json()).success) throw new Error();
+        if (id !== 'plataforma') atualizar((e) => (e.pesquisas = { ...e.pesquisas, [id]: 'enviada' }));
+        mostrar(obrigado);
+        festa(obrigado);
+      } catch {
+        erroGeral.textContent = 'Não foi possível enviar. Suas respostas continuam aqui: confira a internet e tente de novo.';
+      } finally {
+        botao.disabled = false;
+        botao.textContent = 'Enviar';
+      }
+    });
+  });
+</script>
+
+<style>
+  .pesquisa { display: grid; gap: var(--espaco-7); }
+  .pesquisa[hidden], .obrigado[hidden], .ensaio[hidden], .q[hidden] { display: none; }
+  .q { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend, .q__rotulo { display: block; padding: 0; margin-bottom: var(--espaco-3); font: 700 1.375rem / 1.3 var(--fonte-titulo); }
+  .q__opcional { font: 400 var(--texto-sm) var(--fonte); color: var(--texto-suave); }
+  .q__dica { margin: calc(-1 * var(--espaco-2)) 0 var(--espaco-3); color: var(--texto-2); }
+  .q__opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .q__opcoes label { position: relative; min-width: 0; }
+  .q__opcoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .q__opcoes span { display: grid; place-items: center; min-height: 48px; padding: 8px 20px; border-radius: 30px; background: var(--superficie-2); font-weight: 600; line-height: 1.3; transition: background var(--transicao), scale var(--mola); }
+  .q__opcoes input:hover + span { background: var(--superficie-3); }
+  .q__opcoes input:checked + span { background: var(--fase); color: var(--tinta); scale: 1.04; }
+  .q__opcoes input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .q__opcoes input:disabled { cursor: not-allowed; }
+  .q__opcoes input:disabled + span { background: none; box-shadow: inset 0 0 0 2px var(--borda); color: var(--texto-suave); }
+  .q__opcoes--escala { display: grid; grid-template-columns: repeat(5, minmax(0, 72px)); justify-content: space-between; max-width: 460px; }
+  .q__opcoes--escala span { padding: 0; aspect-ratio: 1; border-radius: 50%; font: 800 1.5rem var(--fonte-titulo); }
+  .q__opcoes--nota { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); max-width: 680px; }
+  .q__opcoes--nota span { padding: 0; min-height: 52px; border-radius: 99px; font: 700 1.125rem var(--fonte-titulo); }
+  .q__pontas { display: flex; justify-content: space-between; gap: var(--espaco-4); max-width: 460px; margin-top: var(--espaco-2); font-size: var(--texto-sm); color: var(--texto-2); }
+  .q__pontas span:last-child { text-align: right; }
+  .q__opcoes--nota + .q__pontas { max-width: 680px; }
+  .campo { font-size: var(--texto-md); }
+  .campo[aria-invalid='true'] { border-color: var(--erro); }
+  .q__erro, .pesquisa__erro:not(:empty) { margin-top: var(--espaco-2); color: var(--erro); font-weight: 600; }
+  .pesquisa__erro:empty { display: none; }
+  .pesquisa__aviso { max-width: 62ch; font-size: var(--texto-sm); color: var(--texto-2); }
+  .pesquisa > .botao { justify-self: start; min-height: 54px; padding-inline: 36px; }
+  .obrigado, .ensaio { display: grid; justify-items: start; gap: var(--espaco-4); padding: clamp(28px, 5vw, 48px); border-radius: 44px; background: var(--fase); color: var(--tinta); --foco: var(--tinta); }
+  .obrigado h2, .ensaio h2 { outline: none; }
+  .obrigado__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .obrigado .botao--primario, .ensaio .botao { --b-fundo: var(--tinta); --b-texto: #fff; --b-borda: transparent; }
+  .obrigado .botao--fantasma { --b-texto: var(--tinta); }
+  pre { width: 100%; margin: 0; padding: var(--espaco-5); border-radius: 28px; background: rgb(255 255 255 / 0.45); font: var(--texto-sm) / 1.55 var(--fonte); white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 560px) { .q__opcoes--nota { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>

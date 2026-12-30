@@ -108,7 +108,7 @@
 
 Uma tela não é uma imagem; é um conjunto de <Termo id="estados-da-interface">estados</Termo>. Scott Hurff chama isso de “UI stack”. Troque o estado e veja a mesma tela mudar:
 
-<EstadosDaTela titulo="A tela “Propostas” do Prumo em cinco estados (dados fictícios)" tela="propostas" estados={[
+<EstadosDaTela titulo="A tela “Propostas” do FechouAí em cinco estados (dados fictícios)" tela="propostas" estados={[
   { estado: "vazio", nome: "Vazio", quando: "Primeiro dia de uso: ainda não existe nada. O trabalho da tela é convidar.", notas: ["Diz que está vazio de propósito, não quebrado.", "Explica como a primeira proposta nasce.", "Oferece um único próximo passo."] },
   { estado: "carregando", nome: "Carregando", quando: "Os dados estão a caminho. O trabalho da tela é mostrar que algo vem, e com que forma.", notas: ["O que já se sabe aparece na hora: menu, título e botão.", "Blocos com o formato dos filtros e das linhas. Quando os dados chegam, nada pula de lugar."] },
   { estado: "parcial", nome: "Parcial", quando: "Só há uma proposta. O trabalho da tela é ajudar a continuar.", notas: ["O pouco conteúdo já aparece no formato final.", "Uma dica ocupa o espaço que sobra e explica o que acontece depois.", "Criar outra proposta está sempre à mão. Busca e filtro ainda não fazem falta."] },
@@ -156,10 +156,10 @@ A equipe desenhou só a tela ideal, cheia de dados bonitos. No lançamento, apar
 
 </ParDeTelas>
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
 Agora é a sua vez, em outra tela: “Cobranças”, no menu Financeiro. Ela lista quanto cada cliente deve e quando vence.
 
-<FacaAgora id={"6.4"} tempo={"10 min"} tarefa={"Escreva o conteúdo dos 5 estados da tela “Cobranças” do Prumo: o que ela diz e qual é a ação em cada um."} dica={"No erro, pense no medo de quem cobra: o lembrete foi enviado ou não?"} gabarito={"Vazio: explica de onde nasce a cobrança e oferece um botão. Carregando: menu, título e esqueleto das linhas. Parcial (1 cobrança): a linha e a dica “O assistente rascunha o lembrete; você aprova antes do envio”. Erro: avisa que nenhum lembrete foi enviado nem perdido. Ideal: atrasadas fáceis de achar, com status em texto e cor. Compare os seus textos com estas telas:"}>
+<FacaAgora id={"6.4"} tempo={"10 min"} tarefa={"Escreva o conteúdo dos 5 estados da tela “Cobranças” do FechouAí: o que ela diz e qual é a ação em cada um."} dica={"No erro, pense no medo de quem cobra: o lembrete foi enviado ou não?"} gabarito={"Vazio: explica de onde nasce a cobrança e oferece um botão. Carregando: menu, título e esqueleto das linhas. Parcial (1 cobrança): a linha e a dica “O assistente rascunha o lembrete; você aprova antes do envio”. Erro: avisa que nenhum lembrete foi enviado nem perdido. Ideal: atrasadas fáceis de achar, com status em texto e cor. Compare os seus textos com estas telas:"}>
 <ParDeTelas telas={[{ tela: "cobrancas", estado: "vazio", rotulo: "Vazio" }, { tela: "cobrancas", estado: "erro", rotulo: "Erro" }, { tela: "cobrancas", estado: "parcial", rotulo: "Parcial" }, { tela: "cobrancas", estado: "ideal", rotulo: "Ideal" }]} />
 </FacaAgora>

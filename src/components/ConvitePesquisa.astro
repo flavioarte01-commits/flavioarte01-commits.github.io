@@ -1,0 +1,54 @@
+---
+/** Convite discreto para a pesquisa do módulo. Só aparece com o módulo concluído, até responder ou dispensar. */
+import { pesquisaDoModulo } from '../data/pesquisas';
+import { idsDoModulo } from '../lib/cronograma';
+
+interface Props { modulo: number }
+const { modulo } = Astro.props;
+const p = pesquisaDoModulo(modulo);
+const aulas = idsDoModulo(modulo);
+---
+
+{
+  p && (
+    <aside class="convite" data-convite={p.id} data-aulas={JSON.stringify(aulas)} aria-label="Pesquisa sobre o curso" hidden>
+      <span class="convite__rosto" aria-hidden="true" />
+      <div>
+        <p class="convite__titulo">{p.convite}</p>
+        <p>Leva {p.tempo}.</p>
+        <div class="convite__acoes">
+          <a class="botao botao--primario" href={`/pesquisa/${p.id}/`}>Responder</a>
+          <button class="botao botao--fantasma" type="button" data-dispensar>Agora não</button>
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+<script>
+  import { atualizar, ler } from '../lib/estado';
+  import { avisar } from '../lib/cliente';
+  document.querySelectorAll<HTMLElement>('[data-convite]').forEach((c) => {
+    const id = c.dataset.convite!;
+    const aulas: string[] = JSON.parse(c.dataset.aulas!);
+    const pintar = () => {
+      const e = ler();
+      c.hidden = Boolean(e.pesquisas?.[id]) || !aulas.every((a) => e.concluidas[a]);
+    };
+    pintar();
+    window.addEventListener('estado-mudou', pintar);
+    c.querySelector('[data-dispensar]')!.addEventListener('click', () => {
+      atualizar((e) => (e.pesquisas = { ...e.pesquisas, [id]: 'adiada' }));
+      avisar('Tudo bem. Ela fica em “Ajude-nos a melhorar”, no menu.');
+    });
+  });
+</script>
+
+<style>
+  .convite { display: flex; gap: var(--espaco-5); margin: var(--espaco-5) 0; padding: clamp(22px, 4vw, 32px); border-radius: 8px 40px 40px; background: var(--superficie-2); }
+  .convite[hidden] { display: none; }
+  .convite__rosto { flex: none; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 36% 44%, #15131c 4px, transparent 5px), radial-gradient(circle at 64% 44%, #15131c 4px, transparent 5px), #ffd043; }
+  .convite__titulo { font: 700 1.375rem / 1.25 var(--fonte-titulo); margin-bottom: var(--espaco-1); }
+  .convite__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-4); }
+  @media (max-width: 520px) { .convite { flex-direction: column; gap: var(--espaco-3); } }
+</style>

@@ -17,7 +17,7 @@ interface Props {
   /** Fase do curso (1 a 5): define a cor da página. */
   fase?: number;
 }
-const { titulo, descricao = 'Curso de UI/UX aplicado ao Prumo', dados, fase = 1 } = Astro.props;
+const { titulo, descricao = 'Curso de UI/UX aplicado ao FechouAí', dados, fase = 1 } = Astro.props;
 const atual = Astro.url.pathname;
 
 const nav = [
@@ -30,10 +30,11 @@ const nav = [
   { href: '/leis/', rotulo: 'Leis de UX', icone: 'leis' },
   { href: '/cronograma/', rotulo: 'Cronograma', icone: 'cronograma' },
   { href: '/ajustes/', rotulo: 'Ajustes', icone: 'ajustes' },
+  { href: '/melhorar/', rotulo: 'Ajude-nos a melhorar', icone: 'opiniao' },
 ] as const;
 
 const ativo = (href: string) =>
-  href === '/' ? atual === '/' : atual.startsWith(href) || (href === '/trilha/' && /^\/(aula|modulo|desafio)\//.test(atual));
+  href === '/' ? atual === '/' : atual.startsWith(href) || (href === '/melhorar/' && atual.startsWith('/pesquisa/')) || (href === '/trilha/' && /^\/(aula|modulo|desafio)\//.test(atual));
 ---
 
 <!doctype html>
@@ -92,6 +93,7 @@ const ativo = (href: string) =>
             <span class="so-claro"><Icone nome="lua" tamanho={18} /> Tema escuro</span>
           </button>
           <a class="versao" href="/versoes/" aria-current={ativo('/versoes/') ? 'page' : undefined}>Versão {versao}</a>
+          <p class="credito">Desenvolvido por BlackSpace</p>
         </div>
       </nav>
 
@@ -140,6 +142,9 @@ const ativo = (href: string) =>
       };
       contar();
       window.addEventListener('estado-mudou', contar);
+
+      // A pesquisa informa a última página aberta; as próprias páginas de pesquisa não contam
+      if (!/^\/(melhorar|pesquisa)\//.test(location.pathname)) sessionStorage.setItem('uiux-curso:pagina', location.pathname);
 
       // As ilustrações acompanham o ponteiro
       const calmo = matchMedia('(prefers-reduced-motion: reduce)');
@@ -243,9 +248,10 @@ const ativo = (href: string) =>
   .lateral li a {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-height: 46px;
-    padding: 0 16px;
+    padding: 6px 14px;
+    line-height: 1.2;
     border-radius: 99px;
     color: var(--texto-2);
     text-decoration: none;
@@ -278,6 +284,12 @@ const ativo = (href: string) =>
     text-align: center;
   }
   [aria-current='page'] .contador { background: var(--tinta); color: #fff; }
+  .credito {
+    margin: 0;
+    padding-inline: 14px;
+    font-size: var(--texto-xs);
+    color: var(--texto-suave);
+  }
   .versao {
     display: flex;
     align-items: center;
@@ -321,6 +333,13 @@ const ativo = (href: string) =>
     font-weight: 600;
   }
 
+  /* Janela baixa com mouse: menu mais junto, para o rodapé aparecer sem rolar. No toque, seguem os 44 px */
+  @media (max-height: 760px) and (pointer: fine) and (min-width: 901px) {
+    .lateral { gap: 6px; padding-block: 10px; }
+    .lateral ul { gap: 0; }
+    .lateral li a { min-height: 38px; padding-block: 2px; }
+    .lateral .versao { min-height: 24px; }
+  }
   @media (max-width: 900px) {
     .casca {
       grid-template-columns: 1fr;

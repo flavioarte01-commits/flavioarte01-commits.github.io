@@ -5,7 +5,7 @@
   "titulo": "Mensagens de erro",
   "objetivo": "Dizer o que houve e como resolver",
   "situacao": {
-    "pergunta": "O Prumo mostra: “Erro: dados inválidos”. A pessoa preencheu 9 campos. Qual está errado?",
+    "pergunta": "O FechouAí mostra: “Erro: dados inválidos”. A pessoa preencheu 9 campos. Qual está errado?",
     "resposta": "Ela não sabe, e vai procurar campo por campo. Uma boa mensagem de erro aparece junto do problema, diz o que houve em linguagem simples e mostra como resolver, sem culpar ninguém."
   },
   "conceitos": [
@@ -17,7 +17,7 @@
     "Diga o que houve e como resolver, sem culpar.",
     "Em confirmações, repita a ação no botão."
   ],
-  "revisao": "Qual mensagem de erro do Prumo mais precisa ser reescrita?",
+  "revisao": "Qual mensagem de erro do FechouAí mais precisa ser reescrita?",
   "quiz": [
     {
       "pergunta": "Onde a mensagem de erro de um campo deve aparecer?",
@@ -129,8 +129,8 @@ E no <Termo id="texto-de-confirmacao">texto de confirmação</Termo>, o botão r
 
 </ParDeTelas>
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"9.2"} tempo={"10 min"} tarefa={"Reescreva 3 erros e 1 confirmação do Prumo: (1) “Dados inválidos” num formulário de 9 campos; (2) “Erro de upload”; (3) “Falha 401”; (4) a confirmação “Tem certeza? [Sim] [Não]” para excluir um cliente."} dica={"Para cada erro: onde aparece, o que houve e como resolver."} gabarito={"(1) Mensagem em cada campo com problema, e um resumo no topo: “2 campos precisam de ajuste”. (2) “O arquivo tem 32 MB e o limite é 20 MB. Comprima o PDF ou envie um link.” (3) “Sua sessão expirou. Entre de novo; a proposta foi salva.” (4) “Excluir Ana Lima? As 3 propostas dela também serão apagadas. [Manter cliente] [Excluir cliente]”. Três delas, na tela:"}>
+<FacaAgora id={"9.2"} tempo={"10 min"} tarefa={"Reescreva 3 erros e 1 confirmação do FechouAí: (1) “Dados inválidos” num formulário de 9 campos; (2) “Erro de upload”; (3) “Falha 401”; (4) a confirmação “Tem certeza? [Sim] [Não]” para excluir um cliente."} dica={"Para cada erro: onde aparece, o que houve e como resolver."} gabarito={"(1) Mensagem em cada campo com problema, e um resumo no topo: “2 campos precisam de ajuste”. (2) “O arquivo tem 32 MB e o limite é 20 MB. Comprima o PDF ou envie um link.” (3) “Sua sessão expirou. Entre de novo; a proposta foi salva.” (4) “Excluir Ana Lima? As 3 propostas dela também serão apagadas. [Manter cliente] [Excluir cliente]”. Três delas, na tela:"}>
 <ParDeTelas telas={[{ tela: "dialogo", estado: "upload", rotulo: "(2) Upload" }, { tela: "dialogo", estado: "sessao", rotulo: "(3) Sessão" }, { tela: "dialogo", estado: "excluir-cliente", rotulo: "(4) Confirmação" }]} />
 </FacaAgora>

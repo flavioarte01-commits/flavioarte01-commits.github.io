@@ -41,7 +41,7 @@ const Conteudo = desafio ? (await render(desafio)).Content : null;
       <div>
       <p class="cabeca__sub">Desafio prático do Módulo {n}</p>
       <h1>{desafio?.data.titulo ?? m.desafio}</h1>
-      {desafio && <p class="cabeca__meta"><span class="selo"><Icone nome="relogio" tamanho={14} /> {desafio.data.tempo}</span> <span class="selo selo--destaque">Prumo</span></p>}
+      {desafio && <p class="cabeca__meta"><span class="selo"><Icone nome="relogio" tamanho={14} /> {desafio.data.tempo}</span> <span class="selo selo--destaque">FechouAí</span></p>}
       </div>
       <Forma n={n} />
     </header>
@@ -58,7 +58,7 @@ const Conteudo = desafio ? (await render(desafio)).Content : null;
 
           <details class="cartao extra">
             <summary>Ver um exemplo do que entregar (outro projeto)</summary>
-            <p class="suave">Serve para ver o formato e o tamanho. O conteúdo é de uma livraria fictícia: o seu é do Prumo.</p>
+            <p class="suave">Serve para ver o formato e o tamanho. O conteúdo é de uma livraria fictícia: o seu é do FechouAí.</p>
             <Cena dados={exemplos[n]} vivo />
           </details>
 

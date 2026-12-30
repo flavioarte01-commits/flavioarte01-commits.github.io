@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icone from '../../components/Icone.astro';
 import Forma from '../../components/Forma.astro';
+import ConvitePesquisa from '../../components/ConvitePesquisa.astro';
 import { faseDe } from '../../lib/fases';
 import ItemAula from '../../components/ItemAula.astro';
 import { carregar, paraCliente } from '../../lib/dados';
@@ -51,6 +52,8 @@ const proximo = dados.modulos.find((x) => x.numero === n + 1);
       </div>
     </section>
 
+    <ConvitePesquisa modulo={n} />
+
     <p class="atalhos"><a class="botao botao--pequeno" href={`/modulo/${n}/revisao/`}>Revisão do módulo</a> <a class="botao botao--pequeno" href={`/modulo/${n}/resumo/`}>Resumo para imprimir</a></p>
 
     <section aria-labelledby="aulas-t">
@@ -61,7 +64,7 @@ const proximo = dados.modulos.find((x) => x.numero === n + 1);
     </section>
 
     <section class="desafio cartao" aria-labelledby="desafio-t">
-      <p class="rotulo">Desafio prático · Prumo</p>
+      <p class="rotulo">Desafio prático · FechouAí</p>
       <h2 id="desafio-t">{m.desafio}</h2>
       <p class="suave">Você trabalha nele nos dias de prática (domingo, terça e quinta) enquanto faz as aulas do módulo.</p>
       {
@@ -91,6 +94,8 @@ const proximo = dados.modulos.find((x) => x.numero === n + 1);
     pintarStatus(d, e);
     const cta = document.getElementById('cta-modulo') as HTMLAnchorElement | null;
     const prox = document.querySelector<HTMLAnchorElement>('a[data-estado="proxima"]');
+    // Módulo concluído: as próximas ações estão logo abaixo, em “Você terminou”
+    if (cta) cta.hidden = !document.querySelector('a[data-aula-id]:not([data-estado="concluida"])');
     if (cta && prox) {
       cta.href = prox.href;
       cta.textContent = `Continuar: ${prox.dataset.aulaId}`;

@@ -28,6 +28,7 @@ import PrototipoAoVivo from '../../components/vivo/PrototipoAoVivo.astro';
 import MarcaAoVivo from '../../components/vivo/MarcaAoVivo.astro';
 import ModalAoVivo from '../../components/vivo/ModalAoVivo.astro';
 import Forma from '../../components/Forma.astro';
+import ConvitePesquisa from '../../components/ConvitePesquisa.astro';
 import ZoomAoVivo from '../../components/vivo/ZoomAoVivo.astro';
 import RiceAoVivo from '../../components/vivo/RiceAoVivo.astro';
 import VariacaoAoVivo from '../../components/vivo/VariacaoAoVivo.astro';
@@ -69,7 +70,7 @@ const proxima = dados.aulas[i + 1];
 const fimDoModulo = proxima?.modulo !== aula.data.modulo;
 const conceitos = aula.data.conceitos.map((c) => ({ id: c.id, ...dados.conceitos[c.id] }));
 // Uma etapa por seção: a abertura, as cinco seções do texto (sempre nesta ordem), o resumo e o quiz
-const etapas = ['Pense antes', 'Conceito', 'Na prática', 'Exemplo real', 'Erro comum', 'Prumo', 'Resumo', 'Quiz'];
+const etapas = ['Pense antes', 'Conceito', 'Na prática', 'Exemplo real', 'Erro comum', 'FechouAí', 'Resumo', 'Quiz'];
 ---
 
 <Base titulo={`${id} ${aula.data.titulo}`} descricao={aula.data.objetivo} dados={paraCliente(dados)} fase={faseDe(modulo.numero).numero}>
@@ -167,6 +168,8 @@ const etapas = ['Pense antes', 'Conceito', 'Na prática', 'Exemplo real', 'Erro 
           </div>
         </div>
       </section>
+
+      {fimDoModulo && <ConvitePesquisa modulo={modulo.numero} />}
 
       {
         aula.data.fontes.length > 0 && (

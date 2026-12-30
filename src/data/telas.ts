@@ -1,5 +1,5 @@
 /**
- * Conteúdo das telas desenhadas do Prumo (fictício), usado por <TelaPrumo>.
+ * Conteúdo das telas desenhadas do FechouAí (fictício), usado por <TelaPrumo>.
  * Para criar outra tela de lista, basta acrescentar uma entrada aqui.
  */
 export type Estado = 'vazio' | 'carregando' | 'girando' | 'parcial' | 'erro' | 'ideal' | 'vazio-ruim' | 'erro-ruim';

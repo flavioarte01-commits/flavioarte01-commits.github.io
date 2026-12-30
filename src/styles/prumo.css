@@ -1,6 +1,6 @@
-/* Interface do Prumo (fictício) desenhada nas aulas. Usada por MolduraPrumo e pelas telas. */
+/* Interface do FechouAí (fictício) desenhada nas aulas. Usada por MolduraPrumo e pelas telas. */
 .tela {
-  /* Tokens do Prumo, os mesmos das aulas 7.5 e 12.x. Seguem o tema do site; data-prumo fixa um tema. */
+  /* Tokens do FechouAí, os mesmos das aulas 7.5 e 12.x. Seguem o tema do site; data-prumo fixa um tema. */
   --laranja-600: #c2410c;
   --laranja-300: #fdba74;
   --cor-fundo: #121212;
@@ -233,7 +233,7 @@
   animation: girar 0.9s linear 4;
 }
 @keyframes girar { to { transform: rotate(360deg); } }
-/* Numeração da legenda: usa a cor do site, para não parecer parte do Prumo */
+/* Numeração da legenda: usa a cor do site, para não parecer parte do FechouAí */
 .tela .marca,
 .numero {
   display: inline-grid;

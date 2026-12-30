@@ -3,7 +3,7 @@
 import Experimento from '../Experimento.astro';
 const itens = ['Usaria com frequência', 'Achei complexo demais', 'Foi fácil de usar', 'Precisaria de ajuda técnica', 'As funções combinam entre si', 'Há inconsistência demais', 'A maioria aprenderia rápido', 'Achei desajeitado', 'Me senti confiante', 'Tive de aprender muito antes'];
 ---
-<Experimento titulo="responda como quem usou o Prumo" id="sus">
+<Experimento titulo="responda como quem usou o FechouAí" id="sus">
   <p class="exp__nota">1 é discordo totalmente. 5 é concordo totalmente.</p>
   <div class="itens">{itens.map((t, i) => <label><span><b>{i + 1}</b> {t}</span><select class="campo" aria-label={`Item ${i + 1}: ${t}`}>{[1, 2, 3, 4, 5].map((n) => <option value={n} selected={n === 3}>{n}</option>)}</select></label>)}</div>
   <div class="escala"><i class="media"></i><i class="voce" data-voce></i></div>

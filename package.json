@@ -2,8 +2,8 @@
   "name": "uiux-curso",
   "private": true,
   "type": "module",
-  "version": "2.0.0",
-  "description": "Curso de UI/UX aplicado ao Prumo, um produto fictício: site local de estudos.",
+  "version": "2.1.0",
+  "description": "Curso de UI/UX aplicado ao FechouAí, um produto fictício: site local de estudos.",
   "scripts": {
     "start": "astro dev --open",
     "dev": "astro dev",

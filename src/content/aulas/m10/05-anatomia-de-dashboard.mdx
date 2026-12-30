@@ -5,7 +5,7 @@
   "titulo": "Anatomia de dashboard",
   "objetivo": "Partir da decisão que a tela apoia",
   "situacao": {
-    "pergunta": "Você coloca 14 gráficos no painel inicial do Prumo, porque os dados existem. A pessoa abre o painel e… o que ela deveria fazer agora?",
+    "pergunta": "Você coloca 14 gráficos no painel inicial do FechouAí, porque os dados existem. A pessoa abre o painel e… o que ela deveria fazer agora?",
     "resposta": "Ninguém sabe. Um dashboard começa pela decisão que ele apoia, não pelos dados disponíveis. Para um freelancer, a pergunta da manhã é simples: “O que eu preciso resolver hoje?”."
   },
   "conceitos": [
@@ -18,7 +18,7 @@
     "Poucos indicadores no topo; detalhe embaixo.",
     "Cada número leva a uma ação."
   ],
-  "revisao": "Que decisão o painel inicial do Prumo apoia, e quais 3 números respondem a ela?",
+  "revisao": "Que decisão o painel inicial do FechouAí apoia, e quais 3 números respondem a ela?",
   "quiz": [
     {
       "pergunta": "Qual é o primeiro passo para desenhar um dashboard?",
@@ -100,7 +100,7 @@ Stephen Few define <Termo id="dashboard">dashboard</Termo> como uma tela que mos
 
 Entender os <Termo id="tipos-de-dashboard">tipos de dashboard</Termo> evita misturar tudo numa tela. Uma estrutura que funciona bem vai do topo ao detalhe. Monte o painel Financeiro em quatro passos:
 
-<EstadosDaTela titulo="Painel Financeiro do Prumo (dados fictícios)" tela="painel" estados={[
+<EstadosDaTela titulo="Painel Financeiro do FechouAí (dados fictícios)" tela="painel" estados={[
   { estado: "pergunta", nome: "1. Pergunta", quando: "Antes de qualquer número, a decisão que a tela apoia.", notas: ["Tudo o que entrar abaixo precisa ajudar a responder a isto."] },
   { estado: "numeros", nome: "2. Números", quando: "De 3 a 5 indicadores que respondem à pergunta.", notas: ["Um número por cartão, com nome claro.", "Sempre com comparação: 6.400 sozinho não é bom nem ruim."] },
   { estado: "tendencia", nome: "3. Tendência", quando: "Um gráfico mostra se este mês é normal.", notas: ["O título diz o que é medido e em que unidade.", "O mês incompleto está destacado, para ninguém ler como queda."] },
@@ -130,8 +130,8 @@ Colocar no painel todo dado que o sistema consegue calcular:
 
 </ParDeTelas>
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"10.5"} tempo={"10 min"} tarefa={"Agora a tela Início. Descreva o painel inicial do Prumo: a pergunta da tela, 3 KPIs com comparação, um gráfico e uma lista com ação."} dica={"Pense na manhã de um freelancer: o que precisa resolver hoje?"} gabarito={"Pergunta: “O que eu preciso resolver hoje?” KPIs: a receber neste mês (quanto falta para a meta); propostas esperando resposta (quantas há mais de 7 dias); cobranças vencidas (valor e quantidade). Gráfico: recebido por mês nos últimos 6 meses. Lista: “Para hoje”, com cobranças vencidas e propostas paradas, cada item com a ação ao lado (“Enviar lembrete”, “Ver proposta”)."}>
+<FacaAgora id={"10.5"} tempo={"10 min"} tarefa={"Agora a tela Início. Descreva o painel inicial do FechouAí: a pergunta da tela, 3 KPIs com comparação, um gráfico e uma lista com ação."} dica={"Pense na manhã de um freelancer: o que precisa resolver hoje?"} gabarito={"Pergunta: “O que eu preciso resolver hoje?” KPIs: a receber neste mês (quanto falta para a meta); propostas esperando resposta (quantas há mais de 7 dias); cobranças vencidas (valor e quantidade). Gráfico: recebido por mês nos últimos 6 meses. Lista: “Para hoje”, com cobranças vencidas e propostas paradas, cada item com a ação ao lado (“Enviar lembrete”, “Ver proposta”)."}>
 <ParDeTelas telas={[{ tela: "painel", estado: "inicio", rotulo: "Uma solução possível" }]} />
 </FacaAgora>

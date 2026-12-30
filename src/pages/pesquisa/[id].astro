@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pesquisa from '../../components/Pesquisa.astro';
+import { pesquisas, type Pesquisa as Dados } from '../../data/pesquisas';
+import { faseDe } from '../../lib/fases';
+
+export const getStaticPaths = () => pesquisas.filter((p) => p.modulo).map((p) => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props as { p: Dados };
+---
+
+<Base titulo={p.titulo} descricao={p.intro} fase={faseDe(p.modulo!).numero}>
+  <div class="pagina">
+    <header>
+      <h1>{p.titulo}</h1>
+      <p>{p.intro} Leva {p.tempo}.</p>
+    </header>
+    <Pesquisa pesquisa={p} />
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+  header p { margin-top: var(--espaco-3); font-size: var(--texto-lg); line-height: 1.4; color: var(--texto-2); }
+</style>

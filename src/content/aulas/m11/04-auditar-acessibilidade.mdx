@@ -5,7 +5,7 @@
   "titulo": "Auditar acessibilidade",
   "objetivo": "Combinar ferramentas e teste manual",
   "situacao": {
-    "pergunta": "Uma ferramenta automática deu nota 100 para a tela de cobranças do Prumo. Isso quer dizer que a tela é acessível?",
+    "pergunta": "Uma ferramenta automática deu nota 100 para a tela de cobranças do FechouAí. Isso quer dizer que a tela é acessível?",
     "resposta": "Não. Ferramentas automáticas acham só parte dos problemas: contraste, alt ausente, campo sem rótulo. Elas não sabem se o texto alternativo faz sentido, se a ordem de foco é lógica ou se o fluxo funciona com leitor de tela. Para isso, é preciso testar à mão."
   },
   "conceitos": [
@@ -17,7 +17,7 @@
     "Teste manual: teclado, zoom de 200% e leitor de tela.",
     "Registre cada falha com critério WCAG, severidade e correção."
   ],
-  "revisao": "Que roteiro de auditoria você usaria nas telas do Prumo?",
+  "revisao": "Que roteiro de auditoria você usaria nas telas do FechouAí?",
   "quiz": [
     {
       "pergunta": "O que uma ferramenta automática NÃO consegue julgar?",
@@ -130,6 +130,6 @@ Audite uma tela com o roteiro:
 
 <CertoErrado titulo={"Na prática"} errado={"Rodar só a ferramenta automática e declarar a tela acessível."} certo={"Usar a ferramenta como primeira camada e completar com teclado, zoom e leitor de tela."} porque={"Os problemas mais graves (foco preso, fluxo impossível no leitor de tela) quase nunca aparecem no relatório automático."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"11.4"} tempo={"10 min"} tarefa={"Audite a tela de cobranças do Prumo com o roteiro manual (teclado, zoom, sem cor, leitor de tela, erros). Registre 5 falhas prováveis com critério WCAG, severidade e correção."} dica={"Imagine a tela que você desenhou no Módulo 10. Pense no que acontece com o status da cobrança, os botões de ícone, a tabela e a mensagem de erro de envio."} gabarito={"Exemplo: 1) status só por cor, 1.4.1, dificulta, somar texto; 2) botão “enviar lembrete” só com ícone, 4.1.2, impede para leitor de tela, nome “Enviar lembrete para Ana”; 3) tabela que corta colunas a 200%, 1.4.10, dificulta, virar lista de cards; 4) foco invisível nos filtros, 2.4.7, impede, desenhar estado de foco; 5) erro “Falha no envio”, 3.3.1, dificulta, dizer o que houve e o que fazer."} />
+<FacaAgora id={"11.4"} tempo={"10 min"} tarefa={"Audite a tela de cobranças do FechouAí com o roteiro manual (teclado, zoom, sem cor, leitor de tela, erros). Registre 5 falhas prováveis com critério WCAG, severidade e correção."} dica={"Imagine a tela que você desenhou no Módulo 10. Pense no que acontece com o status da cobrança, os botões de ícone, a tabela e a mensagem de erro de envio."} gabarito={"Exemplo: 1) status só por cor, 1.4.1, dificulta, somar texto; 2) botão “enviar lembrete” só com ícone, 4.1.2, impede para leitor de tela, nome “Enviar lembrete para Ana”; 3) tabela que corta colunas a 200%, 1.4.10, dificulta, virar lista de cards; 4) foco invisível nos filtros, 2.4.7, impede, desenhar estado de foco; 5) erro “Falha no envio”, 3.3.1, dificulta, dizer o que houve e o que fazer."} />

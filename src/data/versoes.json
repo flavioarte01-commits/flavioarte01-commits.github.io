@@ -1,5 +1,17 @@
 [
   {
+    "versao": "2.1",
+    "data": "2026-12-30",
+    "titulo": "Sua opinião melhora o curso",
+    "mudancas": [
+      "“Ajude-nos a melhorar” no menu, para avisar de um problema ou mandar uma ideia.",
+      "Três pesquisas curtas e diferentes: ao concluir o Módulo 1, na metade e no fim do curso.",
+      "Tudo é opcional. O convite aparece uma vez e pode ser dispensado.",
+      "O app fictício do curso ganhou nome novo: FechouAí.",
+      "O texto passou a falar com profissionais de qualquer área do design."
+    ]
+  },
+  {
     "versao": "2.0",
     "data": "2026-12-30",
     "titulo": "Visual novo, mais cor e mais interação",
@@ -30,7 +42,7 @@
   },
   { "versao": "1.4", "data": "2026-12-29", "titulo": "Visual em todos os módulos", "mudancas": ["Telas desenhadas ou experimentos em todas as aulas dos 16 módulos", "Novos formatos: caça ao problema, classificar com resposta na hora e escolher a próxima fala", "Página de versões e número da versão no menu"] },
   { "versao": "1.3", "data": "2026-12-29", "titulo": "Módulos 7 e 12 com telas", "mudancas": ["Seis experimentos: auto layout, componente, modo, protótipo, marca e modal", "Telas de fidelidade, inventário, matriz de estados e design QA"] },
-  { "versao": "1.2", "data": "2026-12-29", "titulo": "Primeiras telas do Prumo", "mudancas": ["Aula-piloto 6.4, com os estados da interface", "Aulas 6.3, 6.7, 9.2, 10.4 e 10.5 no mesmo formato"] },
+  { "versao": "1.2", "data": "2026-12-29", "titulo": "Primeiras telas do FechouAí", "mudancas": ["Aula-piloto 6.4, com os estados da interface", "Aulas 6.3, 6.7, 9.2, 10.4 e 10.5 no mesmo formato"] },
   { "versao": "1.1", "data": "2026-12-29", "titulo": "Revisão completa", "mudancas": ["Quizzes reequilibrados e embaralhados", "27 flashcards reescritos e fatos corrigidos", "Layout sem rolagem lateral no celular"] },
   { "versao": "1.0", "data": "2026-12-29", "titulo": "Curso completo", "mudancas": ["16 módulos, 96 aulas e 16 desafios"] },
   { "versao": "0.1", "data": "2026-12-14", "titulo": "Primeira versão", "mudancas": ["Estrutura do site e Módulo 1"] }

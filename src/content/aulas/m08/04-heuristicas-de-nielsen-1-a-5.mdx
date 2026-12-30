@@ -5,7 +5,7 @@
   "titulo": "Heurísticas de Nielsen 1 a 5",
   "objetivo": "Identificar violações",
   "situacao": {
-    "pergunta": "Você gera uma proposta no Prumo e clica em “Enviar”. A tela não muda, e não aparece nada. Saiu ou não saiu?",
+    "pergunta": "Você gera uma proposta no FechouAí e clica em “Enviar”. A tela não muda, e não aparece nada. Saiu ou não saiu?",
     "resposta": "Ninguém sabe, e esse é o problema. A primeira heurística de Nielsen, visibilidade do status do sistema, diz que o sistema deve sempre informar o que está acontecendo, com feedback no tempo certo."
   },
   "conceitos": [
@@ -18,7 +18,7 @@
     "De 1 a 5: status, mundo real, controle, consistência e prevenção.",
     "Prevenir o erro vale mais que uma boa mensagem de erro."
   ],
-  "revisao": "Qual das heurísticas 1 a 5 o fluxo de envio de proposta do Prumo mais arrisca violar?",
+  "revisao": "Qual das heurísticas 1 a 5 o fluxo de envio de proposta do FechouAí mais arrisca violar?",
   "quiz": [
     {
       "pergunta": "O botão “Enviar” não dá nenhum retorno. Qual heurística é violada?",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "pergunta": "O Prumo usa “Payload” no lugar de “Dados da proposta”. Qual heurística?",
+      "pergunta": "O FechouAí usa “Payload” no lugar de “Dados da proposta”. Qual heurística?",
       "alternativas": [
         {
           "texto": "Consistência e padrões",
@@ -120,6 +120,6 @@ Agora ache as cinco numa tela:
 
 <CertoErrado titulo={"Na prática"} errado={"Resolver todo erro com uma mensagem vermelha depois que ele acontece."} certo={"Primeiro tentar evitar o erro; depois permitir desfazer; só então explicar."} porque={"A mensagem é o último recurso, não o primeiro."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"8.4"} tempo={"10 min"} tarefa={"Leia a tela-modelo e aponte uma violação de cada heurística de 1 a 5: no Prumo, o botão “Enviar” não dá retorno; a lista chama propostas de “Docs”; não há como cancelar um envio; o botão de salvar diz “Salvar” numa tela e “Gravar” em outra; e apagar um cliente é um clique, sem confirmação."} dica={"Uma frase por heurística: o problema e a correção."} gabarito={"1) Status: “Enviar” sem retorno → mostrar “Enviando…” e depois “Proposta enviada”. 2) Mundo real: “Docs” → “Propostas”. 3) Controle: sem cancelar → “Desfazer envio” por alguns segundos. 4) Consistência: “Salvar” e “Gravar” → usar uma palavra só. 5) Prevenção: apagar em um clique → confirmar, mostrando o que será apagado."} />
+<FacaAgora id={"8.4"} tempo={"10 min"} tarefa={"Leia a tela-modelo e aponte uma violação de cada heurística de 1 a 5: no FechouAí, o botão “Enviar” não dá retorno; a lista chama propostas de “Docs”; não há como cancelar um envio; o botão de salvar diz “Salvar” numa tela e “Gravar” em outra; e apagar um cliente é um clique, sem confirmação."} dica={"Uma frase por heurística: o problema e a correção."} gabarito={"1) Status: “Enviar” sem retorno → mostrar “Enviando…” e depois “Proposta enviada”. 2) Mundo real: “Docs” → “Propostas”. 3) Controle: sem cancelar → “Desfazer envio” por alguns segundos. 4) Consistência: “Salvar” e “Gravar” → usar uma palavra só. 5) Prevenção: apagar em um clique → confirmar, mostrando o que será apagado."} />

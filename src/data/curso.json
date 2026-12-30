@@ -11,7 +11,7 @@
       "numero": 1,
       "nome": "Fundamentos",
       "pasta": "01 Fundamentos",
-      "desafio": "Hipótese do Prumo em 1 página: problema, público, apostas e perfis do público",
+      "desafio": "Hipótese do FechouAí em 1 página: problema, público, apostas e perfis do público",
       "aulas": [
         {
           "ordem": 1,
@@ -155,7 +155,7 @@
       "numero": 4,
       "nome": "UX para produtos com IA",
       "pasta": "04 UX para produtos com IA",
-      "desafio": "Conceito dos três assistentes de IA do Prumo, testado com o Claude simulando as respostas",
+      "desafio": "Conceito dos três assistentes de IA do FechouAí, testado com o Claude simulando as respostas",
       "aulas": [
         {
           "ordem": 1,
@@ -453,8 +453,8 @@
       "aulas": [
         {
           "ordem": 1,
-          "titulo": "Do gráfico à interface",
-          "objetivo": "O que muda em relação ao design gráfico",
+          "titulo": "Do visual à interface",
+          "objetivo": "O que muda em relação ao design visual",
           "slug": "m10/01-do-grafico-a-interface"
         },
         {
@@ -531,7 +531,7 @@
       "numero": 12,
       "nome": "Design Systems",
       "pasta": "12 Design Systems",
-      "desafio": "Design system do Prumo documentado, com handoff",
+      "desafio": "Design system do FechouAí documentado, com handoff",
       "aulas": [
         {
           "ordem": 1,
@@ -695,7 +695,7 @@
       "numero": 16,
       "nome": "Projeto final",
       "pasta": "16 Projeto final",
-      "desafio": "Estudo de caso completo do Prumo publicado",
+      "desafio": "Estudo de caso completo do FechouAí publicado",
       "aulas": [
         {
           "ordem": 1,

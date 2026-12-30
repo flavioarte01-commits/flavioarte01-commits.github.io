@@ -25,6 +25,7 @@ export interface Estado {
   inicio?: string; // início replanejado do cronograma
   nome?: string; // como o aluno quer ser chamado; fica só no aparelho
   ritmo?: number; // aulas por semana (3, 5 ou 6)
+  pesquisas?: Record<string, 'enviada' | 'adiada'>; // pesquisas de satisfação já respondidas ou dispensadas
   boasVindas?: boolean; // já viu a apresentação
 }
 

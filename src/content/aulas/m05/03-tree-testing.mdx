@@ -5,7 +5,7 @@
   "titulo": "Tree testing",
   "objetivo": "Testar se encontram o que procuram",
   "situacao": {
-    "pergunta": "O menu do Prumo está desenhado. Como saber se alguém encontra o contrato de um cliente sem ver o layout?",
+    "pergunta": "O menu do FechouAí está desenhado. Como saber se alguém encontra o contrato de um cliente sem ver o layout?",
     "resposta": "Com tree testing: a pessoa recebe tarefas e navega por uma lista só de textos do menu. Se ela se perde sem cor e sem ícone, o problema está na estrutura ou nos rótulos."
   },
   "conceitos": [
@@ -97,7 +97,7 @@
 
 <Termo id="tree-testing">Tree testing</Termo> é o inverso do card sorting: a estrutura já existe e você verifica se ela funciona. A pessoa vê só os textos do menu, nível por nível:
 
-<Arvore titulo={"Árvore testada (só texto)"} raiz={"Prumo"} niveis={["Início", "Seções", "Itens"]} ramos={[{"titulo": "Clientes", "folhas": ["Lista", "Ficha do cliente", "Histórico"]}, {"titulo": "Projetos", "folhas": ["Proposta", "Revisões", "Arquivos"]}, {"titulo": "Financeiro", "folhas": ["Contratos", "Cobranças", "Recibos"]}]} />
+<Arvore titulo={"Árvore testada (só texto)"} raiz={"FechouAí"} niveis={["Início", "Seções", "Itens"]} ramos={[{"titulo": "Clientes", "folhas": ["Lista", "Ficha do cliente", "Histórico"]}, {"titulo": "Projetos", "folhas": ["Proposta", "Revisões", "Arquivos"]}, {"titulo": "Financeiro", "folhas": ["Contratos", "Cobranças", "Recibos"]}]} />
 
 Cada tarefa é uma situação, sem a palavra do menu:
 
@@ -105,7 +105,7 @@ Cada tarefa é uma situação, sem a palavra do menu:
 
 Três números contam a história: <Termo id="taxa-de-sucesso">sucesso e diretividade</Termo> e o <Termo id="primeiro-clique">primeiro clique</Termo>.
 
-<Nota tipo="atencao" titulo="Dados-modelo">Números fictícios, criados para o exercício. Servem para treinar a leitura, não como evidência sobre o Prumo.</Nota>
+<Nota tipo="atencao" titulo="Dados-modelo">Números fictícios, criados para o exercício. Servem para treinar a leitura, não como evidência sobre o FechouAí.</Nota>
 
 | Tarefa | Sucesso | Direto | 1º clique |
 |---|---|---|---|
@@ -129,6 +129,6 @@ Antes de ler os números, passe pelo teste:
 
 <CertoErrado titulo={"Na prática"} errado={"Escrever a tarefa com a palavra do menu: “Encontre Contratos”."} certo={"Escrever a situação: “Você precisa rever o acordo assinado com um cliente. Onde procura?”"} porque={"Com a palavra pronta, a pessoa só faz caça-palavras, e o teste não mede nada."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
 <FacaAgora id={"5.3"} tempo={"10 min"} tarefa={"Leia a tabela-modelo acima. Qual tarefa tem o pior resultado, e o que você mudaria na árvore?"} dica={"Sucesso baixo com primeiro clique baixo indica que o problema começa no primeiro nível."} gabarito={"“Organizar o feedback” é a pior (55% de sucesso, 40% de primeiro clique). As pessoas não esperam isso dentro de Projetos, ou não reconhecem o rótulo “Revisões”. Mudanças possíveis: renomear para “Feedback do cliente” e criar um atalho em Assistentes (organizador de feedback). Depois, testar de novo com a mesma tarefa."} />

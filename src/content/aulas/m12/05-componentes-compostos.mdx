@@ -5,7 +5,7 @@
   "titulo": "Componentes compostos",
   "objetivo": "Card, tabela, modal e navegação",
   "situacao": {
-    "pergunta": "No Prumo, o modal de “Enviar proposta” abre, mas o Tab continua andando na tela de trás, o Esc não fecha e, ao fechar, o foco vai para o topo da página. Isso é problema de design ou de código?",
+    "pergunta": "No FechouAí, o modal de “Enviar proposta” abre, mas o Tab continua andando na tela de trás, o Esc não fecha e, ao fechar, o foco vai para o topo da página. Isso é problema de design ou de código?",
     "resposta": "Dos dois. É comportamento de componente composto, e precisa estar especificado no design system: ao abrir, o foco entra no modal e fica nele; Esc fecha; ao fechar, o foco volta ao botão que abriu. Se o design não especifica, cada modal se comporta de um jeito."
   },
   "conceitos": [
@@ -17,7 +17,7 @@
     "Card, tabela, modal e navegação: defina estrutura, variações e estados.",
     "Modal: foco entra, fica contido, Esc fecha e o foco volta."
   ],
-  "revisao": "Que comportamentos o modal e a tabela do Prumo precisam ter documentados?",
+  "revisao": "Que comportamentos o modal e a tabela do FechouAí precisam ter documentados?",
   "quiz": [
     {
       "pergunta": "O que deve acontecer com o foco ao fechar um modal?",
@@ -97,7 +97,7 @@
 
 Um <Termo id="componente-composto">componente composto</Termo> combina componentes base e tem comportamento próprio. Os quatro mais comuns em produto:
 
-<Quadro titulo={"Componentes compostos do Prumo"} colunas={[{"titulo": "Card", "notas": ["título, dado, status, ações", "variações: lista e grade"]}, {"titulo": "Tabela", "notas": ["ordenar, filtrar, selecionar", "estados: vazio, carregando, sem resultado"]}, {"titulo": "Modal", "notas": ["título, conteúdo, ações", "foco contido; Esc fecha"]}, {"titulo": "Navegação", "notas": ["menu lateral ou barra inferior", "item ativo visível"]}]} />
+<Quadro titulo={"Componentes compostos do FechouAí"} colunas={[{"titulo": "Card", "notas": ["título, dado, status, ações", "variações: lista e grade"]}, {"titulo": "Tabela", "notas": ["ordenar, filtrar, selecionar", "estados: vazio, carregando, sem resultado"]}, {"titulo": "Modal", "notas": ["título, conteúdo, ações", "foco contido; Esc fecha"]}, {"titulo": "Navegação", "notas": ["menu lateral ou barra inferior", "item ativo visível"]}]} />
 
 O modal tem a regra mais importante de comportamento, o <Termo id="foco-no-modal">foco no modal</Termo>:
 
@@ -122,6 +122,6 @@ O modal tem a regra mais importante de comportamento, o <Termo id="foco-no-modal
 
 <CertoErrado titulo={"Na prática"} errado={"Desenhar o modal só como uma caixa por cima da tela."} certo={"Especificar abertura, foco, fechamento e o que acontece em tela pequena."} porque={"Sem comportamento, cada modal do produto funciona de um jeito, e o teclado trava."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"12.5"} tempo={"10 min"} tarefa={"Especifique o card de proposta e o modal “Enviar proposta” do Prumo: estrutura, variações, estados e comportamento em 3 linhas cada."} dica={"Card: o que mostra, o que é clicável, estados. Modal: abrir, usar, fechar e celular."} gabarito={"Card: título do cliente, valor, status com texto, data; o card inteiro abre a proposta e o menu “mais” tem ações; estados padrão, hover, foco, selecionado. Modal: ao abrir, foco no título “Enviar proposta para Ana?”; Tab circula entre Cancelar e Enviar; Esc e Cancelar fecham e o foco volta ao botão Enviar; no celular, vira uma folha que sobe de baixo."} />
+<FacaAgora id={"12.5"} tempo={"10 min"} tarefa={"Especifique o card de proposta e o modal “Enviar proposta” do FechouAí: estrutura, variações, estados e comportamento em 3 linhas cada."} dica={"Card: o que mostra, o que é clicável, estados. Modal: abrir, usar, fechar e celular."} gabarito={"Card: título do cliente, valor, status com texto, data; o card inteiro abre a proposta e o menu “mais” tem ações; estados padrão, hover, foco, selecionado. Modal: ao abrir, foco no título “Enviar proposta para Ana?”; Tab circula entre Cancelar e Enviar; Esc e Cancelar fecham e o foco volta ao botão Enviar; no celular, vira uma folha que sobe de baixo."} />

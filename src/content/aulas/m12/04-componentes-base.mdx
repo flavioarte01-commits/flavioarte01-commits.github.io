@@ -5,7 +5,7 @@
   "titulo": "Componentes base",
   "objetivo": "Botão, campo e seleção completos",
   "situacao": {
-    "pergunta": "O botão principal do Prumo foi desenhado só no estado padrão. Na implementação, o dev inventou o hover, o foco ficou invisível e o “carregando” não existe: a pessoa clica duas vezes e envia duas propostas. Onde foi a falha?",
+    "pergunta": "O botão principal do FechouAí foi desenhado só no estado padrão. Na implementação, o dev inventou o hover, o foco ficou invisível e o “carregando” não existe: a pessoa clica duas vezes e envia duas propostas. Onde foi a falha?",
     "resposta": "No componente incompleto. Um componente base precisa da matriz de estados inteira: padrão, hover, foco, pressionado, desativado e carregando. Sem isso, cada dev decide por conta própria, e o estado de carregando, que evita o duplo envio, fica de fora."
   },
   "conceitos": [
@@ -20,7 +20,7 @@
     "Desenhe a matriz de estados, inclusive foco e carregando.",
     "Use propriedades para texto, ícone e estado, em vez de cópias."
   ],
-  "revisao": "Quais estados faltam no botão e no campo do Prumo?",
+  "revisao": "Quais estados faltam no botão e no campo do FechouAí?",
   "quiz": [
     {
       "pergunta": "Qual estado do botão evita o envio duplicado?",
@@ -150,8 +150,8 @@ Use <Termo id="propriedade-de-componente">propriedades</Termo> para texto, ícon
 
 <CertoErrado titulo={"Na prática"} errado={"Entregar o componente só no estado padrão."} certo={"Entregar a matriz completa, com foco, desativado e carregando."} porque={"O que não está desenhado é inventado na implementação, e cada dev inventa diferente."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"12.4"} tempo={"15 min"} tarefa={"Monte no Figma o botão principal do Prumo com os 6 estados e as variables da aula 12.3. O campo de texto fica para o desafio do módulo."} dica={"Desenhe primeiro o estado padrão e duplique: hover, pressionado, foco, desativado e carregando."} gabarito={"Confira: o foco tem contorno com 3:1 de contraste; o carregando mantém a largura do botão (sem pular o layout) e troca o texto por indicador + “Enviando…”; o desativado continua legível; e hover e pressionado mudam só o tom, sem mexer no tamanho."}>
+<FacaAgora id={"12.4"} tempo={"15 min"} tarefa={"Monte no Figma o botão principal do FechouAí com os 6 estados e as variables da aula 12.3. O campo de texto fica para o desafio do módulo."} dica={"Desenhe primeiro o estado padrão e duplique: hover, pressionado, foco, desativado e carregando."} gabarito={"Confira: o foco tem contorno com 3:1 de contraste; o carregando mantém a largura do botão (sem pular o layout) e troca o texto por indicador + “Enviando…”; o desativado continua legível; e hover e pressionado mudam só o tom, sem mexer no tamanho."}>
 <ParDeTelas telas={[{ tela: "peca", estado: "matriz-botao", rotulo: "Uma matriz possível" }]} />
 </FacaAgora>

@@ -5,7 +5,7 @@
   "titulo": "Analytics e testes A/B",
   "objetivo": "Ler funis e testar com hipótese",
   "situacao": {
-    "pergunta": "No painel do Prumo, 1.000 pessoas começaram uma proposta no mês, e só 280 enviaram. Onde está o problema?",
+    "pergunta": "No painel do FechouAí, 1.000 pessoas começaram uma proposta no mês, e só 280 enviaram. Onde está o problema?",
     "resposta": "Ainda não dá para saber: o número final esconde onde as pessoas saem. Quebre o caminho em etapas (um funil) e veja a maior queda. Depois, formule uma hipótese e teste uma mudança por vez."
   },
   "conceitos": [
@@ -19,7 +19,7 @@
     "Teste A/B compara duas versões, mudando uma coisa por vez.",
     "Sem amostra suficiente, a diferença pode ser acaso."
   ],
-  "revisao": "Que etapa do funil de propostas do Prumo você testaria primeiro?",
+  "revisao": "Que etapa do funil de propostas do FechouAí você testaria primeiro?",
   "quiz": [
     {
       "pergunta": "O funil mostra uma queda de 50% entre “revisou” e “enviou”. Isso diz:",
@@ -97,7 +97,7 @@
 
 Analytics mostra o que as pessoas fazem em escala. O formato mais útil para design é o <Termo id="funil">funil</Termo>:
 
-<Nota tipo="atencao" titulo="Dados-modelo">Material fictício, criado para o exercício. Serve para treinar a leitura, não como evidência sobre o Prumo.</Nota>
+<Nota tipo="atencao" titulo="Dados-modelo">Material fictício, criado para o exercício. Serve para treinar a leitura, não como evidência sobre o FechouAí.</Nota>
 
 <Diagrama tipo={"fluxo"} titulo={"Funil da proposta (dados-modelo)"} passos={[{"titulo": "Começou", "texto": "1.000"}, {"titulo": "Gerou com IA", "texto": "700"}, {"titulo": "Revisou", "texto": "560"}, {"titulo": "Enviou", "texto": "280"}]} />
 
@@ -126,6 +126,6 @@ Por que esperar? Rode você mesmo:
 
 <CertoErrado titulo={"Na prática"} errado={"Mudar título, botão e imagem ao mesmo tempo e comemorar a alta."} certo={"Mudar uma coisa por vez, com hipótese, métrica e tamanho de amostra definidos antes."} porque={"Com várias mudanças juntas, você não sabe qual funcionou, nem se alguma atrapalhou."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
 <FacaAgora id={"8.9"} tempo={"10 min"} tarefa={"Com o funil-modelo acima, escreva uma hipótese de teste A/B para a maior queda: o que muda, a métrica principal, o resultado esperado e uma métrica de guarda."} dica={"A maior queda é entre “revisou” e “enviou”. Pense no que pode travar o envio."} gabarito={"Hipótese: “Se o botão ‘Enviar’ ficar fixo no rodapé da revisão, com o e-mail do cliente já preenchido, mais pessoas vão enviar.” Métrica: envios ÷ revisões. Esperado: de 50% para 60%. Guarda: a taxa de propostas canceladas ou editadas depois do envio não pode subir. Antes de testar, vale checar o porquê com uma avaliação heurística da tela de revisão."} />

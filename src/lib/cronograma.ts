@@ -26,6 +26,9 @@ export const sequencia: AulaPlano[] = curso.modulos.flatMap((m) =>
 const praticas = curso.semanasDePratica as Record<string, string>;
 
 /** Três aulas por semana, atravessando módulos; semanas de prática depois dos módulos marcados. */
+/** Códigos das aulas de um módulo, como ficam salvos no progresso. */
+export const idsDoModulo = (n: number) => sequencia.filter((a) => a.modulo === n).map((a) => a.id);
+
 export function montarSemanas(porSemana: number = curso.aulasPorSemana): Semana[] {
   const semanas: Semana[] = [];
   let buffer: AulaPlano[] = [];

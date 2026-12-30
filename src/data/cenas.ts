@@ -65,8 +65,8 @@ export const cenas: Record<string, Cena> = {
   'priv-minimo': { titulo: 'O que vai para a IA', descricao: 'A mesma mensagem com nome, telefone, endereço e saúde cobertos; sobra o pedido.', linhas: [[p('Oi, é a', 'texto'), p('nome', 'riscado'), p('telefone', 'riscado'), p('A loja da'), p('endereço', 'riscado'), p('abre em fevereiro.'), p('dado de saúde', 'riscado'), p('Preciso do logo e do cardápio.')], [p('4 dados cobertos antes de enviar', 'chipon')]] },
 
   /* ——— Módulo 5 ——— */
-  'menu-sistema': { titulo: 'Prumo', descricao: 'Menu com CRM, Gerador, IA e Configurações. O CRM está aberto e mostra “Entidades”.', linhas: [[p('CRM', 'chipon'), p('Gerador', 'chip'), p('IA', 'chip'), p('Config.', 'chip')], { cartao: [[p('Entidades', 'forte')], [p('Padaria Aurora')], [p('Café Nativo')]] }] },
-  'menu-tarefa': { titulo: 'Prumo', descricao: 'Menu com Início, Clientes, Projetos e Financeiro. O Financeiro está aberto e mostra Contratos, Cobranças e Recibos.', linhas: [[p('Início', 'chip'), p('Clientes', 'chip'), p('Projetos', 'chip'), p('Financeiro', 'chipon')], { cartao: [[p('Contratos', 'link')], [p('Cobranças', 'link')], [p('Recibos', 'link')]] }] },
+  'menu-sistema': { titulo: 'FechouAí', descricao: 'Menu com CRM, Gerador, IA e Configurações. O CRM está aberto e mostra “Entidades”.', linhas: [[p('CRM', 'chipon'), p('Gerador', 'chip'), p('IA', 'chip'), p('Config.', 'chip')], { cartao: [[p('Entidades', 'forte')], [p('Padaria Aurora')], [p('Café Nativo')]] }] },
+  'menu-tarefa': { titulo: 'FechouAí', descricao: 'Menu com Início, Clientes, Projetos e Financeiro. O Financeiro está aberto e mostra Contratos, Cobranças e Recibos.', linhas: [[p('Início', 'chip'), p('Clientes', 'chip'), p('Projetos', 'chip'), p('Financeiro', 'chipon')], { cartao: [[p('Contratos', 'link')], [p('Cobranças', 'link')], [p('Recibos', 'link')]] }] },
   'nav-lateral': { titulo: 'Padaria Aurora', descricao: 'Menu lateral com quatro seções sempre à vista e a atual destacada; ao lado, abas do projeto e o conteúdo.', linhas: [{ fixas: true, colunas: [[[p('Início')], [p('Clientes')], [p('Projetos', 'chipon', 1)], [p('Financeiro')]], [[p('Proposta', 'chipon', 2)], [p('Revisões', 'chip'), p('Arquivos', 'chip')], [p('Logo e cardápio', 'forte')], [p('Entrega em 12/01', 'suave')]]] }] },
   'nav-hamburguer': { titulo: '☰', descricao: 'Só um ícone de três linhas no topo. Nenhuma seção à vista.', linhas: [{ cartao: [[p('Padaria Aurora', 'forte', 1)], [p('Logo e cardápio', 'suave')]] }, { cartao: [[p('Café Nativo', 'forte')], [p('Posts do mês', 'suave')]] }] },
   'nav-celular': { formato: 'celular', titulo: 'Projetos', descricao: 'Celular com barra inferior de quatro destinos: Início, Clientes, Projetos e Mais.', linhas: [{ cartao: [[p('Padaria Aurora', 'forte')], [p('Logo e cardápio', 'suave')]] }, { cartao: [[p('Café Nativo', 'forte')]] }, { fixas: true, colunas: [[[p('Início', 'mini', 1)]], [[p('Clientes', 'mini')]], [[p('Projetos', 'mini')]], [[p('Mais', 'mini', 2)]]] }] },
@@ -74,7 +74,7 @@ export const cenas: Record<string, Cena> = {
   /* ——— Módulo 6 ——— */
   'golfo-ruim': { titulo: 'Padaria Aurora', descricao: 'Ícone de quadrado com seta, sem rótulo, e nenhuma resposta depois do clique.', linhas: [[p('Logo e cardápio'), vao, p('⇥', 'neutro')], [p('(clicou, e a tela continuou igual)', 'suave')]] },
   'golfo-bom': { titulo: 'Padaria Aurora', descricao: 'Botão “Concluir projeto” e a resposta: projeto concluído, link do cliente fechado, com Reabrir.', linhas: [[p('Logo e cardápio'), vao, p('Concluir projeto', 'botao')], { cartao: [[p('✓ Projeto concluído', 'ok')], [p('O link do cliente foi fechado.', 'suave')], [p('Reabrir', 'link')]] }] },
-  'caca-sinais': { titulo: 'Projeto', descricao: 'Tela de projeto do Prumo com partes clicáveis para investigar.', linhas: [
+  'caca-sinais': { titulo: 'Projeto', descricao: 'Tela de projeto do FechouAí com partes clicáveis para investigar.', linhas: [
     [p('Voltar', 'link'), vao, p('Compartilhar', 'botao')],
     [x('Últimas novidades', 'link', '“Últimas novidades” tem sublinhado e cor de link, mas é só um título. Sinal enganoso: tire o sublinhado.')],
     { cartao: [[x('Café Nativo', 'texto', '“Café Nativo” abre a ficha do cliente, mas parece texto comum. Ação escondida: use a cor de link.')], [p('Posts do mês · entrega em 12/01', 'suave')]] },
@@ -84,13 +84,13 @@ export const cenas: Record<string, Cena> = {
   'resp-adaptado': { formato: 'celular', titulo: 'Para hoje', descricao: 'No celular, um cartão por peça, começando pela mais urgente, e o botão largo no rodapé.', linhas: [{ cartao: [[p('Logo · v3', 'forte', 1), vao, p('Hoje', 'mal')], [p('2 pedidos do cliente', 'suave')]] }, { cartao: [[p('Cardápio · v1', 'forte'), vao, p('12/01', 'suave')], [p('5 pedidos', 'suave')]] }, [p('Ver pedidos do logo', 'botao', 2)]] },
 
   /* ——— Módulo 8 ——— */
-  'caca-h15': { titulo: 'Cobranças', descricao: 'Tela de cobranças do Prumo com partes clicáveis para investigar.', linhas: [
+  'caca-h15': { titulo: 'Cobranças', descricao: 'Tela de cobranças do FechouAí com partes clicáveis para investigar.', linhas: [
     [x('Títulos a receber em aberto', 'forte', 'H2, mundo real: “títulos em aberto” é língua de sistema. Quem usa diz “Cobranças a receber”.')],
     { cartao: [[p('Café Nativo · R$ 1.600', 'forte'), vao, p('Atrasada há 6 dias', 'mal')], [x('Processando', 'suave', 'H1, status: “Processando” o quê, e até quando? Diga “Enviando lembrete… falta pouco”.')], [p('Ver histórico', 'link')]] },
     [x('Mandar lembrete', 'botao', 'H4, consistência: aqui é “Mandar lembrete”, ao lado é “Remeter aviso”. Uma ação, um nome só.'), p('Remeter aviso', 'neutro')],
     [x('Cancelar todas', 'perigo', 'H5, prevenção de erros: a ação mais destrutiva está solta e fácil de acertar sem querer. Afaste e peça confirmação.')],
     [x('Lembrete enviado. Não é possível voltar atrás.', 'suave', 'H3, controle: falta uma saída. Segure o envio por alguns segundos e ofereça “Desfazer”.')] ] },
-  'caca-h610': { titulo: 'Novo contrato', descricao: 'Formulário de contrato do Prumo com partes clicáveis para investigar.', linhas: [
+  'caca-h610': { titulo: 'Novo contrato', descricao: 'Formulário de contrato do FechouAí com partes clicáveis para investigar.', linhas: [
     [x('Digite o código do cliente (veja em Clientes)', 'campo', 'H6, reconhecer: ninguém lembra um código. Mostre uma lista de clientes para escolher.')],
     [p('Valor total (R$)', 'campo')],
     [x('Cor do cabeçalho, fonte, margem, marca-d’água…', 'campo', 'H8, minimalismo: opções raras disputam atenção com o essencial. Guarde em “Aparência”.')],
@@ -123,7 +123,7 @@ export const cenas: Record<string, Cena> = {
   'real-pronto': { formato: 'app', secao: 'Projetos', titulo: 'Projetos', descricao: 'Versão preparada: lista em linhas, nome cortado com reticências, iniciais no lugar da foto e “Adicionar peça” onde não há nenhuma.', linhas: [{ cartao: [[p('AP', 'chip'), p('Associação dos Produtores de Ca…', 'forte', 1)], [p('148 peças', 'suave')]] }, { cartao: [[p('ZÉ', 'chip', 2), p('Zé', 'forte'), vao, p('3 peças', 'suave')]] }, { cartao: [[p('LM', 'chip'), p('Livraria Marés', 'forte'), vao, p('Adicionar peça', 'link', 3)]] }] },
 
   /* ——— Módulos 11 e 12 ——— */
-  'caca-a11y': { titulo: 'Cadastro de cliente', descricao: 'Formulário do Prumo com partes clicáveis para investigar.', linhas: [
+  'caca-a11y': { titulo: 'Cadastro de cliente', descricao: 'Formulário do FechouAí com partes clicáveis para investigar.', linhas: [
     [x('Nome', 'campo', 'Rótulo dentro do campo: some quando a pessoa digita. Deixe o rótulo sempre visível (3.3.2).')],
     [p('E-mail', 'mal')], [p('ola@cafenativo.com', 'campo')],
     [x('Os campos em vermelho são obrigatórios', 'mal', 'Só a cor avisa: quem não distingue o vermelho não sabe o que preencher. Some o texto “obrigatório” (1.4.1).')],

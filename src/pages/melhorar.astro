@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Pesquisa from '../components/Pesquisa.astro';
+import { pesquisas } from '../data/pesquisas';
+import { faseDe } from '../lib/fases';
+import { idsDoModulo } from '../lib/cronograma';
+
+const plataforma = pesquisas.find((p) => p.id === 'plataforma')!;
+const doCurso = pesquisas.filter((p) => p.modulo).map((p) => ({ ...p, aulas: idsDoModulo(p.modulo!) }));
+---
+
+<Base titulo={plataforma.titulo} descricao={plataforma.intro} fase={3}>
+  <div class="pagina">
+    <header>
+      <h1>{plataforma.titulo}</h1>
+      <p>{plataforma.intro} Leva {plataforma.tempo}.</p>
+    </header>
+    <Pesquisa pesquisa={plataforma} />
+    <section aria-labelledby="curso-t">
+      <h2 id="curso-t">Pesquisas sobre o curso</h2>
+      <p class="suave">Três momentos, três conversas diferentes. Cada uma abre quando você conclui o módulo.</p>
+      <ul>
+        {
+          doCurso.map((p) => (
+            <li data-fase={faseDe(p.modulo!).numero} data-curso={p.id} data-aulas={JSON.stringify(p.aulas)}>
+              <b aria-hidden="true">{p.modulo}</b>
+              <span>
+                <strong>{p.titulo}</strong>
+                <span data-situacao>Abre ao concluir o Módulo {p.modulo}</span>
+              </span>
+              <a class="botao botao--pequeno" href={`/pesquisa/${p.id}/`} aria-label={`Responder: ${p.titulo}`} hidden>Responder</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { ler } from '../lib/estado';
+  const e = ler();
+  document.querySelectorAll<HTMLElement>('[data-curso]').forEach((li) => {
+    const enviada = e.pesquisas?.[li.dataset.curso!] === 'enviada';
+    const aberta = (JSON.parse(li.dataset.aulas!) as string[]).every((a) => e.concluidas[a]);
+    if (enviada) li.querySelector('[data-situacao]')!.textContent = 'Respondida. Obrigado!';
+    else if (aberta) li.querySelector('[data-situacao]')!.textContent = 'Pronta para responder';
+    li.querySelector<HTMLElement>('a')!.hidden = enviada || !aberta;
+  });
+</script>
+
+<style>
+  .pagina { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+  header p { margin-top: var(--espaco-3); font-size: var(--texto-lg); line-height: 1.4; color: var(--texto-2); }
+  section > .suave { margin-top: var(--espaco-2); }
+  ul { list-style: none; display: grid; gap: var(--espaco-2); margin: var(--espaco-4) 0 0; padding: 0; }
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); padding: 12px 20px 12px 12px; border-radius: 40px; background: var(--superficie); }
+  li b { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--fase); color: var(--tinta); font: 800 1.375rem var(--fonte-titulo); }
+  li > span { flex: 1 1 160px; }
+  li strong { display: block; }
+  li span span { font-size: var(--texto-sm); color: var(--texto-2); }
+</style>

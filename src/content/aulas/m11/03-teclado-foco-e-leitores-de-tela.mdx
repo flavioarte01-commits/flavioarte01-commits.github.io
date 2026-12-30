@@ -5,7 +5,7 @@
   "titulo": "Teclado, foco e leitores de tela",
   "objetivo": "Garantir uso sem mouse e sem visão",
   "situacao": {
-    "pergunta": "Você tenta usar o protótipo do Prumo só com o teclado. O Tab some na tela, pula do topo para o rodapé e não chega ao botão “Enviar proposta”, que é uma imagem clicável. O que está acontecendo?",
+    "pergunta": "Você tenta usar o protótipo do FechouAí só com o teclado. O Tab some na tela, pula do topo para o rodapé e não chega ao botão “Enviar proposta”, que é uma imagem clicável. O que está acontecendo?",
     "resposta": "Três falhas: o foco não está visível, a ordem de foco não segue a tela e o botão não é um botão de verdade, então não recebe foco nem tem nome para o leitor de tela. Quem usa teclado ou leitor de tela não consegue enviar a proposta."
   },
   "conceitos": [
@@ -21,7 +21,7 @@
     "O foco precisa estar visível e seguir a ordem da tela.",
     "Leitores de tela dependem de nome, papel e estado de cada elemento."
   ],
-  "revisao": "Qual é a ordem de foco ideal da tela de revisão de proposta do Prumo?",
+  "revisao": "Qual é a ordem de foco ideal da tela de revisão de proposta do FechouAí?",
   "quiz": [
     {
       "pergunta": "O que o critério “Foco visível” (2.4.7) pede?",
@@ -154,6 +154,6 @@ Todo controle precisa expor <Termo id="nome-papel-estado">nome, papel e estado</
 
 <CertoErrado titulo={"Na prática"} errado={"Tirar o contorno de foco porque “fica feio” e não pôr nada no lugar."} certo={"Desenhar um estado de foco bonito, com contraste de 3:1, para cada componente."} porque={"Sem foco visível, a pessoa que usa teclado navega às cegas."} />
 
-## Aplicação no Prumo
+## Aplicação no FechouAí
 
-<FacaAgora id={"11.3"} tempo={"10 min"} tarefa={"Numere a ordem de foco da tela de revisão de proposta do Prumo e escreva o nome que o leitor de tela deve ler em cada botão de ícone (fechar, editar, mais opções, baixar PDF)."} dica={"Siga a ordem visual: de cima para baixo, da esquerda para a direita. Nome de botão diz a ação, não o ícone."} gabarito={"Exemplo: 1) Voltar; 2) título; 3) Editar proposta; 4) campos da proposta, em ordem; 5) Baixar PDF; 6) Enviar proposta. Nomes: “Fechar revisão” (não “X”), “Editar proposta”, “Mais opções da proposta”, “Baixar proposta em PDF”. Ao abrir o modal de envio, o foco vai para o título do modal; ao fechar, volta para o botão Enviar."} />
+<FacaAgora id={"11.3"} tempo={"10 min"} tarefa={"Numere a ordem de foco da tela de revisão de proposta do FechouAí e escreva o nome que o leitor de tela deve ler em cada botão de ícone (fechar, editar, mais opções, baixar PDF)."} dica={"Siga a ordem visual: de cima para baixo, da esquerda para a direita. Nome de botão diz a ação, não o ícone."} gabarito={"Exemplo: 1) Voltar; 2) título; 3) Editar proposta; 4) campos da proposta, em ordem; 5) Baixar PDF; 6) Enviar proposta. Nomes: “Fechar revisão” (não “X”), “Editar proposta”, “Mais opções da proposta”, “Baixar proposta em PDF”. Ao abrir o modal de envio, o foco vai para o título do modal; ao fechar, volta para o botão Enviar."} />
